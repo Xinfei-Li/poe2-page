@@ -102,7 +102,7 @@ wrangler.json            唯一生产部署配置
 
 ## GitHub 与 Cloudflare 自动部署
 
-Worker 名称为 `poe2-page`。在 Cloudflare 的该 Worker → Settings → Builds 连接 GitHub 仓库，配置如下：
+Worker `poe2-page` 已连接本仓库的 `main` 分支。推送到 `main` 会触发 Cloudflare Builds；配置位于该 Worker → Settings → Builds：
 
 | 配置              | 值                    |
 | ----------------- | --------------------- |
@@ -112,7 +112,7 @@ Worker 名称为 `poe2-page`。在 Cloudflare 的该 Worker → Settings → Bui
 | Deploy command    | `npx wrangler deploy` |
 | Node.js           | `24`                  |
 
-平台安装依赖后执行检查；任何一步失败都会阻止发布。根目录 `.github/workflows/ci.yml` 另外执行 GitHub 侧检查，本身不持有 Cloudflare 部署密钥。
+构建环境变量 `NODE_VERSION=24`，仅启用生产分支部署。平台安装依赖后执行检查；任何一步失败都会阻止发布。根目录 `.github/workflows/ci.yml` 另外执行 GitHub 侧检查，本身不持有 Cloudflare 部署密钥。
 
 首次部署前登录 Cloudflare：`npx wrangler login`。新 Worker 需要独立设置 `ADMIN_PASSWORD`：
 
