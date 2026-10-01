@@ -35,7 +35,7 @@
       "name": "poe2-page-preview",
       "workers_dev": true,
       "preview_urls": false,
-      "routes": [],
+      "routes": [{ "pattern": "preview.poe2.page", "custom_domain": true }],
       "vars": {
         "APP_ENV": "preview"
       },

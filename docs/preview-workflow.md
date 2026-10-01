@@ -1,11 +1,11 @@
 # 预览与正式发布
 
-| 环境 | 分支      | Worker              | 数据库              | 网址                                        |
-| ---- | --------- | ------------------- | ------------------- | ------------------------------------------- |
-| 正式 | `main`    | `poe2-page`         | `poe2-market`       | https://poe2.page                           |
-| 预览 | `preview` | `poe2-page-preview` | `poe2-page-preview` | https://poe2-page-preview.mo-k3.workers.dev |
+| 环境 | 分支      | Worker              | 数据库              | 网址                      |
+| ---- | --------- | ------------------- | ------------------- | ------------------------- |
+| 正式 | `main`    | `poe2-page`         | `poe2-market`       | https://poe2.page         |
+| 预览 | `preview` | `poe2-page-preview` | `poe2-page-preview` | https://preview.poe2.page |
 
-根目录 `wrangler.json` 的默认配置发布正式站，`env.preview` 发布预览站。预览环境明确清空正式域名路由，单独绑定测试 D1，并返回禁止搜索收录的响应头和 robots.txt。预览页面可公开访问，不应放入私人数据；禁止搜索收录不等同访问控制。
+根目录 `wrangler.json` 的默认配置发布正式站，`env.preview` 发布预览站。预览环境仅绑定 preview.poe2.page 子域名，单独绑定测试 D1，并返回禁止搜索收录的响应头和 robots.txt。预览页面可公开访问，不应放入私人数据；禁止搜索收录不等同访问控制。
 
 ## 日常修改
 

@@ -9,7 +9,10 @@ test('preview uses a separate Worker and D1 without production domains', () => {
   assert.equal(config.name, 'poe2-page');
   assert.equal(preview.name, 'poe2-page-preview');
   assert.equal(preview.vars.APP_ENV, 'preview');
-  assert.deepEqual(preview.routes, []);
+  assert.deepEqual(preview.routes, [{ pattern: 'preview.poe2.page', custom_domain: true }]);
+  assert(
+    !preview.routes.some((route) => config.routes.some((prod) => prod.pattern === route.pattern)),
+  );
   assert.equal(preview.d1_databases.length, 1);
   assert.equal(preview.d1_databases[0].binding, 'DB');
   assert.notEqual(preview.d1_databases[0].database_id, config.d1_databases[0].database_id);
