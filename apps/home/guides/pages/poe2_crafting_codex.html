@@ -58,9 +58,10 @@
     <script src="assets/theme-init.js"></script>
     <link rel="stylesheet" href="assets/base.css" />
     <link rel="stylesheet" href="assets/crafting.css" />
+    <link rel="stylesheet" href="assets/guide-content.css" />
   </head>
   <body>
-    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+    <button class="theme-toggle" data-theme-action="toggle" aria-label="Toggle theme">
       <span class="icon" id="theme-icon">☀</span>
       <span id="theme-label">Light</span>
     </button>
@@ -149,17 +150,7 @@
 
         <div class="callout warn">
           <span class="label">Caution — 0.5 crafting limit</span>
-          <blockquote
-            style="
-              margin: 0.5rem 0 0.7rem;
-              padding: 0.5rem 0.85rem;
-              border-left: 2px solid var(--burnt);
-              background: rgba(220, 38, 38, 0.06);
-              color: var(--text-body);
-              font-style: italic;
-              border-radius: 0 3px 3px 0;
-            "
-          >
+          <blockquote class="crafting-quotation">
             "All crafted modifiers are now guaranteed, but items can only have 1 crafted modifier at
             a time. Desecrated modifiers no longer count as crafted modifiers, but items are limited
             to 1 Desecrated modifier."
@@ -834,7 +825,7 @@
 
           <div class="callout aldur">
             <span class="label">0.5 currency changes</span>
-            <ul style="margin: 0.4rem 0 0; padding-left: 1.1rem">
+            <ul class="detail-list">
               <li>
                 <strong>Greater and Perfect currencies</strong> are somewhat rarer overall;
                 <strong
@@ -1238,7 +1229,7 @@
           <h3 class="sub-title">Premium / Endgame Essences</h3>
           <div class="callout aldur">
             <span class="label">0.5 changes</span>
-            <ul style="margin: 0.4rem 0 0; padding-left: 1.1rem">
+            <ul class="detail-list">
               <li>
                 <strong>Campaign essence drops increased overall</strong>, but the proportion that
                 are Essences of the Infinite is significantly decreased.
@@ -2057,7 +2048,7 @@
             <strong>The Monastery of the Keepers</strong> (also known as the Keepers of the Flame
             monastery) (see <a href="#aldur">§XV</a>). Catalysts remain tradeable on the Currency
             Exchange.
-            <ul style="margin: 0.45rem 0 0; padding-left: 1.1rem">
+            <ul class="detail-list-relaxed">
               <li>
                 <strong>12 new catalysts</strong> added in 0.5 that apply
                 <strong>quality modifiers to Jewels</strong> — catalysts now affect jewels, not only
@@ -3483,7 +3474,7 @@
           Made for the PoE2 community · A community-driven summary, AI-assisted ·
           <a href="https://github.com/domistae/poe2-leveling/issues/new">Suggestions</a> ·
           <a href="https://github.com/domistae/poe2-leveling">GitHub</a><br />
-          <span style="font-size: 11px; opacity: 0.7"
+          <span class="crafting-caption"
             >Path of Exile 2 is © Grinding Gear Games. Unofficial fan-made content.</span
           >
         </footer>

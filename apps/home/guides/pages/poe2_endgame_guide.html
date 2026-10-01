@@ -64,9 +64,10 @@
     <script src="assets/theme-init.js"></script>
     <link rel="stylesheet" href="assets/base.css" />
     <link rel="stylesheet" href="assets/endgame.css" />
+    <link rel="stylesheet" href="assets/guide-content.css" />
   </head>
   <body>
-    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+    <button class="theme-toggle" data-theme-action="toggle" aria-label="Toggle theme">
       <span class="icon" id="theme-icon">☀</span>
       <span id="theme-label">Light</span>
     </button>
@@ -147,7 +148,7 @@
             the practical <a href="#where-to-start">endgame chapter</a> further down; this map and
             the index that follows are the lay of the land.
           </p>
-          <p style="font-size: 11.5px; color: var(--text-muted); font-style: italic">
+          <p class="guide-footnote">
             Community names (Breach, Ritual, Delirium, Fortress) are kept as the primary heading for
             each section; the 0.5 storyline names appear as subtitles.
             <em
@@ -255,7 +256,7 @@
 
             <!-- CENTER · Spawn Point -->
             <div class="atlas-tile center">
-              <span class="compass-tag" style="opacity: 0">·</span>
+              <span class="compass-tag compass-placeholder">·</span>
               <div class="master-pips">
                 <span class="master-pip">⬢ Hilda</span>
                 <span class="master-pip">⬢ Jado</span>
@@ -416,7 +417,7 @@
             </li>
           </ol>
 
-          <div class="toc-title" style="margin-top: 1.25rem">2 Core Campaign Revamps</div>
+          <div class="toc-title toc-section-title">2 Core Campaign Revamps</div>
           <ol start="6">
             <li>
               <a href="#abyss">Abyss</a> — fixed eastern cracks, revamped Atlas tree<span
@@ -432,7 +433,7 @@
             </li>
           </ol>
 
-          <div class="toc-title" style="margin-top: 1.25rem">New League</div>
+          <div class="toc-title toc-section-title">New League</div>
           <ol start="8">
             <li>
               <a href="#runes-of-aldur">The Runes of Aldur</a> —
@@ -630,7 +631,7 @@
               for ilvl 82 chases lower-weight, marginal upgrades at far higher risk.
               <strong>Park in T11</strong>, finish your gear and levels, then push.
             </p>
-            <p style="font-size: 11.5px; color: var(--text-muted); font-style: italic">
+            <p class="guide-footnote">
               For exact item-level and modifier-tier breakpoints, defer to the
               <a href="poe2_crafting_codex.html">Crafting Codex</a> and
               <a href="https://poe2db.tw/us/" target="_blank" rel="noopener">PoE2DB</a> rather than
@@ -685,7 +686,7 @@
             </p>
             <div class="callout tip">
               <span class="callout-label">Atlas-tree pinpoints (not a full order)</span>
-              <ul style="margin: 0.4rem 0 0; padding-left: 1.1rem">
+              <ul class="detail-list">
                 <li>
                   <strong>Prioritise first:</strong> waystone-drop-chance and tablet-unlock nodes —
                   these fix sustain and stop you dropping tiers.
@@ -770,7 +771,7 @@
               wastes opportunity. The matrix below is the rough community consensus on what to
               prioritise when.
             </p>
-            <p style="font-size: 11.5px; color: var(--text-muted); font-style: italic">
+            <p class="guide-footnote">
               These phases track your <strong>gear / item-level maturity</strong> — not the Fortress
               quest gates. You can be deep into the Origins-of-Divinity questline (T11+) and still
               sit in the "Early" column here if your gear isn't built yet. The tier ranges are a
@@ -825,16 +826,7 @@
                   to near-100% certainty on a single targeted modifier. Use this for the one mod a
                   craft is missing.
                 </p>
-                <p
-                  style="
-                    margin-top: 0.6rem;
-                    padding-top: 0.5rem;
-                    border-top: 1px dashed var(--border-subtle);
-                    font-style: italic;
-                    color: var(--text-muted);
-                    font-size: 11.5px;
-                  "
-                >
+                <p class="guide-footnote-separated">
                   <strong>Skip mid-game Ritual.</strong> Once the Rite of the Nameless quest is
                   done, rituals can stack up to <strong>5 map bosses</strong> in a single encounter
                   — punishing unless your build is already late-game.
@@ -1686,7 +1678,7 @@
               <li>
                 <strong>Vaal Infusers split into 4 named currencies</strong> (all require
                 <strong>20%+ Quality</strong> on the target item):
-                <ul style="margin: 0.2rem 0 0.2rem 1rem">
+                <ul class="nested-detail-list">
                   <li><strong>Vaal Armourer's Infuser</strong> — Armour.</li>
                   <li><strong>Vaal Blacksmith's Infuser</strong> — Martial Weapons.</li>
                   <li><strong>Vaal Arcanist's Infuser</strong> — Wands / Staves / Sceptres.</li>
@@ -1714,7 +1706,7 @@
 
             <div class="callout tip">
               <span class="callout-label">0.5 storage &amp; QoL</span>
-              <ul style="margin: 0.4rem 0 0; padding-left: 1.1rem">
+              <ul class="detail-list">
                 <li>
                   <strong>Default max 60 Energised Crystals</strong> and
                   <strong>max 6 Medallions</strong> — the medallions that raised those caps are no
@@ -1862,7 +1854,7 @@
               Site and claim a permanent <strong>+1 character Passive Skill Point</strong> from the
               Mote of Power.
             </p>
-            <p style="font-size: 11.5px; color: var(--text-muted); font-style: italic">
+            <p class="guide-footnote">
               Corroborated by Maxroll and Mobalytics; the +1 passive is league-wide and unlocks for
               everyone the moment any one player makes the sacrifice.
             </p>
@@ -2126,7 +2118,7 @@
                 through its various stages up to the Pinnacle Boss."</em
               >
             </p>
-            <p style="color: var(--text-muted); font-size: 11.5px; font-style: italic">
+            <p class="guide-footnote">
               For <em>where</em> each hub sits, see the compass map at the top of this page. This
               section covers the systems behind those locations rather than repeating the
               positioning.
@@ -2517,16 +2509,7 @@
               </li>
             </ul>
 
-            <p
-              style="
-                margin-top: 1rem;
-                padding-top: 0.8rem;
-                border-top: 1px dotted var(--border-subtle);
-                font-style: italic;
-                color: var(--text-muted);
-                font-size: 0.75rem;
-              "
-            >
+            <p class="guide-closing-note">
               Treat this guide as a quick reference, not as authoritative documentation —
               cross-check against PoE2DB and the live game before any expensive craft or commitment.
               The full disclaimer (warranty, attribution, liability) is on the

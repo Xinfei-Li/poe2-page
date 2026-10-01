@@ -1,0 +1,272 @@
+/* Shared guide content and preview components. Loaded after the page stylesheet. */
+
+.import-dialog[hidden] {
+  display: none;
+}
+
+.info-box.routing-tips {
+  border-left: 3px solid var(--steel);
+  margin-bottom: 1.5rem;
+}
+
+details.info-box > summary.routing-tips-title {
+  color: var(--steel);
+  cursor: pointer;
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.disclosure-hint {
+  text-transform: none;
+  font-family: 'Inter', sans-serif;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0;
+  opacity: 0.75;
+}
+
+.info-box ul.tip-list.tip-list-spaced {
+  margin-top: 0.75rem;
+}
+
+.info-box .icon.tip-icon-steel {
+  color: var(--steel);
+}
+
+.summary-item.summary-warning {
+  background: rgba(200, 112, 96, 0.08);
+  border-color: rgba(200, 112, 96, 0.3);
+  color: var(--burnt);
+}
+
+.note.intro-note {
+  margin-bottom: 1.5rem;
+}
+
+.crafting-quotation {
+  margin: 0.5rem 0 0.7rem;
+  padding: 0.5rem 0.85rem;
+  border-left: 2px solid var(--burnt);
+  background: rgba(220, 38, 38, 0.06);
+  color: var(--text-body);
+  font-style: italic;
+  border-radius: 0 3px 3px 0;
+}
+
+ul.detail-list {
+  margin: 0.4rem 0 0;
+  padding-left: 1.1rem;
+}
+
+ul.detail-list-relaxed {
+  margin: 0.45rem 0 0;
+  padding-left: 1.1rem;
+}
+
+.crafting-caption {
+  font-size: 11px;
+  opacity: 0.7;
+}
+
+p.guide-footnote {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.compass-tag.compass-placeholder {
+  opacity: 0;
+}
+
+.toc-title.toc-section-title {
+  margin-top: 1.25rem;
+}
+
+p.guide-footnote-separated {
+  margin-top: 0.6rem;
+  padding-top: 0.5rem;
+  border-top: 1px dashed var(--border-subtle);
+  font-style: italic;
+  color: var(--text-muted);
+  font-size: 11.5px;
+}
+
+ul.nested-detail-list {
+  margin: 0.2rem 0 0.2rem 1rem;
+}
+
+p.guide-closing-note {
+  margin-top: 1rem;
+  padding-top: 0.8rem;
+  border-top: 1px dotted var(--border-subtle);
+  font-style: italic;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+.summary-item.summary-reward {
+  background: rgba(155, 184, 122, 0.08);
+  border-color: rgba(155, 184, 122, 0.3);
+  color: var(--sage);
+}
+
+.info-box .icon.tip-icon-warning {
+  color: var(--burnt);
+}
+
+.endgame-banner.patch-notice {
+  border-left-color: var(--plum);
+  margin-bottom: 1.5rem;
+  padding-top: 0.85rem;
+  padding-bottom: 0.85rem;
+}
+
+ul.patch-notice-list {
+  margin: 0.5rem 0 0;
+  padding-left: 1.1rem;
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+
+.patch-notice-footer {
+  margin-top: 0.65rem;
+  padding-top: 0.55rem;
+  border-top: 1px dotted var(--border-subtle);
+}
+
+.patch-notice-credit {
+  opacity: 0.85;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.quest-log-title.preview-section-title {
+  margin-top: 2.5rem;
+  text-align: left;
+}
+
+p.preview-introduction {
+  font-size: 12.5px;
+  color: var(--text-body);
+  margin: 0 0 1.25rem;
+  line-height: 1.55;
+  max-width: 72ch;
+}
+
+.preview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 0.85rem;
+  margin-bottom: 1.5rem;
+}
+
+.preview-grid.preview-grid-navigation {
+  margin-bottom: 1rem;
+}
+
+.preview-card-plum {
+  --preview-accent: var(--plum);
+}
+
+.preview-card-gold {
+  --preview-accent: var(--gold);
+}
+
+.preview-card-burnt {
+  --preview-accent: var(--burnt);
+}
+
+.preview-card-sage {
+  --preview-accent: var(--sage);
+}
+
+.preview-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--preview-accent);
+  border-radius: 4px;
+  padding: 0.95rem 1.05rem;
+  box-shadow: var(--shadow-sm);
+}
+.preview-card-title {
+  font-family: 'Cinzel', serif;
+  color: var(--preview-accent);
+  font-size: 12.5px;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  margin: 0;
+  font-weight: 600;
+}
+.preview-feature-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--preview-accent);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 0.25rem;
+}
+
+.preview-card-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 0.55rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.preview-card-header.preview-card-header-relaxed {
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.55rem;
+}
+
+.preview-card-meta {
+  font-size: 9.5px;
+  color: var(--text-muted);
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+p.preview-card-description {
+  font-size: 12px;
+  color: var(--text-body);
+  line-height: 1.55;
+  margin: 0;
+}
+
+.preview-subheading {
+  font-family: 'Cinzel', serif;
+  color: var(--text-primary);
+  font-size: 12.5px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin: 1.75rem 0 0.85rem;
+  font-weight: 600;
+}
+
+ul.preview-feature-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.preview-feature-description {
+  font-size: 12px;
+  color: var(--text-body);
+  line-height: 1.5;
+}
+
+p.preview-source-note {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin: 0 0 2rem;
+  font-style: italic;
+  letter-spacing: 0.2px;
+}

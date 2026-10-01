@@ -61,7 +61,7 @@
   function showImportDialog() {
     var dlg = document.getElementById('importDialog');
     var inp = document.getElementById('importCode');
-    if (dlg) dlg.style.display = 'block';
+    if (dlg) dlg.hidden = false;
     if (inp) {
       inp.value = '';
       inp.focus();
@@ -70,7 +70,7 @@
 
   function hideImportDialog() {
     var dlg = document.getElementById('importDialog');
-    if (dlg) dlg.style.display = 'none';
+    if (dlg) dlg.hidden = true;
   }
 
   function importAllProgress() {
@@ -205,19 +205,36 @@
     syncZoneMarks();
   }
 
-  function initStepRowClicks() {
-    document.querySelectorAll('.step').forEach(function (step) {
-      var check = step.querySelector('.step-check');
-      if (check) check.removeAttribute('onclick');
-      step.addEventListener('click', function (e) {
-        if (e.target.closest('a, .zone-mark')) return;
-        var sel = window.getSelection && window.getSelection();
-        if (sel && sel.toString().length > 0 && this.contains(sel.anchorNode)) return;
-        this.classList.toggle('completed');
-        saveProgress();
-        updateProgressBar();
-        syncZoneMarks();
-      });
+  function initProgressActions() {
+    // Actions stay independent of button markup; step IDs remain the persistence contract.
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest) return;
+      var action = e.target.closest('[data-progress-action]');
+      if (action) {
+        switch (action.dataset.progressAction) {
+          case 'reset':
+            resetProgress();
+            break;
+          case 'export':
+            exportAllProgress();
+            break;
+          case 'show-import':
+            showImportDialog();
+            break;
+          case 'import':
+            importAllProgress();
+            break;
+          case 'hide-import':
+            hideImportDialog();
+            break;
+        }
+        return;
+      }
+      var step = e.target.closest('.step');
+      if (!step || e.target.closest('a, .zone-mark')) return;
+      var sel = window.getSelection && window.getSelection();
+      if (sel && sel.toString().length > 0 && step.contains(sel.anchorNode)) return;
+      toggleStep(step);
     });
   }
 
@@ -263,17 +280,9 @@
     syncZoneMarks();
   }
 
-  // onclick attributes in HTML reference these — expose globally.
-  window.toggleStep = toggleStep;
-  window.resetProgress = resetProgress;
-  window.exportAllProgress = exportAllProgress;
-  window.showImportDialog = showImportDialog;
-  window.hideImportDialog = hideImportDialog;
-  window.importAllProgress = importAllProgress;
-
   function init() {
     loadProgress();
-    initStepRowClicks();
+    initProgressActions();
     initZoneMarks();
   }
 

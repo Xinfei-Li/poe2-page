@@ -68,9 +68,10 @@
     <script src="assets/theme-init.js"></script>
     <link rel="stylesheet" href="assets/base.css" />
     <link rel="stylesheet" href="assets/checklist.css" />
+    <link rel="stylesheet" href="assets/guide-content.css" />
   </head>
   <body>
-    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+    <button class="theme-toggle" data-theme-action="toggle" aria-label="Toggle theme">
       <span class="icon" id="theme-icon">☀</span>
       <span id="theme-label">Light</span>
     </button>
@@ -101,14 +102,14 @@
           <div class="progress-text" id="progressTextComplete">0 / 0</div>
         </div>
         <div class="sidebar-actions">
-          <button class="btn" onclick="resetProgress()">Reset Progress</button>
-          <button class="btn export" onclick="exportAllProgress()">Export Progress</button>
-          <button class="btn import" onclick="showImportDialog()">Import Progress</button>
-          <div id="importDialog" class="import-dialog" style="display: none">
+          <button class="btn" data-progress-action="reset">Reset Progress</button>
+          <button class="btn export" data-progress-action="export">Export Progress</button>
+          <button class="btn import" data-progress-action="show-import">Import Progress</button>
+          <div id="importDialog" class="import-dialog" hidden>
             <textarea id="importCode" placeholder="Paste progress code…"></textarea>
             <div class="import-actions">
-              <button class="btn" onclick="importAllProgress()">Import</button>
-              <button class="btn" onclick="hideImportDialog()">Cancel</button>
+              <button class="btn" data-progress-action="import">Import</button>
+              <button class="btn" data-progress-action="hide-import">Cancel</button>
             </div>
           </div>
         </div>
@@ -147,85 +148,79 @@
           </div>
         </div>
 
-        <details
-          class="info-box"
-          style="border-left: 3px solid var(--steel); margin-bottom: 1.5rem"
-        >
-          <summary style="color: var(--steel)">Routing Notes</summary>
+        <details class="info-box routing-tips">
+          <summary class="tip-icon-steel">Routing Notes</summary>
           <ul class="tip-list">
             <li>
-              <span class="icon" style="color: var(--steel)">◆</span> Weapon Fragments and Matiki
-              are <strong>randomized</strong> across the four islands each league — Kingsmarch
-              dialogue tells you which
+              <span class="icon tip-icon-steel">◆</span> Weapon Fragments and Matiki are
+              <strong>randomized</strong> across the four islands each league — Kingsmarch dialogue
+              tells you which
             </li>
             <li>
-              <span class="icon" style="color: var(--steel)">◆</span>
+              <span class="icon tip-icon-steel">◆</span>
               <strong>Matiki is held captive in a cage</strong> on the islands — you must click the
               cage to free her to progress (she then waits at the Eye of Hinekora well)
             </li>
             <li>
-              <span class="icon" style="color: var(--steel)">◆</span> Magma Twins (Volcanic Warrens)
-              — <strong>kill order matters</strong>: Lightning first → Ruby Ring · Fire first →
-              Topaz Ring
+              <span class="icon tip-icon-steel">◆</span> Magma Twins (Volcanic Warrens) —
+              <strong>kill order matters</strong>: Lightning first → Ruby Ring · Fire first → Topaz
+              Ring
             </li>
             <li>
-              <span class="icon" style="color: var(--steel)">◆</span> Mimok the Enslaved (Isle of
-              Kin) drops a <strong>guaranteed Tier 4 Support Gem</strong>
+              <span class="icon tip-icon-steel">◆</span> Mimok the Enslaved (Isle of Kin) drops a
+              <strong>guaranteed Tier 4 Support Gem</strong>
             </li>
             <li>
-              <span class="icon" style="color: var(--steel)">◆</span> Halls of the Dead tattoo: pick
+              <span class="icon tip-icon-steel">◆</span> Halls of the Dead tattoo: pick
               <strong>+5% Fire/Cold/Lightning Resistance</strong> for most builds (Str/Dex/Int
               alternative for stat-thresholds)
             </li>
             <li>
-              <span class="icon" style="color: var(--steel)">◆</span> Eye of Hinekora —
+              <span class="icon tip-icon-steel">◆</span> Eye of Hinekora —
               <strong>hidden chest behind waterfall</strong> = Spirit Gem Lv12
             </li>
             <li>
-              <span class="icon" style="color: var(--steel)">◆</span> Blind Beast (Isle of Kin)
-              drops <strong>Greater Blank Rune</strong> (skill points moved to Omniphobia)
+              <span class="icon tip-icon-steel">◆</span> Blind Beast (Isle of Kin) drops
+              <strong>Greater Blank Rune</strong> (skill points moved to Omniphobia)
             </li>
             <li>
-              <span class="icon" style="color: var(--steel)">◆</span> <strong>0.5:</strong> Greater
-              Orbs of Transmutation / Augmentation can now begin dropping in Act 4 (min mod level
-              dropped 55 → 44)
+              <span class="icon tip-icon-steel">◆</span> <strong>0.5:</strong> Greater Orbs of
+              Transmutation / Augmentation can now begin dropping in Act 4 (min mod level dropped 55
+              → 44)
             </li>
             <li>
-              <span class="icon" style="color: var(--steel)">◆</span> <strong>0.5:</strong> monster
-              density reduced in the back half of the campaign — Act 4 is comparatively XP-rich, but
-              pace still tightens overall
+              <span class="icon tip-icon-steel">◆</span> <strong>0.5:</strong> monster density
+              reduced in the back half of the campaign — Act 4 is comparatively XP-rich, but pace
+              still tightens overall
             </li>
             <li>
-              <span class="icon" style="color: var(--steel)">◆</span>
+              <span class="icon tip-icon-steel">◆</span>
               打完boss房间有了玛提吉说明解锁了悉尼寇拉之眼
             </li>
             <li>
-              <span class="icon" style="color: var(--steel)">◆</span>
+              <span class="icon tip-icon-steel">◆</span>
               阿拉塔斯賣法杖，尼加卡魯賣武器，打完任務的三個島嶼后就不能買了
             </li>
           </ul>
         </details>
 
         <!-- SPEEDRUN TIPS — Community -->
-        <details
-          class="info-box"
-          style="border-left: 3px solid var(--steel); margin-bottom: 1.5rem"
-        >
-          <summary style="color: var(--steel)">⚡ Speedrun Tips (Community)</summary>
+        <details class="info-box routing-tips">
+          <summary class="tip-icon-steel">⚡ Speedrun Tips (Community)</summary>
           <ul class="tip-list">
             <li>
-              <span class="icon" style="color: var(--steel)">◆</span>
+              <span class="icon tip-icon-steel">◆</span>
               <strong>Pre-organize your stash on Standard</strong> a few days before league start —
               tab names, layouts and highlights carry over to your fresh league character. Saves a
               chunk of first-town time.
             </li>
             <li>
-              <span class="icon" style="color: var(--steel)">◆</span>
+              <span class="icon tip-icon-steel">◆</span>
               <strong>Save artificers / runes / whetstones</strong> for your weapon at the end of
               Act 4 once you know what you're carrying into Interludes/Maps.
             </li>
             <li>
-              <span class="icon" style="color: var(--steel)">◆</span>
+              <span class="icon tip-icon-steel">◆</span>
               <strong>Aim for ~5 hours campaign without layout study</strong> — pure urgency +
               magic-pack focus + breakpoint-aware crafting gets you there.
             </li>
@@ -246,17 +241,17 @@
         </div>
         <div class="note tip">在城镇不要翻滚，容易出bug</div>
         <div class="step" data-step="1">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">Talk to <span class="npc">Doryani</span></div>
         </div>
         <div class="step" data-step="2">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             Continue to town, talk to <span class="npc">Alva</span> (with Rog)
           </div>
         </div>
         <div class="step" data-step="3">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             没接这个圆贞 Talk to <span class="npc">Tujen</span> → accept quest
           </div>
@@ -266,7 +261,7 @@
           boat charter is handled by <span class="npc">Makoru</span> (step below).
         </div>
         <div class="step" data-step="4">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             没了，看情况全删了Talk to <span class="npc">Farrow</span> → accept Quest 4
             <span class="reward-tag craft">Unlocks 13 Ancient Runes via Remnants</span>
@@ -290,7 +285,7 @@
         </div>
 
         <div class="step" data-step="5">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             Talk to <span class="npc">Makoru</span> on ship, choose destination
           </div>
@@ -308,7 +303,7 @@
           (使你獲得一個天賦上核心天賦效果)
         </div>
         <div class="step" data-step="43">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             <span class="skip">(Opt)</span> <span class="item">Dead Man's Chest</span> /
             <span class="item">Smuggler's Stash</span>
@@ -316,27 +311,27 @@
           </div>
         </div>
         <div class="step" data-step="44">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             <span class="skip">(Opt)</span> <span class="loc">Abandoned Ship</span> (loot)
           </div>
         </div>
         <div class="step" data-step="45">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             <span class="skip">(Opt)</span> <span class="loc">Tidal Cay</span> with
             <span class="boss">Tombgrowl</span> (loot)
           </div>
         </div>
         <div class="step" data-step="47">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             <span class="skip">(Opt)</span> <span class="boss">Doran, the Deft</span> — challenging,
             highly mobile Rogue Exile near the entrance (loot)
           </div>
         </div>
         <div class="step" data-step="46">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">Enter <span class="loc">Journey's End</span></div>
         </div>
 
@@ -345,39 +340,39 @@
           Journey's End <span class="wp">WAYPOINT</span> <span class="lvl">Lvl 48–49</span>
         </div>
         <div class="step" data-step="48">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">不 Talk to <span class="npc">Tujen</span></div>
         </div>
         <div class="step" data-step="49">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             Kill <span class="boss">Captain Harlin</span>, loot <span class="item">Verisium</span>
           </div>
         </div>
         <div class="step" data-step="50">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">Talk to <span class="npc">Freya Hartlin</span></div>
         </div>
         <div class="step" data-step="51">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             Town → <span class="npc">Dannig</span> → <span class="item">Verisium Spikes</span><br />
             购物，可能买到25移速鞋
           </div>
         </div>
         <div class="step" data-step="52">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">Back to Journey's End → <span class="npc">Freya</span></div>
         </div>
         <div class="step" data-step="53">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             <strong>Totem → kill <span class="boss">Omniphobia</span></strong
             ><br />快速撞碎全部镜子
           </div>
         </div>
         <div class="step" data-step="54">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             回到船上<br />等会装备满了回城Talk to <span class="npc">Tujen</span> in town for reward
             <span class="reward-tag perm">+2 Skill Points</span><br />
@@ -391,14 +386,14 @@
           <span class="lvl">Lvl 42–43</span>
         </div>
         <div class="step" data-step="6">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             <span class="skip">(Opt)</span> <span class="item">Petrified Pirate</span> on coast
             <span class="reward-tag map">Torn Map (4 in total)</span>
           </div>
         </div>
         <div class="step" data-step="7">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             <span class="skip">(Opt)</span> 这个必拿 很重要 Shark Pit:
             <span class="boss">Great White One</span>
@@ -415,27 +410,27 @@
           stat blessing.
         </div>
         <div class="step" data-step="8">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             <span class="skip">(Opt)</span> 辅助石要拿 Crabshell Cavern:
             <span class="boss">Clawcrunch</span> <span class="reward-tag gem">Support Gem 4</span>
           </div>
         </div>
         <div class="step" data-step="9">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">Enter <span class="loc">Singing Caverns</span></div>
         </div>
 
         <div class="zone-header">Singing Caverns <span class="wp">WAYPOINT</span></div>
         <div class="step" data-step="10">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             <span class="skip">(Opt)</span> <span class="item">Beckoning Clam</span> →
             <span class="item">Humming Pearl</span> (give to Rog)
           </div>
         </div>
         <div class="step" data-step="11">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             Kill <span class="boss">Diamora, Song of Death</span>
             <span class="reward-tag frag">Fragment?</span><br />
@@ -443,7 +438,7 @@
           </div>
         </div>
         <div class="step" data-step="12">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             Talk to <span class="npc">馬提奇</span>, <br />
             解鎖悉尼寇拉之眼，新賽季不一定在這裏，每打完一個地圖boss都要觀察周圍有無此npc<br />
@@ -457,28 +452,28 @@
 
         <div class="note tip">芙莉莲说一解鎖眼就來，給好多屬性，guythatdie说后面再打</div>
         <div class="step" data-step="33">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             Talk to <span class="npc">Matiki</span> at the well (he's at the well, not in town),
             click well
           </div>
         </div>
         <div class="step" data-step="34">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             <span class="skip">(Opt)</span> Chest behind waterfall
             <span class="reward-tag gem">Spirit Gem 12</span>
           </div>
         </div>
         <div class="step" data-step="35">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             Complete 3 Tests: <span class="item">Fire</span>, <span class="item">Nature</span>,
             <span class="item">Cold</span>
           </div>
         </div>
         <div class="step" data-step="36">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             <span class="loc">Silent Hall</span> altar (Pay Respects), talk to
             <span class="npc">Navali</span> <span class="reward-tag perm">+5% Max Mana</span><br />
@@ -486,7 +481,7 @@
           </div>
         </div>
         <div class="step" data-step="37">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">Enter <span class="loc">Halls of the Dead</span></div>
         </div>
 
@@ -494,7 +489,7 @@
         <div class="zone-header" id="halls">Halls of the Dead <span class="lvl">Lvl 47</span></div>
 
         <div class="step" data-step="38">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             Trial of Ngakanu (3 tests in clover-leaf), loot <span class="item">Tattoos</span> —
             choose <span class="reward-tag perm">+5% Fire/Cold/Lightning Res (recommended)</span> or
@@ -503,46 +498,46 @@
           </div>
         </div>
         <div class="step" data-step="39">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             Fight <span class="boss">Yama the White</span> (low life pool — easy stun)
           </div>
         </div>
         <div class="step" data-step="40">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">Enter <span class="loc">Trial of Ancestors</span></div>
         </div>
 
         <div class="zone-header">Trial of the Ancestors <span class="lvl">Lvl 47–48</span></div>
         <div class="step" data-step="41">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             Talk to <span class="npc">Navali</span> &amp; <span class="npc">Hinekora</span>
             <span class="reward-tag perm">+2 Skill Points</span>
           </div>
         </div>
         <div class="step" data-step="42">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">此时回城</div>
         </div>
 
         <div class="zone-header">Kingsmarch — Hideout</div>
         <div class="step" data-step="42">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             此时回城交任务，买装备，刚才没找圆贞的找一下2天赋，<br />
             有金币增幅石赌25护盾移速鞋
           </div>
         </div>
         <div class="step" data-step="13">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             可以先不做 Talk to <span class="npc">Ange</span> →
             <span class="loc">Shoreline Hideout</span>
           </div>
         </div>
         <div class="step" data-step="14">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             可以先不做 Clear hideout, talk to <span class="npc">Ange</span>
             <span class="reward-tag perm">Hideout + Trading</span>
@@ -555,14 +550,14 @@
           <span class="lvl">Lvl 45</span>
         </div>
         <div class="step" data-step="24">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             <span class="skip">(Opt)</span> <span class="item">Flayed Sailor</span> near shore
             <span class="reward-tag map">Torn Map (4 in total)</span>
           </div>
         </div>
         <div class="step" data-step="26">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             <span class="skip">(Opt)</span
             >这个是三个首圈围着个记录点，要打，加经验，别的都不打了去火山<br />
@@ -570,7 +565,7 @@
           </div>
         </div>
         <div class="step" data-step="25">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             <span class="skip">(Opt)</span> <span class="loc">Doomed Mine</span> — abandoned delving
             site (Fossilised Formation)
@@ -579,21 +574,21 @@
         </div>
 
         <div class="step" data-step="27">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             <strong>Kill <span class="boss">Mimok the Enslaved</span></strong> (Beast Pen boss)
             <span class="reward-tag gem">Tier 4 Support Gem</span>
           </div>
         </div>
         <div class="step" data-step="28">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             <span class="skip">(Opt)</span> Primal Arena: <span class="boss">Blind Beast</span>
             <span class="reward-tag optional">Greater Blank Rune</span>
           </div>
         </div>
         <div class="step" data-step="29">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">Enter <span class="loc">Volcanic Warrens</span></div>
         </div>
 
@@ -602,7 +597,7 @@
           Volcanic Warrens <span class="wp">WAYPOINT</span> <span class="lvl">Lvl 45–46</span>
         </div>
         <div class="step" data-step="30">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             <span class="skip">(Opt)</span> Volcanic Nest: <span class="boss">Magma Twins</span> —
             <strong>kill order matters</strong>: Lightning first → Ruby Ring · Fire first → Topaz
@@ -610,7 +605,7 @@
           </div>
         </div>
         <div class="step" data-step="31">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             跟着岩浆走找到boss<br />
             Kill <span class="boss">Krutog, Lord of Kin</span> (<span class="loc"
@@ -620,7 +615,7 @@
           </div>
         </div>
         <div class="step" data-step="32">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">回到船上去监狱</div>
         </div>
 
@@ -630,14 +625,14 @@
           <span class="lvl">Lvl 44</span>
         </div>
         <div class="step" data-step="18">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             Kill mobs until <span class="item">Chapel Key</span> drops<br />
             只有黑袍法师才会爆钥匙
           </div>
         </div>
         <div class="step" data-step="19">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             <span class="skip">(Opt)</span>不打 Side areas: <span class="loc">Armoury</span> (kill
             the elite for a Jewel + Blackstone) &amp;
@@ -645,7 +640,7 @@
           </div>
         </div>
         <div class="step" data-step="20">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             Open Chapel, kill <span class="boss">Forael</span>, use
             <span class="item">Goddess of Justice</span>
@@ -653,7 +648,7 @@
           </div>
         </div>
         <div class="step" data-step="21">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">Enter <span class="loc">Solitary Confinement</span></div>
         </div>
 
@@ -663,14 +658,14 @@
           这里有白银护符很舒服，不减速
         </div>
         <div class="step" data-step="22">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             Kill <span class="boss">The Prisoner</span>
             <span class="reward-tag frag">Fragment?</span>
           </div>
         </div>
         <div class="step" data-step="23">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">回到船上</div>
         </div>
 
@@ -680,21 +675,21 @@
           <span class="lvl">Lvl 43–44</span>
         </div>
         <div class="step" data-step="15">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             <span class="skip">(Opt)</span> <span class="item">Corpse Nest</span> (Impaled Karui)
             <span class="reward-tag map">Torn Map (4 in total)</span>
           </div>
         </div>
         <div class="step" data-step="16">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             Kill <span class="boss">Scourge of the Skies</span>
             <span class="reward-tag frag">Fragment?</span>
           </div>
         </div>
         <div class="step" data-step="17">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             回城<br />Talk to <span class="npc">Hooded One</span>, TP, sail 阿拉塔斯
           </div>
@@ -715,7 +710,7 @@
           <strong>13 Ancient Runes</strong>. Skip it and you forgo Ancient Runes entirely.
         </div>
         <div class="step" data-step="55">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             收集4个地图碎片开这里，不知道这里会改成啥样，0.5是开配方<br />
             Give 4 maps to <span class="npc">Makoru</span> → sail →
@@ -729,14 +724,14 @@
           Arastas <span class="wp">WAYPOINT</span> <span class="lvl">Lvl 49–50</span>
         </div>
         <div class="step" data-step="56">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             <span class="npc">Missionari Lorandis</span> → follow 跟到第二排椅子 → destroy shield<br />
             门口的怪最好打掉，有bug，要不一会打记录点重生或者死了可能回档到这里
           </div>
         </div>
         <div class="step" data-step="57">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             <span class="skip">(Opt)</span> <span class="item">Evening / Morning Bells</span>
             <span class="reward-tag optional">Evening → 3 Exalted · Morning → 3 Regal</span><br />
@@ -745,7 +740,7 @@
           </div>
         </div>
         <div class="step" data-step="58">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             Kill <span class="boss">Torvian</span> → enter <span class="loc">Excavation</span>
           </div>
@@ -762,14 +757,14 @@
           The Excavation <span class="lvl">Lvl 50–51</span>
         </div>
         <div class="step" data-step="60">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             <span class="skip">(Opt)</span> <span class="loc">Excavated Cache</span> at the
             checkpoint (loot)
           </div>
         </div>
         <div class="step" data-step="59">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             左下角对话出现立刻重生跳过对话（要踩亮记录点！）<br />
             Kill <span class="boss">Benedictus</span> (<span class="loc">Precursor Forge</span>),
@@ -780,7 +775,7 @@
         </div>
         <div class="note tip">杀完boss演出时别忘了看看身上的装备</div>
         <div class="step" data-step="61">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             TP to <span class="loc">Kingsmarch</span> → sail to <span class="loc">Ngakanu</span>
           </div>
@@ -789,27 +784,27 @@
         <!-- NGAKANU -->
         <div class="zone-header" id="ngakanu">Ngakanu <span class="lvl">Lvl 51</span></div>
         <div class="step" data-step="63">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             这个图一直给高阶工匠石的，符文删了应该有别的玩法给高阶工匠石
           </div>
         </div>
         <div class="step" data-step="63">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             <span class="skip">(Opt)</span> <span class="loc">Abyss</span> →
             <span class="loc">Abyssal Depths</span> (loot)坑随意吧
           </div>
         </div>
         <div class="step" data-step="64">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             <span class="skip">(Opt)</span> <span class="boss">Mad Butcher</span> in the large hut
             (loot)
           </div>
         </div>
         <div class="step" data-step="62">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">Enter <span class="loc">Heart of the Tribe</span></div>
         </div>
 
@@ -818,14 +813,14 @@
           Heart of the Tribe <span class="lvl">Lvl 52</span>
         </div>
         <div class="step" data-step="65">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             <span class="skip">(Opt)</span> <span class="loc">Meeting House</span> in the Heart of
             the Tribe has chests (loot)
           </div>
         </div>
         <div class="step" data-step="66">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             <strong>Kill <span class="boss">Tavakai</span></strong> (Final Act 4 Boss), talk to
             him<br />
@@ -834,7 +829,7 @@
           </div>
         </div>
         <div class="step" data-step="67">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             Return, talk to <span class="npc">Hooded One</span> → unlocks Interludes<br />
             没交鲨鱼鳍别忘了交，选左

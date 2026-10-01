@@ -71,9 +71,10 @@
     <script src="assets/theme-init.js"></script>
     <link rel="stylesheet" href="assets/base.css" />
     <link rel="stylesheet" href="assets/checklist.css" />
+    <link rel="stylesheet" href="assets/guide-content.css" />
   </head>
   <body>
-    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+    <button class="theme-toggle" data-theme-action="toggle" aria-label="Toggle theme">
       <span class="icon" id="theme-icon">☀</span>
       <span id="theme-label">Light</span>
     </button>
@@ -106,14 +107,14 @@
           <div class="progress-text" id="progressTextComplete">0 / 0</div>
         </div>
         <div class="sidebar-actions">
-          <button class="btn" onclick="resetProgress()">Reset Progress</button>
-          <button class="btn export" onclick="exportAllProgress()">Export Progress</button>
-          <button class="btn import" onclick="showImportDialog()">Import Progress</button>
-          <div id="importDialog" class="import-dialog" style="display: none">
+          <button class="btn" data-progress-action="reset">Reset Progress</button>
+          <button class="btn export" data-progress-action="export">Export Progress</button>
+          <button class="btn import" data-progress-action="show-import">Import Progress</button>
+          <div id="importDialog" class="import-dialog" hidden>
             <textarea id="importCode" placeholder="Paste progress code…"></textarea>
             <div class="import-actions">
-              <button class="btn" onclick="importAllProgress()">Import</button>
-              <button class="btn" onclick="hideImportDialog()">Cancel</button>
+              <button class="btn" data-progress-action="import">Import</button>
+              <button class="btn" data-progress-action="hide-import">Cancel</button>
             </div>
           </div>
         </div>
@@ -134,25 +135,22 @@
         </header>
 
         <!-- SPEEDRUN TIPS — Community -->
-        <details
-          class="info-box"
-          style="border-left: 3px solid var(--steel); margin-bottom: 1.5rem"
-        >
-          <summary style="color: var(--steel)">⚡ Tips before Maps</summary>
+        <details class="info-box routing-tips">
+          <summary class="tip-icon-steel">⚡ Tips before Maps</summary>
           <ul class="tip-list">
             <li>
-              <span class="icon" style="color: var(--steel)">◆</span>
+              <span class="icon tip-icon-steel">◆</span>
               <strong>Don't over-craft in Interludes.</strong> The next gear bracket is Tier 1 maps
               — save exalts for endgame.
             </li>
             <li>
-              <span class="icon" style="color: var(--steel)">◆</span>
+              <span class="icon tip-icon-steel">◆</span>
               <strong>Confirm Ascendancy is finalized</strong> before the +2 SP completion turn-in —
               leveling Ascendancies (Smith of Kitava, Demon Form, Sorcery Ward) can be re-specced
               into specialized endgame Ascendancies later.
             </li>
             <li>
-              <span class="icon" style="color: var(--steel)">◆</span>
+              <span class="icon tip-icon-steel">◆</span>
               <strong>0.5 reminder:</strong> Arbiter of Ash is no longer the top of the mountain —
               the new apex is the <strong>Arbiter of Divinity</strong>. See the endgame guide for
               the 5 new storylines (Origins of Divinity / the Fortress is one of them).
@@ -168,73 +166,61 @@
             <div class="summary-item">+40 Spirit</div>
             <div class="summary-item">Free Unique Item</div>
             <div class="summary-item">Choice of 7 Boons (Orbala)</div>
-            <div
-              class="summary-item"
-              style="
-                background: rgba(155, 184, 122, 0.08);
-                border-color: rgba(155, 184, 122, 0.3);
-                color: var(--sage);
-              "
-            >
-              ⚡ Maps / Endgame Unlock
-            </div>
+            <div class="summary-item summary-reward">⚡ Maps / Endgame Unlock</div>
           </div>
         </div>
 
-        <details
-          class="info-box"
-          style="border-left: 3px solid var(--steel); margin-bottom: 1.5rem"
-        >
-          <summary style="color: var(--steel)">Routing Notes</summary>
+        <details class="info-box routing-tips">
+          <summary class="tip-icon-steel">Routing Notes</summary>
           <ul class="tip-list">
             <li>
-              <span class="icon" style="color: var(--steel)">◆</span> Interludes are
+              <span class="icon tip-icon-steel">◆</span> Interludes are
               <strong>permanent reward zones</strong> — every reward listed is missable, do all
               three before maps
             </li>
             <li>
-              <span class="icon" style="color: var(--steel)">◆</span>
+              <span class="icon tip-icon-steel">◆</span>
               <strong>0.5: play the three interludes in any order.</strong> The page keeps the
               game's 5.1 / 5.2 / 5.3 labels for reference, but there is no forced sequence
             </li>
             <li>
-              <span class="icon" style="color: var(--steel)">◆</span>
+              <span class="icon tip-icon-steel">◆</span>
               <strong>Recommended order: 5.3 → 5.1 → 5.2.</strong> Do
               <strong>5.3 (Mount Kriar) first</strong> for the early
               <strong>+40 Spirit</strong> power spike, then 5.1 (Ogham) as the easier middle, then
               5.2 (Khari Bazaar)
             </li>
             <li>
-              <span class="icon" style="color: var(--burnt)">⚠</span>
+              <span class="icon tip-icon-warning">⚠</span>
               <strong>Resistances drop the moment you enter an interlude</strong> — only zone in
               when you're ready to run it, not to scout
             </li>
             <li>
-              <span class="icon" style="color: var(--steel)">◆</span>
+              <span class="icon tip-icon-steel">◆</span>
               <strong>Skill/Spirit gem reward levels are order-dependent</strong> — the gem level
               scales with how far in you are / which interlude you did first, so they are not fixed
               numbers
             </li>
             <li>
-              <span class="icon" style="color: var(--steel)">◆</span> Layouts persist between runs —
-              once you know an interlude, subsequent characters can speedrun the rewards
+              <span class="icon tip-icon-steel">◆</span> Layouts persist between runs — once you
+              know an interlude, subsequent characters can speedrun the rewards
             </li>
             <li>
-              <span class="icon" style="color: var(--steel)">◆</span> Total weapon-swap skill point
-              target by end of interludes: <strong>~24 points</strong>
+              <span class="icon tip-icon-steel">◆</span> Total weapon-swap skill point target by end
+              of interludes: <strong>~24 points</strong>
             </li>
             <li>
-              <span class="icon" style="color: var(--steel)">◆</span> Orbala's 7 Boons (Khari
-              Bazaar) — <strong>can be swapped anytime</strong> by returning to the pillar
+              <span class="icon tip-icon-steel">◆</span> Orbala's 7 Boons (Khari Bazaar) —
+              <strong>can be swapped anytime</strong> by returning to the pillar
             </li>
             <li>
-              <span class="icon" style="color: var(--steel)">◆</span> Mount Kriar layouts and POIs
-              are very consistent — Elder Maddox always near 10–11 o'clock
+              <span class="icon tip-icon-steel">◆</span> Mount Kriar layouts and POIs are very
+              consistent — Elder Maddox always near 10–11 o'clock
             </li>
             <li>
-              <span class="icon" style="color: var(--steel)">◆</span> <strong>0.5:</strong> monster
-              density was reduced specifically in the Interludes to clear them faster — push, don't
-              over-craft, the next gear bracket is T1 maps
+              <span class="icon tip-icon-steel">◆</span> <strong>0.5:</strong> monster density was
+              reduced specifically in the Interludes to clear them faster — push, don't over-craft,
+              the next gear bracket is T1 maps
             </li>
           </ul>
         </details>
@@ -244,7 +230,7 @@
           Interlude 5.1 — Ogham, The Refuge <span class="lvl">Lvl 52–53</span>
         </div>
         <div class="step" data-step="1">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             Arrive at <span class="loc">The Refuge</span> (Ogham) via
             <span class="npc">The Hooded One</span> — talk to
@@ -252,7 +238,7 @@
           </div>
         </div>
         <div class="step" data-step="2">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             Enter <span class="loc">Scorched Farmlands</span> (WP). The
             <span class="loc">Blackwood</span> entrance (N) is sealed by <strong>Darkness</strong> —
@@ -261,28 +247,28 @@
           </div>
         </div>
         <div class="step" data-step="3">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             <span class="loc">Stones of Serle</span> (S) — activate the
             <span class="item">6 Runed Megaliths</span> to lift the Darkness curse
           </div>
         </div>
         <div class="step" data-step="4">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             <span class="skip">(Opt)</span> <span class="npc">Soul of the Ferryman</span> (docks,
             inside Holten) <span class="reward-tag optional">Greater Runes ~2000g (cheap)</span>
           </div>
         </div>
         <div class="step" data-step="5">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             Through <span class="loc">Blackwood</span> → reach <span class="loc">Holten</span>.
             Altars of Omen here drop <span class="item">Omens / Dark Omens</span>
           </div>
         </div>
         <div class="step" data-step="6">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             In <span class="loc">Holten</span>: boss duo
             <span class="boss">Godwin &amp; Sigbert</span> (drops a
@@ -292,7 +278,7 @@
           </div>
         </div>
         <div class="step" data-step="7">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             <strong
               ><span class="loc">Wolvenhold</span> → slay
@@ -303,7 +289,7 @@
           </div>
         </div>
         <div class="step" data-step="8">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             <strong
               ><span class="loc">Holten Estate</span> → up two staircases (maze → upper floor) →
@@ -313,14 +299,14 @@
           </div>
         </div>
         <div class="step" data-step="9">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">Complete interlude 5.1, return to town</div>
         </div>
 
         <!-- INTERLUDE 5.2 -->
 
         <div class="step" data-step="10">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content"></div>
         </div>
 
@@ -329,7 +315,7 @@
         </div>
         <div class="note tip">什么b顺序，按照右上中左</div>
         <div class="step" data-step="10">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
 
           <div class="step-content">
             Travel to <span class="loc">Khari Crossing</span> via Hooded One
@@ -337,7 +323,7 @@
         </div>
 
         <div class="step" data-step="11">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             <strong>Slay <span class="boss">Akthi &amp; Anundr</span>右边</strong> (Worm + Scorpion,
             SE) → talk to <span class="npc">Risu</span>. <em>Nav:</em> beetle chests / rune drop up
@@ -346,7 +332,7 @@
           </div>
         </div>
         <div class="step" data-step="12">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             <span class="skip">(Opt)</span>中间，法师看看更新点装备
             <span class="npc">Torbek</span> (Khari Crossing)
@@ -354,7 +340,7 @@
           </div>
         </div>
         <div class="step" data-step="13">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             Travel to <span class="loc">Pools of Kathal</span> (WP) — guaranteed
             <span class="item">Expedition</span> spawn; entrance to
@@ -362,7 +348,7 @@
           </div>
         </div>
         <div class="step" data-step="14">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             <span class="loc">Sel Khari Sanctuary</span> (WP):
             <span class="skip">(Opt) Two Wishes</span> — place
@@ -373,7 +359,7 @@
           </div>
         </div>
         <div class="step" data-step="15">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             End of <span class="loc">Sel Khari Sanctuary</span> →
             <strong>slay <span class="boss">Elzarah, the Cobra Lord</span></strong> →
@@ -382,7 +368,7 @@
           </div>
         </div>
         <div class="step" data-step="16">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             <strong>Activate <span class="item">Molten One's Gift</span></strong> — enter the
             <span class="loc">Skullmaw Stairway</span> in the
@@ -393,7 +379,7 @@
           </div>
         </div>
         <div class="step" data-step="17">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             Enter <span class="loc">Qimah</span> →
             <strong>use <span class="item">Orbala's Pillar</span></strong> — pick 1 of 7 Boons (swap
@@ -401,7 +387,7 @@
           </div>
         </div>
         <div class="step" data-step="18">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             <strong>Summon <span class="npc">Jado</span></strong> to open the entrance to
             <span class="loc">Qimah Reservoir</span> (if Jado is absent, finish the Sel Khari
@@ -409,7 +395,7 @@
           </div>
         </div>
         <div class="step" data-step="19">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             <span class="skip">(Opt)</span> <span class="loc">Qimah Reservoir</span> — 2×
             <span class="item">Sacred Wells</span> (loot Vials of Sacred Water, use in wells)
@@ -417,7 +403,7 @@
           </div>
         </div>
         <div class="step" data-step="20">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             <span class="skip">(Opt)</span> rare <span class="boss">Bloodbilge</span> (Qimah
             Reservoir) — click the giant vase to spawn it; safe to skip
@@ -425,7 +411,7 @@
           </div>
         </div>
         <div class="step" data-step="21">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             <strong>Slay final boss <span class="boss">Azmadi, the Faridun Prince</span></strong>
             (≈70% HP: <span class="boss">Zarokh</span> appears and stops time) → interact with the
@@ -433,7 +419,7 @@
           </div>
         </div>
         <div class="step" data-step="22">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">Complete interlude 5.2, return to town</div>
         </div>
 
@@ -442,7 +428,7 @@
           Interlude 5.3 — Mount Kriar, The Glade <span class="lvl">Lvl 55–58</span>
         </div>
         <div class="step" data-step="23">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             Travel to <span class="loc">Mount Kriar</span> via Hooded One → enter
             <span class="loc">Ashen Forest</span> through The Glade (<strong>no waypoint</strong> in
@@ -450,7 +436,7 @@
           </div>
         </div>
         <div class="step" data-step="24">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             Find the <span class="item">Ancient Monument</span> in Ashen Forest (a
             <span class="item">Vaal Beacon</span> is also here — skippable: Vaal Chest or quadrilla
@@ -459,7 +445,7 @@
           </div>
         </div>
         <div class="step" data-step="25">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             Travel to <span class="loc">Kriar Village</span> (<strong>roving wisps</strong> — 2 to
             follow — show the way; <span class="item">Abyss</span> +
@@ -470,7 +456,7 @@
           </div>
         </div>
         <div class="step" data-step="26">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             Travel to <span class="loc">Glacial Tarn</span> (guaranteed
             <span class="item">Expedition</span> + <span class="item">Vaal Beacon</span>) → enter
@@ -480,7 +466,7 @@
           </div>
         </div>
         <div class="step" data-step="27">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             Return <span class="item">Icy Tusks</span> to <span class="npc">Hilda</span> →
             <span class="item">Book of Specialization</span>
@@ -488,7 +474,7 @@
           </div>
         </div>
         <div class="step" data-step="28">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             Back to <span class="loc">Glacial Tarn</span> →
             <strong>slay <span class="boss">Rakkar, the Frozen Talon</span></strong> (NW) to reveal
@@ -496,7 +482,7 @@
           </div>
         </div>
         <div class="step" data-step="29">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             <span class="loc">Kriar Peaks</span> (Vaal Beacon) → find
             <span class="npc">Elder Maddox</span> (10–11 o'clock; watch for blue spirit owls)
@@ -504,7 +490,7 @@
           </div>
         </div>
         <div class="step" data-step="30">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             Travel to <span class="loc">Etched Ravine</span> (far end; Vaal Beacon) →
             <strong>slay <span class="boss">Stormgore, the Guardian</span></strong> (lightning +
@@ -512,7 +498,7 @@
           </div>
         </div>
         <div class="step" data-step="31">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             Enter <span class="loc">The Cuachic Vault</span> — maze halls.
             <span class="skip">(Opt) Ancient Treasures:</span> open
@@ -522,7 +508,7 @@
           </div>
         </div>
         <div class="step" data-step="32">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             <strong>Reach the final boss <span class="boss">Zolin &amp; Zelina</span></strong>
             ("Blood Priest" duo) → defeat to advance the <strong>Fate of the Vaal</strong> storyline
@@ -543,7 +529,7 @@
           Completion <span class="wp town">+2 SP</span> <span class="lvl">Final</span>
         </div>
         <div class="step" data-step="33">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             <strong
               >After all 3 interludes, talk to <span class="npc">The Hooded One</span> in
@@ -555,11 +541,11 @@
 
         <div class="zone-header" id="maps">Maps / Endgame</div>
         <div class="step" data-step="34">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">Travel to <span class="loc">Oriath</span></div>
         </div>
         <div class="step" data-step="35">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             Speak to <span class="npc">Farrow</span>, then
             <span class="npc">The Hooded One</span> (found lying down), then
@@ -567,7 +553,7 @@
           </div>
         </div>
         <div class="step" data-step="36">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             Endgame Atlas / Maps unlock — start your <strong>first map</strong> (Lvl 58–60)
             <span class="reward-tag quest">Endgame begins</span>

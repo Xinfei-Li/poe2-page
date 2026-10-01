@@ -73,9 +73,10 @@
     <script src="assets/theme-init.js"></script>
     <link rel="stylesheet" href="assets/base.css" />
     <link rel="stylesheet" href="assets/leveling-hub.css" />
+    <link rel="stylesheet" href="assets/guide-content.css" />
   </head>
   <body>
-    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+    <button class="theme-toggle" data-theme-action="toggle" aria-label="Toggle theme">
       <span class="icon" id="theme-icon">☀</span>
       <span id="theme-label">Light</span>
     </button>
@@ -99,20 +100,10 @@
       </header>
 
       <!-- ╔══ PATCH 0.5 · COMBINED NOTICE ═══════════════════════════════════ ╗ -->
-      <div
-        class="endgame-banner"
-        style="
-          border-left-color: var(--plum);
-          margin-bottom: 1.5rem;
-          padding-top: 0.85rem;
-          padding-bottom: 0.85rem;
-        "
-      >
+      <div class="endgame-banner patch-notice">
         <div>
           <span class="label">Patch 0.5 · Return of the Ancients</span>
-          <ul
-            style="margin: 0.5rem 0 0; padding-left: 1.1rem; font-size: 12.5px; line-height: 1.65"
-          >
+          <ul class="patch-notice-list">
             <li>
               <strong>All acts</strong> — updated &amp; verified for rewards, drops, and routing
               (speedrun tips still need checking)
@@ -124,14 +115,8 @@
             <li>Working to <strong>condense every page</strong> — less text, easier to read</li>
           </ul>
         </div>
-        <div
-          style="
-            margin-top: 0.65rem;
-            padding-top: 0.55rem;
-            border-top: 1px dotted var(--border-subtle);
-          "
-        >
-          <small style="opacity: 0.85; font-size: 11px; color: var(--text-muted)">
+        <div class="patch-notice-footer">
+          <small class="patch-notice-credit">
             AI-assisted, community-verified · Found something wrong?
             <a href="https://github.com/domistae/poe2-leveling/issues/new">open an issue</a>.
           </small>
@@ -223,18 +208,8 @@
       </div>
 
       <!-- ╔══ 0.5 STREAMLINING PREVIEW ══════════════════════════════════════ ╗ -->
-      <div class="quest-log-title" style="margin-top: 2.5rem; text-align: left">
-        0.5 — Confirmed Streamlining Changes
-      </div>
-      <p
-        style="
-          font-size: 12.5px;
-          color: var(--text-body);
-          margin: 0 0 1.25rem;
-          line-height: 1.55;
-          max-width: 72ch;
-        "
-      >
+      <div class="quest-log-title preview-section-title">0.5 — Confirmed Streamlining Changes</div>
+      <p class="preview-introduction">
         These campaign changes are <strong>confirmed in the 0.5 patch notes</strong>. The first grid
         covers <strong>structural changes</strong> — zones, mechanics, new core content. The second
         covers the <strong>navigational visual cues</strong> GGG added across acts. Per GGG level
@@ -242,260 +217,57 @@
       </p>
 
       <!-- Structural changes grid (plum accent) -->
-      <div
-        class="preview-grid"
-        style="
-          display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-          gap: 0.85rem;
-          margin-bottom: 1.5rem;
-        "
-      >
-        <article
-          style="
-            background: var(--bg-surface);
-            border: 1px solid var(--border-subtle);
-            border-left: 3px solid var(--plum);
-            border-radius: 4px;
-            padding: 0.95rem 1.05rem;
-            box-shadow: var(--shadow-sm);
-          "
-        >
-          <header
-            style="
-              display: flex;
-              align-items: baseline;
-              justify-content: space-between;
-              margin-bottom: 0.55rem;
-              padding-bottom: 0.45rem;
-              border-bottom: 1px solid var(--border-subtle);
-            "
-          >
-            <h3
-              style="
-                font-family: 'Cinzel', serif;
-                color: var(--plum);
-                font-size: 12.5px;
-                letter-spacing: 1.6px;
-                text-transform: uppercase;
-                margin: 0;
-                font-weight: 600;
-              "
-            >
-              Act II — Dreadnought
-            </h3>
-            <span
-              style="
-                font-size: 9.5px;
-                color: var(--text-muted);
-                letter-spacing: 0.8px;
-                text-transform: uppercase;
-                font-family: 'IBM Plex Mono', monospace;
-              "
-              >Zone removed</span
-            >
+      <div class="preview-grid">
+        <article class="preview-card preview-card-plum">
+          <header class="preview-card-header">
+            <h3 class="preview-card-title">Act II — Dreadnought</h3>
+            <span class="preview-card-meta">Zone removed</span>
           </header>
-          <p style="font-size: 12px; color: var(--text-body); line-height: 1.55; margin: 0">
+          <p class="preview-card-description">
             The <strong>Dreadnought Vanguard</strong> area is removed. Jamanra is now fought
             directly in <strong>The Dreadnought</strong>.
           </p>
         </article>
 
-        <article
-          style="
-            background: var(--bg-surface);
-            border: 1px solid var(--border-subtle);
-            border-left: 3px solid var(--plum);
-            border-radius: 4px;
-            padding: 0.95rem 1.05rem;
-            box-shadow: var(--shadow-sm);
-          "
-        >
-          <header
-            style="
-              display: flex;
-              align-items: baseline;
-              justify-content: space-between;
-              margin-bottom: 0.55rem;
-              padding-bottom: 0.45rem;
-              border-bottom: 1px solid var(--border-subtle);
-            "
-          >
-            <h3
-              style="
-                font-family: 'Cinzel', serif;
-                color: var(--plum);
-                font-size: 12.5px;
-                letter-spacing: 1.6px;
-                text-transform: uppercase;
-                margin: 0;
-                font-weight: 600;
-              "
-            >
-              Act III — Reorder
-            </h3>
-            <span
-              style="
-                font-size: 9.5px;
-                color: var(--text-muted);
-                letter-spacing: 0.8px;
-                text-transform: uppercase;
-                font-family: 'IBM Plex Mono', monospace;
-              "
-              >Routing</span
-            >
+        <article class="preview-card preview-card-plum">
+          <header class="preview-card-header">
+            <h3 class="preview-card-title">Act III — Reorder</h3>
+            <span class="preview-card-meta">Routing</span>
           </header>
-          <p style="font-size: 12px; color: var(--text-body); line-height: 1.55; margin: 0">
+          <p class="preview-card-description">
             Act 3 area order rearranged for smoother progression. The Act 3 guide's sidebar zone
             list is the source of truth.
           </p>
         </article>
 
-        <article
-          style="
-            background: var(--bg-surface);
-            border: 1px solid var(--border-subtle);
-            border-left: 3px solid var(--plum);
-            border-radius: 4px;
-            padding: 0.95rem 1.05rem;
-            box-shadow: var(--shadow-sm);
-          "
-        >
-          <header
-            style="
-              display: flex;
-              align-items: baseline;
-              justify-content: space-between;
-              margin-bottom: 0.55rem;
-              padding-bottom: 0.45rem;
-              border-bottom: 1px solid var(--border-subtle);
-            "
-          >
-            <h3
-              style="
-                font-family: 'Cinzel', serif;
-                color: var(--plum);
-                font-size: 12.5px;
-                letter-spacing: 1.6px;
-                text-transform: uppercase;
-                margin: 0;
-                font-weight: 600;
-              "
-            >
-              Matlan Waterways
-            </h3>
-            <span
-              style="
-                font-size: 9.5px;
-                color: var(--text-muted);
-                letter-spacing: 0.8px;
-                text-transform: uppercase;
-                font-family: 'IBM Plex Mono', monospace;
-              "
-              >QoL</span
-            >
+        <article class="preview-card preview-card-plum">
+          <header class="preview-card-header">
+            <h3 class="preview-card-title">Matlan Waterways</h3>
+            <span class="preview-card-meta">QoL</span>
           </header>
-          <p style="font-size: 12px; color: var(--text-body); line-height: 1.55; margin: 0">
+          <p class="preview-card-description">
             Levers became walk-over <strong>pressure pads</strong>. Final canal section ships
             <strong>pre-drained</strong> — no portal-skip needed.
           </p>
         </article>
 
-        <article
-          style="
-            background: var(--bg-surface);
-            border: 1px solid var(--border-subtle);
-            border-left: 3px solid var(--plum);
-            border-radius: 4px;
-            padding: 0.95rem 1.05rem;
-            box-shadow: var(--shadow-sm);
-          "
-        >
-          <header
-            style="
-              display: flex;
-              align-items: baseline;
-              justify-content: space-between;
-              margin-bottom: 0.55rem;
-              padding-bottom: 0.45rem;
-              border-bottom: 1px solid var(--border-subtle);
-            "
-          >
-            <h3
-              style="
-                font-family: 'Cinzel', serif;
-                color: var(--plum);
-                font-size: 12.5px;
-                letter-spacing: 1.6px;
-                text-transform: uppercase;
-                margin: 0;
-                font-weight: 600;
-              "
-            >
-              Monster Density
-            </h3>
-            <span
-              style="
-                font-size: 9.5px;
-                color: var(--text-muted);
-                letter-spacing: 0.8px;
-                text-transform: uppercase;
-                font-family: 'IBM Plex Mono', monospace;
-              "
-              >Pacing</span
-            >
+        <article class="preview-card preview-card-plum">
+          <header class="preview-card-header">
+            <h3 class="preview-card-title">Monster Density</h3>
+            <span class="preview-card-meta">Pacing</span>
           </header>
-          <p style="font-size: 12px; color: var(--text-body); line-height: 1.55; margin: 0">
+          <p class="preview-card-description">
             Density reduced in the <strong>back half</strong> of the campaign — especially the
             Interludes. Push, don't over-craft.
           </p>
         </article>
 
-        <article
-          style="
-            background: var(--bg-surface);
-            border: 1px solid var(--border-subtle);
-            border-left: 3px solid var(--plum);
-            border-radius: 4px;
-            padding: 0.95rem 1.05rem;
-            box-shadow: var(--shadow-sm);
-          "
-        >
-          <header
-            style="
-              display: flex;
-              align-items: baseline;
-              justify-content: space-between;
-              margin-bottom: 0.55rem;
-              padding-bottom: 0.45rem;
-              border-bottom: 1px solid var(--border-subtle);
-            "
-          >
-            <h3
-              style="
-                font-family: 'Cinzel', serif;
-                color: var(--plum);
-                font-size: 12.5px;
-                letter-spacing: 1.6px;
-                text-transform: uppercase;
-                margin: 0;
-                font-weight: 600;
-              "
-            >
-              New NPC — Farrow
-            </h3>
-            <span
-              style="
-                font-size: 9.5px;
-                color: var(--text-muted);
-                letter-spacing: 0.8px;
-                text-transform: uppercase;
-                font-family: 'IBM Plex Mono', monospace;
-              "
-              >Acts 1–4</span
-            >
+        <article class="preview-card preview-card-plum">
+          <header class="preview-card-header">
+            <h3 class="preview-card-title">New NPC — Farrow</h3>
+            <span class="preview-card-meta">Acts 1–4</span>
           </header>
-          <p style="font-size: 12px; color: var(--text-body); line-height: 1.55; margin: 0">
+          <p class="preview-card-description">
             One quest per act unlocking <strong>Verisium Runeforging</strong>,
             <strong>Runic Alloys</strong>, <strong>Unique Verisium Runeforging</strong>, and
             <strong>Ancient Runes</strong>. Detail in the
@@ -503,51 +275,12 @@
           </p>
         </article>
 
-        <article
-          style="
-            background: var(--bg-surface);
-            border: 1px solid var(--border-subtle);
-            border-left: 3px solid var(--plum);
-            border-radius: 4px;
-            padding: 0.95rem 1.05rem;
-            box-shadow: var(--shadow-sm);
-          "
-        >
-          <header
-            style="
-              display: flex;
-              align-items: baseline;
-              justify-content: space-between;
-              margin-bottom: 0.55rem;
-              padding-bottom: 0.45rem;
-              border-bottom: 1px solid var(--border-subtle);
-            "
-          >
-            <h3
-              style="
-                font-family: 'Cinzel', serif;
-                color: var(--plum);
-                font-size: 12.5px;
-                letter-spacing: 1.6px;
-                text-transform: uppercase;
-                margin: 0;
-                font-weight: 600;
-              "
-            >
-              Fate of the Vaal — Core
-            </h3>
-            <span
-              style="
-                font-size: 9.5px;
-                color: var(--text-muted);
-                letter-spacing: 0.8px;
-                text-transform: uppercase;
-                font-family: 'IBM Plex Mono', monospace;
-              "
-              >Act 3 + Interludes</span
-            >
+        <article class="preview-card preview-card-plum">
+          <header class="preview-card-header">
+            <h3 class="preview-card-title">Fate of the Vaal — Core</h3>
+            <span class="preview-card-meta">Act 3 + Interludes</span>
           </header>
-          <p style="font-size: 12px; color: var(--text-body); line-height: 1.55; margin: 0">
+          <p class="preview-card-description">
             <strong>6 Ancient Beacons</strong> in Act 3 + <strong>6 more</strong> in the Interludes
             open the Vaal Ruins portal. Full storyline in the
             <a href="poe2_endgame_guide.html">endgame guide</a>.
@@ -555,136 +288,35 @@
         </article>
       </div>
 
-      <h3
-        style="
-          font-family: 'Cinzel', serif;
-          color: var(--text-primary);
-          font-size: 12.5px;
-          letter-spacing: 2px;
-          text-transform: uppercase;
-          margin: 1.75rem 0 0.85rem;
-          font-weight: 600;
-        "
-      >
-        ◆ Navigational Visual Cues by Act
-      </h3>
+      <h3 class="preview-subheading">◆ Navigational Visual Cues by Act</h3>
 
-      <div
-        class="preview-grid"
-        style="
-          display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-          gap: 0.85rem;
-          margin-bottom: 1rem;
-        "
-      >
+      <div class="preview-grid preview-grid-navigation">
         <!-- Act I card -->
-        <article
-          style="
-            background: var(--bg-surface);
-            border: 1px solid var(--border-subtle);
-            border-left: 3px solid var(--gold);
-            border-radius: 4px;
-            padding: 0.95rem 1.05rem;
-            box-shadow: var(--shadow-sm);
-          "
-        >
-          <header
-            style="
-              display: flex;
-              align-items: baseline;
-              justify-content: space-between;
-              margin-bottom: 0.85rem;
-              padding-bottom: 0.55rem;
-              border-bottom: 1px solid var(--border-subtle);
-            "
-          >
-            <h3
-              style="
-                font-family: 'Cinzel', serif;
-                color: var(--gold);
-                font-size: 12.5px;
-                letter-spacing: 1.6px;
-                text-transform: uppercase;
-                margin: 0;
-                font-weight: 600;
-              "
-            >
-              Act I — Clearfell
-            </h3>
-            <span
-              style="
-                font-size: 9.5px;
-                color: var(--text-muted);
-                letter-spacing: 0.8px;
-                text-transform: uppercase;
-                font-family: 'IBM Plex Mono', monospace;
-              "
-              >Lvl 1–14</span
-            >
+        <article class="preview-card preview-card-gold">
+          <header class="preview-card-header preview-card-header-relaxed">
+            <h3 class="preview-card-title">Act I — Clearfell</h3>
+            <span class="preview-card-meta">Lvl 1–14</span>
           </header>
-          <ul
-            style="
-              list-style: none;
-              padding: 0;
-              margin: 0;
-              display: flex;
-              flex-direction: column;
-              gap: 0.8rem;
-            "
-          >
+          <ul class="preview-feature-list">
             <li>
-              <div
-                style="
-                  font-size: 11px;
-                  font-weight: 700;
-                  color: var(--gold);
-                  letter-spacing: 0.5px;
-                  text-transform: uppercase;
-                  margin-bottom: 0.25rem;
-                "
-              >
-                ◆ Glowing Roots
-              </div>
-              <div style="font-size: 12px; color: var(--text-body); line-height: 1.5">
+              <div class="preview-feature-title">◆ Glowing Roots</div>
+              <div class="preview-feature-description">
                 In <strong>Grelwood</strong>, glowing roots lead to the
                 <strong>Tree of Souls</strong>; follow the river upstream to reach
                 <strong>Red Vale</strong>; mushrooms mark the <strong>Grim Tangle</strong>.
               </div>
             </li>
             <li>
-              <div
-                style="
-                  font-size: 11px;
-                  font-weight: 700;
-                  color: var(--gold);
-                  letter-spacing: 0.5px;
-                  text-transform: uppercase;
-                  margin-bottom: 0.25rem;
-                "
-              >
-                ◆ Signposts &amp; Bovines
-              </div>
-              <div style="font-size: 12px; color: var(--text-body); line-height: 1.5">
+              <div class="preview-feature-title">◆ Signposts &amp; Bovines</div>
+              <div class="preview-feature-description">
                 A signpost in <strong>Hunting Grounds</strong> points to
                 <strong>Ogham Farmlands</strong>; a "farm-to-table" trail of pecked bovines leads to
                 <strong>Crowbell</strong>.
               </div>
             </li>
             <li>
-              <div
-                style="
-                  font-size: 11px;
-                  font-weight: 700;
-                  color: var(--gold);
-                  letter-spacing: 0.5px;
-                  text-transform: uppercase;
-                  margin-bottom: 0.25rem;
-                "
-              >
-                ◆ Locust Trail
-              </div>
-              <div style="font-size: 12px; color: var(--text-body); line-height: 1.5">
+              <div class="preview-feature-title">◆ Locust Trail</div>
+              <div class="preview-feature-description">
                 Finishing a ritual spawns locusts pointing to <strong>Freythorn</strong>; ritual
                 chains route to the next-closest one. (Endgame rituals too.)
               </div>
@@ -693,93 +325,23 @@
         </article>
 
         <!-- Act II card -->
-        <article
-          style="
-            background: var(--bg-surface);
-            border: 1px solid var(--border-subtle);
-            border-left: 3px solid var(--burnt);
-            border-radius: 4px;
-            padding: 0.95rem 1.05rem;
-            box-shadow: var(--shadow-sm);
-          "
-        >
-          <header
-            style="
-              display: flex;
-              align-items: baseline;
-              justify-content: space-between;
-              margin-bottom: 0.85rem;
-              padding-bottom: 0.55rem;
-              border-bottom: 1px solid var(--border-subtle);
-            "
-          >
-            <h3
-              style="
-                font-family: 'Cinzel', serif;
-                color: var(--burnt);
-                font-size: 12.5px;
-                letter-spacing: 1.6px;
-                text-transform: uppercase;
-                margin: 0;
-                font-weight: 600;
-              "
-            >
-              Act II — Vastiri
-            </h3>
-            <span
-              style="
-                font-size: 9.5px;
-                color: var(--text-muted);
-                letter-spacing: 0.8px;
-                text-transform: uppercase;
-                font-family: 'IBM Plex Mono', monospace;
-              "
-              >Lvl 14–29</span
-            >
+        <article class="preview-card preview-card-burnt">
+          <header class="preview-card-header preview-card-header-relaxed">
+            <h3 class="preview-card-title">Act II — Vastiri</h3>
+            <span class="preview-card-meta">Lvl 14–29</span>
           </header>
-          <ul
-            style="
-              list-style: none;
-              padding: 0;
-              margin: 0;
-              display: flex;
-              flex-direction: column;
-              gap: 0.8rem;
-            "
-          >
+          <ul class="preview-feature-list">
             <li>
-              <div
-                style="
-                  font-size: 11px;
-                  font-weight: 700;
-                  color: var(--burnt);
-                  letter-spacing: 0.5px;
-                  text-transform: uppercase;
-                  margin-bottom: 0.25rem;
-                "
-              >
-                ◆ Maraketh Parchment
-              </div>
-              <div style="font-size: 12px; color: var(--text-body); line-height: 1.5">
+              <div class="preview-feature-title">◆ Maraketh Parchment</div>
+              <div class="preview-feature-description">
                 <strong>Traitor's Passage</strong> gains a guaranteed intersection. Follow the
                 parchment (used to bind djinns) to find <strong>Balbala</strong> — the other path is
                 the exit.
               </div>
             </li>
             <li>
-              <div
-                style="
-                  font-size: 11px;
-                  font-weight: 700;
-                  color: var(--burnt);
-                  letter-spacing: 0.5px;
-                  text-transform: uppercase;
-                  margin-bottom: 0.25rem;
-                "
-              >
-                ◆ Titan Heads
-              </div>
-              <div style="font-size: 12px; color: var(--text-body); line-height: 1.5">
+              <div class="preview-feature-title">◆ Titan Heads</div>
+              <div class="preview-feature-description">
                 <strong>Valley of Titans</strong> now shows the giant heads from the start; each
                 leads to a linear canyon with end-seal and a portal back.
               </div>
@@ -788,111 +350,30 @@
         </article>
 
         <!-- Act III card -->
-        <article
-          style="
-            background: var(--bg-surface);
-            border: 1px solid var(--border-subtle);
-            border-left: 3px solid var(--sage);
-            border-radius: 4px;
-            padding: 0.95rem 1.05rem;
-            box-shadow: var(--shadow-sm);
-          "
-        >
-          <header
-            style="
-              display: flex;
-              align-items: baseline;
-              justify-content: space-between;
-              margin-bottom: 0.85rem;
-              padding-bottom: 0.55rem;
-              border-bottom: 1px solid var(--border-subtle);
-            "
-          >
-            <h3
-              style="
-                font-family: 'Cinzel', serif;
-                color: var(--sage);
-                font-size: 12.5px;
-                letter-spacing: 1.6px;
-                text-transform: uppercase;
-                margin: 0;
-                font-weight: 600;
-              "
-            >
-              Act III — Jungle
-            </h3>
-            <span
-              style="
-                font-size: 9.5px;
-                color: var(--text-muted);
-                letter-spacing: 0.8px;
-                text-transform: uppercase;
-                font-family: 'IBM Plex Mono', monospace;
-              "
-              >Lvl 30–42</span
-            >
+        <article class="preview-card preview-card-sage">
+          <header class="preview-card-header preview-card-header-relaxed">
+            <h3 class="preview-card-title">Act III — Jungle</h3>
+            <span class="preview-card-meta">Lvl 30–42</span>
           </header>
-          <ul
-            style="
-              list-style: none;
-              padding: 0;
-              margin: 0;
-              display: flex;
-              flex-direction: column;
-              gap: 0.8rem;
-            "
-          >
+          <ul class="preview-feature-list">
             <li>
-              <div
-                style="
-                  font-size: 11px;
-                  font-weight: 700;
-                  color: var(--sage);
-                  letter-spacing: 0.5px;
-                  text-transform: uppercase;
-                  margin-bottom: 0.25rem;
-                "
-              >
-                ◆ Explorer Camps
-              </div>
-              <div style="font-size: 12px; color: var(--text-body); line-height: 1.5">
+              <div class="preview-feature-title">◆ Explorer Camps</div>
+              <div class="preview-feature-description">
                 Talk to jungle explorers — they point toward the next area and the destination
                 appears on the mini-map.
               </div>
             </li>
             <li>
-              <div
-                style="
-                  font-size: 11px;
-                  font-weight: 700;
-                  color: var(--sage);
-                  letter-spacing: 0.5px;
-                  text-transform: uppercase;
-                  margin-bottom: 0.25rem;
-                "
-              >
-                ◆ Waterways Relocated
-              </div>
-              <div style="font-size: 12px; color: var(--text-body); line-height: 1.5">
+              <div class="preview-feature-title">◆ Waterways Relocated</div>
+              <div class="preview-feature-description">
                 Entrance moved from <strong>Infested Barrens</strong> to
                 <strong>Jungle Ruins</strong>; <strong>Azak Bog</strong> now lives inside the
                 Waterways.
               </div>
             </li>
             <li>
-              <div
-                style="
-                  font-size: 11px;
-                  font-weight: 700;
-                  color: var(--sage);
-                  letter-spacing: 0.5px;
-                  text-transform: uppercase;
-                  margin-bottom: 0.25rem;
-                "
-              >
-                ◆ Crypts Escape
-              </div>
-              <div style="font-size: 12px; color: var(--text-body); line-height: 1.5">
+              <div class="preview-feature-title">◆ Crypts Escape</div>
+              <div class="preview-feature-description">
                 New alternate route out of <strong>Venom Crypts</strong> back through the Jungle.
               </div>
             </li>
@@ -900,15 +381,7 @@
         </article>
       </div>
 
-      <p
-        style="
-          font-size: 11px;
-          color: var(--text-muted);
-          margin: 0 0 2rem;
-          font-style: italic;
-          letter-spacing: 0.2px;
-        "
-      >
+      <p class="preview-source-note">
         GGG note this is "just a few examples" — expect more streamlining throughout the game in 0.5
         and continuing patches.
       </p>

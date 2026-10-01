@@ -62,9 +62,10 @@
     <script src="assets/theme-init.js"></script>
     <link rel="stylesheet" href="assets/base.css" />
     <link rel="stylesheet" href="assets/checklist.css" />
+    <link rel="stylesheet" href="assets/guide-content.css" />
   </head>
   <body>
-    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+    <button class="theme-toggle" data-theme-action="toggle" aria-label="Toggle theme">
       <span class="icon" id="theme-icon">☀</span>
       <span id="theme-label">Light</span>
     </button>
@@ -95,14 +96,14 @@
           <div class="progress-text" id="progressTextComplete">0 / 0</div>
         </div>
         <div class="sidebar-actions">
-          <button class="btn" onclick="resetProgress()">Reset Progress</button>
-          <button class="btn export" onclick="exportAllProgress()">Export Progress</button>
-          <button class="btn import" onclick="showImportDialog()">Import Progress</button>
-          <div id="importDialog" class="import-dialog" style="display: none">
+          <button class="btn" data-progress-action="reset">Reset Progress</button>
+          <button class="btn export" data-progress-action="export">Export Progress</button>
+          <button class="btn import" data-progress-action="show-import">Import Progress</button>
+          <div id="importDialog" class="import-dialog" hidden>
             <textarea id="importCode" placeholder="Paste progress code…"></textarea>
             <div class="import-actions">
-              <button class="btn" onclick="importAllProgress()">Import</button>
-              <button class="btn" onclick="hideImportDialog()">Cancel</button>
+              <button class="btn" data-progress-action="import">Import</button>
+              <button class="btn" data-progress-action="hide-import">Cancel</button>
             </div>
           </div>
         </div>
@@ -142,87 +143,64 @@
         </div>
 
         <!-- SPEEDRUN TIPS — Community -->
-        <details
-          class="info-box"
-          style="border-left: 3px solid var(--steel); margin-bottom: 1.5rem"
-        >
-          <summary
-            style="
-              color: var(--steel);
-              cursor: pointer;
-              font-family: 'Cinzel', serif;
-              font-size: 11px;
-              letter-spacing: 1.5px;
-              text-transform: uppercase;
-              font-weight: 600;
-            "
-          >
+        <details class="info-box routing-tips">
+          <summary class="routing-tips-title">
             ⚡ Speedrun Tips (Community)
-            <span
-              style="
-                text-transform: none;
-                font-family: 'Inter', sans-serif;
-                font-size: 10px;
-                font-weight: 400;
-                letter-spacing: 0;
-                opacity: 0.75;
-              "
-              >▸ click to expand</span
-            >
+            <span class="disclosure-hint">▸ click to expand</span>
           </summary>
-          <ul class="tip-list" style="margin-top: 0.75rem">
+          <ul class="tip-list tip-list-spaced">
             <li>
-              <span class="icon" style="color: var(--steel)">◆</span>
+              <span class="icon tip-icon-steel">◆</span>
               <strong>Play with urgency.</strong> Minimize town time and never stop moving in a zone
               — even inefficient progress beats no progress.
             </li>
             <li>
-              <span class="icon" style="color: var(--steel)">◆</span>
+              <span class="icon tip-icon-steel">◆</span>
               <strong>Focus magic packs.</strong> Blue-name (magic) monsters give ~3.5× the XP of
               equivalent whites. Skip white packs unless you're under-leveled.
             </li>
             <li>
-              <span class="icon" style="color: var(--steel)">◆</span>
+              <span class="icon tip-icon-steel">◆</span>
               <strong>Don't mule.</strong> Push to the <strong>Red Vale weapon racks</strong> —
               they're guaranteed to drop a 2nd-tier Martial weapon (long quarterstaff, smithing
               hammer, tense crossbow).
             </li>
             <li>
-              <span class="icon" style="color: var(--steel)">◆</span>
+              <span class="icon tip-icon-steel">◆</span>
               <strong>Ration regals/exalts.</strong> 1–2 regals per act, ideally on weapon bases
               that hit modifier breakpoints. Save exalts.
             </li>
             <li>
-              <span class="icon" style="color: var(--steel)">◆</span>
+              <span class="icon tip-icon-steel">◆</span>
               <strong>Stay on the XP curve.</strong> Margin of safety = 3 levels under area + 1 per
               16 character levels. Push XP when you fall outside it.
             </li>
             <li>
-              <span class="icon" style="color: var(--steel)">◆</span>
+              <span class="icon tip-icon-steel">◆</span>
               <strong>Cemetery: do Draven first</strong>, then
               <strong>manually refresh the zone</strong> (leave and re-enter) before doing Asinia —
               her drops scale with the higher zone level.
             </li>
             <li>
-              <span class="icon" style="color: var(--steel)">◆</span>
+              <span class="icon tip-icon-steel">◆</span>
               <strong>Aim for Lvl 14</strong> before the Geonor fight.
             </li>
             <li>
-              <span class="icon" style="color: var(--steel)">◆</span>
+              <span class="icon tip-icon-steel">◆</span>
               <strong>快速点天赋</strong> Ctrl + 左键双击快速点天赋点
             </li>
             <li>
-              <span class="icon" style="color: var(--steel)">◆</span>
+              <span class="icon tip-icon-steel">◆</span>
               <strong>前期装备筛选，放社交上存着</strong>
               移|術傷|術技|最大能|盾增加|投|大生|施放|沌傷|命回
             </li>
             <li>
-              <span class="icon" style="color: var(--steel)">◆</span>
+              <span class="icon tip-icon-steel">◆</span>
               <strong>快速对话</strong> 点开对话直接esc
             </li>
-            <li><span class="icon" style="color: var(--steel)">◆</span> 大佬脱胸甲加移速</li>
+            <li><span class="icon tip-icon-steel">◆</span> 大佬脱胸甲加移速</li>
             <li>
-              <span class="icon" style="color: var(--steel)">◆</span>
+              <span class="icon tip-icon-steel">◆</span>
               这个文档是三合一，繁简英都有<br />
               主要是芙莉莲：https://docs.qq.com/doc/DT0ZKWUhYUWFZWXNT<br />
               恶魔猫：https://docs.google.com/spreadsheets/d/1GT1Asz1STo0tHefY9ZAqAWjItNgNgQmPrFjzG3PLhCE<br />
@@ -230,15 +208,15 @@
             </li>
 
             <li>
-              <span class="icon" style="color: var(--steel)">◆</span>
+              <span class="icon tip-icon-steel">◆</span>
               前期生命值/力量很重要，护盾不厉害
             </li>
             <li>
-              <span class="icon" style="color: var(--steel)">◆</span>
+              <span class="icon tip-icon-steel">◆</span>
               伤害不够花点崇高买装备，买+1项链啥的
             </li>
             <li>
-              <span class="icon" style="color: var(--steel)">◆</span>
+              <span class="icon tip-icon-steel">◆</span>
               把关闭面板绑定个别的按键就能边翻滚变开着物品栏，跑完剧情再改回去
             </li>
           </ul>
@@ -247,19 +225,19 @@
         <!-- RIVERBANK -->
         <div class="zone-header" id="riverbank">Riverbank <span class="lvl">Lvl 1</span></div>
         <div class="step" data-step="1">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             Talk to <span class="npc">Wounded Man</span>, equip starter weapon
           </div>
         </div>
         <div class="step" data-step="2">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             Loot Large Chests, equip items + skills，捡到权杖，在技能面板多召唤一个骷髅
           </div>
         </div>
         <div class="step" data-step="3">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">Kill <span class="boss">The Bloated Miller</span></div>
         </div>
         <div class="note tip">
@@ -267,7 +245,7 @@
           <br />来到角落用尸术矢一次攻击多个怪，生成大量小兵
         </div>
         <div class="step" data-step="4">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             Ctrl + 左键双击快速点天赋点<br />
             Enter <span class="loc">Clearfell Encampment</span> behind boss
@@ -279,21 +257,21 @@
           Clearfell Encampment <span class="wp town">TOWN</span> <span class="lvl">Lvl 2</span>
         </div>
         <div class="step" data-step="5">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             只 Talk to <span class="npc">Renly</span>
             <span class="reward-tag gem">Skill Gem Lv1</span> <br />买一个便宜魔符装备到 Set 2 切狼
           </div>
         </div>
         <div class="step" data-step="6">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">Enter <span class="loc">Clearfell</span> <br />学习瘟疫</div>
         </div>
 
         <!-- CLEARFELL -->
         <div class="zone-header" id="clearfell">Clearfell <span class="lvl">Lvl 2–3</span></div>
         <div class="step" data-step="7">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             这一项应该没了 <br />
             Talk to <span class="npc">Farrow</span> → starts
@@ -316,14 +294,14 @@
           Unique Runeforging &rarr; Act 4 Ancient Runes.
         </div>
         <div class="step" data-step="8">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             Kill <span class="boss">Beira of the Rotten Pack</span> (north)
             <span class="reward-tag">+10% Cold Res</span>
           </div>
         </div>
         <div class="step" data-step="9">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             <span class="skip">(Opt)</span> 这个还是打吧<br />
             <span class="loc">Mud Burrow</span> → <span class="boss">The Devourer</span>
@@ -339,7 +317,7 @@
           After the kill, talk to <span class="npc">Renly</span> in town for a Support Gem Lv1
         </div>
         <div class="step" data-step="10">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             <span class="skip">(Opt)</span> <span class="item">Abandoned Stash</span> (inside the
             <span class="loc">Mysterious Campsite</span>)
@@ -348,7 +326,7 @@
           </div>
         </div>
         <div class="step" data-step="11">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">Enter <span class="loc">The Grelwood</span></div>
         </div>
 
@@ -357,20 +335,20 @@
           The Grelwood <span class="wp">WAYPOINT</span> <span class="lvl">Lvl 3–5</span>
         </div>
         <div class="step" data-step="12">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">Find/不对话 <span class="npc">Una</span></div>
         </div>
         <div class="step" data-step="13">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">Take <span class="loc">waypoint</span></div>
         </div>
         <div class="step" data-step="14">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">Grim Tangle 开记录点，不进去开传送点，后面再进去</div>
         </div>
 
         <div class="step" data-step="16">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             <span class="skip">(Opt)</span> 高手不打 Kill
             <span class="boss">Gerung, the Brambleghast</span>
@@ -378,7 +356,7 @@
           </div>
         </div>
         <div class="step" data-step="17">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             <span class="skip">(Opt)</span> 要打 Hut with Cauldron (medium life + mana flasks) →
             <span class="boss">Areagne</span> <span class="reward-tag gem">Support Gem Lv1</span>
@@ -389,7 +367,7 @@
           Areagne is the hardest early fight — frost bomb chills her, makes it manageable
         </div>
         <div class="step" data-step="18">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             遇到河，在上游 <br />
             <span class="loc">The Red Vale</span>
@@ -401,7 +379,7 @@
           The Red Vale <span class="wp">WAYPOINT</span> <span class="lvl">Lvl 5–6</span>
         </div>
         <div class="step" data-step="19">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             Find 3 <span class="item">Obelisks of Rust</span>, loot Runed Girdle each <br />
             通常這三個符文會在地圖上呈現三角狀。 需要耳机，靠近尖塔会有声音<br />
@@ -409,7 +387,7 @@
           </div>
         </div>
         <div class="step" data-step="20">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             打boss把释放放到混沌弩箭（法杖技能）上，打完换回去给缠绕<br />
             <span class="boss">The Rust King</span> spawns on last obelisk
@@ -418,47 +396,47 @@
         </div>
         <div class="note tip">Kite mobs under his feet for AoE damage uptime</div>
         <div class="step" data-step="21">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">TP back to town</div>
         </div>
 
         <!-- BACK TO TOWN -->
         <div class="zone-header">Clearfell Encampment</div>
         <div class="step" data-step="22">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             继续Una找好法杖，60法伤长杖/30法伤法杖，带混沌+1，混沌弩箭的法杖最好 <br />
             Talk to <span class="npc">Renly</span>, get <span class="item">Runed Spikes</span>
           </div>
         </div>
         <div class="step" data-step="23">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">TP to <span class="loc">Grelwood</span></div>
         </div>
 
         <!-- GRELWOOD RETURN -->
         <div class="zone-header">The Grelwood (Return)</div>
         <div class="step" data-step="24">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">Activate 3 <span class="item">Runic Seals</span></div>
         </div>
         <div class="step" data-step="25">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">通过记录点传送进Grim Tangle</div>
         </div>
         <div class="step" data-step="26">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">往前走开启传送点， TP back to town</div>
         </div>
 
         <!-- TOWN AGAIN -->
         <div class="zone-header">Clearfell Encampment</div>
         <div class="step" data-step="27">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">Talk to <span class="npc">Una</span></div>
         </div>
         <div class="step" data-step="28">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">TP to <span class="loc">Grim Tangle</span></div>
         </div>
 
@@ -475,7 +453,7 @@
           <span class="loc">Cemetery of the Eternals</span>.
         </div>
         <div class="step" data-step="29">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             <span class="skip">(Opt) </span>
             跟Una对话，然后往后走开启记录点后,可以跳过Una唱歌直接进入地图深处 <br />
@@ -484,7 +462,7 @@
           </div>
         </div>
         <div class="step" data-step="30">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">Enter <span class="loc">Cemetery of the Eternals</span></div>
         </div>
 
@@ -493,7 +471,7 @@
           Cemetery of the Eternals <span class="lvl">Lvl 6–9</span>
         </div>
         <div class="step" data-step="31">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             <s>Talk to <span class="npc">Lachlann the Lost</span></s
             ><br />
@@ -504,14 +482,14 @@
           </div>
         </div>
         <div class="step" data-step="32">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             <span class="skip">(Opt)</span> <span class="item">Ancient Ruins</span> (sarcophagus
             near checkpoint) <span class="reward-tag optional">Iron or Lazuli Ring</span>
           </div>
         </div>
         <div class="step" data-step="33">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             政務官與配偶入口通常會在地圖上呈對角 <br />
             多的技能石学个风暴漩涡打感电<br />
@@ -521,7 +499,7 @@
           </div>
         </div>
         <div class="step" data-step="34">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             <span class="skip">(Opt)</span> 顺路再弄，不顺路算了 <br />
             <span class="loc">Mausoleum of the Praetor</span> —
@@ -532,7 +510,7 @@
         </div>
         <div class="note tip">Find the hidden <strong>switch</strong> to open the cache</div>
         <div class="step" data-step="35">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             <span class="loc">Tomb of the Consort</span> → <span class="boss">Asinia</span> → Key
             Piece, TP back.
@@ -540,7 +518,7 @@
         </div>
 
         <div class="step" data-step="35">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             也是顺路做 <span class="skip">(Opt)</span>
             <span class="item">Haunted Treasure</span> secret
@@ -549,14 +527,14 @@
         </div>
 
         <div class="step" data-step="36">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             Open <span class="item">Memorial Gate</span> next to Lachlann<br />
             开门后ESC在记录点重生省略boss跑路动画
           </div>
         </div>
         <div class="step" data-step="37">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             Kill <span class="boss">Lachlann</span>, loot Ring
             <span class="reward-tag gem">Skill Gem Lv3</span><br />
@@ -564,21 +542,21 @@
           </div>
         </div>
         <div class="step" data-step="38">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             Exit to <span class="loc">Hunting Grounds</span> — take
             <span class="item">Waypoint</span> <span class="reward-tag">WP</span>
           </div>
         </div>
         <div class="step" data-step="39">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content"><s>TP to town</s>不捡就省略了</div>
         </div>
 
         <!-- TOWN -->
         <div class="zone-header">Clearfell Encampment</div>
         <div class="step" data-step="40">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             <s
               >Talk to <span class="npc">Finn</span>, <span class="npc">Una</span>,
@@ -605,21 +583,21 @@
           <span class="loc">Ogham Village</span>.
         </div>
         <div class="step" data-step="41">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             应该没了 <span class="npc">Farrow</span> →
             <span class="item">Runestone 2 of 3</span> (Hunting Grounds)
           </div>
         </div>
         <div class="step" data-step="42">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">没 Talk to <span class="npc">Delwyn</span></div>
         </div>
         <div class="note tip">
           <span class="npc">Delwyn</span> is a bit further into the zone than Farrow
         </div>
         <div class="step" data-step="43">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             Kill <span class="boss">The Crowbell</span>
             <span class="reward-tag">+2 Skill Points</span><br />
@@ -627,7 +605,7 @@
           </div>
         </div>
         <div class="step" data-step="46">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             <span class="skip">(Opt)</span> 不拿 Small ritual event (not near the start of the zone)
             <span class="reward-tag gem">Support Gem Lv1</span>
@@ -635,7 +613,7 @@
         </div>
 
         <div class="step" data-step="44">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             Enter <span class="loc">Freythorn</span><br />
             直接去，拿精魂开技能。遇到Ogham Farmlands农地可以先進去踩傳點
@@ -647,7 +625,7 @@
           Freythorn <span class="wp">WAYPOINT</span> <span class="lvl">Lvl 11–12</span>
         </div>
         <div class="step" data-step="48">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             Activate 3 small <span class="item">Ritual Altars</span><br />
             打完三个祭坛ESC重生一下可以减少打boss小怪数量
@@ -658,7 +636,7 @@
           用的绿色辅助宝石多可以点1点敏捷，后面再去掉
         </div>
         <div class="step" data-step="49">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             Big Ritual Altar → kill <span class="boss">The King in the Mists</span>
             <span class="reward-tag">+30 Spirit</span>
@@ -674,7 +652,7 @@
           Phase 2: dodge totem summons + curses (stand still vs keep moving differ)
         </div>
         <div class="step" data-step="50">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             <span class="skip">(Opt)</span> 可选，选择回家跟費恩講話 拿冰冷護符(打狼王用)<br />
             <span class="item">Ominous Altars</span> → cleanse, then claim a Charm from
@@ -683,7 +661,7 @@
           </div>
         </div>
         <div class="step" data-step="51">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             TP to <span class="loc">Ogham Farmlands</span><br />
             没开就回猎场找到，去农地
@@ -695,7 +673,7 @@
           Ogham Farmlands <span class="wp">WAYPOINT</span> <span class="lvl">Lvl 12</span>
         </div>
         <div class="step" data-step="52">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             <span class="item">Una's Lute Box</span> in house near checkpoint →
             <span class="item">Una's Lute</span> <span class="reward-tag">+2 Skill Points</span
@@ -714,14 +692,14 @@
           <span class="loc">Clearfell</span> to unlock the <strong>Verisium Anvil</strong>.
         </div>
         <div class="step" data-step="53">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             <span class="skip">(Opt)</span>可选， Rare dogs in crop circle
             <span class="reward-tag gem">Skill Gem Lv4</span>
           </div>
         </div>
         <div class="step" data-step="54">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">Enter <span class="loc">Ogham Village</span></div>
         </div>
 
@@ -730,7 +708,7 @@
           Ogham Village <span class="lvl">Lvl 12–13</span>
         </div>
         <div class="step" data-step="55">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             <span class="action">(1st char)</span> <span class="item">Smithing Tools</span> in house
             <span class="reward-tag craft">Salvage Bench</span>
@@ -738,14 +716,14 @@
         </div>
         <div class="note tip">Follow the cobble road to the smithing house</div>
         <div class="step" data-step="56">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             <span class="skip">(Opt)</span> <span class="item">Blacksmith's Chest</span> same house
             <span class="reward-tag optional">Blank Rune + Artificer's Orb</span>
           </div>
         </div>
         <div class="step" data-step="57">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             Kill <span class="boss">The Executioner</span>
             <span class="reward-tag gem">Support Gem Lv1</span>
@@ -753,23 +731,23 @@
         </div>
         <div class="note tip">Fight is mostly in the north of the village</div>
         <div class="step" data-step="58">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">Upstairs → Lever → talk to <span class="npc">Leitis</span></div>
         </div>
         <div class="step" data-step="59">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">回城交任务</div>
         </div>
 
         <!-- TOWN -->
         <div class="zone-header">Clearfell Encampment</div>
         <div class="step" data-step="40">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">交交交，选风暴符文方便触发活体闪电</div>
         </div>
 
         <div class="step" data-step="40">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">买药瓶，武器</div>
         </div>
 
@@ -778,7 +756,7 @@
           The Manor Ramparts <span class="lvl">Lvl 13</span>
         </div>
         <div class="step" data-step="60">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             <span class="skip">(Opt)</span> 拿 <span class="item">Gallows</span> secret (rope on
             hanging man, near checkpoint) <span class="reward-tag gem">Support Gem Lv1</span>
@@ -788,14 +766,14 @@
           Confirm Lvl 10 flask + Lvl 11 chest piece before entering Manor — much safer
         </div>
         <div class="step" data-step="61">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">Enter <span class="loc">Ogham Manor</span></div>
         </div>
 
         <!-- OGHAM MANOR -->
         <div class="zone-header" id="manor">Ogham Manor <span class="lvl">Lvl 13–14</span></div>
         <div class="step" data-step="62">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             Kill <span class="boss">Candlemass</span> (1st floor)
             <span class="reward-tag">+20 Max Life</span><br />
@@ -807,7 +785,7 @@
           Essence + double-res belt
         </div>
         <div class="step" data-step="63">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             Downstairs → kill <span class="boss">Geonor</span> (Act Boss)
           </div>
@@ -823,7 +801,7 @@
           Phase 2: dodge roll under his sword. Frost bomb at start of Phase 2 chills him
         </div>
         <div class="step" data-step="64">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             打完boss立刻重生，传送打加生命boss去<br />
             TP back to town
@@ -833,11 +811,11 @@
         <!-- FINAL TOWN -->
         <div class="zone-header">Clearfell Encampment (End of Act)</div>
         <div class="step" data-step="65">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">Talk to all NPCs，更新装备</div>
         </div>
         <div class="step" data-step="66">
-          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-check"><div class="checkbox"></div></div>
           <div class="step-content">
             Talk to <span class="npc">The Hooded One</span> → "Follow the Beast's Trail"
           </div>

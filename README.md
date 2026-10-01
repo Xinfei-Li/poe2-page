@@ -2,6 +2,8 @@
 
 首页、剧情攻略、市集档案和异界天赋共用一个 Cloudflare Worker。项目使用 npm workspaces 管理两个前端应用，根目录统一构建、检查和部署。
 
+源码仓库：[Xinfei-Li/poe2-page](https://github.com/Xinfei-Li/poe2-page)（私有）。本机工作目录：`E:\90_Projects\PoE2_Page`。
+
 ## 功能与网址
 
 | 网址                                               | 功能                               |

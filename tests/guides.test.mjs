@@ -29,6 +29,8 @@ test('guide presentation and executable scripts stay separate from chapter conte
       'utf8',
     );
     assert.doesNotMatch(html, /<style[\s>]/i, chapter.file);
+    assert.doesNotMatch(html, /\sstyle\s*=/i, chapter.file);
+    assert.doesNotMatch(html, /\son[a-z]+\s*=/i, chapter.file);
     for (const script of html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/gi)) {
       if (!/application\/ld\+json/.test(script[1]))
         assert.equal(script[2].trim(), '', chapter.file);

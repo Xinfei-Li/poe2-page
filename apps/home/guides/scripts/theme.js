@@ -3,11 +3,11 @@
  * Includes:
  *   - Early init: <head> reads from localStorage / prefers-color-scheme and sets
  *     [data-theme] on <html> AND --user-font-scale BEFORE first paint.
- *     This is loaded inline in the head as a separate small script. For pages
+ *     This is loaded from theme-init.js in the head. For pages
  *     loading this file deferred, the early init must already have run.
  *   - Button sync: updates the floating .theme-toggle icon/label.
- *   - toggleTheme(): flips theme and persists. Exposed globally for onclick.
- *   - Font scaler: injects .font-scaler pill and exposes bumpFontScale(dir).
+ *   - Theme actions: flip the theme and persist through data-theme-action buttons.
+ *   - Font scaler: injects .font-scaler pill; delegated actions adjust its scale.
  */
 (function () {
   'use strict';
@@ -33,8 +33,6 @@
     }
     syncButton();
   }
-
-  window.toggleTheme = toggleTheme;
 
   /* ── Font scale ────────────────────────────────────────────── */
   var MIN_SCALE = 0.85,
@@ -65,8 +63,6 @@
   function bumpFontScale(dir) {
     applyScale(getScale() + dir * STEP);
   }
-  window.bumpFontScale = bumpFontScale;
-
   function injectScaler() {
     if (document.querySelector('.font-scaler')) return;
     var toggle = document.querySelector('.theme-toggle');
@@ -77,23 +73,40 @@
     el.setAttribute('role', 'group');
     el.setAttribute('aria-label', 'Adjust text size');
     el.innerHTML =
-      '<button id="scale-down" type="button" aria-label="Decrease text size" onclick="bumpFontScale(-1)">A−</button>' +
+      '<button id="scale-down" type="button" aria-label="Decrease text size" data-theme-action="decrease-font">A−</button>' +
       '<span class="scale-label" id="scale-label">' +
       Math.round(s * 100) +
       '%</span>' +
-      '<button id="scale-up" type="button" aria-label="Increase text size" onclick="bumpFontScale(1)">A+</button>';
+      '<button id="scale-up" type="button" aria-label="Increase text size" data-theme-action="increase-font">A+</button>';
     toggle.parentNode.insertBefore(el, toggle);
     applyScale(s); /* sync disabled states */
   }
 
-  /* ── Init ──────────────────────────────────────────────────── */
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function () {
-      syncButton();
-      injectScaler();
-    });
-  } else {
+  function init() {
     syncButton();
     injectScaler();
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest) return;
+      var action = e.target.closest('[data-theme-action]');
+      if (!action || action.disabled) return;
+      switch (action.dataset.themeAction) {
+        case 'toggle':
+          toggleTheme();
+          break;
+        case 'decrease-font':
+          bumpFontScale(-1);
+          break;
+        case 'increase-font':
+          bumpFontScale(1);
+          break;
+      }
+    });
+  }
+
+  /* ── Init ──────────────────────────────────────────────────── */
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
   }
 })();
