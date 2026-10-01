@@ -20,7 +20,10 @@
     "check": "npm run format:check && npm run typecheck && npm test && npm run build",
     "deploy:check": "wrangler deploy --dry-run",
     "deploy": "npm run check && wrangler deploy",
-    "smoke": "node scripts/smoke.mjs"
+    "smoke": "node scripts/smoke.mjs",
+    "dev:preview": "npm run build && wrangler dev --env preview",
+    "deploy:preview:check": "wrangler deploy --env preview --dry-run",
+    "deploy:preview": "npm run check && wrangler deploy --env preview"
   },
   "devDependencies": {
     "prettier": "3.8.1",

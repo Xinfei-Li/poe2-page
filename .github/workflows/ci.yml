@@ -1,7 +1,7 @@
 name: Validate website
 on:
   push:
-    branches: [main]
+    branches: [main, preview]
   pull_request:
 permissions:
   contents: read
@@ -17,3 +17,4 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npm run deploy:check
+      - run: npm run deploy:preview:check

@@ -73,7 +73,7 @@ worker.ts                唯一站点入口与应用分流
 wrangler.json            唯一生产部署配置
 ```
 
-详见 [架构说明](docs/architecture.md) 和 [剧情攻略后续改造说明](docs/guide-architecture.md)。
+详见 [架构说明](docs/architecture.md)、[剧情攻略后续改造说明](docs/guide-architecture.md) 和 [预览与发布流程](docs/preview-workflow.md)。
 
 ## 常用命令
 
@@ -124,7 +124,7 @@ Cloudflare 不允许读取旧 Worker Secret 的明文，因此迁移新 Worker �
 
 ## 更新、备份与回退
 
-修改 → `npm run check` → Git 提交 → 推送 `main` → Cloudflare Builds 部署。部署后检查首页、攻略、市集、天赋编辑器及站长登录。
+日常修改先进入 `preview` 分支，在独立预览站验收后再合并到 `main` 发布正式站。预览站使用独立 D1，详见 [预览与发布流程](docs/preview-workflow.md)。部署后检查首页、攻略、市集、天赋编辑器及站长登录。
 
 D1 备份示例（备份目录不提交 Git）：
 
