@@ -15,3 +15,5 @@ apps/market/public/atlas/archive-store.js
 *.key
 *.pem
 coverage/
+playwright-report/
+test-results/

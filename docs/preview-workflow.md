@@ -10,7 +10,7 @@
 ## 日常修改
 
 1. 从最新 `preview` 创建功能分支，修改源代码。
-2. 运行 `npm run check` 和两个环境的部署干跑；攻略改动必须通过旧进度兼容测试。
+2. 运行 `npm run check:all` 和两个环境的部署干跑；攻略改动必须通过旧进度兼容测试。
 3. 将功能分支合并到 `preview` 并推送，在预览网址验收。
 4. 确认页面、手机布局、保存和导入导出正常后，将 `preview` 合并到 `main`。只有这一步会触发正式发布。
 5. 发布后检查正式网址。需要回退时，对合并提交使用 Git revert 并重新发布；代码回退不会回退数据库内容。
@@ -39,6 +39,6 @@ npm run deploy:preview
 
 ## Cloudflare Builds
 
-预览 Worker 连接同一 GitHub 仓库，但生产分支选择 `preview`，构建命令为 `npm run check`，部署命令为 `npx wrangler deploy --env preview`，Node.js 版本为 24。正式 Worker 继续连接 `main`。两个 Worker 均不启用其他分支的自动预览。
+预览 Worker 连接同一 GitHub 仓库，但生产分支选择 `preview`，构建命令为 `npm run check:cloudflare`，部署命令为 `npx wrangler deploy --env preview`，Node.js 版本为 24。正式 Worker 继续连接 `main`。两个 Worker 均不启用其他分支的自动预览。
 
-GitHub 检查会覆盖 `main`、`preview` 和 Pull Request。当前未配置强制分支保护，合并前需确认检查通过；不能把 CI 正在运行当作已经通过。
+浏览器验收通过后才会自动部署，见 [自动浏览器验收](browser-acceptance.md)。GitHub 检查会覆盖 `main`、`preview` 和 Pull Request。当前未配置强制分支保护，合并前需确认检查通过；不能把 CI 正在运行当作已经通过。

@@ -8,4 +8,6 @@
 - 不直接修改 dist、生成的 archive-store.js 或 guide-config.js；修改其源文件并重新构建。
 - 密钥只放 Cloudflare Secrets 或未跟踪的 .dev.vars，备份放未跟踪的 .local。
 - 修改后运行 npm run check；涉及 Worker 路由和部署配置还运行 npm run deploy:check。
+- 涉及页面交互或存档行为时运行 npm run check:all；自动浏览器验收仅使用脚本生成的本地环境，禁止指向正式站或线上数据库。
+- 日常改动先推 preview 分支并验收，再合并 main；预览部署使用 --env preview，不修改默认生产绑定。
 - 不通过删除或放宽已有测试解决失败；补充与实际行为相关的回归用例。

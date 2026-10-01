@@ -6,3 +6,5 @@ package-lock.json
 apps/market/public/atlas/archive-store.js
 apps/market/public/atlas/data.js
 apps/market/vendor/
+playwright-report/
+test-results/

@@ -90,6 +90,8 @@ wrangler.json            唯一生产部署配置
 
 生成的 `dist`、`archive-store.js` 和 `guide-config.js` 不作为编辑入口。提交源代码及根目录 `package-lock.json`，不要提交 `node_modules`、本地数据库、日志、密码或备份。
 
+自动浏览器验收：首次执行 `npx playwright install --with-deps --only-shell chromium` 安装浏览器，再运行 `npm run check:all`。测试使用独立本地数据库，详情见 [浏览器验收说明](docs/browser-acceptance.md)。
+
 ## 数据与权限
 
 - 公共市集和天赋档案继续使用现有 D1 数据库 `poe2-market`，绑定名为 `DB`。
@@ -104,15 +106,15 @@ wrangler.json            唯一生产部署配置
 
 Worker `poe2-page` 已连接本仓库的 `main` 分支。推送到 `main` 会触发 Cloudflare Builds；配置位于该 Worker → Settings → Builds：
 
-| 配置              | 值                    |
-| ----------------- | --------------------- |
-| Production branch | `main`                |
-| Root directory    | `/`                   |
-| Build command     | `npm run check`       |
-| Deploy command    | `npx wrangler deploy` |
-| Node.js           | `24`                  |
+| 配置              | 值                         |
+| ----------------- | -------------------------- |
+| Production branch | `main`                     |
+| Root directory    | `/`                        |
+| Build command     | `npm run check:cloudflare` |
+| Deploy command    | `npx wrangler deploy`      |
+| Node.js           | `24`                       |
 
-构建环境变量 `NODE_VERSION=24`，仅启用生产分支部署。平台安装依赖后执行检查；任何一步失败都会阻止发布。根目录 `.github/workflows/ci.yml` 另外执行 GitHub 侧检查，本身不持有 Cloudflare 部署密钥。
+构建环境变量 `NODE_VERSION=24`，正式 Worker 部署 `main`，预览 Worker 部署 `preview`。平台安装依赖后执行代码检查和自动浏览器验收；任何一步失败都会阻止发布。根目录 `.github/workflows/ci.yml` 另外执行 GitHub 侧检查与浏览器验收，本身不持有 Cloudflare 部署密钥。
 
 首次部署前登录 Cloudflare：`npx wrangler login`。新 Worker 需要独立设置 `ADMIN_PASSWORD`：
 

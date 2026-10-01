@@ -3,11 +3,13 @@ on:
   push:
     branches: [main, preview]
   pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -16,5 +18,15 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run check
+      - run: npx playwright install --with-deps --only-shell chromium
+      - run: npm run test:e2e
       - run: npm run deploy:check
       - run: npm run deploy:preview:check
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: browser-acceptance-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7
