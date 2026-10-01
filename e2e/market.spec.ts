@@ -1,5 +1,5 @@
 import { readFile } from 'node:fs/promises';
-import { gzipSync } from 'node:zlib';
+import { gzipSync, gunzipSync } from 'node:zlib';
 import type { Page } from '@playwright/test';
 import { test, expect } from './fixtures';
 
@@ -42,6 +42,15 @@ async function save(page: Page, scope: 'local' | 'public') {
 }
 
 async function assertImportedFilters(page: Page) {
+  await expect(page.getByRole('combobox', { name: 'Item Category', exact: true })).toHaveText(
+    'Ring',
+  );
+  await expect(page.getByRole('combobox', { name: 'Seller Status', exact: true })).toHaveText(
+    'In Person (Online)',
+  );
+  await expect(
+    page.getByRole('combobox', { name: 'Buyout Price Currency', exact: true }),
+  ).toHaveText('Divine Orb');
   await expect(page.getByRole('combobox', { name: '词条（输入并选择官方词条）' })).toHaveCount(2);
   await expect(
     page.getByRole('combobox', { name: '词条（输入并选择官方词条）' }).nth(0),
@@ -170,6 +179,22 @@ for (const inputType of ['search JSON', 'official full link'] as const) {
     await expect(page.getByRole('textbox', { name: '原始市集链接', exact: true })).toHaveValue(
       /^https:\/\/www\.pathofexile\.com\/trade2\/search\/poe2\/Forbidden%20Rites\/H4sI/,
     );
+    const generatedLink = await page
+      .getByRole('textbox', { name: '原始市集链接', exact: true })
+      .inputValue();
+    const encodedQuery = new URL(generatedLink).pathname.split('/').at(-1)!;
+    const generatedQuery = JSON.parse(
+      gunzipSync(Buffer.from(encodedQuery, 'base64url')).toString('utf8'),
+    );
+    expect(generatedQuery.status).toEqual({ option: 'online' });
+    expect(generatedQuery.filters.type_filters.filters.category).toEqual({
+      option: 'accessory.ring',
+    });
+    expect(generatedQuery.filters.trade_filters.filters.price).toEqual({
+      min: 2,
+      max: 8,
+      option: 'divine',
+    });
   });
 }
 
