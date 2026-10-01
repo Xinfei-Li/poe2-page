@@ -1,0 +1,51 @@
+export const chapters = [
+  ['I', '第一章', 'poe2_act1_guide.html'],
+  ['II', '第二章', 'poe2_act2_guide.html'],
+  ['III', '第三章', 'poe2_act3_guide.html'],
+  ['IV', '第四章', 'poe2_act4_guide.html'],
+  ['V', '幕间', 'poe2_interludes_guide.html'],
+];
+
+export const tools = {
+  trade: {
+    kind: 'trade',
+    number: '01',
+    english: 'TRADE ARCHIVES',
+    title: '市集存档',
+    description: '收藏常用的交易筛选，\n为下一次装备升级做好准备。',
+    features: ['筛选编辑', '公共与本地存档', '直达官方市集'],
+    href: '/market/',
+    action: '打开市集目录',
+  },
+  atlas: {
+    kind: 'atlas',
+    number: '02',
+    english: 'ATLAS PLANNER',
+    title: '异界天赋',
+    description: '选好每一个天赋分支，\n让刷图思路清晰可见。',
+    features: ['分支选择', '关键天赋标记', '方案保存与分享'],
+    href: '/atlas/',
+    action: '探索天赋方案',
+  },
+  leveling: {
+    kind: 'leveling',
+    number: '03',
+    english: 'CAMPAIGN GUIDE',
+    title: '开荒指南',
+    description: '沿着章节路线前行，\n记录进度与重要奖励。',
+    features: ['章节路线', '任务清单', '进度记录'],
+    href: '/poe2_leveling_guide.html',
+    action: '进入开荒指南',
+  },
+  regex: {
+    kind: 'regex',
+    number: '04',
+    english: 'REGEX WORKSHOP',
+    title: '正则工坊',
+    description: '组合物品与地图条件，\n把复杂筛选变得简单。',
+    features: ['条件组合', '表达式生成', '快速检索'],
+    href: 'https://cnpoe.com/poe2/regex',
+    action: '前往正则工坊',
+    external: true,
+  },
+};

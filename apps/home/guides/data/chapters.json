@@ -1,0 +1,44 @@
+[
+  {
+    "file": "poe2_act1_guide.html",
+    "title": "PoE 2 Act 1 Walkthrough — Clearfell to Ogham (Patch 0.5)",
+    "storageKey": "poe2-act1-v05",
+    "resetLabel": "Act I"
+  },
+  {
+    "file": "poe2_act2_guide.html",
+    "title": "PoE 2 Act 2 Walkthrough — Vastiri to Dreadnought (Patch 0.5)",
+    "storageKey": "poe2-act2-v05",
+    "resetLabel": "Act II"
+  },
+  {
+    "file": "poe2_act3_guide.html",
+    "title": "PoE 2 Act 3 Walkthrough — Sandswept Marsh to Ziggurat (Patch 0.5)",
+    "storageKey": "poe2-act3-v05",
+    "resetLabel": "Act III"
+  },
+  {
+    "file": "poe2_act4_guide.html",
+    "title": "PoE 2 Act 4 Walkthrough — Kingsmarch & The Four Islands (Patch 0.5)",
+    "storageKey": "poe2-act4-v05",
+    "resetLabel": "Act IV"
+  },
+  {
+    "file": "poe2_crafting_codex.html",
+    "title": "PoE2 Crafting Codex — Currencies, Omens, Desecration & 0.5 Runeforging"
+  },
+  {
+    "file": "poe2_endgame_guide.html",
+    "title": "PoE 2 Endgame Guide — Return of the Ancients (Patch 0.5)"
+  },
+  {
+    "file": "poe2_interludes_guide.html",
+    "title": "PoE 2 Interludes Guide — Acts 5.1–5.3 Permanent Rewards (Patch 0.5)",
+    "storageKey": "poe2-interludes-v06",
+    "resetLabel": "Interludes"
+  },
+  {
+    "file": "poe2_leveling_guide.html",
+    "title": "PoE2 Leveling Guide 0.5 — Campaign Acts I–IV Interactive Checklist"
+  }
+]

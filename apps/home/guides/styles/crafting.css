@@ -1,0 +1,1075 @@
+/* Crafting-specific extras layered on top of assets/base.css */
+:root {
+  /* PoE rarity colors (canonical) */
+  --r-normal: #c8c8c8;
+  --r-magic: #8888ff;
+  --r-rare: #ffff77;
+  --r-unique: #af6025;
+  --r-fract: #b8a374;
+  --r-corrupt: #d20000;
+  --r-desec: #4ade80;
+  /* Runes of Aldur (0.5) */
+  --c-aldur: #c89860;
+  --overlay-aldur: rgba(200, 152, 96, 0.1);
+}
+[data-theme='dark'] {
+  --r-normal: #d8d8d8;
+  --r-magic: #a0a0ff;
+  --r-rare: #ffff99;
+  --r-unique: #c87a3a;
+  --r-fract: #d4b878;
+  --r-corrupt: #ff5050;
+  --r-desec: #5fdf80;
+  --c-aldur: #e8b878;
+  --overlay-aldur: rgba(232, 184, 120, 0.1);
+}
+
+/* ─── LAYOUT ──────────────────────────────────────────────── */
+.container {
+  display: flex;
+  min-height: 100vh;
+}
+.sidebar {
+  position: sticky;
+  top: 0;
+  align-self: flex-start;
+  width: 240px;
+  height: 100vh;
+  overflow-y: auto;
+  background: var(--bg-surface);
+  border-right: 1px solid var(--border-subtle);
+  padding: 1.5rem 1rem;
+  flex-shrink: 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-accent) transparent;
+}
+.sidebar::-webkit-scrollbar {
+  width: 7px;
+}
+.sidebar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.sidebar::-webkit-scrollbar-thumb {
+  background: var(--border-accent);
+  border-radius: 4px;
+  border: 1px solid transparent;
+  background-clip: content-box;
+}
+.sidebar::-webkit-scrollbar-thumb:hover {
+  background: var(--gold-deep);
+  background-clip: content-box;
+}
+
+.sidebar-section {
+  margin-bottom: 1.5rem;
+}
+.sidebar-section h2 {
+  font-family: 'Cinzel', serif;
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 0.6rem;
+  font-weight: 600;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.sidebar-link {
+  display: block;
+  padding: 0.35rem 0.5rem;
+  color: var(--text-body);
+  text-decoration: none;
+  font-size: 12px;
+  border-radius: 3px;
+  transition: all 0.15s;
+}
+.sidebar-link:hover {
+  background: var(--overlay-gold-soft);
+  color: var(--gold);
+}
+.sidebar-link .marker {
+  display: inline-block;
+  width: 10px;
+  color: var(--gold-deep);
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  margin-right: 0.35rem;
+}
+
+.main {
+  flex: 1;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 2rem 2rem 4rem;
+}
+
+/* ─── HEADER ──────────────────────────────────────────────── */
+.header {
+  margin-bottom: 1.5rem;
+}
+.header .eyebrow {
+  font-family: 'Cinzel', serif;
+  color: var(--gold-deep);
+  font-size: 10px;
+  letter-spacing: 3.5px;
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+}
+.header h1 {
+  font-family: 'Cinzel', serif;
+  color: var(--text-primary);
+  font-size: 1.85rem;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  margin-bottom: 0.4rem;
+  line-height: 1.2;
+}
+.header .patch {
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-family: 'IBM Plex Mono', monospace;
+}
+.header .subtitle {
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+  font-style: italic;
+  margin-top: 0.4rem;
+  max-width: 720px;
+}
+
+.banner-05 {
+  background: linear-gradient(90deg, var(--overlay-plum) 0%, var(--bg-elevated) 100%);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--plum);
+  padding: 0.7rem 1rem;
+  margin: 0 0 1.5rem 0;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  color: var(--text-body);
+}
+.banner-05 .label {
+  font-family: 'Cinzel', serif;
+  color: var(--plum);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-right: 0.5rem;
+  font-weight: 600;
+}
+
+/* ─── INTRO BLOCK ─────────────────────────────────────────── */
+.intro-block {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--gold);
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 2rem;
+  border-radius: 6px;
+  box-shadow: var(--shadow-sm);
+}
+.intro-block p {
+  color: var(--text-body);
+  margin-bottom: 0.6rem;
+  font-size: 0.84375rem;
+}
+.intro-block p:last-child {
+  margin-bottom: 0;
+}
+.intro-block strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+/* ─── TOC ─────────────────────────────────────────────────── */
+.toc {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  padding: 1.2rem 1.5rem;
+  margin-bottom: 2rem;
+  border-radius: 6px;
+  box-shadow: var(--shadow-sm);
+}
+.toc-title {
+  font-family: 'Cinzel', serif;
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  margin-bottom: 0.85rem;
+  font-weight: 600;
+}
+.toc ol {
+  list-style: none;
+  counter-reset: codex;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 0.1rem 1rem;
+}
+.toc ol li {
+  counter-increment: codex;
+  padding: 0.35rem 0;
+}
+.toc ol li::before {
+  content: counter(codex, upper-roman) '.';
+  font-family: 'Cinzel', serif;
+  color: var(--gold-deep);
+  font-size: 11px;
+  letter-spacing: 1px;
+  margin-right: 0.7rem;
+  display: inline-block;
+  width: 1.7rem;
+  font-weight: 600;
+}
+.toc a {
+  color: var(--text-body);
+  text-decoration: none;
+  font-size: 0.78125rem;
+  transition: color 0.15s;
+  font-weight: 500;
+}
+.toc a:hover {
+  color: var(--gold);
+}
+
+/* ─── SECTION ─────────────────────────────────────────────── */
+section.codex-section {
+  margin-bottom: 2.5rem;
+  scroll-margin-top: 1rem;
+}
+.section-title {
+  font-family: 'Cinzel', serif;
+  color: var(--text-primary);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding-bottom: 0.6rem;
+  margin-bottom: 1.2rem;
+  border-bottom: 1px solid var(--border-subtle);
+  position: relative;
+}
+.section-title::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 2px;
+  width: 60px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+.section-title .num {
+  font-family: 'Cinzel', serif;
+  color: var(--gold-deep);
+  font-size: 0.65em;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  margin-right: 0.7rem;
+  vertical-align: 2px;
+  font-weight: 600;
+}
+.section-title.aldur {
+  color: var(--c-aldur);
+}
+.section-title.aldur::after {
+  background: linear-gradient(90deg, var(--c-aldur), transparent);
+}
+
+h3.sub-title {
+  font-family: 'Cinzel', serif;
+  color: var(--gold);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin: 1.4rem 0 0.7rem;
+}
+h4.minor-title {
+  font-family: 'Cinzel', serif;
+  color: var(--gold-deep);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  margin: 1rem 0 0.5rem;
+}
+
+p {
+  margin-bottom: 0.8rem;
+}
+strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+em {
+  color: var(--text-muted);
+  font-style: italic;
+}
+a {
+  color: var(--gold);
+  text-decoration: none;
+  border-bottom: 1px dotted var(--gold);
+}
+a:hover {
+  color: var(--gold-deep);
+}
+[data-theme='dark'] a:hover {
+  color: var(--gold-bright);
+}
+ul,
+ol {
+  padding-left: 1.4rem;
+  margin-bottom: 0.8rem;
+}
+li {
+  margin-bottom: 0.3rem;
+}
+li::marker {
+  color: var(--gold);
+}
+
+code,
+kbd {
+  font-family: 'IBM Plex Mono', monospace;
+  background: var(--overlay-gold-soft);
+  border: 1px solid var(--border-subtle);
+  color: var(--gold-deep);
+  padding: 0.05rem 0.4rem;
+  font-size: 11.5px;
+  border-radius: 3px;
+}
+[data-theme='dark'] code,
+[data-theme='dark'] kbd {
+  color: var(--gold-bright);
+}
+
+/* ─── RARITY CHIPS ────────────────────────────────────────── */
+.rarity-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 0.6rem;
+  margin: 0.8rem 0 1.2rem;
+}
+.chip {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  padding: 0.7rem 0.85rem;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  box-shadow: var(--shadow-sm);
+}
+.chip .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  box-shadow: 0 0 6px currentColor;
+}
+.chip .label {
+  color: var(--text-primary);
+  font-weight: 600;
+  line-height: 1.2;
+}
+.chip .label small {
+  display: block;
+  color: var(--text-muted);
+  font-size: 10.5px;
+  letter-spacing: 0.5px;
+  font-weight: 400;
+  margin-top: 0.15rem;
+}
+.c-normal .dot,
+.c-normal .dot {
+  color: var(--r-normal);
+  background: var(--r-normal);
+}
+.c-magic .dot {
+  color: var(--r-magic);
+  background: var(--r-magic);
+}
+.c-rare .dot {
+  color: var(--r-rare);
+  background: var(--r-rare);
+}
+.c-unique .dot {
+  color: var(--r-unique);
+  background: var(--r-unique);
+}
+.c-fract .dot {
+  color: var(--r-fract);
+  background: var(--r-fract);
+}
+.c-desec .dot {
+  color: var(--r-desec);
+  background: var(--r-desec);
+}
+.c-corrupt .dot {
+  color: var(--r-corrupt);
+  background: var(--r-corrupt);
+}
+
+/* ─── TABLES ──────────────────────────────────────────────── */
+.tbl-wrap {
+  overflow-x: auto;
+  margin: 0.8rem 0 1.4rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  box-shadow: var(--shadow-sm);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--bg-surface);
+  font-size: 0.78125rem;
+}
+table caption {
+  text-align: left;
+  padding: 0.7rem 1rem;
+  font-family: 'Cinzel', serif;
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border-subtle);
+}
+th,
+td {
+  text-align: left;
+  padding: 0.55rem 0.85rem;
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: top;
+}
+th {
+  font-family: 'Cinzel', serif;
+  font-weight: 600;
+  color: var(--gold-deep);
+  font-size: 10.5px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  background: var(--bg-elevated);
+}
+tbody tr:last-child td {
+  border-bottom: none;
+}
+tbody tr:hover {
+  background: var(--overlay-gold-soft);
+}
+td strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+td .tag-pill {
+  display: inline-block;
+  padding: 0.05rem 0.4rem;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 600;
+  font-family: 'IBM Plex Mono', monospace;
+  margin: 0 0.15rem 0.15rem 0;
+  background: var(--overlay-gold-soft);
+  color: var(--gold);
+  border: 1px solid var(--border-subtle);
+}
+
+/* Currency tier tags */
+.tier-pill {
+  display: inline-block;
+  padding: 0.05rem 0.5rem;
+  border-radius: 100px;
+  font-size: 9.5px;
+  font-weight: 600;
+  font-family: 'Cinzel', serif;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-left: 0.3rem;
+  vertical-align: 1px;
+}
+.tier-pill.lesser {
+  background: var(--bg-elevated);
+  color: var(--text-muted);
+  border: 1px solid var(--border-subtle);
+}
+.tier-pill.greater {
+  background: var(--overlay-gold-soft);
+  color: var(--gold);
+  border: 1px solid var(--gold-deep);
+}
+.tier-pill.perfect {
+  background: var(--overlay-plum);
+  color: var(--plum);
+  border: 1px solid var(--plum);
+}
+.tier-pill.normal {
+  background: var(--overlay-steel);
+  color: var(--steel);
+  border: 1px solid var(--steel);
+}
+
+/* ─── CALLOUTS ────────────────────────────────────────────── */
+.callout {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--gold);
+  padding: 0.85rem 1.1rem;
+  margin: 1rem 0;
+  font-size: 0.78125rem;
+  border-radius: 0 4px 4px 0;
+  color: var(--text-body);
+}
+.callout.warn {
+  border-left-color: var(--burnt);
+  background: var(--overlay-burnt);
+}
+.callout.tip {
+  border-left-color: var(--steel);
+  background: var(--overlay-steel);
+}
+.callout.new {
+  border-left-color: var(--plum);
+  background: var(--overlay-plum);
+}
+.callout.aldur {
+  border-left-color: var(--c-aldur);
+  background: var(--overlay-aldur);
+}
+.callout .label {
+  display: block;
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.3rem;
+  font-weight: 600;
+}
+.callout.warn .label {
+  color: var(--burnt);
+}
+.callout.tip .label {
+  color: var(--steel);
+}
+.callout.new .label {
+  color: var(--plum);
+}
+.callout.aldur .label {
+  color: var(--c-aldur);
+}
+.callout strong {
+  color: var(--text-primary);
+}
+
+/* ─── CARD GRIDS ──────────────────────────────────────────── */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0.75rem;
+  margin: 1rem 0 1.2rem;
+}
+.card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 5px;
+  padding: 0.95rem 1.1rem;
+  box-shadow: var(--shadow-sm);
+}
+.card h4 {
+  font-family: 'Cinzel', serif;
+  color: var(--gold);
+  font-size: 12.5px;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+  letter-spacing: 0.5px;
+}
+.card .role {
+  font-family: 'IBM Plex Mono', monospace;
+  color: var(--text-muted);
+  font-size: 10px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+.card p {
+  color: var(--text-body);
+  font-size: 0.75rem;
+  margin-bottom: 0.35rem;
+}
+.card p:last-child {
+  margin-bottom: 0;
+}
+.card ul {
+  margin: 0.3rem 0 0;
+  padding-left: 1.2rem;
+}
+.card li {
+  font-size: 11.5px;
+  margin-bottom: 0.15rem;
+  color: var(--text-body);
+}
+
+/* ─── TRICK CARDS (the showpieces) ────────────────────────── */
+.tricks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 1rem;
+  margin: 1.2rem 0;
+}
+.trick {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--gold);
+  padding: 1.1rem 1.2rem 1rem;
+  border-radius: 0 5px 5px 0;
+  position: relative;
+  box-shadow: var(--shadow-sm);
+}
+.trick .tag {
+  display: inline-block;
+  font-family: 'Cinzel', serif;
+  font-size: 9.5px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+}
+.trick h4 {
+  font-family: 'Cinzel', serif;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  margin-bottom: 0.5rem;
+}
+.trick p {
+  font-size: 12.5px;
+  color: var(--text-body);
+  margin-bottom: 0.6rem;
+}
+.trick .how {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 3px;
+  padding: 0.7rem 0.9rem;
+  margin: 0.6rem 0;
+  font-size: 12px;
+}
+.trick .how > strong {
+  display: block;
+  font-family: 'Cinzel', serif;
+  color: var(--gold-deep);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+}
+.trick .how ol {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+.trick .how li {
+  margin-bottom: 0.2rem;
+  font-size: 11.5px;
+}
+.trick .why {
+  margin-top: 0.6rem;
+  padding-top: 0.5rem;
+  border-top: 1px dashed var(--border-subtle);
+  font-style: italic;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+.trick .why::before {
+  content: 'Why ';
+  font-style: normal;
+  font-family: 'Cinzel', serif;
+  color: var(--gold-deep);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-right: 0.3rem;
+  font-weight: 600;
+}
+
+/* ─── WORKFLOW STEPS ──────────────────────────────────────── */
+.canonical {
+  background: var(--bg-surface);
+  border: 1px solid var(--gold);
+  border-radius: 6px;
+  padding: 1.2rem 1.4rem;
+  margin: 1rem 0 1.4rem;
+  box-shadow: var(--shadow-md);
+  position: relative;
+}
+.canonical .can-title {
+  font-family: 'Cinzel', serif;
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  text-align: center;
+  margin-bottom: 0.9rem;
+  font-weight: 600;
+}
+.flow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.7rem;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.85rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  color: var(--text-body);
+  white-space: nowrap;
+  border-radius: 3px;
+}
+.pill .n {
+  font-family: 'Cinzel', serif;
+  color: var(--gold);
+  font-size: 10.5px;
+  font-weight: 700;
+}
+.pill.final {
+  border-color: var(--burnt);
+  background: var(--overlay-burnt);
+  color: var(--text-primary);
+}
+.pill.final .n {
+  color: var(--burnt);
+}
+.arrow {
+  color: var(--gold-deep);
+  font-size: 10px;
+  opacity: 0.7;
+}
+.canonical .rule {
+  text-align: center;
+  font-style: italic;
+  color: var(--text-muted);
+  font-size: 12px;
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 0.7rem;
+  margin-top: 0.4rem;
+}
+.canonical .rule strong {
+  color: var(--gold-deep);
+  font-style: normal;
+}
+
+.steps {
+  counter-reset: step;
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0;
+  display: grid;
+  gap: 0.7rem;
+}
+.steps > li {
+  counter-increment: step;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  padding: 0.95rem 1.1rem 0.95rem 3.6rem;
+  border-radius: 4px;
+  position: relative;
+  box-shadow: var(--shadow-sm);
+  font-size: 12.5px;
+}
+.steps > li::before {
+  content: counter(step, upper-roman);
+  position: absolute;
+  left: 0.9rem;
+  top: 0.95rem;
+  font-family: 'Cinzel', serif;
+  color: var(--gold);
+  font-size: 16px;
+  font-weight: 700;
+  width: 2.2rem;
+  text-align: center;
+}
+.steps > li b {
+  display: block;
+  font-family: 'Cinzel', serif;
+  color: var(--text-primary);
+  font-size: 12px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+.steps .why {
+  display: block;
+  margin-top: 0.5rem;
+  padding-top: 0.45rem;
+  border-top: 1px dashed var(--border-subtle);
+  font-style: italic;
+  color: var(--text-muted);
+  font-size: 11.5px;
+}
+.steps .why::before {
+  content: 'Why ';
+  font-style: normal;
+  font-family: 'Cinzel', serif;
+  color: var(--gold-deep);
+  font-size: 9.5px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-right: 0.3rem;
+  font-weight: 600;
+}
+
+/* ─── TAG-SYSTEM LADDER ───────────────────────────────────── */
+.tag-ladder {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.7rem 0 1rem;
+}
+.tag-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.7rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 3px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--text-body);
+}
+.tag-chip .mark {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+.tag-chip.life .mark {
+  background: var(--burnt);
+}
+.tag-chip.mana .mark {
+  background: var(--steel);
+}
+.tag-chip.defence .mark {
+  background: var(--steel);
+}
+.tag-chip.minion .mark {
+  background: var(--plum);
+}
+.tag-chip.gem .mark {
+  background: var(--gold-bright);
+}
+.tag-chip.attack .mark {
+  background: var(--tan);
+}
+.tag-chip.caster .mark {
+  background: var(--c-breach);
+}
+.tag-chip.fire .mark {
+  background: var(--burnt);
+}
+.tag-chip.cold .mark {
+  background: var(--steel);
+}
+.tag-chip.lightning .mark {
+  background: var(--c-expedition);
+}
+.tag-chip.chaos .mark {
+  background: var(--c-ritual);
+}
+.tag-chip.elemental .mark {
+  background: var(--gold);
+}
+.tag-chip.resist .mark {
+  background: var(--sage);
+}
+.tag-chip.damage .mark {
+  background: var(--burnt);
+}
+
+/* ─── BONE GRID (Abyss) ──────────────────────────────────── */
+.bone-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.5rem;
+  margin: 0.8rem 0 1.2rem;
+}
+.bone {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+  padding: 0.7rem 0.6rem;
+  text-align: center;
+  font-size: 11.5px;
+  box-shadow: var(--shadow-sm);
+}
+.bone .name {
+  font-family: 'Cinzel', serif;
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.3px;
+  margin-bottom: 0.2rem;
+}
+.bone .target {
+  font-family: 'IBM Plex Mono', monospace;
+  color: var(--gold);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+@media (max-width: 720px) {
+  .bone-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ─── FOOTER NAV ──────────────────────────────────────────── */
+.footer-nav {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-family: 'Cinzel', serif;
+  letter-spacing: 1px;
+}
+.footer-nav a {
+  color: var(--gold);
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color 0.15s;
+  font-weight: 600;
+  border-bottom: none;
+}
+.footer-nav a:hover {
+  color: var(--gold-deep);
+}
+[data-theme='dark'] .footer-nav a:hover {
+  color: var(--gold-bright);
+}
+
+footer.site-footer {
+  text-align: center;
+  padding: 1.5rem 1rem;
+  margin-top: 1.5rem;
+  font-size: 12px;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border-subtle);
+}
+footer.site-footer a {
+  color: var(--gold);
+  text-decoration: none;
+  border-bottom: none;
+}
+
+/* ─── MOBILE ──────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .container {
+    flex-direction: column;
+  }
+  .sidebar {
+    position: relative;
+    width: 100%;
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 0.25rem 1rem 0.5rem;
+    overflow-y: visible;
+  }
+
+  /* Collapsible zones — each .sidebar-section becomes a tap-to-toggle group */
+  .sidebar-section {
+    margin-bottom: 0;
+  }
+  .sidebar-section:not(:last-child) {
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .sidebar-section h2 {
+    cursor: pointer;
+    margin: 0;
+    padding: 0.75rem 0.25rem;
+    border-bottom: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .sidebar-section h2::after {
+    content: '▾';
+    font-size: 11px;
+    color: var(--gold-deep);
+    transition: transform 0.2s ease;
+    opacity: 0.75;
+    margin-left: 0.5rem;
+  }
+  .sidebar-section.expanded h2::after {
+    transform: rotate(180deg);
+  }
+  .sidebar-section .sidebar-link {
+    display: none;
+  }
+  .sidebar-section.expanded .sidebar-link {
+    display: block;
+  }
+  .sidebar-section.expanded {
+    padding-bottom: 0.5rem;
+  }
+
+  .main {
+    padding: 1.25rem 1rem;
+  }
+  .header h1 {
+    font-size: 1.4rem;
+  }
+  .theme-toggle {
+    top: 0.5rem;
+    right: 0.5rem;
+    padding: 0.4rem 0.7rem;
+    font-size: 10.5px;
+  }
+  .bone-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .toc ol {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .tricks {
+    grid-template-columns: 1fr;
+  }
+  .rarity-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+:target {
+  animation: highlight 1.4s ease-out;
+}
+@keyframes highlight {
+  0% {
+    box-shadow: 0 0 0 3px var(--gold);
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}

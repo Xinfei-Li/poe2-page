@@ -1,0 +1,33 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "poe2-page",
+  "main": "worker.ts",
+  "account_id": "8f8884351186774d7d094a56599a91e8",
+  "compatibility_date": "2026-09-17",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "none",
+    "not_found_handling": "none"
+  },
+  "routes": [
+    {
+      "pattern": "poe2.page",
+      "custom_domain": true
+    },
+    {
+      "pattern": "xinfei.li",
+      "custom_domain": true
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "poe2-market",
+      "database_id": "78a33a77-81a0-4e68-a861-ff3552dbacf3"
+    }
+  ]
+}

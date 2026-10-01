@@ -1,0 +1,36 @@
+import homeWorker from './apps/home/worker.ts';
+import marketWorker from './apps/market/server/market-worker.ts';
+
+interface Env {
+  ASSETS: { fetch(request: Request): Promise<Response> };
+  DB: unknown;
+  ADMIN_PASSWORD?: string;
+}
+
+/** Keep public URLs stable while giving each application its own asset namespace. */
+export default {
+  async fetch(request: Request, env: Env): Promise<Response> {
+    const url = new URL(request.url);
+    if (url.hostname === 'xinfei.li') return homeWorker.fetch(request, env);
+    if (url.pathname === '/_market' || url.pathname.startsWith('/_market/')) {
+      return new Response('Not found', { status: 404 });
+    }
+    const isMarket = ['/market', '/atlas'].some(
+      (prefix) => url.pathname === prefix || url.pathname.startsWith(prefix + '/'),
+    );
+    if (isMarket) {
+      return marketWorker.fetch(request, {
+        ...env,
+        ASSETS: {
+          fetch(assetRequest: Request) {
+            const assetUrl = new URL(assetRequest.url);
+            assetUrl.pathname = '/_market' + assetUrl.pathname;
+            return env.ASSETS.fetch(new Request(assetUrl, assetRequest));
+          },
+        },
+      });
+    }
+    if (url.pathname === '/') url.pathname = '/index.html';
+    return homeWorker.fetch(new Request(url, request), env);
+  },
+};

@@ -1,0 +1,872 @@
+<!--
+  PoE2 Leveling Campaign & Endgame Guide — Act I — Clearfell to Ogham Manor
+  Copyright (c) 2026 domistae
+  Licensed under the MIT License — see LICENSE for the full text.
+  Source: https://github.com/domistae/poe2-leveling
+  Live site: https://domistae.github.io/poe2-leveling/
+
+  You are free to use, modify, and redistribute this code, including for commercial purposes.
+  You MUST preserve this notice and provide attribution to the original source.
+  See README.md for full attribution requirements.
+-->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PoE 2 Act 1 Walkthrough — Clearfell to Ogham (Patch 0.5)</title>
+    <meta
+      name="description"
+      content="Path of Exile 2 Act 1 walkthrough with progress tracking. Optimal routing, all skill points and permanent rewards from Clearfell to Ogham Manor. Patch 0.5 (Return of the Ancients)."
+    />
+    <meta name="author" content="domistae" />
+    <meta name="theme-color" content="#181410" />
+    <link rel="canonical" href="https://domistae.github.io/poe2-leveling/poe2_act1_guide.html" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="PoE 2 Leveling Guide" />
+    <meta property="og:title" content="PoE 2 Act 1 Walkthrough — Clearfell to Ogham (Patch 0.5)" />
+    <meta
+      property="og:description"
+      content="Optimal Act 1 routing with progress tracking — Clearfell to Ogham, all skill points and permanent rewards. Patch 0.5."
+    />
+    <meta
+      property="og:url"
+      content="https://domistae.github.io/poe2-leveling/poe2_act1_guide.html"
+    />
+    <meta property="og:image" content="https://domistae.github.io/poe2-leveling/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Path of Exile 2 Act 1 Walkthrough — Clearfell to Ogham Manor (Patch 0.5)"
+    />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="PoE 2 Act 1 Walkthrough — Clearfell to Ogham (Patch 0.5)" />
+    <meta
+      name="twitter:description"
+      content="Optimal Act 1 routing with progress tracking — Clearfell to Ogham, all skill points and permanent rewards. Patch 0.5."
+    />
+    <meta name="twitter:image" content="https://domistae.github.io/poe2-leveling/og-image.png" />
+
+    <meta name="google-site-verification" content="97--Tcu6ftMsekIsByOualijpqUhXa_pOvMME-dgzXM" />
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7N3S1HHM51"></script>
+    <script src="assets/analytics.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script src="assets/theme-init.js"></script>
+    <link rel="stylesheet" href="assets/base.css" />
+    <link rel="stylesheet" href="assets/checklist.css" />
+  </head>
+  <body>
+    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+      <span class="icon" id="theme-icon">☀</span>
+      <span id="theme-label">Light</span>
+    </button>
+
+    <nav class="top-nav" aria-label="Main navigation">
+      <a href="poe2_leveling_guide.html" class="top-nav-home">← Leveling Hub</a>
+      <div class="top-nav-links">
+        <a href="poe2_act1_guide.html" class="top-nav-link current" aria-current="page">Act I</a>
+        <a href="poe2_act2_guide.html" class="top-nav-link">Act II</a>
+        <a href="poe2_act3_guide.html" class="top-nav-link">Act III</a>
+        <a href="poe2_act4_guide.html" class="top-nav-link">Act IV</a>
+        <a href="poe2_interludes_guide.html" class="top-nav-link">Interludes</a>
+      </div>
+    </nav>
+
+    <div class="container">
+      <aside class="sidebar">
+        <div class="progress-info">
+          <div class="progress-label">⚡ Required</div>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill fast" id="progressBarFast"></div>
+          </div>
+          <div class="progress-text" id="progressTextFast">0 / 0</div>
+          <div class="progress-label complete">◆ Complete</div>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill complete" id="progressBarComplete"></div>
+          </div>
+          <div class="progress-text" id="progressTextComplete">0 / 0</div>
+        </div>
+        <div class="sidebar-actions">
+          <button class="btn" onclick="resetProgress()">Reset Progress</button>
+          <button class="btn export" onclick="exportAllProgress()">Export Progress</button>
+          <button class="btn import" onclick="showImportDialog()">Import Progress</button>
+          <div id="importDialog" class="import-dialog" style="display: none">
+            <textarea id="importCode" placeholder="Paste progress code…"></textarea>
+            <div class="import-actions">
+              <button class="btn" onclick="importAllProgress()">Import</button>
+              <button class="btn" onclick="hideImportDialog()">Cancel</button>
+            </div>
+          </div>
+        </div>
+        <details class="sidebar-section zones-details">
+          <summary class="zones-summary">Zones</summary>
+          <a href="#riverbank" class="sidebar-link">Riverbank</a>
+          <a href="#encampment" class="sidebar-link">Clearfell Encampment</a>
+          <a href="#clearfell" class="sidebar-link perm">Clearfell ◆</a>
+          <a href="#grelwood" class="sidebar-link">The Grelwood</a>
+          <a href="#redvale" class="sidebar-link">The Red Vale</a>
+          <a href="#grimtangle" class="sidebar-link">Grim Tangle</a>
+          <a href="#cemetery" class="sidebar-link">Cemetery of Eternals</a>
+          <a href="#hunting" class="sidebar-link perm">Hunting Grounds ◆</a>
+          <a href="#freythorn" class="sidebar-link perm">Freythorn ◆</a>
+          <a href="#oghamfarm" class="sidebar-link perm">Ogham Farmlands ◆</a>
+          <a href="#oghamvillage" class="sidebar-link">Ogham Village</a>
+          <a href="#ramparts" class="sidebar-link">Manor Ramparts</a>
+          <a href="#manor" class="sidebar-link perm">Ogham Manor ◆</a>
+        </details>
+      </aside>
+
+      <main class="main">
+        <header class="header">
+          <h1>Act I — Clearfell to Ogham</h1>
+          <span class="patch">Patch 0.5 · Lvl 1–14 · All classes · Optimal routing</span>
+        </header>
+
+        <div class="summary-box">
+          <h3>Permanent Rewards</h3>
+          <div class="summary-grid">
+            <div class="summary-item">+4 Weapon Set Skill Points</div>
+            <div class="summary-item">+10% Cold Resistance</div>
+            <div class="summary-item">+30 Spirit</div>
+            <div class="summary-item">+20 Maximum Life</div>
+            <div class="summary-item">Salvage Bench (1st char)</div>
+          </div>
+        </div>
+
+        <!-- SPEEDRUN TIPS — Community -->
+        <details
+          class="info-box"
+          style="border-left: 3px solid var(--steel); margin-bottom: 1.5rem"
+        >
+          <summary
+            style="
+              color: var(--steel);
+              cursor: pointer;
+              font-family: 'Cinzel', serif;
+              font-size: 11px;
+              letter-spacing: 1.5px;
+              text-transform: uppercase;
+              font-weight: 600;
+            "
+          >
+            ⚡ Speedrun Tips (Community)
+            <span
+              style="
+                text-transform: none;
+                font-family: 'Inter', sans-serif;
+                font-size: 10px;
+                font-weight: 400;
+                letter-spacing: 0;
+                opacity: 0.75;
+              "
+              >▸ click to expand</span
+            >
+          </summary>
+          <ul class="tip-list" style="margin-top: 0.75rem">
+            <li>
+              <span class="icon" style="color: var(--steel)">◆</span>
+              <strong>Play with urgency.</strong> Minimize town time and never stop moving in a zone
+              — even inefficient progress beats no progress.
+            </li>
+            <li>
+              <span class="icon" style="color: var(--steel)">◆</span>
+              <strong>Focus magic packs.</strong> Blue-name (magic) monsters give ~3.5× the XP of
+              equivalent whites. Skip white packs unless you're under-leveled.
+            </li>
+            <li>
+              <span class="icon" style="color: var(--steel)">◆</span>
+              <strong>Don't mule.</strong> Push to the <strong>Red Vale weapon racks</strong> —
+              they're guaranteed to drop a 2nd-tier Martial weapon (long quarterstaff, smithing
+              hammer, tense crossbow).
+            </li>
+            <li>
+              <span class="icon" style="color: var(--steel)">◆</span>
+              <strong>Ration regals/exalts.</strong> 1–2 regals per act, ideally on weapon bases
+              that hit modifier breakpoints. Save exalts.
+            </li>
+            <li>
+              <span class="icon" style="color: var(--steel)">◆</span>
+              <strong>Stay on the XP curve.</strong> Margin of safety = 3 levels under area + 1 per
+              16 character levels. Push XP when you fall outside it.
+            </li>
+            <li>
+              <span class="icon" style="color: var(--steel)">◆</span>
+              <strong>Cemetery: do Draven first</strong>, then
+              <strong>manually refresh the zone</strong> (leave and re-enter) before doing Asinia —
+              her drops scale with the higher zone level.
+            </li>
+            <li>
+              <span class="icon" style="color: var(--steel)">◆</span>
+              <strong>Aim for Lvl 14</strong> before the Geonor fight.
+            </li>
+            <li>
+              <span class="icon" style="color: var(--steel)">◆</span>
+              <strong>快速点天赋</strong> Ctrl + 左键双击快速点天赋点
+            </li>
+            <li>
+              <span class="icon" style="color: var(--steel)">◆</span>
+              <strong>前期装备筛选，放社交上存着</strong>
+              移|術傷|術技|最大能|盾增加|投|大生|施放|沌傷|命回
+            </li>
+            <li>
+              <span class="icon" style="color: var(--steel)">◆</span>
+              <strong>快速对话</strong> 点开对话直接esc
+            </li>
+            <li><span class="icon" style="color: var(--steel)">◆</span> 大佬脱胸甲加移速</li>
+            <li>
+              <span class="icon" style="color: var(--steel)">◆</span>
+              这个文档是三合一，繁简英都有<br />
+              主要是芙莉莲：https://docs.qq.com/doc/DT0ZKWUhYUWFZWXNT<br />
+              恶魔猫：https://docs.google.com/spreadsheets/d/1GT1Asz1STo0tHefY9ZAqAWjItNgNgQmPrFjzG3PLhCE<br />
+              和原网站：https://domistae.github.io/poe2-leveling/index.html
+            </li>
+
+            <li>
+              <span class="icon" style="color: var(--steel)">◆</span>
+              前期生命值/力量很重要，护盾不厉害
+            </li>
+            <li>
+              <span class="icon" style="color: var(--steel)">◆</span>
+              伤害不够花点崇高买装备，买+1项链啥的
+            </li>
+            <li>
+              <span class="icon" style="color: var(--steel)">◆</span>
+              把关闭面板绑定个别的按键就能边翻滚变开着物品栏，跑完剧情再改回去
+            </li>
+          </ul>
+        </details>
+
+        <!-- RIVERBANK -->
+        <div class="zone-header" id="riverbank">Riverbank <span class="lvl">Lvl 1</span></div>
+        <div class="step" data-step="1">
+          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-content">
+            Talk to <span class="npc">Wounded Man</span>, equip starter weapon
+          </div>
+        </div>
+        <div class="step" data-step="2">
+          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-content">
+            Loot Large Chests, equip items + skills，捡到权杖，在技能面板多召唤一个骷髅
+          </div>
+        </div>
+        <div class="step" data-step="3">
+          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-content">Kill <span class="boss">The Bloated Miller</span></div>
+        </div>
+        <div class="note tip">
+          将boss引到中间硬吃一下攻击，按~键指令骷髅打boss可以在boss下一次攻击前击晕boss
+          <br />来到角落用尸术矢一次攻击多个怪，生成大量小兵
+        </div>
+        <div class="step" data-step="4">
+          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-content">
+            Ctrl + 左键双击快速点天赋点<br />
+            Enter <span class="loc">Clearfell Encampment</span> behind boss
+          </div>
+        </div>
+
+        <!-- CLEARFELL ENCAMPMENT -->
+        <div class="zone-header" id="encampment">
+          Clearfell Encampment <span class="wp town">TOWN</span> <span class="lvl">Lvl 2</span>
+        </div>
+        <div class="step" data-step="5">
+          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-content">
+            只 Talk to <span class="npc">Renly</span>
+            <span class="reward-tag gem">Skill Gem Lv1</span> <br />买一个便宜魔符装备到 Set 2 切狼
+          </div>
+        </div>
+        <div class="step" data-step="6">
+          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-content">Enter <span class="loc">Clearfell</span> <br />学习瘟疫</div>
+        </div>
+
+        <!-- CLEARFELL -->
+        <div class="zone-header" id="clearfell">Clearfell <span class="lvl">Lvl 2–3</span></div>
+        <div class="step" data-step="7">
+          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-content">
+            这一项应该没了 <br />
+            Talk to <span class="npc">Farrow</span> → starts
+            <span class="item">The Runeseeker</span> quest
+            <span class="reward-tag craft">Runesmithing tutorial</span>
+          </div>
+        </div>
+        <div class="note new">
+          <span class="label">0.5 New</span>Farrow is the new league NPC. Meeting him here only
+          <strong>starts</strong> the Runeseeker quest — the
+          <strong>Verisium Anvil unlocks at the end of the Act 1 chain</strong> (collect 3
+          Runestones → Lost Catacombs → return to Clearfell). Runeforging then lets you spend
+          <strong>Verisium</strong> to add <strong>Runic Ward</strong>, a regenerating layer that
+          absorbs damage at 1 life (free on sub-55 bases; trades some defence for Ward above that).
+          Full detail in the Crafting Codex.
+        </div>
+        <div class="note new">
+          <span class="label">Runeforging ladder</span>One tier unlocks per act:
+          <strong>Act 1 Armour Runeforging</strong> &rarr; Act 2 Runic Inscriptions &rarr; Act 3
+          Unique Runeforging &rarr; Act 4 Ancient Runes.
+        </div>
+        <div class="step" data-step="8">
+          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-content">
+            Kill <span class="boss">Beira of the Rotten Pack</span> (north)
+            <span class="reward-tag">+10% Cold Res</span>
+          </div>
+        </div>
+        <div class="step" data-step="9">
+          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-content">
+            <span class="skip">(Opt)</span> 这个还是打吧<br />
+            <span class="loc">Mud Burrow</span> → <span class="boss">The Devourer</span>
+            <span class="reward-tag gem">Skill Gem Lv2</span>
+          </div>
+        </div>
+        <div class="note tip">
+          A <span class="loc">waypoint</span> sits right next to
+          <span class="loc">Mud Burrow</span>; the bridge onward leads to
+          <span class="loc">The Grelwood</span>
+        </div>
+        <div class="note tip">
+          After the kill, talk to <span class="npc">Renly</span> in town for a Support Gem Lv1
+        </div>
+        <div class="step" data-step="10">
+          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-content">
+            <span class="skip">(Opt)</span> <span class="item">Abandoned Stash</span> (inside the
+            <span class="loc">Mysterious Campsite</span>)
+            <span class="reward-tag gem">Skill Gem Lv1</span> <br />
+            学习缠绕，用完留着给图腾用。 记得随时用通货提升法杖
+          </div>
+        </div>
+        <div class="step" data-step="11">
+          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-content">Enter <span class="loc">The Grelwood</span></div>
+        </div>
+
+        <!-- GRELWOOD -->
+        <div class="zone-header" id="grelwood">
+          The Grelwood <span class="wp">WAYPOINT</span> <span class="lvl">Lvl 3–5</span>
+        </div>
+        <div class="step" data-step="12">
+          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-content">Find/不对话 <span class="npc">Una</span></div>
+        </div>
+        <div class="step" data-step="13">
+          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-content">Take <span class="loc">waypoint</span></div>
+        </div>
+        <div class="step" data-step="14">
+          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-content">Grim Tangle 开记录点，不进去开传送点，后面再进去</div>
+        </div>
+
+        <div class="step" data-step="16">
+          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-content">
+            <span class="skip">(Opt)</span> 高手不打 Kill
+            <span class="boss">Gerung, the Brambleghast</span>
+            <span class="reward-tag gem">Skill Gem Lv2</span>
+          </div>
+        </div>
+        <div class="step" data-step="17">
+          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-content">
+            <span class="skip">(Opt)</span> 要打 Hut with Cauldron (medium life + mana flasks) →
+            <span class="boss">Areagne</span> <span class="reward-tag gem">Support Gem Lv1</span>
+            <br />辅助宝石学习释放（让技能可以存两层的），给缠绕
+          </div>
+        </div>
+        <div class="note tip">
+          Areagne is the hardest early fight — frost bomb chills her, makes it manageable
+        </div>
+        <div class="step" data-step="18">
+          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-content">
+            遇到河，在上游 <br />
+            <span class="loc">The Red Vale</span>
+          </div>
+        </div>
+
+        <!-- RED VALE -->
+        <div class="zone-header" id="redvale">
+          The Red Vale <span class="wp">WAYPOINT</span> <span class="lvl">Lvl 5–6</span>
+        </div>
+        <div class="step" data-step="19">
+          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-content">
+            Find 3 <span class="item">Obelisks of Rust</span>, loot Runed Girdle each <br />
+            通常這三個符文會在地圖上呈現三角狀。 需要耳机，靠近尖塔会有声音<br />
+            有一个前缀法伤长杖会很棒
+          </div>
+        </div>
+        <div class="step" data-step="20">
+          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-content">
+            打boss把释放放到混沌弩箭（法杖技能）上，打完换回去给缠绕<br />
+            <span class="boss">The Rust King</span> spawns on last obelisk
+            <span class="reward-tag gem">Skill Gem Lv3</span>
+          </div>
+        </div>
+        <div class="note tip">Kite mobs under his feet for AoE damage uptime</div>
+        <div class="step" data-step="21">
+          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-content">TP back to town</div>
+        </div>
+
+        <!-- BACK TO TOWN -->
+        <div class="zone-header">Clearfell Encampment</div>
+        <div class="step" data-step="22">
+          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-content">
+            继续Una找好法杖，60法伤长杖/30法伤法杖，带混沌+1，混沌弩箭的法杖最好 <br />
+            Talk to <span class="npc">Renly</span>, get <span class="item">Runed Spikes</span>
+          </div>
+        </div>
+        <div class="step" data-step="23">
+          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-content">TP to <span class="loc">Grelwood</span></div>
+        </div>
+
+        <!-- GRELWOOD RETURN -->
+        <div class="zone-header">The Grelwood (Return)</div>
+        <div class="step" data-step="24">
+          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-content">Activate 3 <span class="item">Runic Seals</span></div>
+        </div>
+        <div class="step" data-step="25">
+          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-content">通过记录点传送进Grim Tangle</div>
+        </div>
+        <div class="step" data-step="26">
+          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-content">往前走开启传送点， TP back to town</div>
+        </div>
+
+        <!-- TOWN AGAIN -->
+        <div class="zone-header">Clearfell Encampment</div>
+        <div class="step" data-step="27">
+          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-content">Talk to <span class="npc">Una</span></div>
+        </div>
+        <div class="step" data-step="28">
+          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-content">TP to <span class="loc">Grim Tangle</span></div>
+        </div>
+
+        <!-- GRIM TANGLE -->
+        <div class="zone-header" id="grimtangle">
+          Grim Tangle <span class="wp">WAYPOINT</span> <span class="lvl">Lvl 6</span>
+        </div>
+        <div class="note new">
+          <span class="label">0.5 Quest</span><strong>Runeseeker — Runestone 1 of 3</strong> (Grim
+          Tangle). The first stone is mandatory — you interact with it during normal progression.
+          Follow the <strong>mushrooms</strong> toward the Druid (<span class="loc"
+            >Grim Tangle</span
+          >); follow the <strong>caskets</strong> toward the
+          <span class="loc">Cemetery of the Eternals</span>.
+        </div>
+        <div class="step" data-step="29">
+          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-content">
+            <span class="skip">(Opt) </span>
+            跟Una对话，然后往后走开启记录点后,可以跳过Una唱歌直接进入地图深处 <br />
+            不打 不Kill <span class="boss">Ervig, the Rotted Druid</span>
+            <span class="reward-tag gem">Support Gem</span>
+          </div>
+        </div>
+        <div class="step" data-step="30">
+          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-content">Enter <span class="loc">Cemetery of the Eternals</span></div>
+        </div>
+
+        <!-- CEMETERY -->
+        <div class="zone-header" id="cemetery">
+          Cemetery of the Eternals <span class="lvl">Lvl 6–9</span>
+        </div>
+        <div class="step" data-step="31">
+          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-content">
+            <s>Talk to <span class="npc">Lachlann the Lost</span></s
+            ><br />
+            6级后学灵吸，瘟疫灵吸组合清怪，先灵吸再瘟疫（灵吸伤害如果太高，能秒怪，就只能先瘟疫后灵吸了）。缠绕不用了，留着！<br />
+            释放给瘟疫<br />
+            第二颗辅助宝石：極盛1 给伤害技能，后面14级给骸骨風暴<br />
+            第三颗辅助宝石：連鎖1 给靈魂吸取<br />
+          </div>
+        </div>
+        <div class="step" data-step="32">
+          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-content">
+            <span class="skip">(Opt)</span> <span class="item">Ancient Ruins</span> (sarcophagus
+            near checkpoint) <span class="reward-tag optional">Iron or Lazuli Ring</span>
+          </div>
+        </div>
+        <div class="step" data-step="33">
+          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-content">
+            政務官與配偶入口通常會在地圖上呈對角 <br />
+            多的技能石学个风暴漩涡打感电<br />
+            要是用长杖自带技能打伤害就学寒霜爆<br />
+            <span class="loc">Mausoleum of the Praetor</span> → <span class="boss">Draven</span> →
+            Key Piece, TP back
+          </div>
+        </div>
+        <div class="step" data-step="34">
+          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-content">
+            <span class="skip">(Opt)</span> 顺路再弄，不顺路算了 <br />
+            <span class="loc">Mausoleum of the Praetor</span> —
+            <span class="item">Forgotten Riches</span> hidden cache
+            <span class="reward-tag gem">Support Gem 1</span>
+            <span class="reward-tag optional">Loot</span> <span class="reward-tag craft">Gold</span>
+          </div>
+        </div>
+        <div class="note tip">Find the hidden <strong>switch</strong> to open the cache</div>
+        <div class="step" data-step="35">
+          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-content">
+            <span class="loc">Tomb of the Consort</span> → <span class="boss">Asinia</span> → Key
+            Piece, TP back.
+          </div>
+        </div>
+
+        <div class="step" data-step="35">
+          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-content">
+            也是顺路做 <span class="skip">(Opt)</span>
+            <span class="item">Haunted Treasure</span> secret
+            <span class="reward-tag gem">Support Gem Lv1</span>
+          </div>
+        </div>
+
+        <div class="step" data-step="36">
+          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-content">
+            Open <span class="item">Memorial Gate</span> next to Lachlann<br />
+            开门后ESC在记录点重生省略boss跑路动画
+          </div>
+        </div>
+        <div class="step" data-step="37">
+          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-content">
+            Kill <span class="boss">Lachlann</span>, loot Ring
+            <span class="reward-tag gem">Skill Gem Lv3</span><br />
+            这里可以不捡boss任务物品，少看一段动画。代价是黑衣幽魂要打关底boss才出现，之前就没法免费鉴定了
+          </div>
+        </div>
+        <div class="step" data-step="38">
+          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-content">
+            Exit to <span class="loc">Hunting Grounds</span> — take
+            <span class="item">Waypoint</span> <span class="reward-tag">WP</span>
+          </div>
+        </div>
+        <div class="step" data-step="39">
+          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-content"><s>TP to town</s>不捡就省略了</div>
+        </div>
+
+        <!-- TOWN -->
+        <div class="zone-header">Clearfell Encampment</div>
+        <div class="step" data-step="40">
+          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-content">
+            <s
+              >Talk to <span class="npc">Finn</span>, <span class="npc">Una</span>,
+              <span class="npc">The Hooded One</span></s
+            >不捡就不回城了
+          </div>
+        </div>
+        <div class="note tip">
+          <span class="label">Revival</span> <span class="npc">The Hooded One</span> revives upon
+          return — <strong>Identify</strong> is now available
+        </div>
+
+        <!-- HUNTING GROUNDS -->
+        <div class="zone-header" id="hunting">
+          Hunting Grounds <span class="wp">WAYPOINT</span> <span class="lvl">Lvl 10</span>
+        </div>
+        <div class="note new">
+          <span class="label">0.5 Pathing</span>This sparse zone now ships with navigation cues.
+          After completing the small <strong>ritual encounter</strong>, follow the
+          <strong>trail of locusts</strong> — it leads straight to the
+          <span class="loc">Freythorn</span> entrance. <strong>Crowbells</strong> peck dead animals
+          and leave <strong>blood trails</strong> that lead directly to the boss. A
+          <strong>signpost on the road</strong> indicates the way to
+          <span class="loc">Ogham Village</span>.
+        </div>
+        <div class="step" data-step="41">
+          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-content">
+            应该没了 <span class="npc">Farrow</span> →
+            <span class="item">Runestone 2 of 3</span> (Hunting Grounds)
+          </div>
+        </div>
+        <div class="step" data-step="42">
+          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-content">没 Talk to <span class="npc">Delwyn</span></div>
+        </div>
+        <div class="note tip">
+          <span class="npc">Delwyn</span> is a bit further into the zone than Farrow
+        </div>
+        <div class="step" data-step="43">
+          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-content">
+            Kill <span class="boss">The Crowbell</span>
+            <span class="reward-tag">+2 Skill Points</span><br />
+            如果多了三级技能石学猛扑赶路
+          </div>
+        </div>
+        <div class="step" data-step="46">
+          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-content">
+            <span class="skip">(Opt)</span> 不拿 Small ritual event (not near the start of the zone)
+            <span class="reward-tag gem">Support Gem Lv1</span>
+          </div>
+        </div>
+
+        <div class="step" data-step="44">
+          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-content">
+            Enter <span class="loc">Freythorn</span><br />
+            直接去，拿精魂开技能。遇到Ogham Farmlands农地可以先進去踩傳點
+          </div>
+        </div>
+
+        <!-- FREYTHORN -->
+        <div class="zone-header" id="freythorn">
+          Freythorn <span class="wp">WAYPOINT</span> <span class="lvl">Lvl 11–12</span>
+        </div>
+        <div class="step" data-step="48">
+          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-content">
+            Activate 3 small <span class="item">Ritual Altars</span><br />
+            打完三个祭坛ESC重生一下可以减少打boss小怪数量
+          </div>
+        </div>
+        <div class="note tip">
+          Big altar's smoke tendrils point to the small altars — follow them <br />
+          用的绿色辅助宝石多可以点1点敏捷，后面再去掉
+        </div>
+        <div class="step" data-step="49">
+          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-content">
+            Big Ritual Altar → kill <span class="boss">The King in the Mists</span>
+            <span class="reward-tag">+30 Spirit</span>
+            <span class="reward-tag gem">Spirit Gem Lv4 (Persistent Buff)</span><br />
+            貪婪蟲群（女巫4级精魂技能）：衰敗
+          </div>
+        </div>
+        <div class="note tip">
+          <span class="npc">Aoife</span> spawns in this fight (Druid class only?) and drops a spirit
+          gem
+        </div>
+        <div class="note warning">
+          Phase 2: dodge totem summons + curses (stand still vs keep moving differ)
+        </div>
+        <div class="step" data-step="50">
+          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-content">
+            <span class="skip">(Opt)</span> 可选，选择回家跟費恩講話 拿冰冷護符(打狼王用)<br />
+            <span class="item">Ominous Altars</span> → cleanse, then claim a Charm from
+            <span class="npc">Finn</span> in town
+            <span class="reward-tag optional">Ruby/Sapphire/Topaz Charm</span>
+          </div>
+        </div>
+        <div class="step" data-step="51">
+          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-content">
+            TP to <span class="loc">Ogham Farmlands</span><br />
+            没开就回猎场找到，去农地
+          </div>
+        </div>
+
+        <!-- OGHAM FARMLANDS -->
+        <div class="zone-header" id="oghamfarm">
+          Ogham Farmlands <span class="wp">WAYPOINT</span> <span class="lvl">Lvl 12</span>
+        </div>
+        <div class="step" data-step="52">
+          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-content">
+            <span class="item">Una's Lute Box</span> in house near checkpoint →
+            <span class="item">Una's Lute</span> <span class="reward-tag">+2 Skill Points</span
+            ><br />
+            一般在入口附近，中间的位置，需要绕一座墙
+          </div>
+        </div>
+        <div class="note tip">Deliver to Una in town for the reward</div>
+        <div class="note new">
+          <span class="label">0.5 Quest</span><strong>Runeseeker — Runestone 3 of 3</strong> (this
+          zone, in a crop field). With all three found: return to
+          <span class="loc">Grelwood</span> and summon <span class="npc">Farrow</span> at the
+          <span class="item">Tree of Souls</span> → run the
+          <span class="loc">Lost Catacombs</span> → grab the
+          <span class="item">Liquid Verisium</span> at the end → return to
+          <span class="loc">Clearfell</span> to unlock the <strong>Verisium Anvil</strong>.
+        </div>
+        <div class="step" data-step="53">
+          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-content">
+            <span class="skip">(Opt)</span>可选， Rare dogs in crop circle
+            <span class="reward-tag gem">Skill Gem Lv4</span>
+          </div>
+        </div>
+        <div class="step" data-step="54">
+          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-content">Enter <span class="loc">Ogham Village</span></div>
+        </div>
+
+        <!-- OGHAM VILLAGE -->
+        <div class="zone-header" id="oghamvillage">
+          Ogham Village <span class="lvl">Lvl 12–13</span>
+        </div>
+        <div class="step" data-step="55">
+          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-content">
+            <span class="action">(1st char)</span> <span class="item">Smithing Tools</span> in house
+            <span class="reward-tag craft">Salvage Bench</span>
+          </div>
+        </div>
+        <div class="note tip">Follow the cobble road to the smithing house</div>
+        <div class="step" data-step="56">
+          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-content">
+            <span class="skip">(Opt)</span> <span class="item">Blacksmith's Chest</span> same house
+            <span class="reward-tag optional">Blank Rune + Artificer's Orb</span>
+          </div>
+        </div>
+        <div class="step" data-step="57">
+          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-content">
+            Kill <span class="boss">The Executioner</span>
+            <span class="reward-tag gem">Support Gem Lv1</span>
+          </div>
+        </div>
+        <div class="note tip">Fight is mostly in the north of the village</div>
+        <div class="step" data-step="58">
+          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-content">Upstairs → Lever → talk to <span class="npc">Leitis</span></div>
+        </div>
+        <div class="step" data-step="59">
+          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-content">回城交任务</div>
+        </div>
+
+        <!-- TOWN -->
+        <div class="zone-header">Clearfell Encampment</div>
+        <div class="step" data-step="40">
+          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-content">交交交，选风暴符文方便触发活体闪电</div>
+        </div>
+
+        <div class="step" data-step="40">
+          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-content">买药瓶，武器</div>
+        </div>
+
+        <!-- MANOR RAMPARTS -->
+        <div class="zone-header" id="ramparts">
+          The Manor Ramparts <span class="lvl">Lvl 13</span>
+        </div>
+        <div class="step" data-step="60">
+          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-content">
+            <span class="skip">(Opt)</span> 拿 <span class="item">Gallows</span> secret (rope on
+            hanging man, near checkpoint) <span class="reward-tag gem">Support Gem Lv1</span>
+          </div>
+        </div>
+        <div class="note tip">
+          Confirm Lvl 10 flask + Lvl 11 chest piece before entering Manor — much safer
+        </div>
+        <div class="step" data-step="61">
+          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-content">Enter <span class="loc">Ogham Manor</span></div>
+        </div>
+
+        <!-- OGHAM MANOR -->
+        <div class="zone-header" id="manor">Ogham Manor <span class="lvl">Lvl 13–14</span></div>
+        <div class="step" data-step="62">
+          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-content">
+            Kill <span class="boss">Candlemass</span> (1st floor)
+            <span class="reward-tag">+20 Max Life</span><br />
+            没升14级学骸骨风暴就多刷两层等打完boss回来刷
+          </div>
+        </div>
+        <div class="note tip">
+          Usually after the first walkway (when you first see the Count), sometimes earlier — drops
+          Essence + double-res belt
+        </div>
+        <div class="step" data-step="63">
+          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-content">
+            Downstairs → kill <span class="boss">Geonor</span> (Act Boss)
+          </div>
+        </div>
+        <div class="note tip">
+          Manor descent: take each floor heading the opposite direction from the floor above —
+          retrace how you crossed the walkway<br />
+          尽量站中间防止boss进雾，骨刺打boss侧面，面积更大<br />
+          boss进雾贴着雾圈外一点转，会掉血，但很少<br />
+          boss举剑放冰雨血雨时可以贴近boss举盾在被打到瞬间松开打断施法
+        </div>
+        <div class="note warning">
+          Phase 2: dodge roll under his sword. Frost bomb at start of Phase 2 chills him
+        </div>
+        <div class="step" data-step="64">
+          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-content">
+            打完boss立刻重生，传送打加生命boss去<br />
+            TP back to town
+          </div>
+        </div>
+
+        <!-- FINAL TOWN -->
+        <div class="zone-header">Clearfell Encampment (End of Act)</div>
+        <div class="step" data-step="65">
+          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-content">Talk to all NPCs，更新装备</div>
+        </div>
+        <div class="step" data-step="66">
+          <div class="step-check" onclick="toggleStep(this)"><div class="checkbox"></div></div>
+          <div class="step-content">
+            Talk to <span class="npc">The Hooded One</span> → "Follow the Beast's Trail"
+          </div>
+        </div>
+        <div class="note success">Act I Complete — proceed to Act II</div>
+
+        <div class="footer-nav">
+          <a href="index.html">← Index</a>
+          <a href="poe2_act2_guide.html">Act II →</a>
+        </div>
+        <footer class="site-footer">
+          <div class="site-footer-tag">
+            Made for the PoE2 community · AI-assisted, community-verified
+          </div>
+          <div class="site-footer-links">
+            <a href="https://github.com/domistae/poe2-leveling/issues/new" class="site-footer-link"
+              >Suggestions</a
+            >
+            <a href="https://github.com/domistae/poe2-leveling" class="site-footer-link">GitHub</a>
+          </div>
+          <div class="site-footer-disclaimer">
+            Path of Exile 2 is © Grinding Gear Games. Unofficial fan-made content.
+          </div>
+        </footer>
+      </main>
+    </div>
+
+    <script src="assets/guide-config.js"></script>
+    <script src="assets/progress.js" defer></script>
+    <script src="assets/theme.js" defer></script>
+  </body>
+</html>
