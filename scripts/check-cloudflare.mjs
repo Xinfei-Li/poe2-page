@@ -1,5 +1,5 @@
 import { spawn } from 'node:child_process';
-import { mkdir, mkdtemp, open, readFile, readdir } from 'node:fs/promises';
+import { mkdir, mkdtemp, open, readFile, readdir, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -100,6 +100,38 @@ async function sharedLibraries(directory) {
   return libraries;
 }
 
+async function localAptEnvironment(directory) {
+  const aptDirectory = path.join(directory, 'apt');
+  const configuration = path.join(aptDirectory, 'apt.conf');
+  const emptyConfiguration = path.join(aptDirectory, 'empty.conf');
+  const settings = {
+    // APT_CONFIG is read first: redirect both later configuration locations to
+    // empty local files/directories so system update hooks cannot be loaded.
+    // Sources, source fragments and trusted keys retain their system defaults.
+    // https://manpages.debian.org/bookworm/apt/apt.conf.5.en.html
+    'Dir::Etc::parts': path.join(aptDirectory, 'apt.conf.d'),
+    'Dir::Etc::main': emptyConfiguration,
+    'Dir::State': path.join(aptDirectory, 'state'),
+    'Dir::State::status': '/var/lib/dpkg/status',
+    'Dir::State::lists': path.join(aptDirectory, 'state', 'lists'),
+    'Dir::Cache': path.join(aptDirectory, 'cache'),
+    'Dir::Log': path.join(aptDirectory, 'log'),
+    'Acquire::Languages': 'none',
+    'APT::Update::Error-Mode': 'any',
+  };
+  for (const relative of ['apt.conf.d', 'state/lists/partial', 'cache/archives/partial', 'log'])
+    await mkdir(path.join(aptDirectory, relative), { recursive: true });
+  await writeFile(emptyConfiguration, '');
+  const lines = Object.entries(settings).map(([key, value]) => {
+    if (/["\\\r\n]/.test(value)) throw new Error('Unsupported character in local APT path.');
+    return `${key} "${value}";`;
+  });
+  await writeFile(configuration, lines.join('\n') + '\n');
+  const env = { ...process.env, APT_CONFIG: configuration };
+  await run('apt-get', ['update'], { env });
+  return env;
+}
+
 async function localLibraryEnvironment() {
   if (process.platform !== 'linux' || process.arch !== 'x64') return process.env;
   const release = await readFile('/etc/os-release', 'utf8');
@@ -129,6 +161,7 @@ async function localLibraryEnvironment() {
     ].join(':'),
   };
   const downloaded = new Set();
+  let aptEnvironment;
   for (let round = 0; round <= maxRounds; round++) {
     const missing = new Set();
     for (const binary of [browser, ...(await sharedLibraries(extracted))]) {
@@ -153,9 +186,11 @@ async function localLibraryEnvironment() {
     console.log(`Downloading local Ubuntu browser libraries: ${packages.join(', ')}`);
     const downloads = path.join(directory, `downloads-${round}`);
     await mkdir(downloads);
+    aptEnvironment ??= await localAptEnvironment(directory);
     // download preserves APT repository verification, does not install packages or run hooks.
     await run('apt-get', ['download', ...packages.map((name) => `${name}:amd64`)], {
       cwd: downloads,
+      env: aptEnvironment,
     });
     const archives = (await readdir(downloads)).filter((name) => name.endsWith('.deb'));
     if (archives.length !== packages.length)
