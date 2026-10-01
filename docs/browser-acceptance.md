@@ -34,6 +34,6 @@ npm run check:all
 
 GitHub 的 `Validate website` 在 `main`、`preview` 推送和 Pull Request 时执行检查、浏览器验收及两个环境的部署干跑；可以在 Actions 手动触发。HTML 报告、失败截图和 trace 保留 7 天，临时测试密码不用于任何线上环境。
 
-Cloudflare 两个 Worker 的构建命令使用 `npm run check:cloudflare`：安装无界面浏览器及系统依赖，完成代码检查和浏览器验收后才执行部署命令。因此 GitHub 检查尚未完成时，Cloudflare 也有自己的验收门槛。
+Cloudflare 两个 Worker 的构建命令使用 `npm run check:cloudflare`：下载无界面浏览器并使用构建容器已有的系统依赖，完成代码检查和浏览器验收后才执行部署命令。因此 GitHub 检查尚未完成时，Cloudflare 也有自己的验收门槛。
 
 不增加自动重试来掩盖不稳定结果，不关闭必要断言使测试变绿。发生失败先查看报告，区分页面缺陷、测试前置错误和构建环境问题。
