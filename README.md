@@ -66,8 +66,9 @@ apps/
       auth.ts            会话 Cookie 与身份校验
     public/atlas/        独立天赋编辑器的页面、模型、样式和图片导出
     schema.sql           D1 基础表结构
-scripts/                 统一打包脚本
+scripts/                 构建、验收与部署后检查
 tests/                   合并路由及攻略兼容性测试
+e2e/                     桌面与手机浏览器验收
 docs/                    架构与部署说明
 worker.ts                唯一站点入口与应用分流
 wrangler.json            唯一生产部署配置
