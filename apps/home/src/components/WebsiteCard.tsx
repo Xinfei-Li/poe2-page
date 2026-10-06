@@ -6,6 +6,7 @@ import {
   type Website,
 } from '../lib/navigation';
 import { NavigationIcon } from './NavigationIcon';
+import { WebsiteArtwork } from './WebsiteArtwork';
 
 export function WebsiteCard({
   site,
@@ -23,7 +24,7 @@ export function WebsiteCard({
   const external = !site.url.startsWith('/');
   return (
     <article
-      className={`website-card ${site.custom ? 'website-card--custom' : ''}`}
+      className={`website-card ${site.custom ? 'website-card--custom' : ''} ${site.artwork && size === 'large' ? 'website-card--illustrated' : ''}`}
       data-site-id={site.id}
     >
       <span
@@ -54,7 +55,17 @@ export function WebsiteCard({
             </>
           )}
           {size === 'large' && <span className="website-category">{site.category}</span>}
+          {size === 'large' && (
+            <ul className="website-features" aria-label="网站功能">
+              {(site.features ?? [languageNames[site.language], '此浏览器的个人网站']).map(
+                (feature) => (
+                  <li key={feature}>{feature}</li>
+                ),
+              )}
+            </ul>
+          )}
         </div>
+        {size === 'large' && site.artwork && <WebsiteArtwork kind={site.artwork} />}
       </a>
       <div className="website-actions">
         <button

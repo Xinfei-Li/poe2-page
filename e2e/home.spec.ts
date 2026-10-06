@@ -21,6 +21,25 @@ test('home and guide entries remain usable without horizontal overflow', async (
     '常用网站',
     '工具目录',
   ]);
+  await expect(page.locator('.navigation-footer')).toContainText('非官方玩家导航');
+  await expect(page.locator('.navigation-footer')).not.toContainText(/domistae|MIT/);
+  await expect(
+    page.locator('a[href^="/market/navigation-admin"], a[href^="/market/login"]'),
+  ).toHaveCount(0);
+  await expect(page.getByRole('link', { name: '站长后台', exact: true })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: '显示设置', exact: true })).toHaveCount(0);
+  expect(
+    await page.locator('body').evaluate((body) => getComputedStyle(body).backgroundImage),
+  ).toContain('/home/world.webp');
+  for (const surface of [page.getByRole('banner'), page.locator('.website-card').first()]) {
+    const appearance = await surface.evaluate((element) => {
+      const style = getComputedStyle(element);
+      const alpha = style.backgroundColor.match(/rgba\([^)]*,\s*([\d.]+)\)/)?.[1];
+      return { blur: style.backdropFilter, alpha: alpha === undefined ? 1 : Number(alpha) };
+    });
+    expect(appearance.blur).toMatch(/blur\((?!0(?:px)?\))[^)]+\)/);
+    expect(appearance.alpha).toBeLessThan(1);
+  }
   const tools = page.getByRole('region', { name: '工具目录', exact: true });
   await expect(tools.getByRole('link', { name: '市集存档', exact: true })).toHaveAttribute(
     'href',

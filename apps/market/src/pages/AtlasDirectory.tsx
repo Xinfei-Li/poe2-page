@@ -3,7 +3,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '../components/ui/tabs'
 import { archiveGroup, orderedArchives } from '../lib/atlas-archives';
 
 import { useAtlasDirectory } from '../hooks/useAtlasDirectory';
-export default function AtlasDirectory({ loginHref }: { loginHref: string }) {
+export default function AtlasDirectory() {
   const {
     upload,
     dialog,
@@ -83,7 +83,7 @@ export default function AtlasDirectory({ loginHref }: { loginHref: string }) {
           <a className="directory-home-link" href="/">
             ← 返回主站
           </a>
-          {isAdmin ? (
+          {isAdmin && (
             <form
               className="directory-editor-link"
               method="post"
@@ -92,10 +92,6 @@ export default function AtlasDirectory({ loginHref }: { loginHref: string }) {
               <span>站长模式 · </span>
               <button type="submit">退出登录</button>
             </form>
-          ) : (
-            <a className="directory-editor-link" href={loginHref} target="_top">
-              站长登录
-            </a>
           )}
         </nav>
         <header className="directory-heading">

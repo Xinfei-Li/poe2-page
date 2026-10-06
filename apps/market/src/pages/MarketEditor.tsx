@@ -40,7 +40,7 @@ const clone = <T,>(v: T): T => JSON.parse(JSON.stringify(v));
 const uid = () => crypto.randomUUID();
 
 import { useMarketEditor } from '../hooks/useMarketEditor';
-export default function ArchiveApp({ loginHref }: { loginHref: string }) {
+export default function ArchiveApp() {
   const {
     showTradeImport,
     setShowTradeImport,
@@ -249,11 +249,6 @@ export default function ArchiveApp({ loginHref }: { loginHref: string }) {
               ? '公共档案 · 只有你能修改，访客只读。'
               : '公共档案 · 只读；可创建本地副本后修改。'
             : '本地档案 · 仅存当前浏览器，不会上传。清理浏览器数据会丢失，请导出备份。'}
-          {!isAdmin && (
-            <a href={loginHref} target="_top">
-              站长登录
-            </a>
-          )}
         </div>
         <div className="titlebar">
           <div className="archive-title">

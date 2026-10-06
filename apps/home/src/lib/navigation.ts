@@ -17,6 +17,8 @@ export interface Website {
   language: SiteLanguage;
   category: string;
   mark: string;
+  features?: string[];
+  artwork?: 'trade' | 'atlas' | 'leveling' | 'regex';
   custom?: boolean;
   submissionPending?: boolean;
 }

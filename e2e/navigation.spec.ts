@@ -91,8 +91,13 @@ async function loginToInbox(page: Page) {
   const password = process.env.E2E_ADMIN_PASSWORD;
   if (!password) throw new Error('Missing disposable E2E password.');
   await page.goto('/market/navigation-admin');
-  await expect(page.getByRole('heading', { name: '请先登录站长后台', exact: true })).toBeVisible();
-  await page.getByRole('link', { name: '站长登录', exact: true }).click();
+  await expect(page).toHaveURL(
+    (url) =>
+      url.pathname === '/market/login' &&
+      url.searchParams.get('next') === '/market/navigation-admin',
+  );
+  await expect(page.getByRole('heading', { name: '站长登录', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: '网站投稿管理', exact: true })).toHaveCount(0);
   await page.getByLabel('管理密码', { exact: true }).fill(password);
   await page.getByRole('button', { name: '登录', exact: true }).click();
   await expect(page).toHaveURL(/\/market\/navigation-admin$/);
@@ -128,38 +133,81 @@ test('favorites persist after reload and remain private to one browser', async (
   await expect(page.getByRole('link', { name: '官方交易', exact: true })).toBeVisible();
 });
 
-test('card sizes reduce displayed information and preserve the chosen size', async ({ page }) => {
+test('toolbar card sizes change detail and tool columns directly and persist after reload', async ({
+  page,
+  isMobile,
+}, testInfo) => {
   await page.goto('/');
   const card = page.locator('article[data-site-id="poe2-trade"]');
+  const tool = page.locator('article[data-site-id="tool-trade"]');
+  const sizes = page.getByRole('banner').getByRole('group', { name: '卡片大小', exact: true });
+  await expect(sizes.getByRole('button')).toHaveCount(3);
   const heights: number[] = [];
   for (const [size, label] of [
     ['large', '大'],
     ['medium', '中'],
     ['small', '小'],
   ] as const) {
-    await page.getByRole('button', { name: '显示设置', exact: true }).click();
-    const dialog = page.getByRole('dialog', { name: '显示设置', exact: true });
-    await dialog.getByRole('radio', { name: new RegExp(`^${label}`) }).check();
-    await dialog.getByRole('button', { name: '完成', exact: true }).click();
+    const control = sizes.getByRole('button', { name: `${label}卡片`, exact: true });
+    await expect(control.locator('svg')).toBeVisible();
+    await control.click();
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await expect(control).toHaveAttribute('aria-pressed', 'true');
+    await expect(sizes.locator('button[aria-pressed="true"]')).toHaveCount(1);
     await expect(page.getByRole('main')).toHaveAttribute('data-card-size', size);
     await expect(card.getByRole('link', { name: '官方交易', exact: true })).toBeVisible();
     await expect(card.locator('.language-badge')).toHaveText('En');
     await expect(card.locator('.website-description')).toHaveCount(size === 'small' ? 0 : 1);
     await expect(card.locator('.website-domain')).toHaveCount(size === 'small' ? 0 : 1);
     await expect(card.locator('.website-category')).toHaveCount(size === 'large' ? 1 : 0);
+    if (size === 'large') {
+      await expect(tool.locator('.website-features')).toBeVisible();
+      const features = tool.locator('.website-features li');
+      expect(await features.count()).toBeGreaterThanOrEqual(2);
+      for (const feature of await features.all()) {
+        await expect(feature).toBeVisible();
+        await expect(feature).not.toHaveText('');
+      }
+      await expect(tool.locator('.website-artwork svg')).toBeVisible();
+      await expect(tool.locator('.website-category')).toBeVisible();
+    } else {
+      await expect(tool.locator('.website-features')).toHaveCount(0);
+      await expect(tool.locator('.website-artwork')).toHaveCount(0);
+    }
+    const toolColumns = await page
+      .getByRole('region', { name: '工具目录', exact: true })
+      .getByRole('article')
+      .evaluateAll(
+        (cards) => new Set(cards.map((item) => Math.round(item.getBoundingClientRect().left))).size,
+      );
+    expect(toolColumns).toBe(isMobile ? (size === 'small' ? 2 : 1) : size === 'small' ? 4 : 2);
     const bounds = await card.boundingBox();
     expect(bounds).not.toBeNull();
     heights.push(bounds!.height);
     await expect
       .poll(() => page.evaluate(() => document.documentElement.scrollWidth - innerWidth))
       .toBeLessThanOrEqual(1);
+    await page.screenshot({
+      path: testInfo.outputPath(`navigation-${size}.png`),
+      animations: 'disabled',
+    });
+    if (!isMobile && size === 'large') {
+      await page.getByRole('region', { name: '工具目录', exact: true }).screenshot({
+        path: testInfo.outputPath('tools-large.png'),
+        animations: 'disabled',
+      });
+    }
     await page.reload();
     await expect(page.getByRole('main')).toHaveAttribute('data-card-size', size);
+    await expect(control).toHaveAttribute('aria-pressed', 'true');
   }
   expect(heights[0]).toBeGreaterThan(heights[1]);
   expect(heights[1]).toBeGreaterThan(heights[2]);
-  await page.getByRole('button', { name: '显示设置', exact: true }).click();
-  await expect(page.getByRole('dialog').getByRole('radio', { name: /^小/ })).toBeChecked();
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await expect(sizes.getByRole('button', { name: '小卡片', exact: true })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
 });
 
 test('unsafe website URLs are rejected without storing or submitting them', async ({ page }) => {
@@ -303,7 +351,7 @@ test('custom websites display the selected language badge after reload', async (
   }
 });
 
-test('failed submission preserves the personal website and can be retried from settings', async ({
+test('failed submission preserves the personal website and can be retried on the homepage', async ({
   page,
 }) => {
   const site = website('稍后提交');
@@ -314,21 +362,20 @@ test('failed submission preserves the personal website and can be retried from s
   await page.reload();
   await expect(page.getByRole('link', { name: site.title, exact: true })).toBeVisible();
   await page.unroute(`**${submissionPath}`);
-  await page.getByRole('button', { name: '显示设置', exact: true }).click();
-  const dialog = page.getByRole('dialog', { name: '显示设置', exact: true });
-  await expect(dialog).toContainText('1 个网站尚未提交给站长');
+  const pending = page.getByRole('main').getByRole('region', { name: '待提交网站', exact: true });
+  await expect(pending).toContainText('1 个网站尚未提交给站长');
+  await expect(page.getByRole('dialog')).toHaveCount(0);
   const submitted = page.waitForResponse(
     (response) =>
       new URL(response.url()).pathname === submissionPath && response.request().method() === 'POST',
   );
-  await dialog.getByRole('button', { name: '重试提交', exact: true }).click();
+  await pending.getByRole('button', { name: '重试提交', exact: true }).click();
   expect((await submitted).ok()).toBe(true);
-  await expect(dialog.getByRole('button', { name: '重试提交', exact: true })).toHaveCount(0);
-  await dialog.getByRole('button', { name: '完成', exact: true }).click();
+  await expect(pending).toHaveCount(0);
   await page.reload();
   await expect(page.getByRole('link', { name: site.title, exact: true })).toBeVisible();
-  await page.getByRole('button', { name: '显示设置', exact: true }).click();
-  await expect(dialog.getByRole('button', { name: '重试提交', exact: true })).toHaveCount(0);
+  await expect(pending).toHaveCount(0);
+  await expect(page.getByRole('button', { name: '重试提交', exact: true })).toHaveCount(0);
 });
 
 test('a damaged local navigation archive leaves built-in navigation usable and retains original data', async ({

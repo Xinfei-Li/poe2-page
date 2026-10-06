@@ -5,7 +5,7 @@ import { orderedArchives } from '../lib/archive-order';
 import { archiveGroup } from '../lib/directory-groups';
 
 import { useMarketDirectory } from '../hooks/useMarketDirectory';
-export default function Directory({ loginHref }: { loginHref: string }) {
+export default function Directory() {
   const {
     publicArchives,
     localArchives,
@@ -69,15 +69,11 @@ export default function Directory({ loginHref }: { loginHref: string }) {
           <a className="directory-home-link" href="/">
             ← 返回主站
           </a>
-          {isAdmin ? (
+          {isAdmin && (
             <form className="directory-editor-link" method="post" action="/market/logout">
               <span>站长模式 · </span>
               <button type="submit">退出登录</button>
             </form>
-          ) : (
-            <a className="directory-editor-link" href={loginHref} target="_top">
-              站长登录
-            </a>
           )}
         </nav>
         <header className="directory-heading">

@@ -16,6 +16,4 @@ const App = isAtlas
   : location.pathname.replace(/\/$/, '') === '/market/editor'
     ? ArchiveApp
     : Directory;
-createRoot(document.getElementById('root')!).render(
-  <App loginHref={isAtlas ? '/market/login?next=/atlas/' : '/market/login'} />,
-);
+createRoot(document.getElementById('root')!).render(<App />);

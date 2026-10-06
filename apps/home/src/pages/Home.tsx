@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { Compass } from '../components/artwork/Compass';
 import { AddWebsiteDialog } from '../components/AddWebsiteDialog';
+import { CardSizeControl } from '../components/CardSizeControl';
 import { NavigationDialog } from '../components/NavigationDialog';
 import { NavigationIcon } from '../components/NavigationIcon';
-import { NavigationSettings } from '../components/NavigationSettings';
 import { WebsiteCard } from '../components/WebsiteCard';
 import { commonWebsites, toolWebsites, websiteCatalog } from '../data/navigation';
 import { useNavigation } from '../hooks/useNavigation';
@@ -12,9 +12,10 @@ import type { Website } from '../lib/navigation';
 export default function Home() {
   const navigation = useNavigation(websiteCatalog);
   const { preferences, notice } = navigation;
-  const [dialog, setDialog] = useState<'add' | 'settings' | null>(null);
+  const [dialog, setDialog] = useState<'add' | null>(null);
   const [removing, setRemoving] = useState<Website | null>(null);
   const [search, setSearch] = useState('');
+  const pending = preferences.websites.filter((site) => site.submissionPending).length;
   const allWebsites = [...websiteCatalog, ...preferences.websites];
   const favorites = preferences.favorites.flatMap(
     (id) => allWebsites.find((site) => site.id === id) ?? [],
@@ -68,14 +69,7 @@ export default function Home() {
           <a href="#tools">工具目录</a>
         </nav>
         <div className="header-actions">
-          <button
-            className="quiet-button settings-trigger"
-            onClick={() => setDialog('settings')}
-            aria-label="显示设置"
-          >
-            <NavigationIcon name="settings" />
-            <span>设置</span>
-          </button>
+          <CardSizeControl size={preferences.size} onSize={navigation.setSize} />
           <button className="primary-button" onClick={() => setDialog('add')}>
             <NavigationIcon name="plus" />
             新增网站
@@ -108,6 +102,18 @@ export default function Home() {
               onClick={() => navigation.setNotice('')}
             >
               <NavigationIcon name="close" />
+            </button>
+          </div>
+        )}
+        {pending > 0 && (
+          <div className="pending-submissions" role="region" aria-label="待提交网站">
+            <p>{pending} 个网站尚未提交给站长，已保存在此浏览器。</p>
+            <button
+              className="quiet-button"
+              disabled={navigation.sending}
+              onClick={navigation.retrySubmissions}
+            >
+              {navigation.sending ? '正在提交…' : '重试提交'}
             </button>
           </div>
         )}
@@ -159,30 +165,10 @@ export default function Home() {
           <span>
             Poe2.page <span className="footer-divider">/</span> 非官方玩家导航
           </span>
-          <div>
-            <a
-              href="https://github.com/domistae/poe2-leveling"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              攻略 © domistae · MIT
-            </a>
-            <a href="/market/navigation-admin">站长后台</a>
-          </div>
         </footer>
       </main>
       {dialog === 'add' && (
         <AddWebsiteDialog onClose={() => setDialog(null)} onAdd={navigation.addWebsite} />
-      )}
-      {dialog === 'settings' && (
-        <NavigationSettings
-          size={preferences.size}
-          onSize={navigation.setSize}
-          onClose={() => setDialog(null)}
-          pending={preferences.websites.filter((site) => site.submissionPending).length}
-          sending={navigation.sending}
-          onRetry={navigation.retrySubmissions}
-        />
       )}
       {removing && (
         <NavigationDialog title="删除个人网站" onClose={() => setRemoving(null)}>

@@ -11,10 +11,9 @@ const pages = [
   '/atlas/',
   '/atlas/editor/',
   '/market/login',
-  '/market/navigation-admin',
   ...chapters.map((chapter) => '/' + chapter.file),
 ];
-const assets = new Set();
+const assets = new Set([new URL('/home/world.webp', base).href]);
 for (const pathname of pages) {
   const response = await fetch(new URL(pathname, base), { signal: AbortSignal.timeout(20000) });
   assert.equal(response.status, 200, pathname);
@@ -43,6 +42,11 @@ for (const pathname of ['/market/api/archives', '/market/api/atlas-archives']) {
 }
 const inbox = await fetch(new URL('/market/api/navigation/submissions', base));
 assert.equal(inbox.status, 403, 'anonymous visitors cannot read the navigation inbox');
+const adminPage = await fetch(new URL('/market/navigation-admin', base), { redirect: 'manual' });
+assert.equal(adminPage.status, 303, 'anonymous visitors cannot load the admin page');
+assert.equal(adminPage.headers.get('location'), '/market/login?next=/market/navigation-admin');
+assert.equal(adminPage.headers.get('cache-control'), 'no-store');
+assert.equal(await adminPage.text(), '');
 assert.equal((await fetch(new URL('/_market/index.html', base))).status, 404);
 console.log(
   JSON.stringify({

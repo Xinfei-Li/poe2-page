@@ -1,4 +1,5 @@
 import homeWorker from './apps/home/worker.ts';
+import { admin } from './apps/market/server/auth.ts';
 import marketWorker from './apps/market/server/market-worker.ts';
 
 interface Env {
@@ -16,6 +17,24 @@ async function routeRequest(request: Request, env: Env): Promise<Response> {
     return new Response('Not found', { status: 404 });
   }
   if (url.pathname === '/market/navigation-admin') {
+    const headers = new Headers({
+      'Cache-Control': 'no-store',
+      'X-Robots-Tag': 'noindex, nofollow',
+    });
+    if (!['GET', 'HEAD'].includes(request.method)) {
+      headers.set('Allow', 'GET, HEAD');
+      return new Response('Method not allowed', { status: 405, headers });
+    }
+    let isAdmin = false;
+    try {
+      isAdmin = await admin(request, env);
+    } catch {
+      return new Response('服务暂时不可用，请稍后重试。', { status: 503, headers });
+    }
+    if (!isAdmin) {
+      headers.set('Location', '/market/login?next=/market/navigation-admin');
+      return new Response(null, { status: 303, headers });
+    }
     url.pathname = '/index.html';
     const page = await homeWorker.fetch(new Request(url, request), env);
     const response = new Response(page.body, page);

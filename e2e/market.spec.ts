@@ -220,7 +220,12 @@ test('admin creates, edits and deletes a public archive; visitors see a read-onl
   await save(page, 'public');
   await page.getByRole('button', { name: '← 档案目录', exact: true }).click();
   await page.getByRole('button', { name: '退出登录', exact: true }).click();
-  await expect(page.getByRole('link', { name: '站长登录', exact: true })).toBeVisible();
+  await expect(page).toHaveURL(/\/market\/$/);
+  await expect(page.getByRole('heading', { name: '市集档案目录', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: '退出登录', exact: true })).toHaveCount(0);
+  await expect(page.locator('a[href^="/market/login"]')).toHaveCount(0);
+  const visitor = await page.request.get('/market/api/archives');
+  expect((await visitor.json()).isAdmin).toBe(false);
   await page.goto(archiveUrl);
   await expect(
     page.getByRole('button', { name: `复制 ${updatedTitle}`, exact: true }),
@@ -268,7 +273,8 @@ test('admin creates, edits and deletes a public archive; visitors see a read-onl
 
 test('unauthenticated public writes are denied for both directories', async ({ page }) => {
   await page.goto('/market/');
-  await expect(page.getByRole('link', { name: '站长登录', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: '市集档案目录', exact: true })).toBeVisible();
+  await expect(page.locator('a[href^="/market/login"]')).toHaveCount(0);
   await expect(page.getByRole('link', { name: '新建公共档案', exact: true })).toHaveCount(0);
   const origin = new URL(page.url()).origin;
   for (const endpoint of ['/market/api/archives', '/market/api/atlas-archives']) {
@@ -288,4 +294,28 @@ test('unauthenticated public writes are denied for both directories', async ({ p
     expect(after.ok()).toBeTruthy();
     expect((await after.json()).archives).toEqual(snapshot.archives);
   }
+});
+
+test('public tool pages expose no administrator entry and retain local editing', async ({
+  page,
+}) => {
+  for (const [path, heading] of [
+    ['/market/', '市集档案目录'],
+    ['/atlas/', '异界天赋档案目录'],
+  ]) {
+    await page.goto(path);
+    await expect(page.getByRole('heading', { name: heading, exact: true })).toBeVisible();
+    await expect(
+      page.locator('a[href^="/market/login"], a[href^="/market/navigation-admin"]'),
+    ).toHaveCount(0);
+    await expect(page.getByRole('button', { name: '退出登录', exact: true })).toHaveCount(0);
+    await page.getByRole('tab', { name: /我的本地档案/ }).click();
+    await expect(page.getByRole('link', { name: '新建本地档案', exact: true })).toBeVisible();
+  }
+  await page.goto('/market/editor?scope=local&new=1');
+  await expect(page.getByRole('textbox', { name: '档案名称', exact: true })).toBeEditable();
+  await expect(
+    page.locator('a[href^="/market/login"], a[href^="/market/navigation-admin"]'),
+  ).toHaveCount(0);
+  await expect(page.getByRole('button', { name: '保存到本地', exact: true }).first()).toBeEnabled();
 });

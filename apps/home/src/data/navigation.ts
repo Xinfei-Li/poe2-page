@@ -10,6 +10,7 @@ export const commonWebsites: Website[] = [
     language: 'zh-Hant',
     category: '社区',
     mark: '巴',
+    features: ['流派攻略', '新手交流', '繁体社区'],
   },
   {
     id: 'usagi-deals',
@@ -19,6 +20,7 @@ export const commonWebsites: Website[] = [
     language: 'zh-Hans',
     category: '折扣',
     mark: '%',
+    features: ['PoE2 可用商品', '外观折扣', '仓库折扣'],
   },
   {
     id: 'cnpoe',
@@ -28,6 +30,7 @@ export const commonWebsites: Website[] = [
     language: 'zh-Hans',
     category: '工具',
     mark: '工',
+    features: ['正则工坊', '汉化资源', '社区工具'],
   },
   {
     id: 'poe2-codex',
@@ -37,6 +40,7 @@ export const commonWebsites: Website[] = [
     language: 'en',
     category: '攻略',
     mark: 'CX',
+    features: ['剧情指引', '终局攻略', '做装指南'],
   },
   {
     id: 'caimogu-poe2',
@@ -46,6 +50,7 @@ export const commonWebsites: Website[] = [
     language: 'zh-Hans',
     category: '社区',
     mark: '蘑',
+    features: ['国际服资料', '流派分享', '玩家讨论'],
   },
   {
     id: 'caimogu-poe2-cn',
@@ -55,6 +60,7 @@ export const commonWebsites: Website[] = [
     language: 'zh-Hans',
     category: '社区',
     mark: '蘑',
+    features: ['国服资料', '流派分享', '玩家讨论'],
   },
   {
     id: 'baicai-workshop',
@@ -64,6 +70,7 @@ export const commonWebsites: Website[] = [
     language: 'zh-Hans',
     category: '工具',
     mark: '白',
+    features: ['做装模拟', '物品过滤器', '物价查询'],
   },
   {
     id: 'poe2-official',
@@ -73,6 +80,7 @@ export const commonWebsites: Website[] = [
     language: 'en',
     category: '官方',
     mark: 'II',
+    features: ['官方公告', '赛季资讯', '游戏介绍'],
   },
   {
     id: 'poe2-trade',
@@ -82,6 +90,7 @@ export const commonWebsites: Website[] = [
     language: 'en',
     category: '交易',
     mark: '⇄',
+    features: ['装备筛选', '通货兑换', '联系卖家'],
   },
   {
     id: 'poe2db',
@@ -91,6 +100,7 @@ export const commonWebsites: Website[] = [
     language: 'all',
     category: '数据库',
     mark: 'DB',
+    features: ['物品数据库', '技能资料', '词缀查询'],
   },
   {
     id: 'poe-ninja',
@@ -100,6 +110,7 @@ export const commonWebsites: Website[] = [
     language: 'en',
     category: 'BD',
     mark: 'N',
+    features: ['热门流派', '角色装备', '天赋搭配'],
   },
   {
     id: 'mobalytics',
@@ -109,6 +120,7 @@ export const commonWebsites: Website[] = [
     language: 'en',
     category: 'BD',
     mark: 'M',
+    features: ['开荒构筑', '技能搭配', '流派指南'],
   },
   {
     id: 'filterblade',
@@ -118,6 +130,7 @@ export const commonWebsites: Website[] = [
     language: 'en',
     category: '工具',
     mark: 'F',
+    features: ['掉落过滤', '自定义规则', '过滤器导出'],
   },
   {
     id: 'craft-of-exile',
@@ -127,6 +140,7 @@ export const commonWebsites: Website[] = [
     language: 'en',
     category: '工具',
     mark: 'C',
+    features: ['制作模拟', '词缀组合', '概率计算'],
   },
   {
     id: 'pob2',
@@ -136,6 +150,7 @@ export const commonWebsites: Website[] = [
     language: 'en',
     category: '工具',
     mark: 'PB',
+    features: ['离线配装', '天赋规划', '伤害计算'],
   },
 ];
 
@@ -148,6 +163,8 @@ export const toolWebsites: Website[] = [
     language: 'zh-Hans',
     category: '本站工具',
     mark: '市',
+    features: ['保存搜索条件', '管理市集存档', '打开官方交易'],
+    artwork: 'trade',
   },
   {
     id: 'tool-atlas',
@@ -157,6 +174,8 @@ export const toolWebsites: Website[] = [
     language: 'zh-Hans',
     category: '本站工具',
     mark: '图',
+    features: ['异界天赋加点', '多分支方案', '保存与分享'],
+    artwork: 'atlas',
   },
   {
     id: 'tool-leveling',
@@ -166,6 +185,8 @@ export const toolWebsites: Website[] = [
     language: 'en',
     category: '本站攻略',
     mark: '路',
+    features: ['分章节路线', '任务完成清单', '进度保存与导入导出'],
+    artwork: 'leveling',
   },
   {
     id: 'tool-regex',
@@ -175,6 +196,8 @@ export const toolWebsites: Website[] = [
     language: 'zh-Hans',
     category: '社区工具 · 狮子歌哥烦恼风',
     mark: '.*',
+    features: ['组合筛选条件', '生成表达式', '复制搜索正则'],
+    artwork: 'regex',
   },
 ];
 export const websiteCatalog = [...commonWebsites, ...toolWebsites];
