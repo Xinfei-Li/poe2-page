@@ -260,14 +260,14 @@ svg {
   min-width: 0;
   border: 1px solid #b79a6266;
   border-radius: 3px;
-  background: #070b0c99;
+  background-color: #070b0c99;
   backdrop-filter: blur(14px) saturate(0.85);
   box-shadow:
     0 5px 22px #0003,
     inset 0 1px #f5e0a908;
   transition:
     border-color 0.18s,
-    background 0.18s;
+    background-color 0.18s;
 }
 .website-card::before,
 .website-card::after {
@@ -291,7 +291,7 @@ svg {
 .website-card:hover,
 .website-card:focus-within {
   border-color: #c9ab72;
-  background: #111614b8;
+  background-color: #111614b8;
 }
 .website-link {
   position: relative;

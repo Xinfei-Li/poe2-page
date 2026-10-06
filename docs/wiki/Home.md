@@ -1,0 +1,25 @@
+# Poe2.page 项目手册
+
+Poe2.page 是流放之路 2 的非官方玩家导航，包含网站收藏、剧情攻略、市集档案、异界天赋和留言板。
+
+[正式网站](https://poe2.page) · [预览网站](https://preview.poe2.page) · [源码仓库](https://github.com/Xinfei-Li/poe2-page)
+
+| 你想做什么                 | 从这里开始                                                                   |
+| -------------------------- | ---------------------------------------------------------------------------- |
+| 找网站、筛选资源、保存收藏 | [网站使用](https://github.com/Xinfei-Li/poe2-page/wiki/Navigation)           |
+| 在本地运行、检查项目       | [开发运行](https://github.com/Xinfei-Li/poe2-page/wiki/Getting-started)      |
+| 修改代码、准备提交和 PR    | [开发规范](https://github.com/Xinfei-Li/poe2-page/wiki/Development)          |
+| 预览、上线、备份或回退     | [发布流程](https://github.com/Xinfei-Li/poe2-page/wiki/Deployment)           |
+| 自动检查桌面和手机交互     | [浏览器验收](https://github.com/Xinfei-Li/poe2-page/wiki/Browser-acceptance) |
+| 管理卡片、推荐、留言和统计 | [站长管理](https://github.com/Xinfei-Li/poe2-page/wiki/Administration)       |
+| 找到代码入口、重构剧情攻略 | [架构导览](https://github.com/Xinfei-Li/poe2-page/wiki/Architecture)         |
+| 理解界面选择的依据         | [设计决定](https://github.com/Xinfei-Li/poe2-page/wiki/Design-decisions)     |
+| 确认存储边界与来源许可     | [数据与许可](https://github.com/Xinfei-Li/poe2-page/wiki/Data-and-licenses)  |
+
+## 文档维护方式
+
+本 Wiki 的编辑源为主仓库的 [docs/wiki](https://github.com/Xinfei-Li/poe2-page/tree/main/docs/wiki)。修改源文件，通过与代码相同的检查和 PR 审查，合并后再发布 Wiki；不要在 GitHub 网页编辑器中另写一套正文。Wiki 页面间使用完整页面地址；指向代码的链接使用主仓库地址。
+
+README 保留简介和最短上手。架构、API、存档兼容与迁移契约继续随代码放在 [docs](https://github.com/Xinfei-Li/poe2-page/tree/main/docs)，本手册只提供必要导览。历史资料 `docs/legacy` 供查阅来源，不能作为现行部署步骤。
+
+文档中的流程和验收范围不代表某次发布已通过。实际检查、部署版本和回退点以对应提交、PR、GitHub Actions 与 Cloudflare 部署记录为准。
