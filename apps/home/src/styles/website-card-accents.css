@@ -1,6 +1,38 @@
 .website-card {
   --site-accent: #d4c190;
   --site-tint: #b4985220;
+  --site-gradient-start: #4237281a;
+  --site-gradient-middle: #25201908;
+  --site-gradient-end: #0a101300;
+  background-image: linear-gradient(
+    132deg,
+    var(--site-gradient-start),
+    var(--site-gradient-middle) 54%,
+    var(--site-gradient-end)
+  );
+}
+/* A faint tint keeps the original translucent black surface dominant. */
+.website-card[data-topic='campaign'],
+.website-card[data-topic='community'] {
+  --site-gradient-start: #293b4c1a;
+  --site-gradient-middle: #19283508;
+}
+.website-card[data-topic='database'],
+.website-card[data-topic='tools'] {
+  --site-gradient-start: #253d371a;
+  --site-gradient-middle: #15282208;
+}
+.website-card[data-topic='filters'] {
+  --site-gradient-start: #34402b1a;
+  --site-gradient-middle: #1d291c08;
+}
+.website-card[data-topic='builds'] {
+  --site-gradient-start: #3931431a;
+  --site-gradient-middle: #221e2c08;
+}
+.website-card[data-topic='cosmetics'] {
+  --site-gradient-start: #452e3a1a;
+  --site-gradient-middle: #2c1e2808;
 }
 .website-card[data-topic='campaign'] {
   --site-accent: #b8cde8;
