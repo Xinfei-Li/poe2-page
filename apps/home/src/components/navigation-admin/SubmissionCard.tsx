@@ -14,6 +14,7 @@ interface Props {
   pending: boolean;
   onStatusChange: (id: string, status: SubmissionStatus) => Promise<void>;
   onDelete: (id: string) => Promise<void>;
+  onRecommend: () => void;
 }
 
 function displayDate(value: number): string {
@@ -23,7 +24,14 @@ function displayDate(value: number): string {
     : date.toLocaleString('zh-CN', { hour12: false });
 }
 
-export function SubmissionCard({ submission, disabled, pending, onStatusChange, onDelete }: Props) {
+export function SubmissionCard({
+  submission,
+  disabled,
+  pending,
+  onStatusChange,
+  onDelete,
+  onRecommend,
+}: Props) {
   const [confirmDelete, setConfirmDelete] = useState(false);
   const url = safeSubmissionUrl(submission.url);
 
@@ -61,6 +69,9 @@ export function SubmissionCard({ submission, disabled, pending, onStatusChange, 
           {displayDate(submission.createdAt)}
         </time>
         <div className="submission-actions" role="group" aria-label={`管理 ${submission.title}`}>
+          <button type="button" disabled={disabled} onClick={onRecommend}>
+            加入公共目录
+          </button>
           {submission.status !== 'reviewed' && (
             <button
               type="button"

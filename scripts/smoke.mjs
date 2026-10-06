@@ -40,8 +40,21 @@ for (const pathname of ['/market/api/archives', '/market/api/atlas-archives']) {
   assert.ok(Array.isArray(result.archives));
   assert.equal(result.isAdmin, false);
 }
-const inbox = await fetch(new URL('/market/api/navigation/submissions', base));
-assert.equal(inbox.status, 403, 'anonymous visitors cannot read the navigation inbox');
+const catalog = await fetch(new URL('/market/api/navigation/catalog', base));
+assert.equal(catalog.status, 200, 'public navigation catalog');
+const { sites } = await catalog.json();
+assert.ok(Array.isArray(sites), 'catalog sites must be an array');
+assert.equal(new Set(sites.map((site) => site.id)).size, sites.length, 'unique catalog IDs');
+for (const site of sites) {
+  assert.equal(typeof site.id, 'string');
+  assert.equal(typeof site.title, 'string');
+  assert.equal(typeof site.url, 'string');
+  assert.equal(site.hidden, false, 'hidden sites must not appear in the public catalog');
+}
+for (const name of ['submissions', 'sites', 'analytics']) {
+  const response = await fetch(new URL(`/market/api/navigation/${name}`, base));
+  assert.equal(response.status, 403, `anonymous visitors cannot read navigation ${name}`);
+}
 const adminPage = await fetch(new URL('/market/navigation-admin', base), { redirect: 'manual' });
 assert.equal(adminPage.status, 303, 'anonymous visitors cannot load the admin page');
 assert.equal(adminPage.headers.get('location'), '/market/login?next=/market/navigation-admin');
@@ -52,7 +65,7 @@ console.log(
   JSON.stringify({
     pages: pages.length,
     assets: assets.size,
-    publicApis: 2,
+    publicApis: 3,
     base: base.origin,
     status: 'passed',
   }),

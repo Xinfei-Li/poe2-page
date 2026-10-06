@@ -14,14 +14,18 @@ export function WebsiteCard({
   favorite,
   onFavorite,
   onRemove,
+  onVisit,
 }: {
   site: Website;
   size: CardSize;
   favorite: boolean;
   onFavorite: () => void;
   onRemove?: () => void;
+  onVisit?: () => void;
 }) {
   const external = !site.url.startsWith('/');
+  const features =
+    site.features ?? (site.custom ? [languageNames[site.language], '此浏览器的个人网站'] : []);
   return (
     <article
       className={`website-card ${site.custom ? 'website-card--custom' : ''} ${site.artwork && size === 'large' ? 'website-card--illustrated' : ''}`}
@@ -38,6 +42,10 @@ export function WebsiteCard({
         className="website-link"
         href={site.url}
         aria-label={site.title}
+        onClick={onVisit}
+        onAuxClick={(event) => {
+          if (event.button === 1) onVisit?.();
+        }}
         {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
       >
         <span className="website-mark" aria-hidden="true">
@@ -47,7 +55,10 @@ export function WebsiteCard({
           <h3 title={site.title}>{site.title}</h3>
           {size !== 'small' && (
             <>
-              <p className="website-description">{site.description || '我的个人网站'}</p>
+              {(site.description || site.custom) && (
+                <p className="website-description">{site.description || '我的个人网站'}</p>
+              )}
+              {site.authorLabel && <span className="website-author">{site.authorLabel}</span>}
               <span className="website-domain">
                 {siteDomain(site.url)}
                 {external && <NavigationIcon name="arrow" />}
@@ -55,13 +66,11 @@ export function WebsiteCard({
             </>
           )}
           {size === 'large' && <span className="website-category">{site.category}</span>}
-          {size === 'large' && (
+          {size === 'large' && features.length > 0 && (
             <ul className="website-features" aria-label="网站功能">
-              {(site.features ?? [languageNames[site.language], '此浏览器的个人网站']).map(
-                (feature) => (
-                  <li key={feature}>{feature}</li>
-                ),
-              )}
+              {features.map((feature) => (
+                <li key={feature}>{feature}</li>
+              ))}
             </ul>
           )}
         </div>

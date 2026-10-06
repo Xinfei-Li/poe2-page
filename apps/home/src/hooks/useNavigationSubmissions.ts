@@ -70,6 +70,8 @@ export function useNavigationSubmissions() {
       if (status) await updateNavigationSubmission(id, status);
       else await deleteNavigationSubmission(id);
       setNotice(status ? '记录状态已更新。' : '记录已删除。');
+      // Keep controls disabled between the mutation and the effect that reloads the list.
+      setLoading(true);
       const removesRow = !status || (filter !== 'all' && filter !== status);
       if (removesRow && submissions.length === 1 && page > 0) setPage(page - 1);
       else setRevision((value) => value + 1);

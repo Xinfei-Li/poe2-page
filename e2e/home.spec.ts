@@ -16,11 +16,18 @@ async function expectNoHorizontalOverflow(page: Page) {
 test('home and guide entries remain usable without horizontal overflow', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Poe2.page');
-  await expect(page.locator('main > section').getByRole('heading', { level: 2 })).toHaveText([
-    '最爱的网站',
-    '常用网站',
-    '工具目录',
-  ]);
+  const directoryPanel = page.locator('main > .directory-panel');
+  await expect(directoryPanel).toHaveCount(1);
+  await expect(directoryPanel.locator(':scope > section')).toHaveCount(3);
+  await expect(
+    directoryPanel.locator(':scope > section').getByRole('heading', { level: 2 }),
+  ).toHaveText(['最爱的网站', '常用网站', '工具目录']);
+  await expect(page.locator('main > .directory-heading')).toHaveCount(1);
+  await expect(
+    directoryPanel.locator(
+      '.directory-heading, .navigation-notice, .pending-submissions, .navigation-footer',
+    ),
+  ).toHaveCount(0);
   await expect(page.locator('.navigation-footer')).toContainText('非官方玩家导航');
   await expect(page.locator('.navigation-footer')).not.toContainText(/domistae|MIT/);
   await expect(
@@ -31,7 +38,11 @@ test('home and guide entries remain usable without horizontal overflow', async (
   expect(
     await page.locator('body').evaluate((body) => getComputedStyle(body).backgroundImage),
   ).toContain('/home/world.webp');
-  for (const surface of [page.getByRole('banner'), page.locator('.website-card').first()]) {
+  for (const surface of [
+    page.getByRole('banner'),
+    directoryPanel,
+    page.locator('.website-card').first(),
+  ]) {
     const appearance = await surface.evaluate((element) => {
       const style = getComputedStyle(element);
       const alpha = style.backgroundColor.match(/rgba\([^)]*,\s*([\d.]+)\)/)?.[1];
@@ -40,6 +51,8 @@ test('home and guide entries remain usable without horizontal overflow', async (
     expect(appearance.blur).toMatch(/blur\((?!0(?:px)?\))[^)]+\)/);
     expect(appearance.alpha).toBeLessThan(1);
   }
+  await expect(page.locator('.language-badge').first()).toHaveCSS('font-size', '13px');
+  await expect(page.locator('.language-badge').first()).toHaveCSS('font-weight', '600');
   const tools = page.getByRole('region', { name: '工具目录', exact: true });
   await expect(tools.getByRole('link', { name: '市集存档', exact: true })).toHaveAttribute(
     'href',

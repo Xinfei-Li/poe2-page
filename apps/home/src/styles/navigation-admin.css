@@ -221,6 +221,183 @@
   font-weight: 500;
   color: #e8d5ad;
 }
+.navigation-admin .navigation-admin-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #69583a80;
+}
+.navigation-admin .navigation-admin-tabs [aria-selected='true'] {
+  color: #f0d49f;
+  border-color: #b2965e;
+  background: #382f20;
+}
+.navigation-admin [role='tabpanel'][hidden] {
+  display: none;
+}
+.navigation-admin .catalog-panel-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.navigation-admin .catalog-panel-heading > div {
+  flex: 1 1 350px;
+}
+.navigation-admin .catalog-panel-heading h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  font-weight: 500;
+  color: #e8d5ad;
+}
+.navigation-admin .catalog-panel-heading p,
+.navigation-admin .catalog-editor > p,
+.navigation-admin .catalog-search-note {
+  margin: 0;
+  font-size: 12px;
+  color: #a5a196;
+}
+.navigation-admin .catalog-admin-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+}
+.navigation-admin .catalog-admin-toolbar label {
+  display: grid;
+  gap: 6px;
+  font-size: 12px;
+  color: #c5b89c;
+}
+.navigation-admin .catalog-admin-toolbar label:first-child {
+  flex: 1 1 250px;
+}
+.navigation-admin :is(.catalog-admin-toolbar, .catalog-editor) :is(input, select, textarea) {
+  min-width: 0;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #6e5b3b;
+  border-radius: 4px;
+  background: #0c1215;
+  color: #ded6c6;
+  font: inherit;
+  line-height: 1.5;
+}
+.navigation-admin .catalog-editor textarea {
+  resize: vertical;
+}
+.navigation-admin .catalog-editor {
+  margin-bottom: 28px;
+  padding: 24px;
+  border: 1px solid #b2965e;
+  border-radius: 6px;
+  background: #171b1a;
+}
+.navigation-admin .catalog-editor h3 {
+  margin: 0 0 10px;
+  color: #efdab2;
+  font-size: 18px;
+  font-weight: 500;
+}
+.navigation-admin .catalog-editor-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  min-width: 0;
+  margin: 20px 0 0;
+  padding: 0;
+  border: 0;
+}
+.navigation-admin .catalog-editor-fields > label {
+  display: grid;
+  min-width: 0;
+  gap: 7px;
+  font-size: 12px;
+  color: #c5b89c;
+}
+.navigation-admin .catalog-field-wide {
+  grid-column: 1 / -1;
+}
+.navigation-admin .catalog-editor-fields > .catalog-visible-checkbox {
+  display: flex;
+  align-items: center;
+}
+.navigation-admin .catalog-visible-checkbox input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: #c5a870;
+}
+.navigation-admin .catalog-editor-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+.navigation-admin .catalog-editor-actions button:first-child {
+  color: #f0d49f;
+  border-color: #b2965e;
+  background: #382f20;
+}
+.navigation-admin .catalog-admin-list {
+  display: grid;
+  gap: 28px;
+}
+.navigation-admin .catalog-admin-group {
+  display: grid;
+  gap: 12px;
+}
+.navigation-admin .catalog-admin-group > h3 {
+  margin: 0;
+  color: #cbb887;
+  font-size: 15px;
+  font-weight: 500;
+}
+.navigation-admin .catalog-admin-group > h3 span {
+  margin-left: 8px;
+  font-size: 11px;
+  color: #a5a196;
+}
+.navigation-admin .catalog-admin-card {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid #65533780;
+  border-radius: 5px;
+  background: #101519;
+}
+.navigation-admin .catalog-card-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.navigation-admin .catalog-card-heading h3 {
+  flex: 1 1 200px;
+  min-width: 0;
+  margin: 0;
+  font-size: 17px;
+  font-weight: 500;
+  color: #f0dfbe;
+  overflow-wrap: anywhere;
+}
+.navigation-admin .catalog-card-mark {
+  padding: 4px 8px;
+  border: 1px solid #74603c;
+  border-radius: 4px;
+  font-size: 12px;
+  color: #cab285;
+  overflow-wrap: anywhere;
+}
+.navigation-admin .catalog-card-metadata {
+  margin: 12px 0;
+  color: #9e987f;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
 @media (max-width: 600px) {
   .navigation-admin .navigation-admin-header,
   .navigation-admin .navigation-admin-main {
@@ -235,5 +412,12 @@
   }
   .navigation-admin .submission-actions {
     width: 100%;
+  }
+  .navigation-admin .catalog-editor,
+  .navigation-admin .catalog-admin-card {
+    padding: 16px;
+  }
+  .navigation-admin .catalog-editor-fields {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

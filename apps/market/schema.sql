@@ -23,3 +23,30 @@ CREATE TABLE IF NOT EXISTS navigation_submission_limits (
   reset INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS navigation_submission_limits_reset ON navigation_submission_limits(reset);
+
+CREATE TABLE IF NOT EXISTS navigation_site_overrides (
+  id TEXT PRIMARY KEY,
+  data_json TEXT,
+  deleted INTEGER NOT NULL DEFAULT 0 CHECK(deleted IN (0,1)),
+  updated_at INTEGER NOT NULL,
+  CHECK(deleted=1 OR (data_json IS NOT NULL AND json_valid(data_json)))
+);
+CREATE UNIQUE INDEX IF NOT EXISTS navigation_site_overrides_url
+  ON navigation_site_overrides(json_extract(data_json,'$.url')) WHERE deleted=0;
+
+CREATE TABLE IF NOT EXISTS navigation_daily_views (
+  day TEXT PRIMARY KEY,
+  views INTEGER NOT NULL DEFAULT 0 CHECK(views >= 0)
+);
+CREATE TABLE IF NOT EXISTS navigation_daily_clicks (
+  day TEXT NOT NULL,
+  site_id TEXT NOT NULL,
+  clicks INTEGER NOT NULL DEFAULT 0 CHECK(clicks >= 0),
+  PRIMARY KEY(day, site_id)
+);
+CREATE TABLE IF NOT EXISTS navigation_event_limits (
+  ip_hash TEXT PRIMARY KEY,
+  count INTEGER NOT NULL,
+  reset INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS navigation_event_limits_reset ON navigation_event_limits(reset);

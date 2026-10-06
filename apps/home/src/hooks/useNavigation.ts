@@ -71,7 +71,7 @@ export function useNavigation(catalog: Website[]) {
     setSending(false);
     setNotice(
       failed
-        ? '网站已保存在此浏览器。部分记录未送达站长，可在设置中重试。'
+        ? '网站已保存在此浏览器。部分记录未送达站长，可在待提交网站区域重试。'
         : '网站已保存在此浏览器，并提交给站长查看。',
     );
   };

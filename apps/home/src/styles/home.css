@@ -213,6 +213,24 @@ svg {
   scroll-margin-top: 24px;
   border-top: 1px solid #b095586b;
 }
+.directory-panel {
+  padding: 24px;
+  margin-bottom: 24px;
+  border: 1px solid #b79a6266;
+  border-radius: 4px;
+  background: #060a0b80;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 16px 60px #0006;
+}
+.directory-panel > .directory-section:first-child {
+  border-top: 0;
+}
+.directory-panel > .directory-section:first-child .section-heading {
+  padding-top: 0;
+}
+.directory-panel > .directory-section:last-child {
+  margin-bottom: 0;
+}
 .section-heading {
   margin: 0 0 15px;
   padding: 16px 0 0;
@@ -331,6 +349,13 @@ svg {
   font-size: 10px;
   overflow-wrap: anywhere;
 }
+.website-author {
+  display: block;
+  margin-top: 7px;
+  color: #b7aa8e;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
 .website-category {
   display: block;
   margin-top: 12px;
@@ -401,12 +426,16 @@ svg {
   position: absolute;
   top: 13px;
   right: 12px;
-  padding: 1px 5px;
-  border: 1px solid #a6915a47;
+  min-width: 30px;
+  padding: 3px 7px;
+  border: 1px solid #c4a56cb3;
   border-radius: 3px;
-  color: #ddc38d;
-  background: #161c19d9;
-  font-size: 10px;
+  color: #f3dca4;
+  background: #20231fea;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
   pointer-events: none;
   z-index: 2;
 }
@@ -552,6 +581,9 @@ svg {
   }
 }
 @media (max-width: 800px) {
+  .directory-panel {
+    padding: 16px 12px;
+  }
   .brand-symbol {
     display: none;
   }

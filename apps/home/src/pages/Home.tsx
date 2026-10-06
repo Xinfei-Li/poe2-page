@@ -1,27 +1,32 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Compass } from '../components/artwork/Compass';
 import { AddWebsiteDialog } from '../components/AddWebsiteDialog';
 import { CardSizeControl } from '../components/CardSizeControl';
 import { NavigationDialog } from '../components/NavigationDialog';
 import { NavigationIcon } from '../components/NavigationIcon';
 import { WebsiteCard } from '../components/WebsiteCard';
-import { commonWebsites, toolWebsites, websiteCatalog } from '../data/navigation';
 import { useNavigation } from '../hooks/useNavigation';
+import { useWebsiteCatalog } from '../hooks/useWebsiteCatalog';
 import type { Website } from '../lib/navigation';
+import { trackPageView, trackSiteClick } from '../lib/navigation-analytics';
 
 export default function Home() {
-  const navigation = useNavigation(websiteCatalog);
+  useEffect(() => trackPageView(), []);
+  const catalog = useWebsiteCatalog();
+  const navigation = useNavigation(catalog.sites);
   const { preferences, notice } = navigation;
   const [dialog, setDialog] = useState<'add' | null>(null);
   const [removing, setRemoving] = useState<Website | null>(null);
   const [search, setSearch] = useState('');
   const pending = preferences.websites.filter((site) => site.submissionPending).length;
-  const allWebsites = [...websiteCatalog, ...preferences.websites];
+  const commonWebsites: Website[] = catalog.sites.filter((site) => site.section === 'websites');
+  const toolWebsites: Website[] = catalog.sites.filter((site) => site.section === 'tools');
+  const allWebsites: Website[] = [...catalog.sites, ...preferences.websites];
   const favorites = preferences.favorites.flatMap(
     (id) => allWebsites.find((site) => site.id === id) ?? [],
   );
   const matches = (site: Website) =>
-    `${site.title} ${site.description} ${site.url} ${site.category}`
+    `${site.title} ${site.description} ${site.url} ${site.category} ${site.authorLabel ?? ''}`
       .toLowerCase()
       .includes(search.trim().toLowerCase());
   const sections = [
@@ -105,6 +110,23 @@ export default function Home() {
             </button>
           </div>
         )}
+        {!catalog.loaded && catalog.loading && (
+          <div className="navigation-notice" role="status" aria-label="网站目录加载状态">
+            正在加载网站目录，你的个人网站仍可使用。
+          </div>
+        )}
+        {catalog.error && (
+          <div className="navigation-notice" role="alert" aria-label="网站目录加载失败">
+            <span>
+              {catalog.loaded
+                ? '网站目录暂时无法更新，已保留上次加载的内容。'
+                : '暂时无法读取网站目录，你的个人网站仍可使用。'}
+            </span>
+            <button className="quiet-button" onClick={catalog.refresh}>
+              重试加载目录
+            </button>
+          </div>
+        )}
         {pending > 0 && (
           <div className="pending-submissions" role="region" aria-label="待提交网站">
             <p>{pending} 个网站尚未提交给站长，已保存在此浏览器。</p>
@@ -117,50 +139,55 @@ export default function Home() {
             </button>
           </div>
         )}
-        {sections.map((section) => {
-          const sites = section.sites.filter(matches);
-          return (
-            <section
-              key={section.id}
-              id={section.id}
-              className={`directory-section directory-section--${section.id}`}
-              aria-labelledby={`${section.id}-title`}
-            >
-              <header className="section-heading">
-                <div>
-                  <span className="section-number">{section.number}</span>
-                  <h2 id={`${section.id}-title`}>{section.title}</h2>
-                  <span className="section-count">{sites.length.toString().padStart(2, '0')}</span>
-                </div>
-                {section.id === 'favorites' && <span className="section-hint">此浏览器专属</span>}
-              </header>
-              {sites.length ? (
-                <div className="website-grid">
-                  {sites.map((site) => (
-                    <WebsiteCard
-                      key={site.id}
-                      site={site}
-                      size={preferences.size}
-                      favorite={preferences.favorites.includes(site.id)}
-                      onFavorite={() => navigation.toggleFavorite(site.id)}
-                      onRemove={site.custom ? () => setRemoving(site) : undefined}
-                    />
-                  ))}
-                </div>
-              ) : (
-                <div className="empty-directory">
-                  {section.id === 'favorites' && <NavigationIcon name="star" />}
-                  <p>{search ? '没有找到匹配的网站。' : section.empty}</p>
-                  {section.id === 'favorites' && !search && (
-                    <button className="text-button" onClick={() => setDialog('add')}>
-                      添加我的网站 <span>＋</span>
-                    </button>
-                  )}
-                </div>
-              )}
-            </section>
-          );
-        })}
+        <div className="directory-panel">
+          {sections.map((section) => {
+            const sites = section.sites.filter(matches);
+            return (
+              <section
+                key={section.id}
+                id={section.id}
+                className={`directory-section directory-section--${section.id}`}
+                aria-labelledby={`${section.id}-title`}
+              >
+                <header className="section-heading">
+                  <div>
+                    <span className="section-number">{section.number}</span>
+                    <h2 id={`${section.id}-title`}>{section.title}</h2>
+                    <span className="section-count">
+                      {sites.length.toString().padStart(2, '0')}
+                    </span>
+                  </div>
+                  {section.id === 'favorites' && <span className="section-hint">此浏览器专属</span>}
+                </header>
+                {sites.length ? (
+                  <div className="website-grid">
+                    {sites.map((site) => (
+                      <WebsiteCard
+                        key={site.id}
+                        site={site}
+                        size={preferences.size}
+                        favorite={preferences.favorites.includes(site.id)}
+                        onFavorite={() => navigation.toggleFavorite(site.id)}
+                        onRemove={site.custom ? () => setRemoving(site) : undefined}
+                        onVisit={site.custom ? undefined : () => trackSiteClick(site.id)}
+                      />
+                    ))}
+                  </div>
+                ) : (
+                  <div className="empty-directory">
+                    {section.id === 'favorites' && <NavigationIcon name="star" />}
+                    <p>{search ? '没有找到匹配的网站。' : section.empty}</p>
+                    {section.id === 'favorites' && !search && (
+                      <button className="text-button" onClick={() => setDialog('add')}>
+                        添加我的网站 <span>＋</span>
+                      </button>
+                    )}
+                  </div>
+                )}
+              </section>
+            );
+          })}
+        </div>
         <footer className="navigation-footer">
           <span>
             Poe2.page <span className="footer-divider">/</span> 非官方玩家导航

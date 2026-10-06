@@ -1,5 +1,7 @@
 import { fallbackDictionary } from '../src/data/trade-dictionary.ts';
 import { navigationApi } from '../../home/server/navigation-api.ts';
+import { navigationCatalogApi } from '../../home/server/navigation-catalog-api.ts';
+import { navigationAnalyticsApi } from '../../home/server/navigation-analytics.ts';
 import { atlasApi } from '../src/lib/atlas-api.ts';
 import { admin } from './auth.ts';
 import { json } from './http.ts';
@@ -25,6 +27,10 @@ export default {
       if (authResponse) return authResponse;
       const navigationResponse = await navigationApi(req, env, url);
       if (navigationResponse) return navigationResponse;
+      const catalogResponse = await navigationCatalogApi(req, env, url);
+      if (catalogResponse) return catalogResponse;
+      const analyticsResponse = await navigationAnalyticsApi(req, env, url);
+      if (analyticsResponse) return analyticsResponse;
       if (
         p === '/market/api/atlas-directory-groups' ||
         p === '/market/api/atlas-archives' ||

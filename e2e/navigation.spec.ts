@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
-import type { Browser, Page } from '@playwright/test';
+import type { Page } from '@playwright/test';
 import { test, expect } from './fixtures';
+import { loginToAdmin, withIndependentVisitor } from './helpers/navigation';
 
 const submissionPath = '/market/api/navigation/submissions';
 const storageKey = 'poe2.page.navigation.v1';
@@ -53,57 +54,11 @@ async function addWebsite(
   );
 }
 
-async function withIndependentVisitor(
-  browser: Browser,
-  baseURL: string | undefined,
-  use: (visitor: Page) => Promise<void>,
-) {
-  if (baseURL !== 'http://127.0.0.1:8795') throw new Error('Local acceptance only.');
-  const context = await browser.newContext({ baseURL });
-  const failures: string[] = [];
-  await context.route('**/*', async (route) => {
-    const url = new URL(route.request().url());
-    if (url.origin === baseURL) return route.continue();
-    if (url.hostname === 'fonts.googleapis.com') {
-      return route.fulfill({ status: 200, contentType: 'text/css', body: '' });
-    }
-    if (['www.googletagmanager.com', 'www.google-analytics.com'].includes(url.hostname)) {
-      return route.fulfill({ status: 200, contentType: 'application/javascript', body: '' });
-    }
-    failures.push(`Unexpected external request: ${url.origin}${url.pathname}`);
-    await route.abort();
-  });
-  const visitor = await context.newPage();
-  visitor.on('pageerror', (error) => failures.push(error.message));
-  visitor.on('response', (response) => {
-    if (response.status() >= 500) failures.push(`${response.status()} ${response.url()}`);
-  });
-  try {
-    await visitor.goto('/');
-    await use(visitor);
-    expect(failures).toEqual([]);
-  } finally {
-    await context.close();
-  }
-}
-
 async function loginToInbox(page: Page) {
-  const password = process.env.E2E_ADMIN_PASSWORD;
-  if (!password) throw new Error('Missing disposable E2E password.');
-  await page.goto('/market/navigation-admin');
-  await expect(page).toHaveURL(
-    (url) =>
-      url.pathname === '/market/login' &&
-      url.searchParams.get('next') === '/market/navigation-admin',
-  );
-  await expect(page.getByRole('heading', { name: '站长登录', exact: true })).toBeVisible();
-  await expect(page.getByRole('heading', { name: '网站投稿管理', exact: true })).toHaveCount(0);
-  await page.getByLabel('管理密码', { exact: true }).fill(password);
-  await page.getByRole('button', { name: '登录', exact: true }).click();
-  await expect(page).toHaveURL(/\/market\/navigation-admin$/);
+  await loginToAdmin(page);
+  await page.getByRole('tab', { name: '用户推荐', exact: true }).click();
   await expect(page.getByRole('heading', { name: '网站投稿管理', exact: true })).toBeVisible();
 }
-
 test('favorites persist after reload and remain private to one browser', async ({
   page,
   browser,
@@ -139,6 +94,7 @@ test('toolbar card sizes change detail and tool columns directly and persist aft
 }, testInfo) => {
   await page.goto('/');
   const card = page.locator('article[data-site-id="poe2-trade"]');
+  const personalSite = page.locator('article[data-site-id="poe2-codex"]');
   const tool = page.locator('article[data-site-id="tool-trade"]');
   const sizes = page.getByRole('banner').getByRole('group', { name: '卡片大小', exact: true });
   await expect(sizes.getByRole('button')).toHaveCount(3);
@@ -160,6 +116,14 @@ test('toolbar card sizes change detail and tool columns directly and persist aft
     await expect(card.locator('.website-description')).toHaveCount(size === 'small' ? 0 : 1);
     await expect(card.locator('.website-domain')).toHaveCount(size === 'small' ? 0 : 1);
     await expect(card.locator('.website-category')).toHaveCount(size === 'large' ? 1 : 0);
+    const author = personalSite.locator('.website-author');
+    if (size === 'small') {
+      await expect(author).toHaveCount(0);
+    } else {
+      await expect(author).toBeVisible();
+      await expect(author).toContainText('domistae');
+      await expect(author.locator('a')).toHaveCount(0);
+    }
     if (size === 'large') {
       await expect(tool.locator('.website-features')).toBeVisible();
       const features = tool.locator('.website-features li');
@@ -200,6 +164,7 @@ test('toolbar card sizes change detail and tool columns directly and persist aft
     await page.reload();
     await expect(page.getByRole('main')).toHaveAttribute('data-card-size', size);
     await expect(control).toHaveAttribute('aria-pressed', 'true');
+    await expect(personalSite.locator('.website-author')).toHaveCount(size === 'small' ? 0 : 1);
   }
   expect(heights[0]).toBeGreaterThan(heights[1]);
   expect(heights[1]).toBeGreaterThan(heights[2]);
@@ -218,6 +183,7 @@ test('unsafe website URLs are rejected without storing or submitting them', asyn
     }
   });
   await page.goto('/');
+  await expect(page.getByRole('link', { name: '市集存档', exact: true })).toBeVisible();
   const before = await page.getByRole('article').count();
   await page.getByRole('button', { name: '新增网站', exact: true }).click();
   const dialog = page.getByRole('dialog', { name: '新增网站', exact: true });
@@ -268,10 +234,14 @@ test('personal additions stay private while admins can review and delete inbox r
   await expect(record).toContainText(site.description);
   await record.getByRole('button', { name: '标为已查看', exact: true }).click();
   const filters = page.getByRole('group', { name: '按记录状态筛选', exact: true });
-  await filters.getByRole('button', { name: '已查看', exact: true }).click();
+  const reviewedFilter = filters.getByRole('button', { name: '已查看', exact: true });
+  await reviewedFilter.click();
+  await expect(reviewedFilter).toHaveAttribute('aria-pressed', 'true');
   await expect(record).toBeVisible();
   await page.reload();
-  await filters.getByRole('button', { name: '已查看', exact: true }).click();
+  await page.getByRole('tab', { name: '用户推荐', exact: true }).click();
+  await reviewedFilter.click();
+  await expect(reviewedFilter).toHaveAttribute('aria-pressed', 'true');
   await expect(record).toBeVisible();
   await record.getByRole('button', { name: '删除', exact: true }).click();
   await record
@@ -280,6 +250,7 @@ test('personal additions stay private while admins can review and delete inbox r
     .click();
   await expect(record).toHaveCount(0);
   await page.reload();
+  await page.getByRole('tab', { name: '用户推荐', exact: true }).click();
   await filters.getByRole('button', { name: '全部', exact: true }).click();
   await expect(record).toHaveCount(0);
   await page.goto('/');
