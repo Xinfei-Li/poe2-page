@@ -31,7 +31,7 @@ test('home and guide entries remain usable without horizontal overflow', async (
   await expect(page.locator('.navigation-footer')).toContainText('非官方玩家导航');
   await expect(page.locator('.navigation-footer')).not.toContainText(/domistae|MIT/);
   await expect(
-    page.locator('a[href^="/market/navigation-admin"], a[href^="/market/login"]'),
+    page.locator('a[href^="/market/navigation-admin"], a[href="/admin"], a[href^="/market/login"]'),
   ).toHaveCount(0);
   await expect(page.getByRole('link', { name: '站长后台', exact: true })).toHaveCount(0);
   await expect(page.getByRole('button', { name: '显示设置', exact: true })).toHaveCount(0);
@@ -62,9 +62,10 @@ test('home and guide entries remain usable without horizontal overflow', async (
     'href',
     '/atlas/',
   );
-  await expect(tools.getByRole('link', { name: '正则工坊', exact: true })).toHaveAttribute(
+  await expect(tools.getByRole('link', { name: '正则工坊', exact: true })).toHaveCount(0);
+  await expect(page.getByRole('link', { name: '流放工坊', exact: true })).toHaveAttribute(
     'href',
-    'https://cnpoe.com/poe2/regex',
+    'https://cnpoe.com/poe2',
   );
   const guideEntry = tools.getByRole('link', { name: '开荒指南', exact: true });
   await expect(guideEntry).toBeVisible();

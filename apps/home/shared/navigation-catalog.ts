@@ -1,6 +1,7 @@
 import { navigationLanguages, publicWebsiteUrl } from './navigation-validation.ts';
+import { isServerScope, isSiteTopic, type SiteTaxonomy } from './navigation-taxonomy.ts';
 
-export interface CatalogSite {
+export interface CatalogSite extends SiteTaxonomy {
   id: string;
   title: string;
   url: string;
@@ -32,6 +33,8 @@ const inputKeys = new Set([
   'section',
   'position',
   'hidden',
+  'serverScope',
+  'topics',
 ]);
 
 export function isCatalogSiteId(value: unknown): value is string {
@@ -121,6 +124,20 @@ export function catalogInput(value: unknown): CatalogInput | null {
   if (body.artwork !== undefined) {
     if (!artworkNames.some((artwork) => artwork === body.artwork)) return null;
     result.artwork = body.artwork as CatalogSite['artwork'];
+  }
+  if (body.serverScope !== undefined) {
+    if (!isServerScope(body.serverScope)) return null;
+    result.serverScope = body.serverScope;
+  }
+  if (body.topics !== undefined) {
+    if (
+      !Array.isArray(body.topics) ||
+      body.topics.length > 6 ||
+      !body.topics.every(isSiteTopic) ||
+      new Set(body.topics).size !== body.topics.length
+    )
+      return null;
+    result.topics = body.topics;
   }
   return result;
 }

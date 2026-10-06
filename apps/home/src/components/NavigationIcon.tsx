@@ -1,7 +1,17 @@
 export function NavigationIcon({
   name,
 }: {
-  name: 'star' | 'plus' | 'settings' | 'search' | 'close' | 'arrow' | 'trash';
+  name:
+    | 'star'
+    | 'plus'
+    | 'settings'
+    | 'search'
+    | 'close'
+    | 'arrow'
+    | 'trash'
+    | 'person'
+    | 'video'
+    | 'message';
 }) {
   const paths = {
     star: 'm12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9Z',
@@ -11,6 +21,9 @@ export function NavigationIcon({
     close: 'm6 6 12 12M6 18 18 6',
     arrow: 'M6 18 18 6M6 6h12v12',
     trash: 'M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7M14 10v7',
+    person: 'M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0M4 21v-2a8 8 0 0 1 16 0v2',
+    video: 'M3 7h18v13H3zM7 3l3 4M17 3l-3 4m-4 4 6 3-6 3z',
+    message: 'M3 4h18v13H9l-5 4v-4H3zM7 8h10M7 12h7',
   };
   return (
     <svg

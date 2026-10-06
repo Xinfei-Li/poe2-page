@@ -1,6 +1,6 @@
 export const returnPath = (v: string | null) =>
-  v === '/market/navigation-admin'
-    ? '/market/navigation-admin'
+  v === '/admin' || v === '/market/navigation-admin'
+    ? '/admin'
     : v === '/atlas/' || v === '/market/atlas/'
       ? '/atlas/'
       : '/market/';

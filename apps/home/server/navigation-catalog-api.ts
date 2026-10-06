@@ -51,7 +51,14 @@ const readOverridesSql =
   "(SELECT json_extract(value,'$.id') FROM json_each(?)) LIMIT ?";
 
 function savedSite(row: OverrideRow): CatalogSite {
-  const site = catalogSite({ ...JSON.parse(row.data_json ?? 'null'), id: row.id });
+  const seed = defaultSites.get(row.id);
+  // Fill only fields absent from pre-taxonomy overrides; explicit admin choices win.
+  const site = catalogSite({
+    ...(seed?.serverScope ? { serverScope: seed.serverScope } : {}),
+    ...(seed?.topics ? { topics: seed.topics } : {}),
+    ...JSON.parse(row.data_json ?? 'null'),
+    id: row.id,
+  });
   if (!site) throw new Error('Invalid saved navigation catalog.');
   return site;
 }

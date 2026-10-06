@@ -1,29 +1,46 @@
-# 首页导航、站长管理与访问统计
+# 首页导航、站长管理与留言板
 
-首页品牌为 Poe2.page，按「最爱的网站 → 常用网站 → 工具目录」排列。点击星标将网站移到第一层；取消后返回原分类。常用网站使用经过核对的外部链接，本站市集、天赋、攻略和社区正则工具保留在工具目录。
+首页品牌为 Poe2.page，按「最爱的网站 → 常用网站 → 工具目录」排列。点击星标将网站移到第一层；取消后返回原分类。默认目录有 23 个常用外部网站和 3 个本站工具（市集、天赋、攻略），后台维护后实际数量可以不同。社区正则功能统一从流放工坊进入，不再重复放入本站工具目录。导航下方为审核后公开的留言板。
 
 ## 代码职责
 
-- `apps/home/src/pages/Home.tsx`：页面组合、搜索和弹窗切换。
+- `apps/home/src/pages/Home.tsx`：页面组合、筛选与弹窗切换，不承担留言表单或后台业务逻辑。
 - `src/components/WebsiteCard.tsx`、`AddWebsiteDialog.tsx`、`CardSizeControl.tsx`：复用卡片、新增表单和顶栏尺寸切换；不直接操作数据库。
-- `apps/home/data/navigation.ts`：服务端默认公共目录，包含名称、网址、简介、功能要点、语言、分类、已核实个人站作者、插画、分组和顺序；`src/data/navigation.ts` 保留兼容导出。日常公共目录维护通过站长后台完成。
+- `apps/home/data/navigation.ts`：服务端默认公共目录，包含名称、网址、简介、功能要点、语言、区服、用途、已核实个人站作者、插画、分组和顺序；`src/data/navigation.ts` 保留兼容导出。日常公共目录维护通过站长后台完成。
+- `shared/navigation-taxonomy.ts`、`src/lib/directory-filters.ts`、`src/hooks/useDirectoryFilters.ts`：共享分类、纯筛选逻辑及当前页面筛选状态；`NavigationFilters.tsx` 和 `TopicIcon.tsx` 负责呈现。
 - `src/hooks/useWebsiteCatalog.ts`、`src/lib/website-catalog.ts`：从公开 API 加载目录，处理校验、失败重试和页面重新获得焦点时刷新。
 - `src/hooks/useNavigation.ts`：当前浏览器偏好、收藏与新增网站流程。
 - `src/lib/navigation.ts`、`submissions.ts`：存档解析及请求；`shared/navigation-validation.ts` 为前后端共用的输入校验。
 - `src/styles/home.css`：导航与弹窗样式。后台使用独立的 `navigation-admin.css`。
-- `src/pages/NavigationAdmin.tsx`、`components/navigation-admin`：公共目录、用户推荐和访问统计的页面组合与管理组件。
+- `src/pages/NavigationAdmin.tsx`、`components/navigation-admin`：公共目录、用户推荐、访问统计和留言管理的页面组合与管理组件。
 - `src/hooks/useCatalogAdmin.ts`、`useNavigationSubmissions.ts`、`useNavigationAnalytics.ts`：分别维护目录写入、推荐管理和统计请求状态。
 - `src/lib/catalog-admin-api.ts`、`catalog-backup.ts`、`navigation-analytics.ts`：目录请求、JSON 备份与聚合事件上报。
 - `apps/home/server/navigation-api.ts`、`navigation-catalog-api.ts`、`navigation-analytics.ts`：投稿、公共目录与聚合统计 API；管理读取及公共目录写入继续验证现有站长会话。
 - `apps/home/shared/navigation-catalog.ts`、`navigation-analytics.ts`：前后端共享的目录与统计契约及输入校验。
+- `src/components/guestbook`、`src/hooks/useGuestbook.ts`、`useGuestbookForm.ts`、`useGuestbookAdmin.ts`：留言展示、表单和管理请求；`src/lib/guestbook-api.ts`、`shared/guestbook.ts`、`server/guestbook-api.ts` 分别维护客户端请求、共用校验、服务端审核与限流。留言样式独立放在 `src/styles/guestbook.css`。
 
 顶栏提供带图标的大、中、小卡片按钮，点击即可切换并保存当前浏览器的选择，无需打开设置弹窗。小卡显示名称、图标、语言和操作；中卡增加简介、网址，以及已核实个人站的作者；大卡再增加功能要点、分类，内置工具卡保留插画。工具目录在桌面的大、中模式为两列，小模式为四列；手机分别为一列、一列和两列。
 
 首页使用 `/home/world.webp` 作为游戏背景。`.directory-panel` 是包住最爱、常用网站、工具目录三个区块的一整块半透明毛玻璃底板；页头搜索、通知、待提交提示和页脚位于底板之外。顶栏、底板与卡片均保留半透明背景和模糊效果，自动验收检查浏览器实际计算的背景透明度与非零 `backdrop-filter`，防止构建时只留下无效前缀导致模糊失效。
 
-作者仅标注在已有明确信息的个人网站卡片内，使用纯文本 `.website-author`，不增加外部链接。例如流放 Codex 在中、大卡显示 `domistae`，小卡省略。未核实作者的网站不推测归属，也不将某个个人站作者标成整站作者。页脚只显示 Poe2.page 与非官方玩家导航说明；攻略来源与 MIT 许可继续保留在攻略页面、README 和许可证文件中。
+作者仅标注在已有明确信息的个人网站卡片内，使用纯文本 `.website-author`，不增加作者外链。例如流放 Codex 在中、大卡显示 `domistae`，小卡省略。PoE2 折扣站按用户确认标“个人站”，不推测作者姓名。未核实作者的网站不推测归属，也不将某个个人站作者标成整站作者。页脚显示 Poe2.page、非官方玩家导航说明及[站长的 B 站](https://space.bilibili.com/143541859)链接；不显示后台入口或攻略署名。B 站链接在新标签页打开，不嵌入视频。攻略来源与 MIT 许可继续保留在攻略页面、README 和许可证文件中。
 
 语言标记为繁（繁体中文）、简（简体中文）、En（英文）、全（已确认支持简体、繁体及英文），统一使用 13px 正常字重标签放在卡片右上角，三档尺寸均显示；按实际入口和网站支持情况维护，不凭名称猜测。
+
+## 区服与用途
+
+`serverScope` 与 `topics` 独立于语言和目录层级：
+
+| 字段          | 值与含义                                                                                                                                                                                                |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `serverScope` | `global` 国际服、`china` 国服、`universal` 通用、`unknown` 待核实                                                                                                                                       |
+| `topics`      | `campaign` 剧情攻略、`builds` BD 配装、`database` 资料查询、`economy` 交易物价、`filters` 物品过滤、`hideout` 藏身处、`community` 论坛社区、`official` 官方资讯、`tools` 实用工具、`cosmetics` 外观折扣 |
+
+一个网站可有多个用途，主用途排第一，用于分类图标；无明确区服证据时使用待核实，不能根据中文或英文界面推断。通用表示“不依赖交易区服，版本差异请参考站点”。选择国服或国际服时同时展示通用资源；选择通用仅显示通用资源；待核实网站仍能在全部区服中找到。
+
+文字搜索与区服、用途筛选共同作用于三层导航，不改变收藏、顺序或本地存档。搜索覆盖名称、简介、网址、作者和分类信息；清除筛选恢复完整目录。旧个人存档不含区服或用途时仍可读取，按待核实、未分类处理。旧公共覆盖记录缺失分类时沿用同 ID 默认条目的分类，站长显式保存的值优先。
+
+本次新增藏身处布局、国服通货行情、PoE2 Wiki、桌面查价、在线角色天赋、技能兼容查询、国服过滤器和腾讯国服官网，共 8 条；移除重复 `tool-regex` 种子后默认总数为 26。核实入口、语言和版本限制见 [网站研究记录](navigation-research-20261006.md)。例如通货监控需进入后选择 POE2，天赋规划和制作模拟的测试版数据需核对游戏版本。
 
 ## 动态公共目录
 
@@ -45,15 +62,27 @@
 
 ## 站长管理
 
-站长直接在地址栏打开 `/market/navigation-admin`；普通访客的首页、市集及天赋页面不显示站长登录或管理入口。服务端会将未登录访问重定向到 `/market/login?next=/market/navigation-admin`，使用原有站长密码登录后返回后台。后台页面与收件箱 API 均验证会话身份，隐藏链接不代替鉴权。
+站长直接在地址栏打开 `/admin`；普通访客的首页、市集及天赋页面不显示站长登录或管理入口。旧 `/market/navigation-admin` 和尾斜杠入口以 303 跳转到 `/admin`；匿名访问 `/admin` 再以 303 跳转到 `/market/login?next=/admin`，使用原有站长密码登录后返回后台。后台页面与管理 API 均验证会话身份，隐藏链接不代替鉴权。
 
-「网站卡片」为默认页签，管理当前完整公共目录，包括隐藏卡片。站长可新增、编辑名称、网址、简介、语言、分类、图标短字、作者标注、功能要点、插画、归属目录和显示状态；上移、下移按所属分组的完整顺序处理，搜索和筛选不会把其他卡片从排序请求中遗漏。公共目录最多 500 张卡片，规范化后重复的网址会被拒绝，默认内置工具也可由站长编辑、隐藏或删除。
+会话 Cookie 的路径为 `/`，让后台页面与 `/market/api` 使用同一会话；登录同时清理旧 `/market` 路径 Cookie，退出清理两个路径，避免旧 Cookie 与新会话混用。后台响应不缓存并禁止搜索收录。
+
+「网站卡片」为默认页签，管理当前完整公共目录，包括隐藏卡片。站长可新增、编辑名称、网址、简介、语言、区服、用途、分类、图标短字、作者标注、功能要点、插画、归属目录和显示状态；上移、下移按所属分组的完整顺序处理，搜索和筛选不会把其他卡片从排序请求中遗漏。公共目录最多 500 张卡片，规范化后重复的网址会被拒绝，默认内置工具也可由站长编辑、隐藏或删除。
 
 保存得到服务端成功响应后才显示已保存并关闭编辑器；失败保留输入，供修正或重试。切换处理用户推荐不会覆盖当前编辑稿，须先选择保留当前编辑稿或明确放弃后再添加推荐。删除需在页面再次确认，隐藏和删除都不会修改访客浏览器中的收藏记录。会话失效时提示重新登录。
 
 「用户推荐」保留按待查看、已查看、已忽略或全部筛选，以及分页、标记和删除匿名投稿的功能。点击「加入公共目录」仅打开预填编辑器，站长核实并点击「保存并发布」后才写入公共目录。发布不自动改变推荐的审核状态，避免发布成功与状态写入失败相互混淆。删除推荐记录不会删除用户浏览器中的网站，收件箱内容不提供给未登录访客。
 
-「导出目录备份」下载当前已加载的完整有效目录，包括隐藏卡片、排序、作者、功能要点和插画配置，不受当前搜索或目录筛选影响。JSON 结构为 `{ version: 1, exportedAt: "ISO 时间", sites: [...] }`，建议先刷新目录再导出。只导出目录字段，不含密钥、用户推荐、私人收藏或统计；已删除条目的墓碑不在该快照内。当前不提供导入功能，备份全库或保留删除历史仍应使用 D1 SQL 导出。
+「导出目录备份」下载当前已加载的完整有效目录，包括隐藏卡片、排序、区服、用途、作者、功能要点和插画配置，不受当前搜索或目录筛选影响。JSON 结构为 `{ version: 1, exportedAt: "ISO 时间", sites: [...] }`，建议先刷新目录再导出。只导出目录字段，不含密钥、用户推荐、私人收藏、留言或统计；已删除条目的墓碑不在该快照内。当前不提供导入功能，备份全库或保留删除历史仍应使用 D1 SQL 导出。
+
+## 留言审核与回复
+
+访客可填写最多 30 字的称呼和 1–1000 字留言，称呼留空显示“访客”。表单提示审核后公开；发送失败保留输入，成功只说明已送审，不立即出现在公开列表。留言以纯文本呈现，不执行用户输入的 HTML。公开列表分页并支持刷新。
+
+`POST /market/api/guestbook` 接收留言，严格检查来源、JSON 大小和字段，默认写入 `pending`。服务端按小时轮换加盐 IP 哈希限流，每小时最多 10 次；一小时内同称呼、同内容去重。不保存原始 IP，也不把去重指纹或限流键返回给访客。
+
+`GET /market/api/guestbook` 返回 `{ messages, hasMore }`，只含 `published` 留言及其站长回复，不返回待审核或隐藏记录。`GET /market/api/guestbook/admin` 必须通过站长会话检查，匿名访问返回 403；后台可按待审核、已公开、已隐藏或全部筛选。
+
+站长在「留言管理」中明确点击公开后，访客才能看到相应留言和回复。保存回复不会改变公开状态；清空并保存可以删除回复。隐藏后访客不再看到整条留言及回复，后台仍保留；删除则在页面确认后永久删除留言和回复。写入失败显示错误并保留编辑内容，会话失效提示重新登录。
 
 ## 聚合访问统计
 
@@ -67,13 +96,15 @@
 
 ## 数据库迁移与发布
 
-迁移为增量、幂等建表，保持原有市集、天赋、登录及会话数据不变：
+迁移按编号增量执行，保留原有市集、天赋、登录及会话数据；`0005` 除去重和补缺失作者标注外，不覆盖现有目录内容：
 
-| 迁移                              | 用途                         |
-| --------------------------------- | ---------------------------- |
-| `0001-navigation-submissions.sql` | 用户推荐与投稿限流           |
-| `0002-navigation-catalog.sql`     | 持久化目录覆盖记录和删除标记 |
-| `0003-navigation-analytics.sql`   | 每日访问、每日点击与短期限流 |
+| 迁移                                    | 用途                                                           |
+| --------------------------------------- | -------------------------------------------------------------- |
+| `0001-navigation-submissions.sql`       | 用户推荐与投稿限流                                             |
+| `0002-navigation-catalog.sql`           | 持久化目录覆盖记录和删除标记                                   |
+| `0003-navigation-analytics.sql`         | 每日访问、每日点击与短期限流                                   |
+| `0004-guestbook.sql`                    | 留言、审核状态、站长回复与投稿限流                             |
+| `0005-navigation-directory-refresh.sql` | 为重复正则工具写删除标记，给缺失作者的折扣站覆盖记录补“个人站” |
 
 先完成本地检查，再备份预览环境并执行缺失迁移。下面为仓库根目录下的 PowerShell 示例，备份文件使用时间戳，保持未跟踪：
 
@@ -82,10 +113,12 @@ $navigationBackupStamp = Get-Date -Format 'yyyyMMdd-HHmmss'
 New-Item -ItemType Directory -Force .local | Out-Null
 npx wrangler d1 export poe2-page-preview --env preview --remote --output ".local/navigation-preview-$navigationBackupStamp.sql"
 
-# 已完成 0001 的环境可跳过这一条
+# 仅执行尚未安装的迁移，已安装的 0001–0003 可跳过
 npx wrangler d1 execute DB --env preview --remote --file migrations/0001-navigation-submissions.sql
 npx wrangler d1 execute DB --env preview --remote --file migrations/0002-navigation-catalog.sql
 npx wrangler d1 execute DB --env preview --remote --file migrations/0003-navigation-analytics.sql
+npx wrangler d1 execute DB --env preview --remote --file migrations/0004-guestbook.sql
+npx wrangler d1 execute DB --env preview --remote --file migrations/0005-navigation-directory-refresh.sql
 ```
 
 将代码推送到 `preview`，等待本次提交的 GitHub 和 Cloudflare 构建结果，完成预览只读检查后，才备份和迁移正式环境，并合并到 `main`：
@@ -94,14 +127,16 @@ npx wrangler d1 execute DB --env preview --remote --file migrations/0003-navigat
 $navigationBackupStamp = Get-Date -Format 'yyyyMMdd-HHmmss'
 npx wrangler d1 export poe2-market --remote --output ".local/navigation-production-$navigationBackupStamp.sql"
 
-# 已完成 0001 的环境可跳过这一条
+# 仅执行尚未安装的迁移，已安装的 0001–0003 可跳过
 npx wrangler d1 execute DB --remote --file migrations/0001-navigation-submissions.sql
 npx wrangler d1 execute DB --remote --file migrations/0002-navigation-catalog.sql
 npx wrangler d1 execute DB --remote --file migrations/0003-navigation-analytics.sql
+npx wrangler d1 execute DB --remote --file migrations/0004-guestbook.sql
+npx wrangler d1 execute DB --remote --file migrations/0005-navigation-directory-refresh.sql
 ```
 
-每次确认备份命令和迁移命令成功后再继续下一步。Cloudflare Builds 只构建和部署代码，不会自动执行这些 SQL 文件。新本地环境和自动浏览器测试继续用 `apps/market/schema.sql` 初始化全部表，已有线上环境使用迁移文件。代码回退不删除新表，也不撤销后台目录修改、删除标记、投稿或统计。
+每次确认备份命令和迁移命令成功后再继续下一步。`0005` 必须在 `0002` 已创建目录覆盖表后执行，并记录已执行状态；不要把迁移当作每次部署的重置脚本。它保留已有非空作者标注，对旧排序生成的重复正则覆盖记录也写入删除标记。Cloudflare Builds 只构建和部署代码，不会自动执行这些 SQL 文件。新本地环境和自动浏览器测试继续用 `apps/market/schema.sql` 初始化全部表，已有线上环境使用迁移文件。代码回退不删除新表，也不撤销后台目录修改、去重删除标记、投稿、留言、回复或统计。
 
-修改导航交互后运行 `npm run check:all`，并运行两个环境的部署干跑。服务端测试使用一次性 SQLite，浏览器验收使用一次性本地 Worker/D1；覆盖背景与毛玻璃底板、三档信息和列数、作者与语言标记、动态目录、收藏隔离、公共目录编辑与排序、隐藏/删除、推荐发布、JSON 备份、统计和失败重试等行为。最终测试及发布是否成功，以当前提交对应的实际运行结果为准。
+修改导航交互后运行 `npm run check:all`，并运行两个环境的部署干跑。服务端测试使用一次性 SQLite，浏览器验收使用一次性本地 Worker/D1；检查背景与毛玻璃底板、三档信息和列数、分类筛选、作者与语言标记、动态目录、收藏隔离、公共目录编辑与排序、隐藏/删除、推荐发布、JSON 备份、统计、留言审核回复及失败重试等行为。最终测试及发布是否成功，以当前提交对应的实际运行结果为准。
 
-线上验收只做页面与 API 的只读检查，例如 GET 首页、公共目录和鉴权响应；不要在线上创建测试卡片、修改排序、删除数据、提交模拟投稿或模拟统计事件，也不要把自动浏览器写入测试指向预览或正式域名。迁移、正常站长编辑和发布属于明确的管理操作，不能混作验收测试。
+线上验收只做页面与 API 的只读检查，例如 GET 首页、公共目录、已公开留言和鉴权响应。`npm run smoke -- https://preview.poe2.page` 检查匿名 `/admin` 登录跳转、旧后台路径跳转和管理 API 的 403；不会登录、执行前端脚本或发送写入请求。不要在线上创建测试卡片、修改排序、删除数据、提交模拟推荐、留言、回复或统计事件，也不要把自动浏览器写入测试指向预览或正式域名。迁移、正常站长编辑和发布属于明确的管理操作，不能混作验收测试。

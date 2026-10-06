@@ -4,5 +4,5 @@ import NavigationAdmin from './pages/NavigationAdmin';
 import './styles/home.css';
 
 createRoot(document.getElementById('root')!).render(
-  window.location.pathname === '/market/navigation-admin' ? <NavigationAdmin /> : <Home />,
+  window.location.pathname === '/admin' ? <NavigationAdmin /> : <Home />,
 );

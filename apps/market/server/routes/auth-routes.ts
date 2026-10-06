@@ -1,4 +1,4 @@
-import { cookie, hash } from '../auth.ts';
+import { cookie, hash, sessionTokens } from '../auth.ts';
 import { json } from '../http.ts';
 import { login, returnPath } from '../views/login-page.ts';
 export async function authRoutes(req: Request, env: any, url: URL): Promise<Response | null> {
@@ -28,30 +28,30 @@ export async function authRoutes(req: Request, env: any, url: URL): Promise<Resp
       .bind(await hash(token), now + 28800000)
       .run();
     await env.DB.prepare('DELETE FROM attempts WHERE ip=? OR reset<=?').bind(ip, now).run();
-    return new Response(null, {
-      status: 303,
-      headers: {
-        Location: returnPath(new URLSearchParams(raw).get('next')),
-        'Set-Cookie': cookie(token, 28800),
-        'Cache-Control': 'no-store',
-      },
+    const headers = new Headers({
+      Location: returnPath(new URLSearchParams(raw).get('next')),
+      'Set-Cookie': cookie(token, 28800),
+      'Cache-Control': 'no-store',
     });
+    headers.append('Set-Cookie', cookie('', 0, '/market'));
+    return new Response(null, { status: 303, headers });
   }
   if (p === '/market/logout' && req.method === 'POST') {
-    const token = req.headers
-      .get('cookie')
-      ?.match(/(?:^|;\s*)market_session=([a-f0-9]{64})(?:;|$)/)?.[1];
-    if (token)
-      await env.DB.prepare('DELETE FROM sessions WHERE token=?')
-        .bind(await hash(token))
+    const tokens = sessionTokens(req);
+    if (tokens.length > 2) return json({ error: '登录状态无效，请清理浏览器登录信息。' }, 400);
+    if (tokens.length) {
+      const hashes = await Promise.all(tokens.map(hash));
+      await env.DB.prepare('DELETE FROM sessions WHERE token IN (?,?)')
+        .bind(hashes[0], hashes[1] ?? hashes[0])
         .run();
-    return new Response(null, {
-      status: 303,
-      headers: {
-        Location: returnPath(url.searchParams.get('next')),
-        'Set-Cookie': cookie('', 0),
-      },
+    }
+    const headers = new Headers({
+      Location: returnPath(url.searchParams.get('next')),
+      'Set-Cookie': cookie('', 0),
+      'Cache-Control': 'no-store',
     });
+    headers.append('Set-Cookie', cookie('', 0, '/market'));
+    return new Response(null, { status: 303, headers });
   }
 
   return null;

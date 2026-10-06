@@ -38,16 +38,14 @@ export async function withIndependentVisitor(
 export async function loginToAdmin(page: Page) {
   const password = process.env.E2E_ADMIN_PASSWORD;
   if (!password) throw new Error('Missing disposable E2E password.');
-  await page.goto('/market/navigation-admin');
+  await page.goto('/admin');
   await expect(page).toHaveURL(
-    (url) =>
-      url.pathname === '/market/login' &&
-      url.searchParams.get('next') === '/market/navigation-admin',
+    (url) => url.pathname === '/market/login' && url.searchParams.get('next') === '/admin',
   );
   await expect(page.getByRole('heading', { name: '站长登录', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: '网站投稿管理', exact: true })).toHaveCount(0);
   await page.getByLabel('管理密码', { exact: true }).fill(password);
   await page.getByRole('button', { name: '登录', exact: true }).click();
-  await expect(page).toHaveURL(/\/market\/navigation-admin$/);
+  await expect(page).toHaveURL(/\/admin$/);
   await expect(page.getByRole('heading', { name: '站长管理', exact: true })).toBeVisible();
 }

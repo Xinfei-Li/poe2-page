@@ -16,7 +16,11 @@ async function routeRequest(request: Request, env: Env): Promise<Response> {
   if (url.pathname === '/_market' || url.pathname.startsWith('/_market/')) {
     return new Response('Not found', { status: 404 });
   }
-  if (url.pathname === '/market/navigation-admin') {
+  if (
+    ['/admin', '/admin/', '/market/navigation-admin', '/market/navigation-admin/'].includes(
+      url.pathname,
+    )
+  ) {
     const headers = new Headers({
       'Cache-Control': 'no-store',
       'X-Robots-Tag': 'noindex, nofollow',
@@ -25,6 +29,10 @@ async function routeRequest(request: Request, env: Env): Promise<Response> {
       headers.set('Allow', 'GET, HEAD');
       return new Response('Method not allowed', { status: 405, headers });
     }
+    if (url.pathname !== '/admin') {
+      headers.set('Location', '/admin');
+      return new Response(null, { status: 303, headers });
+    }
     let isAdmin = false;
     try {
       isAdmin = await admin(request, env);
@@ -32,7 +40,7 @@ async function routeRequest(request: Request, env: Env): Promise<Response> {
       return new Response('服务暂时不可用，请稍后重试。', { status: 503, headers });
     }
     if (!isAdmin) {
-      headers.set('Location', '/market/login?next=/market/navigation-admin');
+      headers.set('Location', '/market/login?next=/admin');
       return new Response(null, { status: 303, headers });
     }
     url.pathname = '/index.html';

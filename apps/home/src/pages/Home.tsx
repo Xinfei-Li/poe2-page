@@ -7,6 +7,9 @@ import { NavigationIcon } from '../components/NavigationIcon';
 import { WebsiteCard } from '../components/WebsiteCard';
 import { useNavigation } from '../hooks/useNavigation';
 import { useWebsiteCatalog } from '../hooks/useWebsiteCatalog';
+import { useDirectoryFilters } from '../hooks/useDirectoryFilters';
+import { NavigationFilters } from '../components/NavigationFilters';
+import { Guestbook } from '../components/guestbook/Guestbook';
 import type { Website } from '../lib/navigation';
 import { trackPageView, trackSiteClick } from '../lib/navigation-analytics';
 
@@ -17,18 +20,14 @@ export default function Home() {
   const { preferences, notice } = navigation;
   const [dialog, setDialog] = useState<'add' | null>(null);
   const [removing, setRemoving] = useState<Website | null>(null);
-  const [search, setSearch] = useState('');
   const pending = preferences.websites.filter((site) => site.submissionPending).length;
   const commonWebsites: Website[] = catalog.sites.filter((site) => site.section === 'websites');
   const toolWebsites: Website[] = catalog.sites.filter((site) => site.section === 'tools');
   const allWebsites: Website[] = [...catalog.sites, ...preferences.websites];
+  const filters = useDirectoryFilters(allWebsites);
   const favorites = preferences.favorites.flatMap(
     (id) => allWebsites.find((site) => site.id === id) ?? [],
   );
-  const matches = (site: Website) =>
-    `${site.title} ${site.description} ${site.url} ${site.category} ${site.authorLabel ?? ''}`
-      .toLowerCase()
-      .includes(search.trim().toLowerCase());
   const sections = [
     {
       id: 'favorites',
@@ -72,6 +71,7 @@ export default function Home() {
           <a href="#favorites">最爱</a>
           <a href="#websites">常用网站</a>
           <a href="#tools">工具目录</a>
+          <a href="#guestbook">留言板</a>
         </nav>
         <div className="header-actions">
           <CardSizeControl size={preferences.size} onSize={navigation.setSize} />
@@ -93,13 +93,14 @@ export default function Home() {
             <input
               type="search"
               placeholder="搜索网站或工具"
-              value={search}
-              onChange={(event) => setSearch(event.target.value)}
+              value={filters.search}
+              onChange={(event) => filters.setSearch(event.target.value)}
             />
           </label>
         </div>
+        <NavigationFilters filters={filters} />
         {notice && (
-          <div className="navigation-notice" role="status">
+          <div className="navigation-notice" role="status" aria-label="导航操作提示">
             <span>{notice}</span>
             <button
               className="icon-button"
@@ -141,7 +142,7 @@ export default function Home() {
         )}
         <div className="directory-panel">
           {sections.map((section) => {
-            const sites = section.sites.filter(matches);
+            const sites = section.sites.filter(filters.matches);
             return (
               <section
                 key={section.id}
@@ -176,8 +177,8 @@ export default function Home() {
                 ) : (
                   <div className="empty-directory">
                     {section.id === 'favorites' && <NavigationIcon name="star" />}
-                    <p>{search ? '没有找到匹配的网站。' : section.empty}</p>
-                    {section.id === 'favorites' && !search && (
+                    <p>{filters.active ? '没有找到匹配的网站。' : section.empty}</p>
+                    {section.id === 'favorites' && !filters.active && (
                       <button className="text-button" onClick={() => setDialog('add')}>
                         添加我的网站 <span>＋</span>
                       </button>
@@ -188,10 +189,20 @@ export default function Home() {
             );
           })}
         </div>
+        <Guestbook />
         <footer className="navigation-footer">
           <span>
             Poe2.page <span className="footer-divider">/</span> 非官方玩家导航
           </span>
+          <a
+            className="owner-channel"
+            href="https://space.bilibili.com/143541859"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <NavigationIcon name="video" />
+            站长的 B 站<NavigationIcon name="arrow" />
+          </a>
         </footer>
       </main>
       {dialog === 'add' && (

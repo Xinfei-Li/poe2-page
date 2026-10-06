@@ -1,0 +1,60 @@
+.navigation-admin .catalog-topic-field {
+  min-width: 0;
+  margin: 0;
+  padding: 14px;
+  border: 1px solid #6e5b3b;
+  border-radius: 4px;
+}
+.navigation-admin .catalog-topic-field legend {
+  padding: 0 6px;
+  color: #c5b89c;
+  font-size: 12px;
+}
+.navigation-admin .catalog-topic-field > p {
+  margin: 0 0 10px;
+  color: #aaa797;
+  font-size: 11px;
+}
+.navigation-admin .catalog-topic-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 8px 14px;
+}
+.navigation-admin .catalog-topic-options label {
+  display: flex;
+  min-height: 32px;
+  align-items: center;
+  gap: 8px;
+  color: #d7ccb5;
+  font-size: 12px;
+}
+.navigation-admin .catalog-topic-options input[type='checkbox'] {
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  padding: 0;
+  accent-color: #c5a870;
+}
+.navigation-admin .catalog-topic-options label:has(input:disabled) {
+  opacity: 0.55;
+}
+.navigation-admin .catalog-card-taxonomy {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0 18px;
+  padding: 0;
+  list-style: none;
+}
+.navigation-admin .catalog-card-taxonomy li {
+  padding: 2px 7px;
+  border: 1px solid #655337;
+  border-radius: 3px;
+  color: #d0bd92;
+  font-size: 11px;
+}
+.navigation-admin .catalog-card-taxonomy .catalog-topic-empty {
+  border-color: #50584e;
+  color: #a5a196;
+}

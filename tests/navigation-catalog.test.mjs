@@ -8,6 +8,7 @@ import {
   readNavigationSite,
 } from '../apps/home/server/navigation-catalog-api.ts';
 import { websiteCatalog } from '../apps/home/data/navigation.ts';
+import { siteTopics, serverScopes } from '../apps/home/shared/navigation-taxonomy.ts';
 import {
   catalogInput,
   catalogSite,
@@ -110,13 +111,13 @@ function setup(t) {
   return { sql, env, state, request, login };
 }
 
-test('public catalog exposes the shared nineteen defaults without creating overrides', async (t) => {
+test('public catalog exposes the shared classified defaults without creating overrides', async (t) => {
   const { request, sql } = setup(t);
   const response = await request(publicPath);
   assert.equal(response.status, 200);
   assert.equal(response.headers.get('cache-control'), 'no-store');
   const { sites } = await response.json();
-  assert.equal(sites.length, 19);
+  assert.equal(sites.length, websiteCatalog.length);
   assert.deepEqual(sites, [...websiteCatalog].sort(compareCatalogSites));
   assert.ok(sites.every((site) => catalogSite(site) && !site.hidden));
   assert.equal(sql.prepare('SELECT COUNT(*) AS n FROM navigation_site_overrides').get().n, 0);
@@ -151,6 +152,148 @@ test('single-site lookup validates saved data without falling back to a default 
     )
     .run(seed.id, JSON.stringify({ ...payload(seed), url: 'javascript:alert(1)' }), Date.now());
   await assert.rejects(readNavigationSite(env, seed.id), /Invalid saved navigation catalog/);
+});
+
+test('legacy default overrides gain only missing taxonomy without changing saved card details or writing during reads', async (t) => {
+  const { sql, env, login, request } = setup(t);
+  const adminRequest = await login();
+  const seed = websiteCatalog.find((site) => site.serverScope && site.topics?.length);
+  assert.ok(seed);
+  const { serverScope: _scope, topics: _topics, ...oldInput } = payload(seed);
+  const legacy = {
+    ...oldInput,
+    title: '站长保存的旧标题',
+    position: 987,
+    hidden: true,
+    language: 'en',
+    authorLabel: '站长自定义署名',
+  };
+  sql
+    .prepare(
+      'INSERT INTO navigation_site_overrides(id,data_json,deleted,updated_at) VALUES(?,?,0,7)',
+    )
+    .run(seed.id, JSON.stringify(legacy));
+  const before = sql.prepare('SELECT * FROM navigation_site_overrides WHERE id=?').get(seed.id);
+  const expected = { ...legacy, id: seed.id, serverScope: seed.serverScope, topics: seed.topics };
+  assert.deepEqual(await readNavigationSite(env, seed.id), expected);
+  const listed = (await (await adminRequest()).json()).sites.find((site) => site.id === seed.id);
+  assert.deepEqual(listed, expected);
+  assert.ok(!(await (await request(publicPath)).json()).sites.some((site) => site.id === seed.id));
+  assert.deepEqual(
+    sql.prepare('SELECT * FROM navigation_site_overrides WHERE id=?').get(seed.id),
+    before,
+  );
+  sql
+    .prepare('UPDATE navigation_site_overrides SET deleted=1,data_json=NULL WHERE id=?')
+    .run(seed.id);
+  assert.equal(await readNavigationSite(env, seed.id), null);
+  assert.ok(!(await (await adminRequest()).json()).sites.some((site) => site.id === seed.id));
+});
+
+test('explicit unknown scope and empty topics survive while each absent taxonomy field falls back independently', async (t) => {
+  const { sql, env, login } = setup(t);
+  const adminRequest = await login();
+  const seed = websiteCatalog.find((site) => site.serverScope !== 'unknown' && site.topics?.length);
+  assert.ok(seed);
+  const { serverScope: _scope, topics: _topics, ...legacy } = payload(seed);
+  const write = sql.prepare(
+    'INSERT INTO navigation_site_overrides(id,data_json,deleted,updated_at) VALUES(?,?,0,3) ' +
+      'ON CONFLICT(id) DO UPDATE SET data_json=excluded.data_json',
+  );
+  for (const [saved, expectedScope, expectedTopics] of [
+    [{ serverScope: 'unknown', topics: [] }, 'unknown', []],
+    [{ serverScope: 'unknown' }, 'unknown', seed.topics],
+    [{ topics: [] }, seed.serverScope, []],
+  ]) {
+    write.run(seed.id, JSON.stringify({ ...legacy, ...saved }));
+    const direct = await readNavigationSite(env, seed.id);
+    assert.equal(direct.serverScope, expectedScope);
+    assert.deepEqual(direct.topics, expectedTopics);
+    const listed = (await (await adminRequest()).json()).sites.find((site) => site.id === seed.id);
+    assert.deepEqual(listed, direct);
+  }
+});
+
+test('a legacy custom card with no matching seed receives no guessed taxonomy', async (t) => {
+  const { sql, env, login, request } = setup(t);
+  const id = `site:${crypto.randomUUID()}`;
+  const legacy = { ...input('unclassified'), language: 'zh-Hans', category: '国服攻略' };
+  sql
+    .prepare(
+      'INSERT INTO navigation_site_overrides(id,data_json,deleted,updated_at) VALUES(?,?,0,1)',
+    )
+    .run(id, JSON.stringify(legacy));
+  const saved = await readNavigationSite(env, id);
+  assert.deepEqual(saved, { id, ...legacy });
+  assert.equal(Object.hasOwn(saved, 'serverScope'), false);
+  assert.equal(Object.hasOwn(saved, 'topics'), false);
+  const adminRequest = await login();
+  for (const response of [await request(publicPath), await adminRequest()]) {
+    assert.equal(response.status, 200);
+    assert.deepEqual(
+      (await response.json()).sites.find((site) => site.id === id),
+      saved,
+    );
+  }
+});
+
+test('optional taxonomy accepts legacy inputs, persists all supported scopes and permits an explicit empty classification', async (t) => {
+  const { login, request, env } = setup(t);
+  const adminRequest = await login();
+  assert.deepEqual(catalogInput(input('legacy')), input('legacy'));
+  for (const serverScope of serverScopes) {
+    const classified = {
+      ...input(`classified-${serverScope}`),
+      serverScope,
+      topics: siteTopics.slice(0, 6),
+    };
+    const response = await adminRequest(collection, 'POST', classified);
+    assert.equal(response.status, 201);
+    const { site } = await response.json();
+    assert.deepEqual(payload(site), classified);
+    assert.deepEqual(await readNavigationSite(env, site.id), site);
+    assert.deepEqual(
+      (await (await request(publicPath)).json()).sites.find((item) => item.id === site.id),
+      site,
+    );
+    const cleared = { ...classified, serverScope: 'unknown', topics: [] };
+    const updated = await adminRequest(`${collection}/${site.id}`, 'PUT', cleared);
+    assert.equal(updated.status, 200);
+    assert.deepEqual(payload((await updated.json()).site), cleared);
+    assert.deepEqual(payload(await readNavigationSite(env, site.id)), cleared);
+  }
+});
+
+test('invalid taxonomy never creates a card or alters an existing classification', async (t) => {
+  const { sql, login } = setup(t);
+  const adminRequest = await login();
+  const good = {
+    ...input('classification-validation'),
+    serverScope: 'china',
+    topics: ['tools', 'campaign'],
+  };
+  const { site } = await (await adminRequest(collection, 'POST', good)).json();
+  const before = sql.prepare('SELECT * FROM navigation_site_overrides').all();
+  for (const invalid of [
+    { serverScope: 'zh-Hans' },
+    { serverScope: 'international' },
+    { serverScope: null },
+    { serverScope: ['china'] },
+    { serverScope: true },
+    { topics: 'tools' },
+    { topics: {} },
+    { topics: null },
+    { topics: ['tools', 'tools'] },
+    { topics: ['unknown'] },
+    { topics: ['tools', 3] },
+    { topics: siteTopics.slice(0, 7) },
+  ]) {
+    const body = { ...good, ...invalid };
+    assert.equal(catalogInput(body), null);
+    assert.equal((await adminRequest(collection, 'POST', body)).status, 400);
+    assert.equal((await adminRequest(`${collection}/${site.id}`, 'PUT', body)).status, 400);
+  }
+  assert.deepEqual(sql.prepare('SELECT * FROM navigation_site_overrides').all(), before);
 });
 
 test('catalog management rejects anonymous, forged and expired sessions on every method', async (t) => {
@@ -382,7 +525,7 @@ test('reorder persists all cards atomically, retains sections and preserves hidd
     assert.equal(site.section, before.find((original) => original.id === site.id).section);
   assert.equal(sites.find((site) => site.id === websiteCatalog[0].id).hidden, true);
   assert.deepEqual((await (await adminRequest()).json()).sites, sites);
-  assert.equal((await (await request(publicPath)).json()).sites.length, 18);
+  assert.equal((await (await request(publicPath)).json()).sites.length, websiteCatalog.length - 1);
 });
 
 test('reorder rejects missing, unknown or repeated ids without making partial changes', async (t) => {
@@ -450,7 +593,7 @@ test('the five hundred site cap also holds for concurrent creates and tombstones
   const insert = sql.prepare(
     'INSERT INTO navigation_site_overrides(id,data_json,deleted,updated_at) VALUES(?,?,0,?)',
   );
-  for (let index = 0; index < 480; index++)
+  for (let index = 0; index < 499 - websiteCatalog.length; index++)
     insert.run(`site:${crypto.randomUUID()}`, JSON.stringify(input(`bulk-${index}`)), Date.now());
   const responses = await Promise.all([
     adminRequest(collection, 'POST', input('last-a')),
@@ -515,4 +658,106 @@ test('the catalog migration is additive and repeatable without changing saved us
   } finally {
     sql.close();
   }
+});
+
+test('directory refresh retires only the duplicate tool and fills a missing usagi author without touching saved content', async (t) => {
+  const migration = readFileSync(
+    new URL('../migrations/0005-navigation-directory-refresh.sql', import.meta.url),
+    'utf8',
+  );
+  for (const author of [undefined, null, '', '   ', '个人站 · 自定义作者']) {
+    const { sql, env } = setup(t);
+    const usagi = {
+      ...input('usagi'),
+      title: '已编辑折扣站',
+      position: 714,
+      hidden: true,
+      serverScope: 'unknown',
+      topics: [],
+    };
+    delete usagi.authorLabel;
+    if (author !== undefined) usagi.authorLabel = author;
+    const otherDefault = {
+      ...payload(websiteCatalog[0]),
+      title: '不可被迁移覆盖的标题',
+      position: 42,
+      hidden: true,
+    };
+    const customId = `site:${crypto.randomUUID()}`;
+    const insert = sql.prepare(
+      'INSERT INTO navigation_site_overrides(id,data_json,deleted,updated_at) VALUES(?,?,0,9)',
+    );
+    insert.run('tool-regex', JSON.stringify(input('old-regex')));
+    insert.run('usagi-deals', JSON.stringify(usagi));
+    insert.run(websiteCatalog[0].id, JSON.stringify(otherDefault));
+    insert.run(customId, JSON.stringify(input('custom-preserved')));
+    sql
+      .prepare('INSERT INTO archives(id,title,data,updated_at) VALUES(?,?,?,?)')
+      .run('existing-market', '已存市集', '{"saved":true}', 5);
+    const othersBefore = sql
+      .prepare(
+        "SELECT * FROM navigation_site_overrides WHERE id NOT IN ('tool-regex','usagi-deals') ORDER BY id",
+      )
+      .all();
+    const archiveBefore = sql.prepare('SELECT * FROM archives').all();
+    const oldUsagi = sql
+      .prepare("SELECT * FROM navigation_site_overrides WHERE id='usagi-deals'")
+      .get();
+    sql.exec(migration);
+    const once = sql
+      .prepare("SELECT * FROM navigation_site_overrides WHERE id='usagi-deals'")
+      .get();
+    sql.exec(migration);
+    const twice = sql
+      .prepare("SELECT * FROM navigation_site_overrides WHERE id='usagi-deals'")
+      .get();
+    assert.deepEqual(twice, once);
+    const expected = { ...usagi, authorLabel: author?.trim() ? author : '个人站' };
+    assert.deepEqual(JSON.parse(twice.data_json), expected);
+    if (author?.trim()) assert.deepEqual(twice, oldUsagi);
+    assert.deepEqual(
+      sql
+        .prepare(
+          "SELECT * FROM navigation_site_overrides WHERE id NOT IN ('tool-regex','usagi-deals') ORDER BY id",
+        )
+        .all(),
+      othersBefore,
+    );
+    assert.deepEqual(sql.prepare('SELECT * FROM archives').all(), archiveBefore);
+    const duplicate = sql
+      .prepare("SELECT * FROM navigation_site_overrides WHERE id='tool-regex'")
+      .get();
+    assert.equal(duplicate.deleted, 1);
+    assert.equal(duplicate.data_json, null);
+    assert.equal(await readNavigationSite(env, 'tool-regex'), null);
+  }
+});
+
+test('directory refresh never creates an usagi override or revives an already deleted usagi card', (t) => {
+  const { sql } = setup(t);
+  const migration = readFileSync(
+    new URL('../migrations/0005-navigation-directory-refresh.sql', import.meta.url),
+    'utf8',
+  );
+  sql.exec(migration);
+  sql.exec(migration);
+  assert.equal(sql.prepare('SELECT COUNT(*) AS n FROM navigation_site_overrides').get().n, 1);
+  assert.equal(
+    sql.prepare("SELECT id FROM navigation_site_overrides WHERE id='usagi-deals'").get(),
+    undefined,
+  );
+  sql
+    .prepare(
+      "INSERT INTO navigation_site_overrides(id,data_json,deleted,updated_at) VALUES('usagi-deals',NULL,1,12)",
+    )
+    .run();
+  const before = sql
+    .prepare("SELECT * FROM navigation_site_overrides WHERE id='usagi-deals'")
+    .get();
+  sql.exec(migration);
+  sql.exec(migration);
+  assert.deepEqual(
+    sql.prepare("SELECT * FROM navigation_site_overrides WHERE id='usagi-deals'").get(),
+    before,
+  );
 });

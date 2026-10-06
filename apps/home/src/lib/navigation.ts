@@ -1,4 +1,5 @@
 import { publicWebsiteUrl, submissionInput } from '../../shared/navigation-validation.ts';
+import type { SiteTaxonomy } from '../../shared/navigation-taxonomy.ts';
 
 export const languageLabels = { 'zh-Hant': '繁', 'zh-Hans': '简', en: 'En', all: '全' } as const;
 export const languageNames = {
@@ -9,7 +10,7 @@ export const languageNames = {
 } as const;
 export type SiteLanguage = keyof typeof languageLabels;
 export type CardSize = 'large' | 'medium' | 'small';
-export interface Website {
+export interface Website extends SiteTaxonomy {
   id: string;
   title: string;
   url: string;

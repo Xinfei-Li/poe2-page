@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { useCatalogAdmin } from '../../hooks/useCatalogAdmin';
 import { CatalogCard } from './CatalogCard';
 import { CatalogEditor, type CatalogDraft, type CatalogPrefill } from './CatalogEditor';
+import { serverScopeLabels, topicLabels } from '../../../shared/navigation-taxonomy';
+import '../../styles/catalog-taxonomy-admin.css';
 
 interface Props {
   prefill: CatalogPrefill | null;
@@ -34,7 +36,15 @@ export function CatalogAdminPanel({ prefill, onUnauthorized }: Props) {
 
   const term = search.trim().toLowerCase();
   const matches = (site: (typeof state.sites)[number]) =>
-    `${site.title} ${site.url} ${site.category} ${site.authorLabel ?? ''}`
+    [
+      site.title,
+      site.url,
+      site.category,
+      site.authorLabel ?? '',
+      serverScopeLabels[site.serverScope ?? 'unknown'],
+      ...(site.topics ?? []).map((topic) => topicLabels[topic]),
+    ]
+      .join(' ')
       .toLowerCase()
       .includes(term);
   const nextPosition = Math.min(
@@ -99,7 +109,7 @@ export function CatalogAdminPanel({ prefill, onUnauthorized }: Props) {
           <input
             type="search"
             value={search}
-            placeholder="名称、网址或分类"
+            placeholder="名称、网址、分类、区服或用途"
             onChange={(event) => setSearch(event.target.value)}
           />
         </label>

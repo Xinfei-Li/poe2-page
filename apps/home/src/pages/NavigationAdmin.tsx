@@ -3,24 +3,31 @@ import { CatalogAdminPanel } from '../components/navigation-admin/CatalogAdminPa
 import type { CatalogPrefill } from '../components/navigation-admin/CatalogEditor';
 import { NavigationSubmissionsPanel } from '../components/navigation-admin/NavigationSubmissionsPanel';
 import { NavigationAnalytics } from '../components/navigation-admin/NavigationAnalytics';
+import { GuestbookAdminPanel } from '../components/navigation-admin/GuestbookAdminPanel';
 import '../styles/navigation-admin.css';
 
-type AdminTab = 'catalog' | 'submissions' | 'analytics';
+type AdminTab = 'catalog' | 'submissions' | 'analytics' | 'guestbook';
 const tabs: readonly { id: AdminTab; label: string }[] = [
   { id: 'catalog', label: '网站卡片' },
   { id: 'submissions', label: '用户推荐' },
   { id: 'analytics', label: '访问统计' },
+  { id: 'guestbook', label: '留言管理' },
 ];
 
 export default function NavigationAdmin() {
   const [activeTab, setActiveTab] = useState<AdminTab>('catalog');
   const [needsLogin, setNeedsLogin] = useState(false);
+  const [guestbookOpened, setGuestbookOpened] = useState(false);
   const [prefill, setPrefill] = useState<CatalogPrefill | null>(null);
   const requireLogin = useCallback(() => setNeedsLogin(true), []);
 
   useEffect(() => {
     document.title = '站长管理 · Poe2.page';
   }, []);
+
+  useEffect(() => {
+    if (activeTab === 'guestbook') setGuestbookOpened(true);
+  }, [activeTab]);
 
   function handleTabKey(event: KeyboardEvent<HTMLButtonElement>, index: number) {
     let target: number;
@@ -40,12 +47,19 @@ export default function NavigationAdmin() {
         <a className="navigation-admin-brand" href="/">
           Poe2.page
         </a>
-        <a href="/">返回首页 ↗</a>
+        <div className="navigation-admin-header-actions">
+          <a href="/">返回首页 ↗</a>
+          {!needsLogin && (
+            <form method="post" action="/market/logout?next=/admin">
+              <button type="submit">退出登录</button>
+            </form>
+          )}
+        </div>
       </header>
       <main className="navigation-admin-main">
         <div className="navigation-admin-intro">
           <h1>站长管理</h1>
-          <p>维护公共网站卡片，查看用户推荐与访问统计。</p>
+          <p>维护公共网站卡片，查看用户推荐、访问统计与留言。</p>
         </div>
         {needsLogin ? (
           <section
@@ -54,10 +68,7 @@ export default function NavigationAdmin() {
           >
             <h2 id="navigation-admin-login-title">请先登录站长后台</h2>
             <p>会话已过期，请重新登录后继续管理。</p>
-            <a
-              className="navigation-admin-login-link"
-              href="/market/login?next=/market/navigation-admin"
-            >
+            <a className="navigation-admin-login-link" href="/market/login?next=/admin">
               站长登录
             </a>
           </section>
@@ -114,6 +125,14 @@ export default function NavigationAdmin() {
               hidden={activeTab !== 'analytics'}
             >
               {activeTab === 'analytics' && <NavigationAnalytics />}
+            </section>
+            <section
+              id="admin-panel-guestbook"
+              role="tabpanel"
+              aria-labelledby="admin-tab-guestbook"
+              hidden={activeTab !== 'guestbook'}
+            >
+              {guestbookOpened && <GuestbookAdminPanel onUnauthorized={requireLogin} />}
             </section>
           </>
         )}

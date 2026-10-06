@@ -16,6 +16,8 @@ export function downloadCatalogBackup(sites: CatalogSite[]): void {
     section: site.section,
     position: site.position,
     hidden: site.hidden,
+    serverScope: site.serverScope,
+    topics: site.topics,
   }));
   const blob = new Blob([JSON.stringify({ version: 1, exportedAt, sites: snapshot }, null, 2)], {
     type: 'application/json;charset=utf-8',

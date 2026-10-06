@@ -144,7 +144,8 @@ test('toolbar card sizes change detail and tool columns directly and persist aft
       .evaluateAll(
         (cards) => new Set(cards.map((item) => Math.round(item.getBoundingClientRect().left))).size,
       );
-    expect(toolColumns).toBe(isMobile ? (size === 'small' ? 2 : 1) : size === 'small' ? 4 : 2);
+    // Three local tools remain after removing the duplicate external regex entry.
+    expect(toolColumns).toBe(isMobile ? (size === 'small' ? 2 : 1) : size === 'small' ? 3 : 2);
     const bounds = await card.boundingBox();
     expect(bounds).not.toBeNull();
     heights.push(bounds!.height);
@@ -329,7 +330,9 @@ test('failed submission preserves the personal website and can be retried on the
   await page.goto('/');
   await page.route(`**${submissionPath}`, (route) => route.abort('failed'));
   await addWebsite(page, site, { waitForSubmission: false });
-  await expect(page.getByRole('status')).toContainText('未送达站长');
+  await expect(page.getByRole('status', { name: '导航操作提示', exact: true })).toContainText(
+    '未送达站长',
+  );
   await page.reload();
   await expect(page.getByRole('link', { name: site.title, exact: true })).toBeVisible();
   await page.unroute(`**${submissionPath}`);
@@ -360,7 +363,9 @@ test('a damaged local navigation archive leaves built-in navigation usable and r
   });
   await page.reload();
   await expect(page.getByRole('heading', { name: 'Poe2.page', exact: true })).toBeVisible();
-  await expect(page.getByRole('status')).toContainText('尚未修改原始数据');
+  await expect(page.getByRole('status', { name: '导航操作提示', exact: true })).toContainText(
+    '尚未修改原始数据',
+  );
   await expect(page.getByRole('link', { name: '官方交易', exact: true })).toBeVisible();
   await expect(
     page.getByRole('region', { name: '最爱的网站', exact: true }).getByRole('article'),

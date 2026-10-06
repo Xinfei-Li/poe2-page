@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import worker from '../worker.ts';
 import { hash } from '../apps/market/server/auth.ts';
+import { returnPath } from '../apps/market/server/views/login-page.ts';
 const env = {
   ASSETS: {
     fetch: async (request) =>
@@ -50,7 +51,7 @@ test('the separate navigation admin page requires a valid session before serving
     },
   };
   const protectedEnv = { ...env, DB, ADMIN_PASSWORD: 'route-test-password' };
-  const path = '/market/navigation-admin';
+  const path = '/admin';
   const expiredToken = 'b'.repeat(64);
   db.prepare('INSERT INTO sessions(token,expires) VALUES(?,?)').run(
     await hash(expiredToken),
@@ -63,7 +64,7 @@ test('the separate navigation admin page requires a valid session before serving
         protectedEnv,
       );
       assert.equal(response.status, 303);
-      assert.equal(response.headers.get('location'), '/market/login?next=/market/navigation-admin');
+      assert.equal(response.headers.get('location'), '/market/login?next=/admin');
       assert.equal(response.headers.get('cache-control'), 'no-store');
       assert.equal(response.headers.get('x-robots-tag'), 'noindex, nofollow');
       assert.equal(await response.text(), '');
@@ -76,12 +77,22 @@ test('the separate navigation admin page requires a valid session before serving
         origin: 'https://poe2.page',
         'content-type': 'application/x-www-form-urlencoded',
       },
-      body: 'password=route-test-password&next=%2Fmarket%2Fnavigation-admin',
+      body: 'password=route-test-password&next=%2Fadmin',
     }),
     protectedEnv,
   );
   assert.equal(login.status, 303);
   assert.equal(login.headers.get('location'), path);
+  const cookies = login.headers.getSetCookie();
+  assert.equal(cookies.length, 2);
+  assert.match(
+    cookies[0],
+    /^market_session=[a-f0-9]{64}; Path=\/; HttpOnly; Secure; SameSite=Strict; Max-Age=28800$/,
+  );
+  assert.equal(
+    cookies[1],
+    'market_session=; Path=/market; HttpOnly; Secure; SameSite=Strict; Max-Age=0',
+  );
   const cookie = login.headers.get('set-cookie').split(';')[0];
   for (const environment of [protectedEnv, { ...protectedEnv, APP_ENV: 'preview' }]) {
     const response = await worker.fetch(
@@ -111,14 +122,49 @@ test('the separate navigation admin page requires a valid session before serving
     assert.equal(response.status, 405);
     assert.equal(response.headers.get('allow'), 'GET, HEAD');
   }
+  const legacyToken = 'c'.repeat(64);
+  db.prepare('INSERT INTO sessions(token,expires) VALUES(?,?)').run(
+    await hash(legacyToken),
+    Date.now() + 60_000,
+  );
+  const bothCookies = `market_session=${legacyToken}; ${cookie}`;
+  const ambiguous = await worker.fetch(
+    new Request('https://poe2.page/admin', { headers: { cookie: bothCookies } }),
+    protectedEnv,
+  );
+  assert.equal(ambiguous.status, 303);
+  assert.equal(ambiguous.headers.get('location'), '/market/login?next=/admin');
+  const logout = await worker.fetch(
+    new Request('https://poe2.page/market/logout?next=/admin', {
+      method: 'POST',
+      headers: { origin: 'https://poe2.page', cookie: bothCookies },
+    }),
+    protectedEnv,
+  );
+  assert.equal(logout.status, 303);
+  assert.deepEqual(logout.headers.getSetCookie(), [
+    'market_session=; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=0',
+    'market_session=; Path=/market; HttpOnly; Secure; SameSite=Strict; Max-Age=0',
+  ]);
+  assert.equal(logout.headers.get('cache-control'), 'no-store');
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM sessions').get().n, 0);
+  assert.equal(
+    (
+      await worker.fetch(
+        new Request('https://poe2.page/admin', { headers: { cookie } }),
+        protectedEnv,
+      )
+    ).status,
+    303,
+  );
 });
 
 test('private navigation redirects retain preview isolation and authentication failures never serve the page', async () => {
-  const path = 'https://preview.poe2.page/market/navigation-admin';
+  const path = 'https://preview.poe2.page/admin';
   const preview = await worker.fetch(new Request(path), { ...env, APP_ENV: 'preview' });
   assert.equal(preview.status, 303);
   assert.equal(preview.headers.get('x-poe2-environment'), 'preview');
-  assert.equal(preview.headers.get('location'), '/market/login?next=/market/navigation-admin');
+  assert.equal(preview.headers.get('location'), '/market/login?next=/admin');
   const unavailable = await worker.fetch(
     new Request(path, { headers: { cookie: `market_session=${'a'.repeat(64)}` } }),
     {
@@ -134,6 +180,38 @@ test('private navigation redirects retain preview isolation and authentication f
   assert.equal(unavailable.headers.get('cache-control'), 'no-store');
   assert.equal(unavailable.headers.get('x-robots-tag'), 'noindex, nofollow');
   assert.doesNotMatch(await unavailable.text(), /index\.html|Synthetic database outage/);
+});
+test('legacy admin links canonicalize before authentication and login destinations are a strict whitelist', async () => {
+  for (const path of ['/market/navigation-admin', '/market/navigation-admin/', '/admin/']) {
+    for (const method of ['GET', 'HEAD']) {
+      const response = await request(path + '?next=https://evil.example', { method });
+      assert.equal(response.status, 303);
+      assert.equal(response.headers.get('location'), '/admin');
+      assert.equal(response.headers.get('cache-control'), 'no-store');
+      assert.equal(response.headers.get('x-robots-tag'), 'noindex, nofollow');
+      assert.equal(await response.text(), '');
+    }
+    assert.equal((await request(path, { method: 'POST' })).status, 405);
+  }
+  assert.equal(returnPath('/admin'), '/admin');
+  assert.equal(returnPath('/market/navigation-admin'), '/admin');
+  assert.equal(returnPath('/atlas/'), '/atlas/');
+  assert.equal(returnPath('/market/atlas/'), '/atlas/');
+  for (const next of [
+    null,
+    'https://evil.example',
+    '//evil.example',
+    '/\\evil.example',
+    '/admin?next=//evil.example',
+    '/admin/../evil',
+    '/%61dmin',
+    '/admin\n',
+    '\"><script>alert(1)</script>',
+  ]) {
+    assert.equal(returnPath(next), '/market/');
+    const response = await request('/market/login?next=' + encodeURIComponent(next ?? ''));
+    assert.match(await response.text(), /name="next" value="\/market\/"/);
+  }
 });
 test('redirects preserve query strings and legacy paths', async () => {
   const r = await worker.fetch(

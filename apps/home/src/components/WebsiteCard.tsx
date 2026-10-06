@@ -7,6 +7,9 @@ import {
 } from '../lib/navigation';
 import { NavigationIcon } from './NavigationIcon';
 import { WebsiteArtwork } from './WebsiteArtwork';
+import { TopicIcon } from './TopicIcon';
+import { serverScopeLabels, topicLabels } from '../../shared/navigation-taxonomy.ts';
+import '../styles/website-card-accents.css';
 
 export function WebsiteCard({
   site,
@@ -30,6 +33,7 @@ export function WebsiteCard({
     <article
       className={`website-card ${site.custom ? 'website-card--custom' : ''} ${site.artwork && size === 'large' ? 'website-card--illustrated' : ''}`}
       data-site-id={site.id}
+      data-topic={site.topics?.[0] ?? 'personal'}
     >
       <span
         className="language-badge"
@@ -49,7 +53,7 @@ export function WebsiteCard({
         {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
       >
         <span className="website-mark" aria-hidden="true">
-          {site.mark}
+          {site.topics?.[0] ? <TopicIcon topic={site.topics[0]} /> : site.mark}
         </span>
         <div className="website-copy">
           <h3 title={site.title}>{site.title}</h3>
@@ -58,7 +62,12 @@ export function WebsiteCard({
               {(site.description || site.custom) && (
                 <p className="website-description">{site.description || '我的个人网站'}</p>
               )}
-              {site.authorLabel && <span className="website-author">{site.authorLabel}</span>}
+              {site.authorLabel && (
+                <span className="website-author">
+                  <NavigationIcon name="person" />
+                  {site.authorLabel}
+                </span>
+              )}
               <span className="website-domain">
                 {siteDomain(site.url)}
                 {external && <NavigationIcon name="arrow" />}
@@ -66,6 +75,23 @@ export function WebsiteCard({
             </>
           )}
           {size === 'large' && <span className="website-category">{site.category}</span>}
+          {size === 'large' && (site.serverScope || site.topics?.length) && (
+            <div className="website-taxonomy" aria-label="网站分类">
+              <span
+                className="website-scope"
+                title={
+                  site.serverScope === 'universal'
+                    ? '不依赖交易区服，资料与工具仍需留意版本差异'
+                    : undefined
+                }
+              >
+                {serverScopeLabels[site.serverScope ?? 'unknown']}
+              </span>
+              {site.topics?.map((topic) => (
+                <span key={topic}>{topicLabels[topic]}</span>
+              ))}
+            </div>
+          )}
           {size === 'large' && features.length > 0 && (
             <ul className="website-features" aria-label="网站功能">
               {features.map((feature) => (

@@ -306,7 +306,9 @@ test('public tool pages expose no administrator entry and retain local editing',
     await page.goto(path);
     await expect(page.getByRole('heading', { name: heading, exact: true })).toBeVisible();
     await expect(
-      page.locator('a[href^="/market/login"], a[href^="/market/navigation-admin"]'),
+      page.locator(
+        'a[href^="/market/login"], a[href^="/market/navigation-admin"], a[href="/admin"]',
+      ),
     ).toHaveCount(0);
     await expect(page.getByRole('button', { name: '退出登录', exact: true })).toHaveCount(0);
     await page.getByRole('tab', { name: /我的本地档案/ }).click();
@@ -315,7 +317,7 @@ test('public tool pages expose no administrator entry and retain local editing',
   await page.goto('/market/editor?scope=local&new=1');
   await expect(page.getByRole('textbox', { name: '档案名称', exact: true })).toBeEditable();
   await expect(
-    page.locator('a[href^="/market/login"], a[href^="/market/navigation-admin"]'),
+    page.locator('a[href^="/market/login"], a[href^="/market/navigation-admin"], a[href="/admin"]'),
   ).toHaveCount(0);
   await expect(page.getByRole('button', { name: '保存到本地', exact: true }).first()).toBeEnabled();
 });

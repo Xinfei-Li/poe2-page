@@ -677,7 +677,7 @@ svg {
   .navigation-header nav {
     order: initial;
     width: auto;
-    gap: 13px;
+    gap: 9px;
     margin-left: auto;
     font-size: 10px;
   }
@@ -708,4 +708,21 @@ svg {
   display: flex;
   flex-wrap: wrap;
   gap: 16px;
+}
+.owner-channel {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #d4abc0;
+}
+.owner-channel:hover {
+  color: #f1d1e2;
+}
+@media (max-width: 380px) {
+  .navigation-header nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    margin-left: 0;
+  }
 }

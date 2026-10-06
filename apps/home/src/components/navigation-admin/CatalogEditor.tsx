@@ -1,5 +1,12 @@
 import { useState, type FormEvent } from 'react';
 import type { CatalogInput, CatalogSite } from '../../../shared/navigation-catalog';
+import {
+  serverScopes,
+  serverScopeLabels,
+  siteTopics,
+  topicLabels,
+  type SiteTopic,
+} from '../../../shared/navigation-taxonomy';
 
 export type CatalogPrefill = Pick<CatalogInput, 'title' | 'url' | 'description' | 'language'>;
 export interface CatalogDraft {
@@ -19,6 +26,7 @@ interface Props {
 
 export function CatalogEditor({ draft, nextPosition, pending, error, onSave, onClose }: Props) {
   const [validationError, setValidationError] = useState('');
+  const [topics, setTopics] = useState<SiteTopic[]>(draft.site?.topics ?? []);
   const initial = draft.site ?? draft.prefill;
   const heading = draft.site ? '编辑公共卡片' : '新增公共卡片';
 
@@ -47,6 +55,8 @@ export function CatalogEditor({ draft, nextPosition, pending, error, onSave, onC
       section: read('section') as CatalogInput['section'],
       position: draft.site?.position ?? nextPosition,
       hidden: form.get('visible') !== 'on',
+      serverScope: read('serverScope') as CatalogInput['serverScope'],
+      topics,
       ...(authorLabel ? { authorLabel } : {}),
       ...(features.length ? { features } : {}),
       ...(artwork ? { artwork } : {}),
@@ -110,6 +120,48 @@ export function CatalogEditor({ draft, nextPosition, pending, error, onSave, onC
               defaultValue={draft.site?.category ?? '社区网站'}
             />
           </label>
+          <label>
+            适用区服
+            <select name="serverScope" defaultValue={draft.site?.serverScope ?? 'unknown'}>
+              {serverScopes.map((scope) => (
+                <option key={scope} value={scope}>
+                  {serverScopeLabels[scope]}
+                </option>
+              ))}
+            </select>
+          </label>
+          <fieldset
+            className="catalog-topic-field catalog-field-wide"
+            aria-describedby="catalog-topics-help"
+          >
+            <legend>网站用途</legend>
+            <p id="catalog-topics-help">最多选择 6 项，已选择 {topics.length} 项。</p>
+            <div className="catalog-topic-options">
+              {siteTopics.map((topic) => {
+                const selected = topics.includes(topic);
+                return (
+                  <label key={topic}>
+                    <input
+                      type="checkbox"
+                      name="topics"
+                      value={topic}
+                      checked={selected}
+                      disabled={!selected && topics.length >= 6}
+                      onChange={(event) => {
+                        const checked = event.currentTarget.checked;
+                        setTopics((current) =>
+                          checked
+                            ? [...current, topic]
+                            : current.filter((value) => value !== topic),
+                        );
+                      }}
+                    />
+                    {topicLabels[topic]}
+                  </label>
+                );
+              })}
+            </div>
+          </fieldset>
           <label>
             图标短字
             <input

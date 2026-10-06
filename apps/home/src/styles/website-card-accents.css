@@ -1,0 +1,95 @@
+.website-card {
+  --site-accent: #d4c190;
+  --site-tint: #b4985220;
+}
+.website-card[data-topic='campaign'] {
+  --site-accent: #b8cde8;
+  --site-tint: #738db327;
+}
+.website-card[data-topic='builds'] {
+  --site-accent: #ccb9eb;
+  --site-tint: #9471b627;
+}
+.website-card[data-topic='database'] {
+  --site-accent: #9acfc9;
+  --site-tint: #479c9327;
+}
+.website-card[data-topic='economy'] {
+  --site-accent: #e4c080;
+  --site-tint: #b8823527;
+}
+.website-card[data-topic='filters'] {
+  --site-accent: #accda0;
+  --site-tint: #6c9e5827;
+}
+.website-card[data-topic='hideout'] {
+  --site-accent: #d7b6a0;
+  --site-tint: #b47a5227;
+}
+.website-card[data-topic='community'] {
+  --site-accent: #a9c6df;
+  --site-tint: #577da027;
+}
+.website-card[data-topic='official'] {
+  --site-accent: #d8ae92;
+  --site-tint: #b1714727;
+}
+.website-card[data-topic='tools'] {
+  --site-accent: #a5c4bf;
+  --site-tint: #5f8c8427;
+}
+.website-card[data-topic='cosmetics'] {
+  --site-accent: #dfb4c0;
+  --site-tint: #b5758827;
+}
+.website-card .website-copy h3 {
+  color: var(--site-accent);
+}
+.website-card .website-mark {
+  color: var(--site-accent);
+  background: var(--site-tint);
+  border-color: color-mix(in srgb, var(--site-accent) 36%, transparent);
+}
+.website-card .website-mark svg {
+  width: 22px;
+  height: 22px;
+}
+.website-card:hover,
+.website-card:focus-within {
+  border-color: var(--site-accent);
+}
+.website-card .website-author {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.website-card .website-author svg {
+  width: 12px;
+  height: 12px;
+  color: var(--site-accent);
+  opacity: 0.8;
+}
+.website-card .website-category {
+  color: var(--site-accent);
+}
+.website-card .website-features li::before {
+  color: var(--site-accent);
+}
+.website-taxonomy {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 10px;
+}
+.website-taxonomy > span {
+  border: 1px solid #bcb59d30;
+  border-radius: 3px;
+  padding: 2px 6px;
+  color: #bcbeb7;
+  background: #080c0c66;
+  font-size: 10px;
+}
+.website-taxonomy > .website-scope {
+  color: var(--site-accent);
+  background: var(--site-tint);
+}
