@@ -25,7 +25,7 @@
 
 | 修改内容             | 主要入口                                                   |
 | -------------------- | ---------------------------------------------------------- |
-| 首页卡片文案及链接   | `apps/home/src/data/navigation.ts`                         |
+| 首页卡片文案及链接   | `apps/home/data/navigation.ts`                             |
 | 首页版式             | `apps/home/src/pages/Home.tsx`                             |
 | 首页卡片或插图       | `apps/home/src/components`                                 |
 | 市集目录布局         | `apps/market/src/pages/MarketDirectory.tsx`                |
