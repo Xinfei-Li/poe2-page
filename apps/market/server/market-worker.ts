@@ -1,4 +1,5 @@
 import { fallbackDictionary } from '../src/data/trade-dictionary.ts';
+import { navigationApi } from '../../home/server/navigation-api.ts';
 import { atlasApi } from '../src/lib/atlas-api.ts';
 import { admin } from './auth.ts';
 import { json } from './http.ts';
@@ -22,6 +23,8 @@ export default {
         return json({ error: '无效来源' }, 403);
       const authResponse = await authRoutes(req, env, url);
       if (authResponse) return authResponse;
+      const navigationResponse = await navigationApi(req, env, url);
+      if (navigationResponse) return navigationResponse;
       if (
         p === '/market/api/atlas-directory-groups' ||
         p === '/market/api/atlas-archives' ||

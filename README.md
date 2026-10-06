@@ -1,6 +1,6 @@
-# PoE2.page · Xinfei 工具站
+# Poe2.page · 流放之路 2 导航
 
-首页、剧情攻略、市集档案和异界天赋共用一个 Cloudflare Worker。项目使用 npm workspaces 管理两个前端应用，根目录统一构建、检查和部署。
+网站导航、剧情攻略、市集档案和异界天赋共用一个 Cloudflare Worker。项目使用 npm workspaces 管理两个前端应用，根目录统一构建、检查和部署。
 
 源码仓库：[Xinfei-Li/poe2-page](https://github.com/Xinfei-Li/poe2-page)（私有）。本机工作目录：`E:\90_Projects\PoE2_Page`。
 
@@ -8,7 +8,7 @@
 
 | 网址                                               | 功能                               |
 | -------------------------------------------------- | ---------------------------------- |
-| `/`                                                | 工具站首页                         |
+| `/`                                                | 个人网站导航                       |
 | `/poe2_leveling_guide.html`                        | 剧情攻略目录                       |
 | `/poe2_act1_guide.html` 至 `/poe2_act4_guide.html` | 第一至第四章攻略                   |
 | `/poe2_interludes_guide.html`                      | 幕间攻略                           |
@@ -142,3 +142,7 @@ npx wrangler d1 export poe2-market --remote --output .local/poe2-market-backup.s
 剧情攻略基于 [domistae/poe2-leveling](https://github.com/domistae/poe2-leveling)，保留 `Copyright (c) 2026 domistae` 和 [MIT License](LICENSE)。第三方样式许可保留在 `apps/market/vendor`。图片、字体、游戏术语和第三方素材的权利归各自权利人，不能从代码许可推断其授权。
 
 本项目为非官方玩家工具站，与 Grinding Gear Games 无隶属或背书关系。
+
+## 首页导航与站长收件箱
+
+首页支持三档卡片、语言标记、个人网站与最爱排序。个人数据按浏览器保存，新增的网站信息另交站长查看，不自动公开。管理入口为 /market/navigation-admin，沿用原站长登录。代码分层、存储边界和数据库迁移见 [首页导航说明](docs/navigation-home.md)。

@@ -15,6 +15,14 @@ async function routeRequest(request: Request, env: Env): Promise<Response> {
   if (url.pathname === '/_market' || url.pathname.startsWith('/_market/')) {
     return new Response('Not found', { status: 404 });
   }
+  if (url.pathname === '/market/navigation-admin') {
+    url.pathname = '/index.html';
+    const page = await homeWorker.fetch(new Request(url, request), env);
+    const response = new Response(page.body, page);
+    response.headers.set('Cache-Control', 'no-store');
+    response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+    return response;
+  }
   const isMarket = ['/market', '/atlas'].some(
     (prefix) => url.pathname === prefix || url.pathname.startsWith(prefix + '/'),
   );

@@ -11,6 +11,7 @@ const pages = [
   '/atlas/',
   '/atlas/editor/',
   '/market/login',
+  '/market/navigation-admin',
   ...chapters.map((chapter) => '/' + chapter.file),
 ];
 const assets = new Set();
@@ -40,6 +41,8 @@ for (const pathname of ['/market/api/archives', '/market/api/atlas-archives']) {
   assert.ok(Array.isArray(result.archives));
   assert.equal(result.isAdmin, false);
 }
+const inbox = await fetch(new URL('/market/api/navigation/submissions', base));
+assert.equal(inbox.status, 403, 'anonymous visitors cannot read the navigation inbox');
 assert.equal((await fetch(new URL('/_market/index.html', base))).status, 404);
 console.log(
   JSON.stringify({

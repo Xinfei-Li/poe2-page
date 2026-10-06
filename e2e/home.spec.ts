@@ -15,21 +15,27 @@ async function expectNoHorizontalOverflow(page: Page) {
 
 test('home and guide entries remain usable without horizontal overflow', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('下一场冒险');
-  await expect(
-    page.getByRole('link', { name: '市集存档 — 打开市集目录', exact: true }),
-  ).toBeVisible();
-  await expect(
-    page.getByRole('link', { name: '异界天赋 — 探索天赋方案', exact: true }),
-  ).toBeVisible();
-  const guideEntry = page.getByRole('link', { name: '开荒指南 — 进入开荒指南', exact: true });
-  await expect(guideEntry).toBeVisible();
-  const chapters = page.getByRole('navigation', { name: '快速进入章节' });
-  await expect(chapters.getByRole('link')).toHaveCount(5);
-  await expect(chapters.getByRole('link', { name: /IV\s*第四章/ })).toHaveAttribute(
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Poe2.page');
+  await expect(page.locator('main > section').getByRole('heading', { level: 2 })).toHaveText([
+    '最爱的网站',
+    '常用网站',
+    '工具目录',
+  ]);
+  const tools = page.getByRole('region', { name: '工具目录', exact: true });
+  await expect(tools.getByRole('link', { name: '市集存档', exact: true })).toHaveAttribute(
     'href',
-    '/poe2_act4_guide.html',
+    '/market/',
   );
+  await expect(tools.getByRole('link', { name: '异界天赋', exact: true })).toHaveAttribute(
+    'href',
+    '/atlas/',
+  );
+  await expect(tools.getByRole('link', { name: '正则工坊', exact: true })).toHaveAttribute(
+    'href',
+    'https://cnpoe.com/poe2/regex',
+  );
+  const guideEntry = tools.getByRole('link', { name: '开荒指南', exact: true });
+  await expect(guideEntry).toBeVisible();
   await expectNoHorizontalOverflow(page);
 
   await guideEntry.click();

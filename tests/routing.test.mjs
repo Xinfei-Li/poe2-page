@@ -12,6 +12,7 @@ const request = (path, options) =>
 test('homepage and guide assets are independent of the market bundle', async () => {
   for (const [url, asset] of [
     ['/', '/index.html'],
+    ['/market/navigation-admin', '/index.html'],
     ['/poe2_act1_guide.html', '/poe2_act1_guide.html'],
     ['/assets/progress.js', '/assets/progress.js'],
     ['/market/', '/_market/index.html'],
