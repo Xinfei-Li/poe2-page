@@ -52,7 +52,7 @@ test('home and guide entries remain usable without horizontal overflow', async (
     expect(appearance.alpha).toBeLessThan(1);
   }
   await expect(page.locator('.language-badge').first()).toHaveCSS('font-size', '13px');
-  await expect(page.locator('.language-badge').first()).toHaveCSS('font-weight', '600');
+  await expect(page.locator('.language-badge').first()).toHaveCSS('font-weight', '400');
   const tools = page.getByRole('region', { name: '工具目录', exact: true });
   await expect(tools.getByRole('link', { name: '市集存档', exact: true })).toHaveAttribute(
     'href',
