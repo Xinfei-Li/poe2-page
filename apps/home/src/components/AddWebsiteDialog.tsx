@@ -1,6 +1,15 @@
 import { useState, type FormEvent } from 'react';
 import { languageNames, type SiteLanguage, type WebsiteInput } from '../lib/navigation';
 import { NavigationDialog } from './NavigationDialog';
+import {
+  serverScopes,
+  serverScopeLabels,
+  siteTopics,
+  topicLabels,
+  type ServerScope,
+  type SiteTopic,
+} from '../../shared/navigation-taxonomy.ts';
+import '../styles/personal-navigation.css';
 
 export function AddWebsiteDialog({
   onClose,
@@ -20,6 +29,8 @@ export function AddWebsiteDialog({
           url: String(data.get('url')),
           description: String(data.get('description')),
           language: data.get('language') as SiteLanguage,
+          serverScope: data.get('serverScope') as ServerScope,
+          topics: data.getAll('topics') as SiteTopic[],
         },
         data.get('favorite') === 'on',
       );
@@ -61,6 +72,28 @@ export function AddWebsiteDialog({
           简介 <span>选填</span>
           <input name="description" maxLength={160} placeholder="一句话说明用途" />
         </label>
+        <label>
+          适用区服 <span>选填</span>
+          <select name="serverScope" defaultValue="unknown">
+            {serverScopes.map((scope) => (
+              <option key={scope} value={scope}>
+                {scope === 'unknown' ? '暂不分类' : serverScopeLabels[scope]}
+              </option>
+            ))}
+          </select>
+        </label>
+        <fieldset className="personal-website-topics">
+          <legend>网站用途（选填，可多选）</legend>
+          <div>
+            {siteTopics.map((topic) => (
+              <label key={topic}>
+                <input type="checkbox" name="topics" value={topic} />
+                {topicLabels[topic]}
+              </label>
+            ))}
+          </div>
+          <p>区服和用途仅保存在此浏览器，用于筛选我的网站。</p>
+        </fieldset>
         <label className="checkbox-label">
           <input type="checkbox" name="favorite" defaultChecked />
           同时设为最爱

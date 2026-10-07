@@ -469,6 +469,22 @@ svg {
 .navigation-footer p {
   margin: 0;
 }
+.directory-section--empty-favorites {
+  margin-bottom: 14px;
+}
+.directory-section--empty-favorites .section-heading {
+  margin-bottom: 5px;
+}
+.empty-favorites-hint {
+  margin: 0;
+  color: #bdb5a4;
+  font-size: 12px;
+}
+.section-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
 .navigation-footer {
   flex-wrap: wrap;
   padding: 20px 0 28px;
@@ -605,7 +621,8 @@ svg {
   .directory-heading {
     align-items: stretch;
     flex-direction: column;
-    padding: 20px 0;
+    padding: 12px 0;
+    gap: 8px;
   }
   .site-search {
     width: 100%;
@@ -627,7 +644,7 @@ svg {
   }
   .website-copy h3 {
     padding-right: 25px;
-    font-size: 13px;
+    font-size: 15px;
   }
   [data-card-size='large'] .website-link {
     display: grid;
@@ -677,12 +694,39 @@ svg {
   .navigation-header nav {
     order: initial;
     width: auto;
-    gap: 9px;
+    gap: 5px;
     margin-left: auto;
-    font-size: 10px;
+    font-size: 11px;
   }
   .navigation-brand h1 {
     font-size: 23px;
+  }
+}
+@media (max-width: 600px) {
+  .directory-kicker {
+    display: none;
+  }
+  .navigation-header nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding-inline: 2px;
+  }
+  .size-control-button {
+    min-height: 40px;
+  }
+  .website-actions .icon-button {
+    width: 42px;
+    height: 42px;
+  }
+  .directory-panel {
+    padding-top: 12px;
+  }
+  .directory-section--empty-favorites .section-heading {
+    gap: 5px;
+  }
+  .directory-section--empty-favorites .section-heading > div {
+    gap: 8px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

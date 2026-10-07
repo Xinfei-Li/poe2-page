@@ -125,3 +125,20 @@
   color: var(--site-accent);
   background: var(--site-tint);
 }
+.website-summary > span {
+  max-width: 100%;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+[data-card-size='medium'] .website-description {
+  font-size: 12px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.website-card .website-domain {
+  font-size: 11px;
+}

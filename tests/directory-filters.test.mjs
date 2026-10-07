@@ -1,6 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { matchesWebsite } from '../apps/home/src/lib/directory-filters.ts';
+import {
+  isUnclassifiedPersonalSite,
+  matchesWebsite,
+} from '../apps/home/src/lib/directory-filters.ts';
 
 const card = (id, serverScope, extra = {}) => ({
   id,
@@ -84,8 +87,8 @@ test('unknown scope is independent of site language and unclassified personal ca
       assert.equal(matchesWebsite(site, filters()), true);
       assert.equal(matchesWebsite(site, filters({ search: '待核实' })), true);
       for (const scope of ['global', 'china', 'universal'])
-        assert.equal(matchesWebsite(site, filters({ scope })), false);
-      assert.equal(matchesWebsite(site, filters({ topic: 'tools' })), false);
+        assert.equal(matchesWebsite(site, filters({ scope })), site.custom === true);
+      assert.equal(matchesWebsite(site, filters({ topic: 'tools' })), site.custom === true);
     }
     assert.equal(
       matchesWebsite(card('china', 'china', { language }), filters({ scope: 'china' })),
@@ -96,4 +99,20 @@ test('unknown scope is independent of site language and unclassified personal ca
       false,
     );
   }
+});
+
+test('unclassified personal fields remain visible without ignoring known taxonomy or search', () => {
+  const legacy = card('legacy', undefined, { custom: true, topics: [] });
+  const partial = card('partial', 'china', { custom: true, topics: [] });
+  const categorized = card('categorized', 'china', { custom: true, topics: ['tools'] });
+  const selection = filters({ scope: 'china', topic: 'economy' });
+  assert.equal(matchesWebsite(legacy, selection), true);
+  assert.equal(isUnclassifiedPersonalSite(legacy, selection), true);
+  assert.equal(matchesWebsite(partial, selection), true);
+  assert.equal(matchesWebsite(partial, filters({ scope: 'global', topic: 'economy' })), false);
+  assert.equal(matchesWebsite(categorized, selection), false);
+  assert.equal(isUnclassifiedPersonalSite(categorized, selection), false);
+  assert.equal(matchesWebsite(legacy, { ...selection, search: 'missing-name' }), false);
+  assert.equal(matchesWebsite(legacy, { ...selection, search: '未分类' }), true);
+  assert.equal(matchesWebsite(categorized, filters({ search: '未分类' })), false);
 });
