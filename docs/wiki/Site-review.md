@@ -2,7 +2,7 @@
 
 评估目标是让网站更容易找到、判断和保存有用资源，同时保留已经选定的 A 版深色渐变、游戏背景、毛玻璃效果和三层导航。以下先记录本轮修改前的事实，再列出实施优先级；不能把建议或预览实现当成正式站已经具备的功能。
 
-本轮五项改进只交付到云端预览，具体范围与验收状态见 [预览评审](https://github.com/Xinfei-Li/poe2-page/wiki/Preview-review)。正式站是否更新，以 `main` 及其部署记录为准。
+五项改进最初只交付到云端预览；用户在 2026-10-07 明确要求正式上线，范围包含后续实心收藏星标。评审过程见 [预览评审](https://github.com/Xinfei-Li/poe2-page/wiki/Preview-review)，实际发布结果见 [正式发布 PR](https://github.com/Xinfei-Li/poe2-page/pulls?q=is%3Apr+base%3Amain+head%3Apreview)。下表继续保留修改前的评估事实。
 
 ## 现有基础
 
@@ -36,7 +36,7 @@
 
 保留 A 版的轻微色相、原背景、三层顺序、包裹区域的大块毛玻璃、卡片毛玻璃和现有图标体系。备份只操作浏览器中的个人导航；公共目录缓存不覆盖站长数据，也不把代码默认列表当成失败兜底。
 
-本轮停止在 `preview.poe2.page` 供用户评审。检查通过只证明相应检查范围，不代替用户对首屏、信息密度和使用方式的选择。
+本轮最初停止在 `preview.poe2.page` 供用户评审，随后收到正式上线指令。检查通过只证明相应检查范围，不代替用户对首屏、信息密度和使用方式的选择；正式发布仍需完成对应提交的检查、部署和只读验收。
 
 ## 后续建议与暂缓范围
 
@@ -45,10 +45,10 @@
 3. **后台待办**：将未处理推荐、待审核留言、待复核网站和失效入口整理成明确操作。点击排行继续作为参考，避免把访问次数当成独立访客或质量评分。
 4. **模块一致性**：逐页核对导航、返回、焦点、触控目标、表单错误和文字层级，尽量复用现有组件和样式约定。攻略结构变更另立方案，遵守已有存档兼容契约。
 
-本轮不做账号跨设备同步、不自动公开个人网站、不自动更改公共排序、不增加线上写入测试，也不替用户把预览合并到正式站。未来自动核查外链、内容时效或新增统计维度，需先明确数据来源、运行频率和维护边界。
+本轮不做账号跨设备同步、不自动公开个人网站、不自动更改公共排序、不增加线上写入测试；正式发布按用户明确授权推进，不扩大功能范围。未来自动核查外链、内容时效或新增统计维度，需先明确数据来源、运行频率和维护边界。
 
 ## 证据与边界
 
-代码入口包括 `Home.tsx`、`AddWebsiteDialog.tsx`、`WebsiteCard.tsx`、`useWebsiteCatalog.ts`、`useNavigation.ts`、`home.css` 与首页 `main.tsx`。公共目录与个人存储规则见 [导航契约](https://github.com/Xinfei-Li/poe2-page/blob/preview/docs/navigation-home.md)，既有网站核对依据见 [研究记录](https://github.com/Xinfei-Li/poe2-page/blob/main/docs/navigation-research-20261006.md)。
+代码入口包括 `Home.tsx`、`AddWebsiteDialog.tsx`、`WebsiteCard.tsx`、`useWebsiteCatalog.ts`、`useNavigation.ts`、`home.css` 与首页 `main.tsx`。公共目录与个人存储规则见 [导航契约](https://github.com/Xinfei-Li/poe2-page/blob/main/docs/navigation-home.md)，既有网站核对依据见 [研究记录](https://github.com/Xinfei-Li/poe2-page/blob/main/docs/navigation-research-20261006.md)。
 
 本评估没有把外站链接逐一重新做账户登录、交易或下载测试，也没有对真实访客数据作推断。新增实现的准确行为、当前检查结果和部署状态统一写在 [预览评审](https://github.com/Xinfei-Li/poe2-page/wiki/Preview-review) 及对应 PR 中。

@@ -4,7 +4,7 @@
 
 本文件维护源代码、API、存储及迁移契约。用户操作见 [网站使用](wiki/Navigation.md)，后台操作见 [站长管理](wiki/Administration.md)，发布流程见 [发布流程](wiki/Deployment.md)。
 
-本轮个人分类、备份、目录缓存与显示调整先进入 `preview`，不表示正式站已更新；范围及状态见 [云端预览评审](wiki/Preview-review.md)。
+本文件适用于 2026-10-07 导航改进版本。个人分类、备份、目录缓存、显示调整及实心收藏星标先进入预览，随后获得用户正式发布授权；评审过程见 [云端预览评审](wiki/Preview-review.md)，实际部署与验收结果见 [正式发布 PR](https://github.com/Xinfei-Li/poe2-page/pulls?q=is%3Apr+base%3Amain+head%3Apreview)。
 
 ## 代码职责
 
@@ -52,7 +52,7 @@
 
 首页通过 `GET /market/api/navigation/catalog` 动态读取当前可显示的公共卡片。接口按目录分组与排序值返回，不包含隐藏或已删除卡片。页面初次加载及重新获得焦点时更新目录；读取失败会显示重试入口，只保留仍有效的最后成功公开快照和独立的个人网站。不回退到内置默认卡片，以免重新展示已被站长隐藏或删除的条目。
 
-预览版使用独立 localStorage 键 `poe2.page.public-catalog.v1`，结构包含 `version: 1`、`cachedAt` 和 `sites`。时间戳必须为正安全整数、不能晚于当前时间，年龄严格小于 24 小时。缓存校验最多 500 条公开卡片，拒绝隐藏条目、重复 ID、危险协议和含凭据网址；超过 2,000,000 字符、损坏、未来时间或过期的缓存会被忽略并尽力删除该键，不触碰个人导航存档。
+公共目录缓存使用独立 localStorage 键 `poe2.page.public-catalog.v1`，结构包含 `version: 1`、`cachedAt` 和 `sites`。时间戳必须为正安全整数、不能晚于当前时间，年龄严格小于 24 小时。缓存校验最多 500 条公开卡片，拒绝隐藏条目、重复 ID、危险协议和含凭据网址；超过 2,000,000 字符、损坏、未来时间或过期的缓存会被忽略并尽力删除该键，不触碰个人导航存档。
 
 有效缓存可以跨刷新恢复，但每次进入或返回页面仍重新请求网络；失败时显示缓存来源时间。成功响应完整替换目录和缓存，包括空列表及隐藏、删除后的结果，不把旧缓存与新列表合并。缓存写入失败时尽力清掉旧公共缓存，存储不可用不阻止正常网络读取。页面保持打开直至缓存到期时，也会清除过期的公开快照并尝试刷新。
 
@@ -72,7 +72,7 @@
 
 ## 个人导航备份契约
 
-预览版由 `navigation-backup.ts` 导出 `{ format: "poe2.page.navigation", version: 1, exportedAt, preferences: { size, favorites, websites } }`。`websites` 仅含个人网站 ID、名称、网址、简介、语言及可选区服/用途，不导出公共目录、后台数据或待提交状态；`favorites` 保留公共及个人收藏 ID。该格式不能代替站长目录 JSON 或其他模块存档。
+个人导航备份由 `navigation-backup.ts` 导出 `{ format: "poe2.page.navigation", version: 1, exportedAt, preferences: { size, favorites, websites } }`。`websites` 仅含个人网站 ID、名称、网址、简介、语言及可选区服/用途，不导出公共目录、后台数据或待提交状态；`favorites` 保留公共及个人收藏 ID。该格式不能代替站长目录 JSON 或其他模块存档。
 
 导入限制为 2 × 1024 × 1024 字节、最多 200 个个人网站和 300 个收藏；合并后仍检查同样数量上限。校验格式与版本、ISO 导出时间、允许字段、唯一个人 ID、有效公开绝对网址及个人收藏对应网站。格式不支持、危险网址或缺失个人收藏引用会拒绝，不通过容错截断掩盖丢失。输入中的布尔型 `submissionPending` 仅兼容读取并丢弃，不导出也不恢复到新条目。
 
