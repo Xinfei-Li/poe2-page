@@ -450,7 +450,7 @@ svg {
   color: #dfbe77;
 }
 .favorite-button.is-favorite svg {
-  fill: #c4a56c44;
+  fill: currentColor;
 }
 .empty-directory {
   display: flex;
