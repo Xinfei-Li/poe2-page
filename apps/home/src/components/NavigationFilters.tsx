@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { siteTopics, topicLabels } from '../../shared/navigation-taxonomy.ts';
 import type { useDirectoryFilters } from '../hooks/useDirectoryFilters';
 import { TopicIcon } from './TopicIcon';
@@ -8,6 +9,7 @@ export function NavigationFilters({
 }: {
   filters: ReturnType<typeof useDirectoryFilters>;
 }) {
+  const [topicsExpanded, setTopicsExpanded] = useState(false);
   return (
     <section className="navigation-filters" aria-label="筛选网站">
       <div className="filter-row">
@@ -34,11 +36,23 @@ export function NavigationFilters({
           ))}
         </div>
       </div>
-      <div className="filter-row">
+      <div className="filter-row filter-topic-row" data-expanded={topicsExpanded}>
+        <button
+          type="button"
+          className="filter-disclosure"
+          aria-expanded={topicsExpanded}
+          aria-controls="topic-filter-options"
+          onClick={() => setTopicsExpanded((expanded) => !expanded)}
+        >
+          <TopicIcon topic={filters.topic} />
+          用途：{filters.topic === 'all' ? '全部用途' : topicLabels[filters.topic]}
+          <span>{topicsExpanded ? '收起' : '展开'}</span>
+        </button>
         <span className="filter-label" id="topic-filter-label">
           用途
         </span>
         <div
+          id="topic-filter-options"
           className="filter-options filter-topics"
           role="group"
           aria-labelledby="topic-filter-label"
@@ -66,6 +80,7 @@ export function NavigationFilters({
           <span role="status">
             找到 {filters.count} 个网站
             {['china', 'global'].includes(filters.scope) && ' · 含通用资源，请留意区服版本差异'}
+            {filters.unclassifiedCount > 0 && ` · 含 ${filters.unclassifiedCount} 个未分类个人网站`}
           </span>
           <button type="button" onClick={filters.reset}>
             清除筛选

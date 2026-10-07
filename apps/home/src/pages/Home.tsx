@@ -4,6 +4,7 @@ import { AddWebsiteDialog } from '../components/AddWebsiteDialog';
 import { CardSizeControl } from '../components/CardSizeControl';
 import { NavigationDialog } from '../components/NavigationDialog';
 import { NavigationIcon } from '../components/NavigationIcon';
+import { NavigationBackupControl } from '../components/NavigationBackupControl';
 import { WebsiteCard } from '../components/WebsiteCard';
 import { useNavigation } from '../hooks/useNavigation';
 import { useWebsiteCatalog } from '../hooks/useWebsiteCatalog';
@@ -116,7 +117,25 @@ export default function Home() {
             正在加载网站目录，你的个人网站仍可使用。
           </div>
         )}
-        {catalog.error && (
+        {catalog.isCached && catalog.cachedAt && (
+          <div
+            className="navigation-notice"
+            role={catalog.error ? 'alert' : 'status'}
+            aria-label={catalog.error ? '网站目录加载失败' : '网站目录缓存状态'}
+          >
+            <span>
+              正在显示最近保存的目录（
+              {new Date(catalog.cachedAt).toLocaleString('zh-CN', { hour12: false })}）
+              {catalog.loading ? '，正在核对更新。' : '，网络恢复后可重试更新。'}
+            </span>
+            {catalog.error && (
+              <button className="quiet-button" onClick={catalog.refresh}>
+                重试加载目录
+              </button>
+            )}
+          </div>
+        )}
+        {catalog.error && !catalog.isCached && (
           <div className="navigation-notice" role="alert" aria-label="网站目录加载失败">
             <span>
               {catalog.loaded
@@ -143,11 +162,12 @@ export default function Home() {
         <div className="directory-panel">
           {sections.map((section) => {
             const sites = section.sites.filter(filters.matches);
+            const emptyFavorites = section.id === 'favorites' && !sites.length && !filters.active;
             return (
               <section
                 key={section.id}
                 id={section.id}
-                className={`directory-section directory-section--${section.id}`}
+                className={`directory-section directory-section--${section.id}${emptyFavorites ? ' directory-section--empty-favorites' : ''}`}
                 aria-labelledby={`${section.id}-title`}
               >
                 <header className="section-heading">
@@ -158,7 +178,16 @@ export default function Home() {
                       {sites.length.toString().padStart(2, '0')}
                     </span>
                   </div>
-                  {section.id === 'favorites' && <span className="section-hint">此浏览器专属</span>}
+                  {section.id === 'favorites' && (
+                    <div className="section-tools">
+                      <span className="section-hint">此浏览器专属</span>
+                      <NavigationBackupControl
+                        preferences={preferences}
+                        catalog={catalog.sites}
+                        onImport={navigation.importBackup}
+                      />
+                    </div>
+                  )}
                 </header>
                 {sites.length ? (
                   <div className="website-grid">
@@ -174,15 +203,12 @@ export default function Home() {
                       />
                     ))}
                   </div>
+                ) : emptyFavorites ? (
+                  <p className="empty-favorites-hint">点击卡片星标，将常用网站收在这里。</p>
                 ) : (
                   <div className="empty-directory">
                     {section.id === 'favorites' && <NavigationIcon name="star" />}
                     <p>{filters.active ? '没有找到匹配的网站。' : section.empty}</p>
-                    {section.id === 'favorites' && !filters.active && (
-                      <button className="text-button" onClick={() => setDialog('add')}>
-                        添加我的网站 <span>＋</span>
-                      </button>
-                    )}
                   </div>
                 )}
               </section>

@@ -33,6 +33,8 @@ test('realm, purpose and search combine without changing favorites or the glass 
   await expect(card('poe2-codex')).toBeVisible();
   await expect(card('poe2-trade')).toHaveCount(0);
   await expect(card('usagi-deals')).toHaveCount(0);
+  const disclosure = filter.getByRole('button', { name: /^用途：/ });
+  if (await disclosure.isVisible()) await disclosure.click();
   await filter.getByRole('button', { name: '物品过滤', exact: true }).click();
   await expect(card('yile-filter')).toBeVisible();
   await expect(card('poecurrency-cn')).toHaveCount(0);
@@ -111,6 +113,8 @@ test('admin taxonomy changes persist, export and drive the public filters', asyn
     await filters.getByRole('button', { name: '国服', exact: true }).click();
     await expect(visitor.getByRole('link', { name: title, exact: true })).toHaveCount(0);
     await filters.getByRole('button', { name: '国际服', exact: true }).click();
+    const disclosure = filters.getByRole('button', { name: /^用途：/ });
+    if (await disclosure.isVisible()) await disclosure.click();
     await filters.getByRole('button', { name: '物品过滤', exact: true }).click();
     await expect(visitor.getByRole('link', { name: title, exact: true })).toBeVisible();
   });
