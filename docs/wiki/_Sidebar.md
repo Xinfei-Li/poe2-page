@@ -10,5 +10,7 @@
 - [架构导览](https://github.com/Xinfei-Li/poe2-page/wiki/Architecture)
 - [设计决定](https://github.com/Xinfei-Li/poe2-page/wiki/Design-decisions)
 - [数据与许可](https://github.com/Xinfei-Li/poe2-page/wiki/Data-and-licenses)
+- [网站整体评估](https://github.com/Xinfei-Li/poe2-page/wiki/Site-review)
+- [云端预览评审](https://github.com/Xinfei-Li/poe2-page/wiki/Preview-review)
 
 [访问网站](https://poe2.page) · [源码仓库](https://github.com/Xinfei-Li/poe2-page)

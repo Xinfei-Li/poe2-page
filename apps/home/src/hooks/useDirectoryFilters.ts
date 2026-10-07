@@ -1,7 +1,12 @@
 import { useState } from 'react';
 import { siteTopics } from '../../shared/navigation-taxonomy.ts';
 import type { Website } from '../lib/navigation';
-import { matchesWebsite, type ScopeFilter, type TopicFilter } from '../lib/directory-filters';
+import {
+  isUnclassifiedPersonalSite,
+  matchesWebsite,
+  type ScopeFilter,
+  type TopicFilter,
+} from '../lib/directory-filters';
 
 export function useDirectoryFilters(sites: Website[]) {
   const [search, setSearch] = useState('');
@@ -24,6 +29,9 @@ export function useDirectoryFilters(sites: Website[]) {
     matches,
     counts,
     count: sites.filter(matches).length,
+    unclassifiedCount: sites.filter(
+      (site) => matches(site) && isUnclassifiedPersonalSite(site, { search, scope, topic }),
+    ).length,
     active: Boolean(search.trim()) || scope !== 'all' || topic !== 'all',
     reset: () => {
       setSearch('');

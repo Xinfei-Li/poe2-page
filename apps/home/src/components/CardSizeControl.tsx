@@ -2,7 +2,7 @@ import type { CardSize } from '../lib/navigation';
 
 const sizes = [
   { value: 'large', label: '大', detail: '简介、网址、分类与功能', columns: 1 },
-  { value: 'medium', label: '中', detail: '简介与网址', columns: 2 },
+  { value: 'medium', label: '中', detail: '简介、区服、使用提示与网址', columns: 2 },
   { value: 'small', label: '小', detail: '名称与语言', columns: 3 },
 ] as const;
 

@@ -37,8 +37,8 @@
 - 界面变化的截图或预览证据。
 - 用户要求记录的候选方案、反馈和最后选择；常驻设计依据放入 [设计决定](https://github.com/Xinfei-Li/poe2-page/wiki/Design-decisions)。
 
-`commit` 保存本地记录；`push` 上传到 GitHub；合并到自动部署分支会触发对应站点发布。用户仅要求本地预览时，不推送或部署。后续完整步骤与回退要求见 [发布流程](https://github.com/Xinfei-Li/poe2-page/wiki/Deployment)。
+`commit` 保存本地记录；`push` 上传到 GitHub；合并到自动部署分支会触发对应站点发布。用户仅要求本地预览时，不推送或部署。用户明确要求上传 GitHub 和云端预览时，可推进到 `preview` 并等待评审，不自动合并 `main`。后续完整步骤与回退要求见 [发布流程](https://github.com/Xinfei-Li/poe2-page/wiki/Deployment)。
 
 ## 文档与代码一起维护
 
-README 只保留简介、入口、最短上手和文档导航。使用、开发、站长操作和运维说明写在 `docs/wiki`；精确的架构、API 与兼容契约留在 `docs`。先在同一个 PR 审查，再发布已合并的 Wiki 内容。文档链接应指向唯一的权威正文，避免复制出两套相同说明。
+README 只保留简介、入口、最短上手和文档导航。使用、开发、站长操作和运维说明写在 `docs/wiki`；精确的架构、API 与兼容契约留在 `docs`。先在同一个 PR 审查，再发布已合并的 Wiki 内容；经用户授权发布 `preview` 中的文档时，明确标注预览状态，不描述为正式站行为。文档链接应指向唯一的权威正文，避免复制出两套相同说明。

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   emptyPreferences,
   normalizeWebsite,
+  navigationLimits,
   persistPreferences,
   readPreferences,
   STORAGE_KEY,
@@ -11,6 +12,11 @@ import {
   type WebsiteInput,
 } from '../lib/navigation';
 import { submitWebsite } from '../lib/submissions';
+import {
+  mergeNavigationBackup,
+  type NavigationBackup,
+  type NavigationImportSummary,
+} from '../lib/navigation-backup';
 
 export function useNavigation(catalog: Website[]) {
   const [notice, setNotice] = useState('');
@@ -79,8 +85,12 @@ export function useNavigation(catalog: Website[]) {
     const normalized = normalizeWebsite(input);
     if ([...catalog, ...current.current.websites].some((site) => site.url === normalized.url))
       throw new Error('这个网站已在目录中，可以直接点击星标设为最爱。');
-    if (current.current.websites.length >= 200)
-      throw new Error('此浏览器最多保存 200 个自定义网站，请先删除不再使用的网站。');
+    if (current.current.websites.length >= navigationLimits.websites)
+      throw new Error(
+        `此浏览器最多保存 ${navigationLimits.websites} 个自定义网站，请先删除不再使用的网站。`,
+      );
+    if (favorite && current.current.favorites.length >= navigationLimits.favorites)
+      throw new Error(`此浏览器最多保存 ${navigationLimits.favorites} 个收藏，请先整理现有收藏。`);
     const site: Website = {
       ...normalized,
       id: `custom:${crypto.randomUUID()}`,
@@ -99,6 +109,13 @@ export function useNavigation(catalog: Website[]) {
   };
   const toggleFavorite = (id: string) => {
     try {
+      if (
+        !current.current.favorites.includes(id) &&
+        current.current.favorites.length >= navigationLimits.favorites
+      )
+        throw new Error(
+          `此浏览器最多保存 ${navigationLimits.favorites} 个收藏，请先整理现有收藏。`,
+        );
       save((value) => ({
         ...value,
         favorites: value.favorites.includes(id)
@@ -128,6 +145,18 @@ export function useNavigation(catalog: Website[]) {
       setNotice((error as Error).message);
     }
   };
+  const importBackup = (backup: NavigationBackup): NavigationImportSummary => {
+    let summary!: NavigationImportSummary;
+    save((value) => {
+      const merged = mergeNavigationBackup(value, backup, catalog);
+      summary = merged.summary;
+      return merged.preferences;
+    });
+    setNotice(
+      `已合并导入 ${summary.addedWebsites} 个个人网站、${summary.addedFavorites} 个收藏，仅保存在此浏览器。`,
+    );
+    return summary;
+  };
   return {
     preferences,
     notice,
@@ -137,6 +166,7 @@ export function useNavigation(catalog: Website[]) {
     toggleFavorite,
     removeWebsite,
     setSize,
+    importBackup,
     retrySubmissions: () =>
       void send(current.current.websites.filter((site) => site.submissionPending)),
   };

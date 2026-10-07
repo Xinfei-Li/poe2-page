@@ -8,7 +8,8 @@ import {
 import { NavigationIcon } from './NavigationIcon';
 import { WebsiteArtwork } from './WebsiteArtwork';
 import { TopicIcon } from './TopicIcon';
-import { serverScopeLabels, topicLabels } from '../../shared/navigation-taxonomy.ts';
+import { topicLabels } from '../../shared/navigation-taxonomy.ts';
+import { cardSummary } from '../lib/card-information';
 import '../styles/website-card-accents.css';
 
 export function WebsiteCard({
@@ -27,6 +28,7 @@ export function WebsiteCard({
   onVisit?: () => void;
 }) {
   const external = !site.url.startsWith('/');
+  const summary = cardSummary(site);
   const features =
     site.features ?? (site.custom ? [languageNames[site.language], '此浏览器的个人网站'] : []);
   return (
@@ -62,6 +64,12 @@ export function WebsiteCard({
               {(site.description || site.custom) && (
                 <p className="website-description">{site.description || '我的个人网站'}</p>
               )}
+              {size === 'medium' && (
+                <div className="website-taxonomy website-summary" aria-label="使用提示">
+                  <span className="website-scope">{summary.scope}</span>
+                  {summary.detail && <span>{summary.detail}</span>}
+                </div>
+              )}
               {site.authorLabel && (
                 <span className="website-author">
                   <NavigationIcon name="person" />
@@ -75,7 +83,7 @@ export function WebsiteCard({
             </>
           )}
           {size === 'large' && <span className="website-category">{site.category}</span>}
-          {size === 'large' && (site.serverScope || site.topics?.length) && (
+          {size === 'large' && (site.custom || site.serverScope || site.topics?.length) && (
             <div className="website-taxonomy" aria-label="网站分类">
               <span
                 className="website-scope"
@@ -85,11 +93,12 @@ export function WebsiteCard({
                     : undefined
                 }
               >
-                {serverScopeLabels[site.serverScope ?? 'unknown']}
+                {summary.scope}
               </span>
               {site.topics?.map((topic) => (
                 <span key={topic}>{topicLabels[topic]}</span>
               ))}
+              {site.custom && !site.topics?.length && <span>用途未分类</span>}
             </div>
           )}
           {size === 'large' && features.length > 0 && (

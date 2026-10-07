@@ -1,5 +1,10 @@
 import { publicWebsiteUrl, submissionInput } from '../../shared/navigation-validation.ts';
-import type { SiteTaxonomy } from '../../shared/navigation-taxonomy.ts';
+import {
+  isServerScope,
+  isSiteTopic,
+  siteTopics,
+  type SiteTaxonomy,
+} from '../../shared/navigation-taxonomy.ts';
 
 export const languageLabels = { 'zh-Hant': '繁', 'zh-Hans': '简', en: 'En', all: '全' } as const;
 export const languageNames = {
@@ -24,7 +29,9 @@ export interface Website extends SiteTaxonomy {
   custom?: boolean;
   submissionPending?: boolean;
 }
-export type WebsiteInput = Pick<Website, 'title' | 'url' | 'description' | 'language'>;
+export type WebsiteInput = Pick<Website, 'title' | 'url' | 'description' | 'language'> &
+  SiteTaxonomy;
+export const navigationLimits = { websites: 200, favorites: 300 } as const;
 export interface NavigationPreferences {
   version: 1;
   size: CardSize;
@@ -45,6 +52,15 @@ export function normalizeWebsite(input: WebsiteInput): WebsiteInput {
   if (!title || title.length > 60) throw new Error('网站名称请填写 1–60 个字。');
   if (description.length > 160) throw new Error('简介不能超过 160 个字。');
   if (!Object.hasOwn(languageLabels, input.language)) throw new Error('请选择网站语言。');
+  if (input.serverScope !== undefined && !isServerScope(input.serverScope))
+    throw new Error('请选择有效的适用区服。');
+  if (
+    input.topics !== undefined &&
+    (!Array.isArray(input.topics) ||
+      input.topics.length > siteTopics.length ||
+      !input.topics.every(isSiteTopic))
+  )
+    throw new Error('请选择有效的网站用途。');
   const url = publicWebsiteUrl(
     /^[a-z][a-z\d+.-]*:/i.test(input.url.trim()) ? input.url.trim() : `https://${input.url.trim()}`,
   );
@@ -53,7 +69,11 @@ export function normalizeWebsite(input: WebsiteInput): WebsiteInput {
   if (!normalized) throw new Error('网站名称或简介包含不支持的字符。');
   if (new TextEncoder().encode(JSON.stringify(normalized)).length > 4096)
     throw new Error('网站资料过长，请缩短网址或简介。');
-  return normalized;
+  return {
+    ...normalized,
+    ...(input.serverScope !== undefined ? { serverScope: input.serverScope } : {}),
+    ...(input.topics !== undefined ? { topics: [...new Set(input.topics)] } : {}),
+  };
 }
 
 export function readPreferences(raw: string | null): NavigationPreferences {
@@ -64,7 +84,7 @@ export function readPreferences(raw: string | null): NavigationPreferences {
   const record = data as Record<string, unknown>;
   const websites: Website[] = [];
   if (Array.isArray(record.websites))
-    for (const value of record.websites.slice(0, 200)) {
+    for (const value of record.websites.slice(0, navigationLimits.websites)) {
       if (
         !value ||
         typeof value !== 'object' ||
@@ -95,7 +115,7 @@ export function readPreferences(raw: string | null): NavigationPreferences {
     favorites: Array.isArray(record.favorites)
       ? [...new Set(record.favorites.filter((id): id is string => typeof id === 'string'))].slice(
           0,
-          300,
+          navigationLimits.favorites,
         )
       : [],
     websites,

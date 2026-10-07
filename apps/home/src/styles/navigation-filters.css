@@ -72,9 +72,13 @@
   color: #e0c793;
   text-decoration: underline;
 }
+.filter-disclosure {
+  display: none;
+}
 @media (max-width: 600px) {
   .navigation-filters {
-    padding: 12px 10px;
+    padding: 8px 10px;
+    margin-bottom: 14px;
   }
   .filter-row {
     gap: 6px;
@@ -85,5 +89,40 @@
   .filter-options button {
     padding: 6px;
     font-size: 11px;
+    min-height: 40px;
+  }
+  .filter-topic-row {
+    flex-direction: column;
+  }
+  .filter-topic-row .filter-label {
+    display: none;
+  }
+  .filter-disclosure {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    width: 100%;
+    min-height: 40px;
+    padding: 6px;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: #d4c6a8;
+    font-size: 12px;
+    text-align: left;
+  }
+  .filter-disclosure > span {
+    margin-left: auto;
+    color: #b5ae9b;
+    font-size: 11px;
+  }
+  .filter-topic-row[data-expanded='false'] .filter-options {
+    display: none;
+  }
+  .filter-topic-row .filter-options {
+    width: 100%;
+  }
+  .filter-feedback button {
+    min-height: 40px;
   }
 }
