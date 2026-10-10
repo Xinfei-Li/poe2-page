@@ -116,3 +116,22 @@ test('unclassified personal fields remain visible without ignoring known taxonom
   assert.equal(matchesWebsite(legacy, { ...selection, search: '未分类' }), true);
   assert.equal(matchesWebsite(categorized, filters({ search: '未分类' })), false);
 });
+
+test('guide documents are an explicit purpose, separate from data lookups and online tools', () => {
+  const sites = [
+    card('guide', 'universal', { topics: ['documents'], authorLabel: '文档作者 Ada' }),
+    card('reference', 'global', { topics: ['database'] }),
+    card('planner', 'universal', { topics: ['tools'], description: '攻略文档相关在线规划器' }),
+    card('combined', 'china', { topics: ['documents', 'database'], authorLabel: '文档作者 Ada' }),
+  ];
+  const selected = (selection) =>
+    sites.filter((site) => matchesWebsite(site, filters(selection))).map((site) => site.id);
+
+  assert.deepEqual(selected({ topic: 'documents' }), ['guide', 'combined']);
+  assert.deepEqual(selected({ topic: 'database' }), ['reference', 'combined']);
+  assert.deepEqual(selected({ topic: 'tools' }), ['planner']);
+  assert.deepEqual(selected({ scope: 'global', topic: 'documents', search: 'Ada 攻略文档' }), [
+    'guide',
+  ]);
+  assert.deepEqual(selected({ topic: 'documents', search: 'another-author' }), []);
+});

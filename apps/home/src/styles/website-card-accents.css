@@ -13,6 +13,7 @@
 }
 /* A faint tint keeps the original translucent black surface dominant. */
 .website-card[data-topic='campaign'],
+.website-card[data-topic='documents'],
 .website-card[data-topic='community'] {
   --site-gradient-start: #293b4c1a;
   --site-gradient-middle: #19283508;
@@ -45,6 +46,10 @@
 .website-card[data-topic='database'] {
   --site-accent: #9acfc9;
   --site-tint: #479c9327;
+}
+.website-card[data-topic='documents'] {
+  --site-accent: #bac5d8;
+  --site-tint: #71839f27;
 }
 .website-card[data-topic='economy'] {
   --site-accent: #e4c080;
