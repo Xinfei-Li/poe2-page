@@ -364,6 +364,19 @@ const commonSeeds: CatalogSeed[] = [
     mark: '明',
     features: ['腾讯文档', '剧情与属性清单', '按文档注明版本使用'],
   },
+  {
+    id: 'poe2lens',
+    title: 'PoE2 Lens 工具箱',
+    authorLabel: '作者 · 棱镜poe2lens',
+    url: 'https://poe2lens.com/',
+    description: '物价、收益计算与过滤器编辑',
+    language: 'zh-Hans',
+    category: '工具',
+    serverScope: 'unknown',
+    topics: ['economy', 'tools', 'filters', 'database'],
+    mark: '镜',
+    features: ['进入后选择 PoE2', '物价与收益参考', '在线过滤器编辑'],
+  },
 ];
 
 const toolSeeds: CatalogSeed[] = [
