@@ -5,6 +5,7 @@ import { CardSizeControl } from '../components/CardSizeControl';
 import { NavigationDialog } from '../components/NavigationDialog';
 import { NavigationIcon } from '../components/NavigationIcon';
 import { NavigationBackupControl } from '../components/NavigationBackupControl';
+import { NavigationFooter } from '../components/NavigationFooter';
 import { WebsiteCard } from '../components/WebsiteCard';
 import { useNavigation } from '../hooks/useNavigation';
 import { useWebsiteCatalog } from '../hooks/useWebsiteCatalog';
@@ -216,20 +217,7 @@ export default function Home() {
           })}
         </div>
         <Guestbook />
-        <footer className="navigation-footer">
-          <span>
-            Poe2.page <span className="footer-divider">/</span> 非官方玩家导航
-          </span>
-          <a
-            className="owner-channel"
-            href="https://space.bilibili.com/143541859"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <NavigationIcon name="video" />
-            站长的 B 站<NavigationIcon name="arrow" />
-          </a>
-        </footer>
+        <NavigationFooter />
       </main>
       {dialog === 'add' && (
         <AddWebsiteDialog onClose={() => setDialog(null)} onAdd={navigation.addWebsite} />
