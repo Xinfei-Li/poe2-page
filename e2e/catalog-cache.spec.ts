@@ -87,7 +87,10 @@ for (const invalid of ['expired', 'future', 'corrupt']) {
 test('cached cards expire while the page is left open and failed refresh cannot retain them', async ({
   page,
 }) => {
-  await page.clock.install();
+  const clockStart = new Date('2026-10-10T00:00:00.000Z');
+  await page.clock.install({ time: clockStart });
+  // Keep the one-second cache window intact while a slow CI page loads.
+  await page.clock.pauseAt(new Date(clockStart.getTime() + 60_000));
   await page.addInitScript(
     ({ key, value, ttl }) => {
       localStorage.setItem(
