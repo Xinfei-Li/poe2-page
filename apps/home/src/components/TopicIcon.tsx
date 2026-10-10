@@ -5,6 +5,7 @@ const paths: Record<SiteTopic | 'all', string> = {
   campaign: 'M4 4h6l2 2 2-2h6v15h-6l-2 2-2-2H4zM12 6v15M7 8h2M7 12h2M15 8h2M15 12h2',
   builds: 'm4 20 4-4m-3-3 6 6M8 16 20 4h-5L5 14M13 6l5 5',
   database: 'M4 6c0-5 16-5 16 0s-16 5-16 0v12c0 5 16 5 16 0V6M4 12c0 5 16 5 16 0',
+  documents: 'M5 3h9l5 5v13H5zM14 3v6h5M8 13h8M8 17h6',
   economy: 'M4 8h15l-4-4M20 16H5l4 4M4 8l4 4M20 16l-4-4',
   filters: 'M3 4h18l-7 8v7l-4 2V12z',
   hideout: 'm3 11 9-8 9 8M5 10v11h14V10M10 21v-7h4v7',
