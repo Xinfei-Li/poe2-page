@@ -28,6 +28,8 @@
 
 云端 GitHub 检查、Cloudflare 部署和只读 smoke 的提交及结果记录在本轮 PR。只有这些检查通过后才将 preview 交付审查，正式 main 维持原版本。
 
+预览收尾时补充了实际构建格式的覆盖：Vite 会使用反引号表示静态动态导入路径。只读 smoke 现同时识别单引号、双引号与不含插值的反引号路径，并递归检查依赖；不执行模板表达式。三个格式的缺失代码块均有失败回归用例。该补充的最终提交与线上只读检查结果见 [验收修正 PR](https://github.com/Xinfei-Li/poe2-page/pulls?q=is%3Apr+head%3Afix%2Fpreview-lazy-smoke)。
+
 ## 历史记录：2026-10-10 攻略文档、收录说明与 PoE2 Lens
 
 **2026-10-10 当前状态：用户已审查上一轮预览，明确要求正式发布，并追加棱镜poe2lens 的 PoE2 Lens 工具箱。** 六项资源、攻略文档分类与页脚调整已完成预览部署和只读验收，见 [PR #7 验收记录](https://github.com/Xinfei-Li/poe2-page/pull/7#issuecomment-6094577959)。追加 PoE2 Lens 后的检查、部署与只读验收统一记录于 [正式发布 PR](https://github.com/Xinfei-Li/poe2-page/pulls?q=is%3Apr+base%3Amain+head%3Apreview)，不以此前结果代替新提交的验收。

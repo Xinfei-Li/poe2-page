@@ -45,9 +45,11 @@ for (const asset of assets) {
     // Set iteration also visits newly discovered lazy route and shared chunks.
     const script = await response.text();
     for (const match of script.matchAll(
-      /\b(?:from|import)\s*(?:\(\s*)?["']([^"']+\.js(?:\?[^"']*)?)["']/g,
+      /\b(?:from|import)\s*(?:\(\s*)?(["'`])([^"'`]+\.js(?:\?[^"'`]*)?)\1/g,
     )) {
-      const dependency = new URL(match[1], asset);
+      // Vite also emits static template literals; do not evaluate interpolated paths.
+      if (match[2].includes('${')) continue;
+      const dependency = new URL(match[2], asset);
       if (dependency.origin === base.origin) assets.add(dependency.href);
     }
     assert.ok(assets.size < 500, 'unexpectedly large module graph');
