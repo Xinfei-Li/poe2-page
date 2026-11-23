@@ -6,7 +6,7 @@ import {
   isCatalogCacheRecent,
   readWebsiteCatalogCache,
   writeWebsiteCatalogCache,
-} from '../apps/home/src/lib/website-catalog-cache.ts';
+} from '../apps/home/src/features/directory/lib/website-catalog-cache.ts';
 
 const now = 1_800_000_000_000;
 const site = {

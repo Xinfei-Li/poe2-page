@@ -63,6 +63,10 @@ async function runSmoke(t, overrides = {}) {
     }
     if (path.endsWith('.css')) return send(200, 'body {}', { 'Content-Type': 'text/css' });
     if (path.endsWith('.js')) {
+      if (path === '/assets/smoke.js') {
+        return send(200, 'import("./lazy-page.js");', { 'Content-Type': 'application/javascript' });
+      }
+      if (path === '/assets/lazy-page.js' && overrides.missingChunk) return send(404, 'Not found');
       return send(200, '', { 'Content-Type': 'application/javascript' });
     }
     if (path.endsWith('.webp')) return send(200, '', { 'Content-Type': 'image/webp' });
@@ -89,7 +93,12 @@ test('live smoke only reads public resources and rejects anonymous admin access'
   assert.deepEqual(new Set(result.requests.map((request) => request.method)), new Set(['GET']));
   assert.ok(result.requests.every((request) => request.cookie === undefined));
   assert.ok(!result.requests.some((request) => request.path.endsWith('/events')));
-  for (const path of ['/market/api/guestbook', '/market/api/guestbook/admin', '/admin']) {
+  for (const path of [
+    '/market/api/guestbook',
+    '/market/api/guestbook/admin',
+    '/admin',
+    '/assets/lazy-page.js',
+  ]) {
     assert.ok(
       result.requests.some((request) => request.path === path),
       path,
@@ -98,6 +107,12 @@ test('live smoke only reads public resources and rejects anonymous admin access'
   const summary = JSON.parse(result.stdout);
   assert.equal(summary.publicApis, 4);
   assert.equal(summary.status, 'passed');
+});
+
+test('smoke fails when a lazy route module is missing', async (t) => {
+  const result = await runSmoke(t, { missingChunk: true });
+  assert.equal(result.code, 1);
+  assert.match(result.stderr, /lazy-page\.js/);
 });
 
 for (const status of ['pending', 'hidden']) {

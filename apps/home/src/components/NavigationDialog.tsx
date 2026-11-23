@@ -1,4 +1,5 @@
-import { useEffect, useRef, type ReactNode } from 'react';
+import { Dialog, DialogClose, DialogContent, DialogTitle } from '@poe2-page/ui/dialog';
+import { useState, type ReactNode } from 'react';
 import { NavigationIcon } from './NavigationIcon';
 
 export function NavigationDialog({
@@ -10,33 +11,41 @@ export function NavigationDialog({
   onClose: () => void;
   children: ReactNode;
 }) {
-  const ref = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
-    const dialog = ref.current!;
-    const previous = document.activeElement as HTMLElement | null;
-    dialog.showModal();
-    return () => {
-      dialog.close();
-      previous?.focus();
-    };
-  }, []);
+  // Callers mount this wrapper without a DialogTrigger. Capture the opener before
+  // the Radix portal moves focus, then restore it when the wrapper unmounts.
+  const [returnFocusElement] = useState(() =>
+    typeof document !== 'undefined' && document.activeElement instanceof HTMLElement
+      ? document.activeElement
+      : null,
+  );
   return (
-    <dialog
-      className="navigation-dialog"
-      ref={ref}
-      aria-labelledby="dialog-title"
-      onCancel={(event) => {
-        event.preventDefault();
-        onClose();
+    <Dialog
+      open
+      onOpenChange={(open) => {
+        if (!open) onClose();
       }}
     >
-      <header>
-        <h2 id="dialog-title">{title}</h2>
-        <button className="icon-button" aria-label="关闭弹窗" onClick={onClose}>
-          <NavigationIcon name="close" />
-        </button>
-      </header>
-      {children}
-    </dialog>
+      <DialogContent
+        className="navigation-dialog"
+        overlayClassName="navigation-dialog-overlay"
+        showCloseButton={false}
+        aria-describedby={undefined}
+        onInteractOutside={(event) => event.preventDefault()}
+        onCloseAutoFocus={(event) => {
+          event.preventDefault();
+          if (returnFocusElement?.isConnected) returnFocusElement.focus();
+        }}
+      >
+        <header>
+          <DialogTitle>{title}</DialogTitle>
+          <DialogClose asChild>
+            <button className="icon-button" aria-label="关闭弹窗">
+              <NavigationIcon name="close" />
+            </button>
+          </DialogClose>
+        </header>
+        {children}
+      </DialogContent>
+    </Dialog>
   );
 }

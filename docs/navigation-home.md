@@ -8,23 +8,22 @@
 
 ## 代码职责
 
-- `apps/home/src/pages/Home.tsx`：页面组合、筛选与弹窗切换，不承担留言表单或后台业务逻辑。
-- `src/components/WebsiteCard.tsx`、`AddWebsiteDialog.tsx`、`CardSizeControl.tsx`：复用卡片、新增表单和顶栏尺寸切换；不直接操作数据库。
-- `apps/home/data/navigation.ts`：服务端默认公共目录，包含名称、网址、简介、功能要点、语言、区服、用途、已核实个人站作者、插画、分组和顺序；`src/data/navigation.ts` 保留兼容导出。日常公共目录维护通过站长后台完成。
-- `shared/navigation-taxonomy.ts`、`src/lib/directory-filters.ts`、`src/hooks/useDirectoryFilters.ts`：共享分类、纯筛选逻辑及当前页面筛选状态；`NavigationFilters.tsx` 和 `TopicIcon.tsx` 负责呈现。
-- `src/hooks/useWebsiteCatalog.ts`、`src/lib/website-catalog.ts`：从公开 API 加载目录，处理校验、失败重试和页面重新获得焦点时刷新。
-- `src/hooks/useNavigation.ts`：当前浏览器偏好、收藏与新增网站流程。
-- `src/lib/navigation-backup.ts`、`src/hooks/useNavigationBackup.ts`、`src/components/NavigationBackupControl.tsx`：个人导航备份协议、文件读取与合并预览状态、导入导出界面；与站长公共目录备份分开。
-- `src/lib/website-catalog-cache.ts`：有限期公开目录缓存的校验、读取与写入；不使用个人存档键。
-- `src/lib/navigation.ts`、`submissions.ts`：存档解析及请求；`shared/navigation-validation.ts` 为前后端共用的输入校验。
+- `apps/home/src/pages/Home.tsx`：仅组合页面，状态及弹窗切换委托 `features/directory/hooks/useHomeDirectory.ts`。
+- `src/features/directory/components/WebsiteCard.tsx`：卡片；`features/personal-navigation/components` 内的 `AddWebsiteDialog.tsx`、`CardSizeControl.tsx`：新增表单和尺寸切换，不直接操作数据库。
+- `apps/home/data/navigation.ts`：服务端默认公共目录，包含名称、网址、简介、功能要点、语言、区服、用途、已核实个人站作者、插画、分组和顺序；`src/features/directory/data/navigation.ts` 为前端导出。日常维护优先使用后台。
+- `shared/navigation-taxonomy.ts`、`features/directory/lib/directory-filters.ts` 与 `hooks/useDirectoryFilters.ts`：共享分类、纯筛选和当前状态。
+- `features/directory/hooks/useWebsiteCatalog.ts`、`lib/website-catalog.ts` 和 `lib/website-catalog-cache.ts`：公开目录加载、校验、重试、焦点刷新及有限期缓存。
+- `features/personal-navigation/hooks/useNavigation.ts`、`useNavigationBackup.ts` 与对应 `lib`：当前浏览器收藏、个人网站、备份预览、合并和投稿；不改变原存储协议。
+- `shared/navigation-validation.ts`：前后端共用输入校验；`src/types/navigation.ts`：前端展示类型。
 - `src/styles/home.css`：导航与弹窗样式。后台使用独立的 `navigation-admin.css`。
 - `src/components/NavigationFooter.tsx`、`src/styles/navigation-footer.css`：页脚 B 站链接和原生 `details` 收录说明；页面只组合组件，样式单独维护。
-- `src/pages/NavigationAdmin.tsx`、`components/navigation-admin`：公共目录、用户推荐、访问统计和留言管理的页面组合与管理组件。
-- `src/hooks/useCatalogAdmin.ts`、`useNavigationSubmissions.ts`、`useNavigationAnalytics.ts`：分别维护目录写入、推荐管理和统计请求状态。
-- `src/lib/catalog-admin-api.ts`、`catalog-backup.ts`、`navigation-analytics.ts`：目录请求、JSON 备份与聚合事件上报。
+- `src/pages/NavigationAdmin.tsx`、`features/administration`：后台页面组合、目录/投稿管理、请求状态与备份。
+- `features/analytics`：聚合事件上报、统计请求和展示；按组件、hooks 和 lib 分工。
 - `apps/home/server/navigation-api.ts`、`navigation-catalog-api.ts`、`navigation-analytics.ts`：投稿、公共目录与聚合统计 API；管理读取及公共目录写入继续验证现有站长会话。
 - `apps/home/shared/navigation-catalog.ts`、`navigation-analytics.ts`：前后端共享的目录与统计契约及输入校验。
-- `src/components/guestbook`、`src/hooks/useGuestbook.ts`、`useGuestbookForm.ts`、`useGuestbookAdmin.ts`：留言展示、表单和管理请求；`src/lib/guestbook-api.ts`、`shared/guestbook.ts`、`server/guestbook-api.ts` 分别维护客户端请求、共用校验、服务端审核与限流。留言样式独立放在 `src/styles/guestbook.css`。
+- `src/features/guestbook`：公开和管理留言组件、表单状态及客户端请求；`shared/guestbook.ts`、`server/guestbook-api.ts` 保留共用校验、服务端审核和限流。样式仍在 `src/styles/guestbook.css`。
+
+2026-11-23 模块迁移只改变源码职责和路径，下面的业务、API、存储及部署兼容契约仍适用。完整依赖规则见 [架构契约](architecture.md)。
 
 顶栏提供带图标的大、中、小卡片按钮，点击即可切换并保存当前浏览器的选择，无需打开设置弹窗。小卡显示名称、图标、语言和操作；中卡增加简介、网址、已核实个人站的作者、区服和一个重要使用提示或主用途；大卡再增加完整功能要点、全部用途分类，内置工具卡保留插画。工具目录在桌面的大、中模式为两列，小模式为四列；手机分别为一列、一列和两列。
 

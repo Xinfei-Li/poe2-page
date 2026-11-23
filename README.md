@@ -1,6 +1,6 @@
 # Poe2.page · 流放之路 2 导航
 
-网站导航、个人收藏、剧情攻略、市集档案和异界天赋共用一个 Cloudflare Worker。两个前端应用使用 npm workspaces 管理，在仓库根目录统一构建、检查和部署。
+网站导航、个人收藏、剧情攻略、市集档案和异界天赋共用一个 Cloudflare Worker。React、Vite、TypeScript 与 React Router 组织前端，两个应用共用 shadcn/Radix 基础组件包；npm workspaces 统一构建、检查和部署。详细分层见 [架构契约](docs/architecture.md)。
 
 ## 网站入口
 

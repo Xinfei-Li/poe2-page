@@ -1,8 +1,5 @@
 import { fallbackDictionary } from '../src/data/trade-dictionary.ts';
-import { navigationApi } from '../../home/server/navigation-api.ts';
-import { navigationCatalogApi } from '../../home/server/navigation-catalog-api.ts';
-import { navigationAnalyticsApi } from '../../home/server/navigation-analytics.ts';
-import { guestbookApi } from '../../home/server/guestbook-api.ts';
+import { homeApi } from '../../home/server/api-router.ts';
 import { atlasApi } from '../src/lib/atlas-api.ts';
 import { admin } from './auth.ts';
 import { json } from './http.ts';
@@ -26,14 +23,8 @@ export default {
         return json({ error: '无效来源' }, 403);
       const authResponse = await authRoutes(req, env, url);
       if (authResponse) return authResponse;
-      const navigationResponse = await navigationApi(req, env, url);
-      if (navigationResponse) return navigationResponse;
-      const catalogResponse = await navigationCatalogApi(req, env, url);
-      if (catalogResponse) return catalogResponse;
-      const analyticsResponse = await navigationAnalyticsApi(req, env, url);
-      if (analyticsResponse) return analyticsResponse;
-      const guestbookResponse = await guestbookApi(req, env, url);
-      if (guestbookResponse) return guestbookResponse;
+      const homeResponse = await homeApi(req, env, url);
+      if (homeResponse) return homeResponse;
       if (
         p === '/market/api/atlas-directory-groups' ||
         p === '/market/api/atlas-archives' ||
