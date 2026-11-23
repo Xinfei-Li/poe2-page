@@ -5,13 +5,13 @@ import {
   mergeNavigationBackup,
   navigationBackupMaxBytes,
   parseNavigationBackup,
-} from '../apps/home/src/lib/navigation-backup.ts';
+} from '../apps/home/src/features/personal-navigation/lib/navigation-backup.ts';
 import {
   emptyPreferences,
   normalizeWebsite,
   readPreferences,
-} from '../apps/home/src/lib/navigation.ts';
-import { submitWebsite } from '../apps/home/src/lib/submissions.ts';
+} from '../apps/home/src/features/personal-navigation/lib/navigation.ts';
+import { submitWebsite } from '../apps/home/src/features/personal-navigation/lib/submissions.ts';
 
 const personal = (id, extra = {}) => ({
   id: `custom:${id}`,

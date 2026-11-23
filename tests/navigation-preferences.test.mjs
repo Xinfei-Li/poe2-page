@@ -6,7 +6,7 @@ import {
   persistPreferences,
   emptyPreferences,
   STORAGE_KEY,
-} from '../apps/home/src/lib/navigation.ts';
+} from '../apps/home/src/features/personal-navigation/lib/navigation.ts';
 
 const site = {
   id: 'custom:one',

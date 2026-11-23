@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {
   isUnclassifiedPersonalSite,
   matchesWebsite,
-} from '../apps/home/src/lib/directory-filters.ts';
+} from '../apps/home/src/features/directory/lib/directory-filters.ts';
 
 const card = (id, serverScope, extra = {}) => ({
   id,

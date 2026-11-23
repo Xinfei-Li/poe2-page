@@ -4,7 +4,10 @@ import { DatabaseSync } from 'node:sqlite';
 import { readFileSync } from 'node:fs';
 import { navigationAnalyticsApi } from '../apps/home/server/navigation-analytics.ts';
 import { analyticsSnapshot } from '../apps/home/shared/navigation-analytics.ts';
-import { trackPageView, trackSiteClick } from '../apps/home/src/lib/navigation-analytics.ts';
+import {
+  trackPageView,
+  trackSiteClick,
+} from '../apps/home/src/features/analytics/lib/navigation-analytics.ts';
 import { websiteCatalog } from '../apps/home/data/navigation.ts';
 import { hash } from '../apps/market/server/auth.ts';
 

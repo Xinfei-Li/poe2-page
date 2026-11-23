@@ -2,6 +2,20 @@
 
 记录影响后续维护的已选方案。检查是否通过、代码是否上线，仍以对应 PR、提交和部署记录为准。
 
+## 2026-11-23：采用成熟组件与模块架构
+
+用户澄清需要的是成熟前端架构，而非 Bento、Sun-Panel 等小型导航模板。评估后保留 React + Vite + TypeScript 与 Cloudflare Workers/D1，采用 React Router Data Mode、共享 shadcn/Radix 控件，以及参考 Bulletproof React 的 feature 分层。Next.js、Nuxt、Astro 各有适用场景，但当前网站没有必须增加 SSR 或迁移整个数据层的需求，因此不引入平行框架。
+
+React Router 固定 7.18.6，兼容当前 Node 运行约定；选择 Data Mode 以渐进接入现有 Vite 和 Worker，提供明确的路由、按需加载及错误恢复。基础组件沿用项目已有 Radix 实现，抽为 `@poe2-page/ui`，避免同时维护两套交互规范。共享主题变量不接管应用背景和业务布局，首页不引入 Tailwind Preflight。
+
+首页按目录、个人导航、留言、管理和统计分模块；后台页面不再进入公共首页的初始页面代码。后端按首页后台页面、首页 API 编排、市集服务和根入口分工，保留旧接口与鉴权。市集和独立 SVG 编辑器已有边界，本轮只接入页面路由和共享组件，不重写存档模型。
+
+保持原背景、A 版暗色渐变、两层毛玻璃、三层导航、语言标签字重与实心收藏星标。收藏、存档、API、攻略路径与步骤 ID 均保留，没有 D1 迁移。交付到 preview 供审查，生产发布需后续确认。实际检查和部署结果见预览评审。
+
+依赖审计发现旧锁文件已有 Vite、Wrangler 依赖链与 Zod 告警。本轮固定 Vite 8.3.8、Wrangler 4.166.0、Zod 4.6.7，保留 Node 兼容范围；Zod 涉及主版本更新，须通过既有市集/天赋存档和 API 测试验证，不使用强制自动修复或改写用户存档。移除 market 不再直接使用、已由共享 UI 包管理的依赖。审计结果以当前锁文件为准，不能用构建通过代替漏洞审计。
+
+参考：[React Router 模式](https://reactrouter.com/start/modes)、[shadcn/ui](https://ui.shadcn.com/docs)、[Bulletproof React](https://github.com/alan2207/bulletproof-react)、[Cloudflare React/Vite](https://developers.cloudflare.com/workers/framework-guides/web-apps/react/)。采用架构原则，不复制整套示例业务或其页面外观。
+
 ## 2026-10-06：导航卡片采用 A 版浅渐变
 
 需求是在现有深色毛玻璃卡片中加入几种接近原色的彩色渐变，同时保留原背景、布局和大块毛玻璃底板。

@@ -2,6 +2,7 @@
 
 - 从仓库根目录运行命令；唯一生产 Worker 配置是根目录 wrangler.json。
 - 页面只负责界面组合；复用界面放 components，状态及请求放 hooks，纯逻辑放 lib，固定数据放 data，样式放 styles。
+- 首页业务按 src/features 拆分；路由放 src/app，共享基础控件放 packages/ui。遵循 docs/architecture.md 的依赖方向；npm run check:architecture 纳入检查，不允许共享 UI 反向引用应用业务。
 - 后端鉴权、路由处理、登录视图分别维护，所有公共写入继续在服务端检查身份和来源。
 - 优先保持现有行为，不顺带修改视觉风格、业务规则或存档格式。
 - 攻略的网址、storageKey、data-step 编号是兼容契约。修改结构前先阅读 docs/guide-architecture.md。

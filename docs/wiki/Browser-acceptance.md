@@ -68,3 +68,7 @@ GitHub 的 `Validate website` 在 `main`、`preview` 推送和 Pull Request 时�
 Cloudflare 两个 Worker 的构建命令使用 `npm run check:cloudflare`：下载无界面浏览器，检查运行库；在 Cloudflare 的 Ubuntu 24 构建容器中，缺少的允许列表依赖通过 apt 下载并解压到临时目录，仅供测试进程使用，不安装系统软件或请求 root 权限。遇到未知缺库会停止构建。代码检查和浏览器验收全部通过后才执行部署命令。因此 GitHub 检查尚未完成时，Cloudflare 也有自己的验收门槛。
 
 不增加自动重试来掩盖不稳定结果，不关闭必要断言使测试变绿。发生失败先查看报告，区分页面缺陷、测试前置错误和构建环境问题。
+
+## 2026-11-23 架构预览补充
+
+本轮在已有全量套件上增加路由分包（公开首页不加载后台页）、代码块下载失败后的恢复、旧直达文档和天赋分享链接、共享弹窗的焦点限制/Escape/返回触发按钮/点击遮罩保留输入。仍只使用一次性本地 Worker/D1；线上 smoke 只用 GET，递归检查静态和动态 JS 导入，确保懒加载页面代码实际可取，不执行页面脚本或上报统计。具体运行次数、截图和部署证据见 [预览评审](https://github.com/Xinfei-Li/poe2-page/wiki/Preview-review)。

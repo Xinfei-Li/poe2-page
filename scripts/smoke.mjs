@@ -40,6 +40,18 @@ for (const asset of assets) {
   assert.equal(response.status, 200, asset);
   const type = response.headers.get('content-type') || '';
   if (/\.(?:js|css)(?:\?|$)/.test(asset)) assert.doesNotMatch(type, /text\/html/, asset);
+  if (/\.js(?:\?|$)/.test(asset)) {
+    // Inspect module references without executing code or triggering analytics/writes.
+    // Set iteration also visits newly discovered lazy route and shared chunks.
+    const script = await response.text();
+    for (const match of script.matchAll(
+      /\b(?:from|import)\s*(?:\(\s*)?["']([^"']+\.js(?:\?[^"']*)?)["']/g,
+    )) {
+      const dependency = new URL(match[1], asset);
+      if (dependency.origin === base.origin) assets.add(dependency.href);
+    }
+    assert.ok(assets.size < 500, 'unexpectedly large module graph');
+  }
 }
 for (const pathname of ['/market/api/archives', '/market/api/atlas-archives']) {
   const response = await get(pathname);
