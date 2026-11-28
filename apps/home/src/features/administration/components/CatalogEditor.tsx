@@ -1,5 +1,9 @@
 import { useState, type FormEvent } from 'react';
-import type { CatalogInput, CatalogSite } from '../../../../shared/navigation-catalog';
+import {
+  isUnlistedTool,
+  type CatalogInput,
+  type CatalogSite,
+} from '../../../../shared/navigation-catalog';
 import {
   serverScopes,
   serverScopeLabels,
@@ -29,6 +33,7 @@ export function CatalogEditor({ draft, nextPosition, pending, error, onSave, onC
   const [topics, setTopics] = useState<SiteTopic[]>(draft.site?.topics ?? []);
   const initial = draft.site ?? draft.prefill;
   const heading = draft.site ? '编辑公共卡片' : '新增公共卡片';
+  const unlisted = Boolean(draft.site && isUnlistedTool(draft.site.id));
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -67,7 +72,11 @@ export function CatalogEditor({ draft, nextPosition, pending, error, onSave, onC
   return (
     <section className="catalog-editor" aria-labelledby="catalog-editor-title">
       <h3 id="catalog-editor-title">{heading}</h3>
-      <p>保存后更新所有访客看到的公共目录。隐藏和删除不会修改访客浏览器中的收藏记录。</p>
+      <p>
+        {unlisted
+          ? '此工具入口已移至 xinfei.li。可维护保留记录，不能从这里重新公开。'
+          : '保存后更新所有访客看到的公共目录。隐藏和删除不会修改访客浏览器中的收藏记录。'}
+      </p>
       <form onSubmit={(event) => void submit(event)}>
         <fieldset disabled={pending} className="catalog-editor-fields">
           <label>
@@ -207,7 +216,12 @@ export function CatalogEditor({ draft, nextPosition, pending, error, onSave, onC
             </select>
           </label>
           <label className="catalog-visible-checkbox catalog-field-wide">
-            <input type="checkbox" name="visible" defaultChecked={!draft.site?.hidden} />
+            <input
+              type="checkbox"
+              name="visible"
+              defaultChecked={!unlisted && !draft.site?.hidden}
+              disabled={unlisted}
+            />
             显示在公共目录
           </label>
         </fieldset>
@@ -218,7 +232,7 @@ export function CatalogEditor({ draft, nextPosition, pending, error, onSave, onC
         )}
         <div className="catalog-editor-actions">
           <button type="submit" disabled={pending}>
-            {pending ? '正在保存…' : '保存并发布'}
+            {pending ? '正在保存…' : unlisted ? '保存记录' : '保存并发布'}
           </button>
           <button type="button" disabled={pending} onClick={onClose}>
             取消编辑

@@ -1,5 +1,19 @@
 # 预览评审与发布记录
 
+## 2026-11-28：导航收起自建工具与 xinfei.li 入口
+
+用户确认只移除导航入口，保留三个工具的原网址。`poe2.page` 不再公开市集存档、异界天赋和开荒指南卡片，旧收藏展示、缓存与无 JavaScript 备用链接一并处理；收藏编号、目录管理记录、工具页面/API 与存档保留。
+
+`xinfei.li` 根页面改为四个普通按钮，目标分别为 PoE2.page 和上述三个工具。没有额外说明、脚本或数据写入；桌面两列、手机单列。预览采用 [同一入口视图](https://preview.poe2.page/xinfei/)，原导航预览为 [preview.poe2.page](https://preview.poe2.page/)。
+
+实现从最新 main 建立功能分支后承接已经完成的 preview 架构改造，分支 `feat/xinfei-portal`。此轮没有数据库迁移，不删除旧工具或改写存档。用户随后明确授权“检查好了直接上正式站”。先完成 preview 的当前提交检查与只读验收，再通过 preview → main 发布；此次正式发布同时包含此前的架构改造。
+
+本地验收已完成：格式、架构依赖、类型、构建和 160 项代码测试通过，108 项桌面/手机浏览器验收全部通过，正式与预览部署干跑通过。已检查 [四按钮桌面截图](https://github.com/Xinfei-Li/poe2-page/blob/preview/docs/reviews/2026-11-28/xinfei-desktop.png) 和 [手机截图](https://github.com/Xinfei-Li/poe2-page/blob/preview/docs/reviews/2026-11-28/xinfei-mobile.png)，截图中末项亮框为键盘焦点；[导航桌面截图](https://github.com/Xinfei-Li/poe2-page/blob/preview/docs/reviews/2026-11-28/home-desktop.png) 和 [手机截图](https://github.com/Xinfei-Li/poe2-page/blob/preview/docs/reviews/2026-11-28/home-mobile.png) 保留原背景、毛玻璃和 A 版渐变。
+
+GitHub CI、Cloudflare 对应提交及只读 smoke 的最终证据记录在 [本轮 PR](https://github.com/Xinfei-Li/poe2-page/pulls?q=is%3Apr+head%3Afeat%2Fxinfei-portal)，不以本地通过代替云端成功；正式站发布状态以发布记录为准。
+
+维护入口、四个目标和兼容边界见 [独立入口手册](https://github.com/Xinfei-Li/poe2-page/wiki/Portal)。
+
 ## 2026-11-23：React 模块架构与共享组件
 
 **当前目标：上传 GitHub，经 PR 合并 preview，验收后供用户审查；正式站不随本轮自动更新。**

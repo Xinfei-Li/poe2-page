@@ -4,6 +4,7 @@ import {
   catalogSite,
   compareCatalogSites,
   isCatalogSiteId,
+  isPublicCatalogSite,
   maxCatalogSites,
   type CatalogInput,
   type CatalogSite,
@@ -176,7 +177,7 @@ export async function navigationCatalogApi(
     return json({ error: '无效来源。' }, 403);
   if (path === catalogPath) {
     if (request.method !== 'GET') return json({ error: 'Method not allowed' }, 405);
-    return json({ sites: (await readNavigationCatalog(env)).filter((site) => !site.hidden) });
+    return json({ sites: (await readNavigationCatalog(env)).filter(isPublicCatalogSite) });
   }
   if (!(await admin(request, env))) return json({ error: '只有站长可以管理公共网站。' }, 403);
   if (path === sitesPath && request.method === 'GET')

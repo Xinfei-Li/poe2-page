@@ -4,6 +4,8 @@ Poe2.page 是流放之路 2 的非官方玩家导航，包含网站收藏、剧�
 
 [正式网站](https://poe2.page) · [预览网站](https://preview.poe2.page) · [源码仓库](https://github.com/Xinfei-Li/poe2-page)
 
+**2026-11-28 预览调整：三个自建工具从公共导航移除，原网址与存档保留；xinfei.li 改为四按钮入口。** [查看入口预览](https://preview.poe2.page/xinfei/)，使用与域名约定见 [独立入口](https://github.com/Xinfei-Li/poe2-page/wiki/Portal)。正式部署状态以本轮 [预览评审](https://github.com/Xinfei-Li/poe2-page/wiki/Preview-review) 及关联 PR 为准。
+
 **2026-11-23 预览改造：React Router 按需加载、首页 feature 分层、共享 shadcn/Radix 控件及后端模块边界。正式站尚未更新。** 设计选择见 [设计决定](https://github.com/Xinfei-Li/poe2-page/wiki/Design-decisions)，本轮验收与部署状态见 [预览评审](https://github.com/Xinfei-Li/poe2-page/wiki/Preview-review)。
 
 **2026-10-10 发布说明：用户已审查并批准「攻略文档」用途、六个外部资源及页脚调整正式发布，同时追加棱镜poe2lens 的 PoE2 Lens 工具箱。默认目录共 30 个外部网站和 3 个本站工具，B 站名称为「B站:墨客Mok3」。** 实际检查、部署与只读验收结果见 [正式发布 PR](https://github.com/Xinfei-Li/poe2-page/pulls?q=is%3Apr+base%3Amain+head%3Apreview)，范围与历史记录见 [评审及发布记录](https://github.com/Xinfei-Li/poe2-page/wiki/Preview-review)，来源见 [六项资源核对记录](https://github.com/Xinfei-Li/poe2-page/blob/main/docs/navigation-research-20261007.md) 与 [PoE2 Lens 核对记录](https://github.com/Xinfei-Li/poe2-page/blob/main/docs/navigation-research-poe2lens-20261010.md)。

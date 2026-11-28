@@ -30,7 +30,9 @@
 
 ## 两个前端，一个 Worker
 
-根目录 `worker.ts` 先处理旧域名跳转，再把 `/market` 与 `/atlas` 交给市集服务；其余路径交给首页与攻略静态资源。两套前端独立构建，统一由 `scripts/assemble.mjs` 组装。
+根目录 `worker.ts` 将 `xinfei.li` 交给独立的 `apps/portal`，将 `/market` 与 `/atlas` 交给市集服务；其余路径交给首页与攻略静态资源。两套前端独立构建，统一由 `scripts/assemble.mjs` 组装。
+
+`apps/portal/links.ts` 维护四个固定目标，`page.ts` 只负责 HTML，`styles.css` 独立维护外观，`worker.ts` 处理 GET/HEAD、响应头与旧深链接。xinfei.li 入口页不运行 React 或统计脚本；根路径和 `/index.html` 返回四按钮入口，其他旧书签继续保持路径与查询参数跳转至 `poe2.page`。CSS 由组装脚本复制至 `/portal-assets/portal.css`。仅预览环境开放 `/xinfei/`，用于审查同一个视图；生产 `poe2.page/xinfei/` 返回 404。
 
 市集产物放在 `dist/_market`，服务端适配资源路径，公开网址仍为 `/market/...` 和 `/atlas/...`。这样两个应用的 `index.html`、字体和脚本不会相互覆盖。`/_market` 不作为公开入口。
 

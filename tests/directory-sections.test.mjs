@@ -33,11 +33,21 @@ test('a temporarily missing catalog entry does not erase its saved favorite and 
   assert.deepEqual(ids(buildDirectorySections([], personal, savedFavorites)), [
     { id: 'favorites', sites: ['custom:one'] },
     { id: 'websites', sites: ['custom:two'] },
-    { id: 'tools', sites: [] },
   ]);
   assert.deepEqual(
     buildDirectorySections(catalog, personal, savedFavorites)[0].sites.map((site) => site.id),
     savedFavorites,
   );
   assert.deepEqual(savedFavorites, ['public-one', 'custom:one']);
+});
+
+test('unlisted tools cannot appear in favorites or empty tool sections and saved favorite IDs remain intact', () => {
+  const toolIds = ['tool-trade', 'tool-atlas', 'tool-leveling'];
+  const favorites = [...toolIds, 'public-one'];
+  const legacy = toolIds.map((id) => ({ id, section: 'tools', hidden: false }));
+  assert.deepEqual(ids(buildDirectorySections([catalog[0], ...legacy], [], favorites)), [
+    { id: 'favorites', sites: ['public-one'] },
+    { id: 'websites', sites: [] },
+  ]);
+  assert.deepEqual(favorites, [...toolIds, 'public-one']);
 });

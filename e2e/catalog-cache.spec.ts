@@ -17,6 +17,43 @@ const site = {
   hidden: false,
 };
 
+test('old cached tools and saved favorites stay unlisted during offline use without erasing the personal archive', async ({
+  page,
+}) => {
+  const ids = ['tool-trade', 'tool-atlas', 'tool-leveling'];
+  const personal = JSON.stringify({
+    version: 1,
+    size: 'medium',
+    favorites: [...ids, site.id],
+    websites: [],
+  });
+  await page.addInitScript(
+    ({ key, value, tools, preferences }) => {
+      localStorage.setItem(
+        key,
+        JSON.stringify({
+          version: 1,
+          cachedAt: Date.now(),
+          sites: [value, ...tools.map((id) => ({ ...value, id, title: id, section: 'tools' }))],
+        }),
+      );
+      localStorage.setItem('poe2.page.navigation.v1', preferences);
+    },
+    { key: cacheKey, value: site, tools: ids, preferences: personal },
+  );
+  await page.route(catalogPath, (route) => route.abort());
+  await page.goto('/');
+  await expect(page.getByRole('alert', { name: '网站目录加载失败' })).toBeVisible();
+  await expect(
+    page
+      .getByRole('region', { name: '最爱的网站', exact: true })
+      .getByRole('link', { name: site.title, exact: true }),
+  ).toBeVisible();
+  for (const id of ids) await expect(page.locator(`article[data-site-id="${id}"]`)).toHaveCount(0);
+  await expect(page.locator('#tools, a[href="#tools"]')).toHaveCount(0);
+  expect(await page.evaluate(() => localStorage.getItem('poe2.page.navigation.v1'))).toBe(personal);
+});
+
 test('recent cache remains usable during refresh and failure, then an empty success removes it', async ({
   page,
 }) => {

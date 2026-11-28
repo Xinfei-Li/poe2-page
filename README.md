@@ -5,6 +5,7 @@
 ## 网站入口
 
 - [正式网站](https://poe2.page) · [预览网站](https://preview.poe2.page)
+- [xinfei.li 四按钮入口预览](https://preview.poe2.page/xinfei/)：独立入口页，三个工具保持原网址；发布状态见 [预览评审](docs/wiki/Preview-review.md)。
 - [剧情攻略](https://poe2.page/poe2_leveling_guide.html) · [市集档案](https://poe2.page/market/) · [异界天赋](https://poe2.page/atlas/)
 - [GitHub Wiki](https://github.com/Xinfei-Li/poe2-page/wiki)：使用、开发、站长管理与发布说明。
 

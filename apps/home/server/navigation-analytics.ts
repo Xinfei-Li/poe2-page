@@ -8,6 +8,7 @@ import {
 } from '../shared/navigation-analytics.ts';
 import { readNavigationCatalog, readNavigationSite } from './navigation-catalog-api.ts';
 import { readJson } from './read-json.ts';
+import { isPublicCatalogSite } from '../shared/navigation-catalog.ts';
 
 type AnalyticsEnv = Parameters<typeof readNavigationCatalog>[0] & { ADMIN_PASSWORD?: string };
 const eventsPath = '/market/api/navigation/events';
@@ -44,7 +45,7 @@ async function recordEvent(request: Request, env: AnalyticsEnv): Promise<Respons
   }
   if (event.type === 'click') {
     const site = await readNavigationSite(env, event.siteId);
-    if (!site || site.hidden) return json({ error: '网站不在公共目录中。' }, 400);
+    if (!site || !isPublicCatalogSite(site)) return json({ error: '网站不在公共目录中。' }, 400);
   }
   const day = new Date(now).toISOString().slice(0, 10);
   const statement =
@@ -108,13 +109,13 @@ async function summary(
         title: site?.title ?? '已删除网站',
         url: site?.url ?? null,
         clicks: row.clicks,
-        hidden: site?.hidden ?? false,
+        hidden: site ? !isPublicCatalogSite(site) : false,
         deleted: !site,
       };
     }),
     pendingSubmissions: pending?.count ?? 0,
-    publicSites: catalog.filter((site) => !site.hidden).length,
-    hiddenSites: catalog.filter((site) => site.hidden).length,
+    publicSites: catalog.filter(isPublicCatalogSite).length,
+    hiddenSites: catalog.filter((site) => !isPublicCatalogSite(site)).length,
   };
 }
 

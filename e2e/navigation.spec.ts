@@ -88,14 +88,13 @@ test('favorites persist after reload and remain private to one browser', async (
   await expect(page.getByRole('link', { name: '官方交易', exact: true })).toBeVisible();
 });
 
-test('toolbar card sizes change detail and tool columns directly and persist after reload', async ({
+test('toolbar card sizes change public card detail and columns directly and persist after reload', async ({
   page,
   isMobile,
 }, testInfo) => {
   await page.goto('/');
   const card = page.locator('article[data-site-id="poe2-trade"]');
   const personalSite = page.locator('article[data-site-id="poe2-codex"]');
-  const tool = page.locator('article[data-site-id="tool-trade"]');
   const sizes = page.getByRole('banner').getByRole('group', { name: '卡片大小', exact: true });
   await expect(sizes.getByRole('button')).toHaveCount(3);
   const heights: number[] = [];
@@ -125,27 +124,27 @@ test('toolbar card sizes change detail and tool columns directly and persist aft
       await expect(author.locator('a')).toHaveCount(0);
     }
     if (size === 'large') {
-      await expect(tool.locator('.website-features')).toBeVisible();
-      const features = tool.locator('.website-features li');
+      await expect(card.locator('.website-features')).toBeVisible();
+      const features = card.locator('.website-features li');
       expect(await features.count()).toBeGreaterThanOrEqual(2);
       for (const feature of await features.all()) {
         await expect(feature).toBeVisible();
         await expect(feature).not.toHaveText('');
       }
-      await expect(tool.locator('.website-artwork svg')).toBeVisible();
-      await expect(tool.locator('.website-category')).toBeVisible();
+      await expect(card.locator('.website-mark svg')).toBeVisible();
+      await expect(card.locator('.website-category')).toBeVisible();
     } else {
-      await expect(tool.locator('.website-features')).toHaveCount(0);
-      await expect(tool.locator('.website-artwork')).toHaveCount(0);
+      await expect(card.locator('.website-features')).toHaveCount(0);
     }
-    const toolColumns = await page
-      .getByRole('region', { name: '工具目录', exact: true })
+    const columns = await page
+      .getByRole('region', { name: '常用网站', exact: true })
       .getByRole('article')
       .evaluateAll(
         (cards) => new Set(cards.map((item) => Math.round(item.getBoundingClientRect().left))).size,
       );
-    // Three local tools remain after removing the duplicate external regex entry.
-    expect(toolColumns).toBe(isMobile ? (size === 'small' ? 2 : 1) : size === 'small' ? 3 : 2);
+    expect(columns).toBe(
+      isMobile ? (size === 'small' ? 2 : 1) : size === 'large' ? 2 : size === 'medium' ? 3 : 4,
+    );
     const bounds = await card.boundingBox();
     expect(bounds).not.toBeNull();
     heights.push(bounds!.height);
@@ -157,8 +156,8 @@ test('toolbar card sizes change detail and tool columns directly and persist aft
       animations: 'disabled',
     });
     if (!isMobile && size === 'large') {
-      await page.getByRole('region', { name: '工具目录', exact: true }).screenshot({
-        path: testInfo.outputPath('tools-large.png'),
+      await page.getByRole('region', { name: '常用网站', exact: true }).screenshot({
+        path: testInfo.outputPath('websites-large.png'),
         animations: 'disabled',
       });
     }
@@ -184,7 +183,7 @@ test('unsafe website URLs are rejected without storing or submitting them', asyn
     }
   });
   await page.goto('/');
-  await expect(page.getByRole('link', { name: '市集存档', exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: '官方交易', exact: true })).toBeVisible();
   const before = await page.getByRole('article').count();
   await page.getByRole('button', { name: '新增网站', exact: true }).click();
   const dialog = page.getByRole('dialog', { name: '新增网站', exact: true });

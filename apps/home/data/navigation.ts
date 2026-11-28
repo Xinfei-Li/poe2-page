@@ -431,6 +431,6 @@ export const toolWebsites: CatalogSite[] = toolSeeds.map((site, position) => ({
   ...site,
   section: 'tools',
   position,
-  hidden: false,
+  hidden: true,
 }));
 export const websiteCatalog: CatalogSite[] = [...commonWebsites, ...toolWebsites];
