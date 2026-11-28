@@ -49,6 +49,39 @@ async function deleteCard(page: Page, title: string) {
   await expect(card).toHaveCount(0);
 }
 
+test('unlisted tool records explain their new entrance and cannot be made public from admin controls', async ({
+  page,
+}) => {
+  await page.route(`**${adminPath}`, async (route) => {
+    if (route.request().method() !== 'GET') return route.continue();
+    const response = await route.fetch();
+    const body = await response.json();
+    const ids = ['tool-trade', 'tool-atlas', 'tool-leveling'];
+    await route.fulfill({
+      response,
+      json: {
+        ...body,
+        sites: body.sites.map((site: { id: string }) =>
+          ids.includes(site.id) ? { ...site, hidden: false } : site,
+        ),
+      },
+    });
+  });
+  await loginToAdmin(page);
+  for (const title of ['市集存档', '异界天赋', '开荒指南']) {
+    const card = record(page, title);
+    await expect(card).toContainText('入口已移至 xinfei.li');
+    await expect(card.locator('.submission-status')).toHaveText('已移出导航');
+    await expect(card.getByRole('button', { name: '已移出导航', exact: true })).toBeDisabled();
+    await card.getByRole('button', { name: '编辑', exact: true }).click();
+    const editor = page.getByRole('region', { name: '编辑公共卡片', exact: true });
+    await expect(editor.getByLabel('显示在公共目录', { exact: true })).not.toBeChecked();
+    await expect(editor.getByLabel('显示在公共目录', { exact: true })).toBeDisabled();
+    await expect(editor.getByRole('button', { name: '保存记录', exact: true })).toBeVisible();
+    await editor.getByRole('button', { name: '取消编辑', exact: true }).click();
+  }
+});
+
 test('admins publish, edit, reorder, hide and delete public cards without erasing visitor favorites', async ({
   page,
   browser,
@@ -221,9 +254,16 @@ test('public visits and clicks update the protected aggregate analytics dashboar
         new URL(request.url()).pathname === '/market/api/navigation/events' &&
         request.postDataJSON()?.type === 'click',
     );
-    await visitor.getByRole('link', { name: '市集存档', exact: true }).click();
-    expect((await clicked).postDataJSON()).toEqual({ type: 'click', siteId: 'tool-trade' });
-    await expect(visitor).toHaveURL(/\/market\/$/);
+    // Keep this acceptance test entirely local while verifying an outbound card click.
+    await visitor
+      .context()
+      .route('https://www.pathofexile.com/trade2**', (route) =>
+        route.fulfill({ body: 'Local outbound-link fixture' }),
+      );
+    const popup = visitor.waitForEvent('popup');
+    await visitor.getByRole('link', { name: '官方交易', exact: true }).click();
+    expect((await clicked).postDataJSON()).toEqual({ type: 'click', siteId: 'poe2-trade' });
+    await (await popup).close();
     // A keepalive response can outlive its originating document. Verify the persisted
     // count before closing the visitor context instead of waiting on that old page.
     await expect
@@ -235,7 +275,7 @@ test('public visits and clicks update the protected aggregate analytics dashboar
   await expect(page.getByRole('heading', { name: '访问统计', exact: true })).toBeVisible();
   await page.getByRole('button', { name: '今日', exact: true }).click();
   await expect(page.getByRole('region', { name: '统计概览', exact: true })).toContainText(
-    '市集存档',
+    '官方交易',
   );
   await page.screenshot({ path: testInfo.outputPath('navigation-analytics.png'), fullPage: true });
 });

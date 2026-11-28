@@ -1,5 +1,6 @@
 import homeWorker, { isHomeAdminPath } from './apps/home/worker.ts';
 import marketWorker from './apps/market/server/market-worker.ts';
+import portalWorker from './apps/portal/worker.ts';
 
 interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> };
@@ -11,7 +12,14 @@ interface Env {
 /** Keep public URLs stable while giving each application its own asset namespace. */
 async function routeRequest(request: Request, env: Env): Promise<Response> {
   const url = new URL(request.url);
-  if (url.hostname === 'xinfei.li') return homeWorker.fetch(request, env);
+  if (url.hostname === 'xinfei.li' || url.pathname.startsWith('/portal-assets/')) {
+    return portalWorker.fetch(request, env);
+  }
+  if (url.pathname === '/xinfei' || url.pathname === '/xinfei/') {
+    if (env.APP_ENV !== 'preview') return new Response('Not found', { status: 404 });
+    url.pathname = '/';
+    return portalWorker.fetch(new Request(url, request), env);
+  }
   if (url.pathname === '/_market' || url.pathname.startsWith('/_market/')) {
     return new Response('Not found', { status: 404 });
   }

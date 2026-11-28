@@ -1,5 +1,9 @@
 import { useState } from 'react';
-import { catalogWebsiteUrl, type CatalogSite } from '../../../../shared/navigation-catalog';
+import {
+  catalogWebsiteUrl,
+  isUnlistedTool,
+  type CatalogSite,
+} from '../../../../shared/navigation-catalog';
 import { serverScopeLabels, topicLabels } from '../../../../shared/navigation-taxonomy';
 
 const languageLabels = { 'zh-Hant': '繁', 'zh-Hans': '简', en: 'En', all: '全' } as const;
@@ -27,6 +31,7 @@ export function CatalogCard({
 }: Props) {
   const [confirmDelete, setConfirmDelete] = useState(false);
   const url = catalogWebsiteUrl(site.url);
+  const unlisted = isUnlistedTool(site.id);
   return (
     <article className="catalog-admin-card" aria-labelledby={`catalog-site-${site.id}`}>
       <div className="catalog-card-heading">
@@ -35,7 +40,9 @@ export function CatalogCard({
         </span>
         <h3 id={`catalog-site-${site.id}`}>{site.title}</h3>
         <span className="submission-language">{languageLabels[site.language]}</span>
-        <span className="submission-status">{site.hidden ? '已隐藏' : '已显示'}</span>
+        <span className="submission-status">
+          {unlisted ? '已移出导航' : site.hidden ? '已隐藏' : '已显示'}
+        </span>
       </div>
       {url ? (
         <a className="submission-url" href={url} target="_blank" rel="noopener noreferrer nofollow">
@@ -45,6 +52,7 @@ export function CatalogCard({
         <span className="submission-url">{site.url}</span>
       )}
       {site.description && <p className="submission-description">{site.description}</p>}
+      {unlisted && <p>入口已移至 xinfei.li；保留原网址、后台记录和存档，不在本站公共导航显示。</p>}
       <p className="catalog-card-metadata">
         {site.category}
         {site.authorLabel && ` · ${site.authorLabel}`}
@@ -67,8 +75,8 @@ export function CatalogCard({
         <button type="button" disabled={disabled || last} onClick={() => onMove(1)}>
           下移
         </button>
-        <button type="button" disabled={disabled} onClick={onToggleHidden}>
-          {site.hidden ? '显示' : '隐藏'}
+        <button type="button" disabled={disabled || unlisted} onClick={onToggleHidden}>
+          {unlisted ? '已移出导航' : site.hidden ? '显示' : '隐藏'}
         </button>
         <button
           type="button"

@@ -19,7 +19,9 @@ export function NavigationHeader({ directory }: { directory: HomeDirectoryContro
       <nav aria-label="主导航">
         <a href="#favorites">最爱</a>
         <a href="#websites">常用网站</a>
-        <a href="#tools">工具目录</a>
+        {directory.sections.some((section) => section.id === 'tools') && (
+          <a href="#tools">工具目录</a>
+        )}
         <a href="#guestbook">留言板</a>
       </nav>
       <div className="header-actions">

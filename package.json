@@ -23,6 +23,7 @@
     "deploy:check": "wrangler deploy --dry-run",
     "deploy": "npm run check:all && wrangler deploy && npm run smoke -- https://poe2.page",
     "smoke": "node scripts/smoke.mjs",
+    "smoke:portal": "node scripts/smoke-portal.mjs",
     "dev:preview": "npm run build && wrangler dev --env preview",
     "deploy:preview:check": "wrangler deploy --env preview --dry-run",
     "deploy:preview": "npm run check:all && wrangler deploy --env preview && npm run smoke -- https://preview.poe2.page",

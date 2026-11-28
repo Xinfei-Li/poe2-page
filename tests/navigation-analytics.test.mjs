@@ -213,8 +213,8 @@ test('hidden, deleted and unknown sites cannot add clicks; historical clicks sur
   ).run(site.id, JSON.stringify({ ...site, hidden: true }), Date.now());
   assert.equal((await request(events, 'POST', { type: 'click', siteId: site.id })).status, 400);
   const hidden = await summary();
-  assert.equal(hidden.hiddenSites, 1);
-  assert.equal(hidden.publicSites, websiteCatalog.length - 1);
+  assert.equal(hidden.hiddenSites, 4);
+  assert.equal(hidden.publicSites, websiteCatalog.length - 4);
   assert.equal(hidden.topSites[0].hidden, true);
   db.prepare('UPDATE navigation_site_overrides SET deleted=1,data_json=NULL WHERE id=?').run(
     site.id,
@@ -256,6 +256,27 @@ test('a click uses one indexed lookup regardless of unrelated saved cards', asyn
   queries.length = 0;
   assert.equal((await request(events, 'POST', { type: 'pageview' })).status, 202);
   assert.equal(queries.filter(({ sql }) => sql.includes('navigation_site_overrides')).length, 0);
+});
+
+test('unlisted tools reject new navigation clicks even when a legacy override is visible and retain historical statistics', async (t) => {
+  const { request, db, summary } = setup(t);
+  const today = new Date().toISOString().slice(0, 10);
+  for (const id of ['tool-trade', 'tool-atlas', 'tool-leveling']) {
+    const tool = websiteCatalog.find((site) => site.id === id);
+    db.prepare(
+      'INSERT INTO navigation_site_overrides(id,data_json,deleted,updated_at) VALUES(?,?,0,7)',
+    ).run(id, JSON.stringify({ ...tool, hidden: false }));
+    db.prepare('INSERT INTO navigation_daily_clicks(day,site_id,clicks) VALUES(?,?,4)').run(
+      today,
+      id,
+    );
+    assert.equal((await request(events, 'POST', { type: 'click', siteId: id })).status, 400);
+  }
+  const result = await summary();
+  assert.equal(result.totalClicks, 12);
+  assert.equal(result.hiddenSites, 3);
+  assert.equal(result.publicSites, websiteCatalog.length - 3);
+  assert.ok(result.topSites.every((site) => site.hidden && !site.deleted && site.url));
 });
 
 test('UTC ranges exclude past and future rows, fill zero days and count pending recommendations', async (t) => {

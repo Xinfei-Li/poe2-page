@@ -20,4 +20,6 @@ async function clearFiles(directory) {
 await clearFiles(output);
 await cp(join(root, 'apps/home/dist'), output, { recursive: true });
 await cp(join(root, 'apps/market/dist'), join(output, '_market'), { recursive: true });
-console.log('Built homepage, guides, market and atlas for one Worker.');
+await mkdir(join(output, 'portal-assets'), { recursive: true });
+await cp(join(root, 'apps/portal/styles.css'), join(output, 'portal-assets/portal.css'));
+console.log('Built homepage, guides, market, atlas and the xinfei.li portal for one Worker.');

@@ -19,6 +19,17 @@ export interface CatalogSite extends SiteTaxonomy {
 
 export type CatalogInput = Omit<CatalogSite, 'id'>;
 export const maxCatalogSites = 500;
+const unlistedToolIds = new Set(['tool-trade', 'tool-atlas', 'tool-leveling']);
+
+/** These tools keep their URLs and records; discovery now belongs to xinfei.li. */
+export function isUnlistedTool(id: string): boolean {
+  return unlistedToolIds.has(id);
+}
+
+export function isPublicCatalogSite(site: Pick<CatalogSite, 'id' | 'hidden'>): boolean {
+  return !site.hidden && !isUnlistedTool(site.id);
+}
+
 const artworkNames = ['trade', 'atlas', 'leveling', 'regex'] as const;
 const inputKeys = new Set([
   'title',

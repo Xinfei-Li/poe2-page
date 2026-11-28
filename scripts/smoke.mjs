@@ -68,6 +68,10 @@ const { sites } = await catalog.json();
 assert.ok(Array.isArray(sites), 'catalog sites must be an array');
 assert.equal(new Set(sites.map((site) => site.id)).size, sites.length, 'unique catalog IDs');
 for (const site of sites) {
+  assert.ok(
+    !['tool-trade', 'tool-atlas', 'tool-leveling'].includes(site.id),
+    'relocated tools must not appear in the public navigation catalog',
+  );
   assert.equal(typeof site.id, 'string');
   assert.equal(typeof site.title, 'string');
   assert.equal(typeof site.url, 'string');

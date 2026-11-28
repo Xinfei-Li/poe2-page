@@ -1,6 +1,7 @@
 import {
   catalogSite,
   compareCatalogSites,
+  isPublicCatalogSite,
   maxCatalogSites,
   type CatalogSite,
 } from '../../../../shared/navigation-catalog.ts';
@@ -18,7 +19,8 @@ export function parseWebsiteCatalog(value: unknown): CatalogSite[] {
     ids.add(site.id);
     return site;
   });
-  return catalog.sort(compareCatalogSites);
+  // Older deployments and browser caches may still contain the retired tool entries.
+  return catalog.filter(isPublicCatalogSite).sort(compareCatalogSites);
 }
 
 export async function fetchWebsiteCatalog(signal: AbortSignal): Promise<CatalogSite[]> {

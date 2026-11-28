@@ -33,6 +33,19 @@ function storage(raw) {
   };
 }
 
+test('a valid old catalog cache drops unlisted tool IDs without changing personal archives', () => {
+  const tools = ['tool-trade', 'tool-atlas', 'tool-leveling'].map((id) => ({
+    ...site,
+    id,
+    hidden: false,
+  }));
+  const saved = storage(JSON.stringify(snapshot({ sites: [site, ...tools] })));
+  assert.deepEqual(readWebsiteCatalogCache(saved, now).sites, [site]);
+  assert.equal(saved.items.get('poe2.page.navigation.v1'), 'private archive');
+  assert.equal(writeWebsiteCatalogCache(saved, [site, ...tools], now), true);
+  assert.deepEqual(JSON.parse(saved.getItem(CATALOG_CACHE_KEY)).sites, [site]);
+});
+
 test('catalog cache expires at 24 hours and rejects future or invalid timestamps', () => {
   assert.equal(isCatalogCacheRecent(now, now), true);
   assert.equal(isCatalogCacheRecent(now - CATALOG_CACHE_MAX_AGE + 1, now), true);
