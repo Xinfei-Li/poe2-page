@@ -1,8 +1,10 @@
 # 网站使用
 
-**2026-10-10 发布说明：用户已审查攻略文档收录、用途分类和页脚调整的预览，并授权连同新增 PoE2 Lens 正式发布。** 实际检查、部署与只读验收结果见 [正式发布 PR](https://github.com/Xinfei-Li/poe2-page/pulls?q=is%3Apr+base%3Amain+head%3Apreview)，当前范围与历史记录见 [评审及发布记录](https://github.com/Xinfei-Li/poe2-page/wiki/Preview-review)。
+**历史发布说明（2026-10-10）：用户已审查攻略文档收录、用途分类和页脚调整的预览，并授权连同新增 PoE2 Lens 正式发布。** 实际检查、部署与只读验收结果见 [正式发布 PR](https://github.com/Xinfei-Li/poe2-page/pulls?q=is%3Apr+base%3Amain+head%3Apreview)，当前范围与历史记录见 [评审及发布记录](https://github.com/Xinfei-Li/poe2-page/wiki/Preview-review)。
 
-**2026-11-28 预览行为：** 市集存档、异界天赋和开荒指南不再出现在公开目录、最爱展示及旧缓存中，也移除了无 JavaScript 时的备用导航入口。三个工具的原网址及浏览器存档保留，改由 [xinfei.li 四按钮入口](https://github.com/Xinfei-Li/poe2-page/wiki/Portal) 集中提供链接。没有其他工具卡片时，首页只显示「最爱的网站 → 常用网站」，不显示空工具目录或顶栏锚点；社区正则功能仍从流放工坊进入。
+**2026-11-28 发布范围：用户已批准检查通过后，将架构升级与以下入口调整一并发布正式站。** 最终部署状态、提交 SHA 和验收结果见 [评审与发布记录](https://github.com/Xinfei-Li/poe2-page/wiki/Preview-review) 及关联 PR。
+
+市集存档、异界天赋和开荒指南不再出现在公开目录、最爱展示及旧缓存中，也移除了无 JavaScript 时的备用导航入口。三个工具的原网址及浏览器存档保留，改由 [xinfei.li 四按钮入口](https://github.com/Xinfei-Li/poe2-page/wiki/Portal) 集中提供链接。没有其他工具卡片时，首页只显示「最爱的网站 → 常用网站」，不显示空工具目录或顶栏锚点；社区正则功能仍从流放工坊进入。
 
 点击公开卡片上的星标加入最爱，取消后回到原目录。被移除工具的收藏编号仍保留在原浏览器存储和备份中，但不生成可见卡片。
 

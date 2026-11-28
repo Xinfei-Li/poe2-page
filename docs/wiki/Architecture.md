@@ -1,12 +1,12 @@
 # 架构导览与攻略改造
 
-**2026-11-23 架构改造正在预览流程中，正式站尚未采用本轮改动。** 当前进度和验收证据见 [预览评审](https://github.com/Xinfei-Li/poe2-page/wiki/Preview-review)。
+用户已于 2026-11-28 批准检查通过后，将本页的架构升级与 xinfei.li 入口调整一并发布正式站。最终部署状态、提交 SHA 和验收证据见 [评审与发布记录](https://github.com/Xinfei-Li/poe2-page/wiki/Preview-review) 及关联 PR。
 
 项目采用 React + Vite + TypeScript、React Router Data Mode、shadcn/Radix 共享组件与 Cloudflare Workers/D1。`apps/home` 和 `apps/market` 共用 `packages/ui`，由 npm workspaces 管理，构建后仍组装为一个 Worker；正式与预览使用独立 D1。
 
 首页分为目录、个人导航、留言、管理和统计五个 feature，各自再分组件、状态和逻辑。页面负责组合，路由按需加载，公共首页不预先加载后台页面。共享控件统一交互和主题变量，背景、毛玻璃与卡片布局仍由应用维护。自动依赖检查防止公共组件反向依赖业务模块。
 
-2026-11-28 预览增加 `apps/portal`：链接数据、HTML、CSS、请求处理分别维护，提供 `xinfei.li` 的四按钮入口。仅导航入口调整，三个工具仍在 `poe2.page` 的原路径运行。代码与域名约定见 [独立入口](https://github.com/Xinfei-Li/poe2-page/wiki/Portal)。
+`apps/portal` 的链接数据、HTML、CSS、请求处理分别维护，提供 `xinfei.li` 的四按钮入口。仅导航入口调整，三个工具仍在 `poe2.page` 的原路径运行。代码与域名约定见 [独立入口](https://github.com/Xinfei-Li/poe2-page/wiki/Portal)。
 
 ## 先找对应入口
 

@@ -1,6 +1,6 @@
 # xinfei.li 独立入口
 
-本页描述 2026-11-28 的预览改动。预览地址为 [preview.poe2.page/xinfei/](https://preview.poe2.page/xinfei/)，正式上线状态见 [评审与发布记录](https://github.com/Xinfei-Li/poe2-page/wiki/Preview-review) 及对应 PR。
+本页说明 xinfei.li 四按钮入口及原工具兼容约定。用户已于 2026-11-28 批准检查通过后，将入口调整与架构升级一并发布正式站。预览地址为 [preview.poe2.page/xinfei/](https://preview.poe2.page/xinfei/)；最终部署状态、提交 SHA 和验收结果见 [评审与发布记录](https://github.com/Xinfei-Li/poe2-page/wiki/Preview-review) 及关联 PR。
 
 ## 四个按钮
 

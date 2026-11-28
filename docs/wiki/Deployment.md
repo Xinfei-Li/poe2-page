@@ -9,7 +9,9 @@
 
 根目录 `wrangler.json` 的默认配置发布正式站，`env.preview` 发布预览站。两个环境的 D1、会话及浏览器本地存档互相独立。预览页面可公开访问，但返回禁止搜索收录的响应头和 robots.txt；禁止收录不等于访问控制。
 
-`xinfei.li` 继续绑定正式 `poe2-page` Worker；2026-11-28 预览改为根路径返回四按钮入口，无需另建 Worker 或数据库。其同一视图仅在预览环境的 `/xinfei/` 开放，正式 `poe2.page/xinfei/` 不提供此预览别名。正式切换后还运行 `npm run smoke:portal -- https://xinfei.li/`；三个工具原路径继续纳入全站只读 smoke。说明见 [独立入口](https://github.com/Xinfei-Li/poe2-page/wiki/Portal)。
+用户已于 2026-11-28 批准检查通过后，将架构升级与入口调整一并发布正式站。授权范围不代替部署结果；最终部署状态、提交 SHA 和验收结果见 [评审与发布记录](https://github.com/Xinfei-Li/poe2-page/wiki/Preview-review) 及关联 PR。
+
+`xinfei.li` 继续绑定正式 `poe2-page` Worker，本轮将其根路径改为四按钮入口，无需另建 Worker 或数据库。其同一视图仅在预览环境的 `/xinfei/` 开放，正式 `poe2.page/xinfei/` 不提供此预览别名。正式切换后还运行 `npm run smoke:portal -- https://xinfei.li/`；三个工具原路径继续纳入全站只读 smoke。说明见 [独立入口](https://github.com/Xinfei-Li/poe2-page/wiki/Portal)。
 
 ## 每次上传与发布的顺序
 
