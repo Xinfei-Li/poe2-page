@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { cardSummary } from '../apps/home/src/lib/card-information.ts';
+import { cardSummary } from '../apps/home/src/features/directory/lib/card-information.ts';
 
 test('medium cards promote actual usage requirements over a generic topic', () => {
   assert.deepEqual(

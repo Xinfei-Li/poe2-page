@@ -1,4 +1,50 @@
-# 攻略文档、收录说明与 PoE2 Lens · 评审及发布记录
+# 预览评审与发布记录
+
+## 2026-11-28：导航收起自建工具与 xinfei.li 入口
+
+用户确认只移除导航入口，保留三个工具的原网址。`poe2.page` 不再公开市集存档、异界天赋和开荒指南卡片，旧收藏展示、缓存与无 JavaScript 备用链接一并处理；收藏编号、目录管理记录、工具页面/API 与存档保留。
+
+`xinfei.li` 根页面改为四个普通按钮，目标分别为 PoE2.page 和上述三个工具。没有额外说明、脚本或数据写入；桌面两列、手机单列。预览采用 [同一入口视图](https://preview.poe2.page/xinfei/)，原导航预览为 [preview.poe2.page](https://preview.poe2.page/)。
+
+实现从最新 main 建立功能分支后承接已经完成的 preview 架构改造，分支 `feat/xinfei-portal`。此轮没有数据库迁移，不删除旧工具或改写存档。用户随后明确授权“检查好了直接上正式站”。先完成 preview 的当前提交检查与只读验收，再通过 preview → main 发布；此次正式发布同时包含此前的架构改造。
+
+本地验收已完成：格式、架构依赖、类型、构建和 160 项代码测试通过，108 项桌面/手机浏览器验收全部通过，正式与预览部署干跑通过。已检查 [四按钮桌面截图](https://github.com/Xinfei-Li/poe2-page/blob/preview/docs/reviews/2026-11-28/xinfei-desktop.png) 和 [手机截图](https://github.com/Xinfei-Li/poe2-page/blob/preview/docs/reviews/2026-11-28/xinfei-mobile.png)，截图中末项亮框为键盘焦点；[导航桌面截图](https://github.com/Xinfei-Li/poe2-page/blob/preview/docs/reviews/2026-11-28/home-desktop.png) 和 [手机截图](https://github.com/Xinfei-Li/poe2-page/blob/preview/docs/reviews/2026-11-28/home-mobile.png) 保留原背景、毛玻璃和 A 版渐变。
+
+GitHub CI、Cloudflare 对应提交及只读 smoke 的最终证据记录在 [本轮 PR](https://github.com/Xinfei-Li/poe2-page/pulls?q=is%3Apr+head%3Afeat%2Fxinfei-portal)，不以本地通过代替云端成功；正式站发布状态以发布记录为准。
+
+维护入口、四个目标和兼容边界见 [独立入口手册](https://github.com/Xinfei-Li/poe2-page/wiki/Portal)。
+
+## 2026-11-23：React 模块架构与共享组件
+
+**当前目标：上传 GitHub，经 PR 合并 preview，验收后供用户审查；正式站不随本轮自动更新。**
+
+| 范围     | 审查目标                                                                                |
+| -------- | --------------------------------------------------------------------------------------- |
+| 页面路由 | 首页、后台、市集目录/编辑器和天赋目录按需加载，加载失败可重试                           |
+| 业务模块 | 首页拆为目录、个人导航、留言、管理、统计；页面保持薄组合层                              |
+| 共享控件 | shadcn/Radix 控件与主题变量共用，弹窗焦点和后台页签使用成熟交互实现                     |
+| 后端边界 | 首页后台页面和 API 编排单独维护，保留已有 URL、鉴权与输入检查                           |
+| 兼容性   | 原背景、双层毛玻璃、A 渐变、手机布局、收藏、备份、存档和攻略步骤保持                    |
+| 文档     | README 简短；架构契约、开发规范、设计选择与验收记录随代码审查，合并 preview 后同步 Wiki |
+
+功能分支为 `refactor/modular-react-platform`。本轮没有数据库迁移，不修改线上目录、投稿、统计或留言。所有交互验收仅对一次性本地 Worker/D1 执行，线上只做 GET 只读 smoke。
+
+验收包含原有全量测试，并增加：首页不下载后台页面、页面代码加载失败后的恢复、共享弹窗焦点限制和恢复、后端委托和身份边界、三层目录组合。最终结果与预览部署提交在本节及 PR 中更新，不以旧版本测试替代本轮结果。
+
+本地验证已完成：
+
+- `npm run check` 通过：格式、架构依赖、类型、150 项代码测试、两应用及共享 UI 构建。
+- `npm run check:all` 的 100 项桌面/手机浏览器验收通过；补充旧 `/index.html`、`/market/index.html` 和天赋分享链接兼容后，8 项路由/弹窗验收再次通过。新增的两个直达网址用例也纳入 CI 全量套件。
+- 正式与预览部署干跑通过；无数据库迁移、无生产绑定改动。依赖审计为 0 项告警。
+- 已人工审查 [桌面截图](https://github.com/Xinfei-Li/poe2-page/blob/preview/docs/reviews/2026-11-23/home-desktop.png) 和 [手机截图](https://github.com/Xinfei-Li/poe2-page/blob/preview/docs/reviews/2026-11-23/home-mobile.png)，背景、双层毛玻璃、A 渐变和首屏卡片正常。
+
+这轮解决的是代码组织、复用、路由隔离和错误恢复，不宣称已完成视觉重设计或性能指标优化。市集编辑器仍有大于 500 kB 的独立代码块，已从目录页按需拆开；后续应结合真实加载测量再细分词条数据。没有调高警告阈值来掩盖它。
+
+云端 GitHub 检查、Cloudflare 部署和只读 smoke 的提交及结果记录在本轮 PR。只有这些检查通过后才将 preview 交付审查，正式 main 维持原版本。
+
+预览收尾时补充了实际构建格式的覆盖：Vite 会使用反引号表示静态动态导入路径。只读 smoke 现同时识别单引号、双引号与不含插值的反引号路径，并递归检查依赖；不执行模板表达式。三个格式的缺失代码块均有失败回归用例。该补充的最终提交与线上只读检查结果见 [验收修正 PR](https://github.com/Xinfei-Li/poe2-page/pulls?q=is%3Apr+head%3Afix%2Fpreview-lazy-smoke)。
+
+## 历史记录：2026-10-10 攻略文档、收录说明与 PoE2 Lens
 
 **2026-10-10 当前状态：用户已审查上一轮预览，明确要求正式发布，并追加棱镜poe2lens 的 PoE2 Lens 工具箱。** 六项资源、攻略文档分类与页脚调整已完成预览部署和只读验收，见 [PR #7 验收记录](https://github.com/Xinfei-Li/poe2-page/pull/7#issuecomment-6094577959)。追加 PoE2 Lens 后的检查、部署与只读验收统一记录于 [正式发布 PR](https://github.com/Xinfei-Li/poe2-page/pulls?q=is%3Apr+base%3Amain+head%3Apreview)，不以此前结果代替新提交的验收。
 

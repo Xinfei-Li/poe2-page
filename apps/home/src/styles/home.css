@@ -1,3 +1,5 @@
+@import './ui-system.css';
+
 @font-face {
   font-family: FontinSmallCaps;
   src: url('/home/fontin-smallcaps.woff') format('woff');

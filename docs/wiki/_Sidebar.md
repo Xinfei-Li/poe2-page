@@ -2,6 +2,7 @@
 
 - [手册首页](https://github.com/Xinfei-Li/poe2-page/wiki/Home)
 - [网站使用](https://github.com/Xinfei-Li/poe2-page/wiki/Navigation)
+- [xinfei.li 独立入口](https://github.com/Xinfei-Li/poe2-page/wiki/Portal)
 - [开发运行](https://github.com/Xinfei-Li/poe2-page/wiki/Getting-started)
 - [开发规范](https://github.com/Xinfei-Li/poe2-page/wiki/Development)
 - [发布流程](https://github.com/Xinfei-Li/poe2-page/wiki/Deployment)

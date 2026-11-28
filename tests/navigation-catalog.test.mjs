@@ -14,6 +14,7 @@ import {
   catalogSite,
   catalogWebsiteUrl,
   compareCatalogSites,
+  isPublicCatalogSite,
 } from '../apps/home/shared/navigation-catalog.ts';
 import { hash } from '../apps/market/server/auth.ts';
 
@@ -117,8 +118,8 @@ test('public catalog exposes the shared classified defaults without creating ove
   assert.equal(response.status, 200);
   assert.equal(response.headers.get('cache-control'), 'no-store');
   const { sites } = await response.json();
-  assert.equal(sites.length, websiteCatalog.length);
-  assert.deepEqual(sites, [...websiteCatalog].sort(compareCatalogSites));
+  assert.equal(sites.length, websiteCatalog.length - 3);
+  assert.deepEqual(sites, websiteCatalog.filter(isPublicCatalogSite).sort(compareCatalogSites));
   assert.ok(sites.every((site) => catalogSite(site) && !site.hidden));
   assert.equal(sql.prepare('SELECT COUNT(*) AS n FROM navigation_site_overrides').get().n, 0);
 });
@@ -141,6 +142,41 @@ test('single-site lookup preserves defaults, saved metadata, hidden cards and to
   assert.equal(await readNavigationSite(env, added.id), null);
   assert.equal(await readNavigationSite(env, 'unknown-site'), null);
   assert.equal(await readNavigationSite(env, "' OR 1=1 --"), null);
+});
+
+test('unlisted tools stay available to admins but old visible overrides never return to the public catalog', async (t) => {
+  const { sql, env, login, request } = setup(t);
+  const adminRequest = await login();
+  const tools = websiteCatalog.filter((site) =>
+    ['tool-trade', 'tool-atlas', 'tool-leveling'].includes(site.id),
+  );
+  assert.equal(tools.length, 3);
+  for (const tool of tools) {
+    assert.equal(tool.hidden, true);
+    const legacy = {
+      ...payload(tool),
+      hidden: false,
+      title: `${tool.title} 旧记录`,
+      section: 'websites',
+    };
+    sql
+      .prepare(
+        'INSERT INTO navigation_site_overrides(id,data_json,deleted,updated_at) VALUES(?,?,0,7)',
+      )
+      .run(tool.id, JSON.stringify(legacy));
+    assert.deepEqual(await readNavigationSite(env, tool.id), { id: tool.id, ...legacy });
+  }
+  const before = sql.prepare('SELECT * FROM navigation_site_overrides ORDER BY id').all();
+  const publicSites = (await (await request(publicPath)).json()).sites;
+  const adminSites = (await (await adminRequest()).json()).sites;
+  for (const tool of tools) {
+    assert.ok(!publicSites.some((site) => site.id === tool.id));
+    assert.equal(adminSites.find((site) => site.id === tool.id).url, tool.url);
+  }
+  assert.deepEqual(
+    sql.prepare('SELECT * FROM navigation_site_overrides ORDER BY id').all(),
+    before,
+  );
 });
 
 test('single-site lookup validates saved data without falling back to a default card', async (t) => {
@@ -525,7 +561,7 @@ test('reorder persists all cards atomically, retains sections and preserves hidd
     assert.equal(site.section, before.find((original) => original.id === site.id).section);
   assert.equal(sites.find((site) => site.id === websiteCatalog[0].id).hidden, true);
   assert.deepEqual((await (await adminRequest()).json()).sites, sites);
-  assert.equal((await (await request(publicPath)).json()).sites.length, websiteCatalog.length - 1);
+  assert.equal((await (await request(publicPath)).json()).sites.length, websiteCatalog.length - 4);
 });
 
 test('reorder rejects missing, unknown or repeated ids without making partial changes', async (t) => {
@@ -600,10 +636,12 @@ test('the five hundred site cap also holds for concurrent creates and tombstones
     adminRequest(collection, 'POST', input('last-b')),
   ]);
   assert.deepEqual(responses.map((response) => response.status).sort(), [201, 409]);
-  assert.equal((await (await request(publicPath)).json()).sites.length, 500);
+  assert.equal((await (await adminRequest()).json()).sites.length, 500);
+  assert.equal((await (await request(publicPath)).json()).sites.length, 497);
   assert.equal((await adminRequest(`${collection}/tool-trade`, 'DELETE')).status, 200);
   assert.equal((await adminRequest(collection, 'POST', input('replacement'))).status, 201);
-  assert.equal((await (await request(publicPath)).json()).sites.length, 500);
+  assert.equal((await (await adminRequest()).json()).sites.length, 500);
+  assert.equal((await (await request(publicPath)).json()).sites.length, 498);
   const ids = (await (await adminRequest()).json()).sites.map((site) => site.id).reverse();
   const reordered = await adminRequest(`${collection}/reorder`, 'POST', { ids });
   assert.equal(reordered.status, 200);

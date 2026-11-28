@@ -1,6 +1,6 @@
 # 首页导航、站长管理与留言板
 
-首页品牌为 Poe2.page，按「最爱的网站 → 常用网站 → 工具目录」排列。点击星标将网站移到第一层；取消后返回原分类。默认目录有 30 个常用外部网站和 3 个本站工具（市集、天赋、攻略），共 33 条，后台维护后实际数量可以不同。社区正则功能统一从流放工坊进入，不再重复放入本站工具目录。导航下方为审核后公开的留言板。
+首页品牌为 Poe2.page，默认按「最爱的网站 → 常用网站」排列。点击星标将网站移到第一层；取消后返回原分类。2026-11-28 预览从公共导航移除市集、天赋和攻略三个自建工具，默认公开 30 个外部网站；三个工具的管理记录、原网址及存档保留，集中由 xinfei.li 四按钮入口导航。只有存在其他可显示的工具卡片时才显示工具目录及顶栏锚点，后台维护后实际数量可以不同。社区正则功能仍从流放工坊进入。导航下方为审核后公开的留言板。
 
 本文件维护源代码、API、存储及迁移契约。用户操作见 [网站使用](wiki/Navigation.md)，后台操作见 [站长管理](wiki/Administration.md)，发布流程见 [发布流程](wiki/Deployment.md)。
 
@@ -8,27 +8,26 @@
 
 ## 代码职责
 
-- `apps/home/src/pages/Home.tsx`：页面组合、筛选与弹窗切换，不承担留言表单或后台业务逻辑。
-- `src/components/WebsiteCard.tsx`、`AddWebsiteDialog.tsx`、`CardSizeControl.tsx`：复用卡片、新增表单和顶栏尺寸切换；不直接操作数据库。
-- `apps/home/data/navigation.ts`：服务端默认公共目录，包含名称、网址、简介、功能要点、语言、区服、用途、已核实个人站作者、插画、分组和顺序；`src/data/navigation.ts` 保留兼容导出。日常公共目录维护通过站长后台完成。
-- `shared/navigation-taxonomy.ts`、`src/lib/directory-filters.ts`、`src/hooks/useDirectoryFilters.ts`：共享分类、纯筛选逻辑及当前页面筛选状态；`NavigationFilters.tsx` 和 `TopicIcon.tsx` 负责呈现。
-- `src/hooks/useWebsiteCatalog.ts`、`src/lib/website-catalog.ts`：从公开 API 加载目录，处理校验、失败重试和页面重新获得焦点时刷新。
-- `src/hooks/useNavigation.ts`：当前浏览器偏好、收藏与新增网站流程。
-- `src/lib/navigation-backup.ts`、`src/hooks/useNavigationBackup.ts`、`src/components/NavigationBackupControl.tsx`：个人导航备份协议、文件读取与合并预览状态、导入导出界面；与站长公共目录备份分开。
-- `src/lib/website-catalog-cache.ts`：有限期公开目录缓存的校验、读取与写入；不使用个人存档键。
-- `src/lib/navigation.ts`、`submissions.ts`：存档解析及请求；`shared/navigation-validation.ts` 为前后端共用的输入校验。
+- `apps/home/src/pages/Home.tsx`：仅组合页面，状态及弹窗切换委托 `features/directory/hooks/useHomeDirectory.ts`。
+- `src/features/directory/components/WebsiteCard.tsx`：卡片；`features/personal-navigation/components` 内的 `AddWebsiteDialog.tsx`、`CardSizeControl.tsx`：新增表单和尺寸切换，不直接操作数据库。
+- `apps/home/data/navigation.ts`：服务端默认公共目录，包含名称、网址、简介、功能要点、语言、区服、用途、已核实个人站作者、插画、分组和顺序；`src/features/directory/data/navigation.ts` 为前端导出。日常维护优先使用后台。
+- `shared/navigation-taxonomy.ts`、`features/directory/lib/directory-filters.ts` 与 `hooks/useDirectoryFilters.ts`：共享分类、纯筛选和当前状态。
+- `features/directory/hooks/useWebsiteCatalog.ts`、`lib/website-catalog.ts` 和 `lib/website-catalog-cache.ts`：公开目录加载、校验、重试、焦点刷新及有限期缓存。
+- `features/personal-navigation/hooks/useNavigation.ts`、`useNavigationBackup.ts` 与对应 `lib`：当前浏览器收藏、个人网站、备份预览、合并和投稿；不改变原存储协议。
+- `shared/navigation-validation.ts`：前后端共用输入校验；`src/types/navigation.ts`：前端展示类型。
 - `src/styles/home.css`：导航与弹窗样式。后台使用独立的 `navigation-admin.css`。
 - `src/components/NavigationFooter.tsx`、`src/styles/navigation-footer.css`：页脚 B 站链接和原生 `details` 收录说明；页面只组合组件，样式单独维护。
-- `src/pages/NavigationAdmin.tsx`、`components/navigation-admin`：公共目录、用户推荐、访问统计和留言管理的页面组合与管理组件。
-- `src/hooks/useCatalogAdmin.ts`、`useNavigationSubmissions.ts`、`useNavigationAnalytics.ts`：分别维护目录写入、推荐管理和统计请求状态。
-- `src/lib/catalog-admin-api.ts`、`catalog-backup.ts`、`navigation-analytics.ts`：目录请求、JSON 备份与聚合事件上报。
+- `src/pages/NavigationAdmin.tsx`、`features/administration`：后台页面组合、目录/投稿管理、请求状态与备份。
+- `features/analytics`：聚合事件上报、统计请求和展示；按组件、hooks 和 lib 分工。
 - `apps/home/server/navigation-api.ts`、`navigation-catalog-api.ts`、`navigation-analytics.ts`：投稿、公共目录与聚合统计 API；管理读取及公共目录写入继续验证现有站长会话。
 - `apps/home/shared/navigation-catalog.ts`、`navigation-analytics.ts`：前后端共享的目录与统计契约及输入校验。
-- `src/components/guestbook`、`src/hooks/useGuestbook.ts`、`useGuestbookForm.ts`、`useGuestbookAdmin.ts`：留言展示、表单和管理请求；`src/lib/guestbook-api.ts`、`shared/guestbook.ts`、`server/guestbook-api.ts` 分别维护客户端请求、共用校验、服务端审核与限流。留言样式独立放在 `src/styles/guestbook.css`。
+- `src/features/guestbook`：公开和管理留言组件、表单状态及客户端请求；`shared/guestbook.ts`、`server/guestbook-api.ts` 保留共用校验、服务端审核和限流。样式仍在 `src/styles/guestbook.css`。
+
+2026-11-23 模块迁移只改变源码职责和路径，下面的业务、API、存储及部署兼容契约仍适用。完整依赖规则见 [架构契约](architecture.md)。
 
 顶栏提供带图标的大、中、小卡片按钮，点击即可切换并保存当前浏览器的选择，无需打开设置弹窗。小卡显示名称、图标、语言和操作；中卡增加简介、网址、已核实个人站的作者、区服和一个重要使用提示或主用途；大卡再增加完整功能要点、全部用途分类，内置工具卡保留插画。工具目录在桌面的大、中模式为两列，小模式为四列；手机分别为一列、一列和两列。
 
-首页使用 `/home/world.webp` 作为游戏背景。`.directory-panel` 是包住最爱、常用网站、工具目录三个区块的一整块半透明毛玻璃底板；页头搜索、通知、待提交提示和页脚位于底板之外。顶栏、底板与卡片均保留半透明背景和模糊效果，自动验收检查浏览器实际计算的背景透明度与非零 `backdrop-filter`，防止构建时只留下无效前缀导致模糊失效。
+首页使用 `/home/world.webp` 作为游戏背景。`.directory-panel` 是包住最爱、常用网站和可选工具区块的一整块半透明毛玻璃底板；页头搜索、通知、待提交提示和页脚位于底板之外。顶栏、底板与卡片均保留半透明背景和模糊效果，自动验收检查浏览器实际计算的背景透明度与非零 `backdrop-filter`，防止构建时只留下无效前缀导致模糊失效。
 
 作者仅标注在已有明确信息的个人网站卡片内，使用纯文本 `.website-author`，不增加作者外链。例如流放 Codex 在中、大卡显示 `domistae`，小卡省略。PoE2 折扣站按用户确认标“个人站”，不推测作者姓名。未核实作者的网站不推测归属，也不将某个个人站作者标成整站作者。页脚显示 Poe2.page、非官方玩家导航说明及 [B站:墨客Mok3](https://space.bilibili.com/143541859) 链接；不显示后台入口或攻略署名。B 站链接在新标签页打开，不嵌入视频。攻略来源与 MIT 许可继续保留在攻略页面和许可证文件中，详细说明见 [数据与许可](wiki/Data-and-licenses.md)。
 
@@ -49,7 +48,7 @@
 
 `documents` 用于作者或社区整理的在线攻略、表格和知识库，`database` 表示资料查询用途；允许同一条目同时拥有两者，并附加剧情或 BD 等主题。共享分类同时用于公共卡片、个人新增网站、后台编辑、筛选和备份校验，不另设文档目录或存储格式。
 
-文字搜索与区服、用途筛选共同作用于三层导航，不改变收藏、顺序或本地存档。搜索覆盖名称、简介、网址、作者和分类信息；清除筛选恢复完整目录。个人新增网站可选择区服和多个用途，仅本地保存；旧个人存档缺少当前筛选维度时仍保留可见并说明未分类，已知维度与文字搜索照常筛选，不把未知分类推测为已知值。旧公共覆盖记录缺失分类时沿用同 ID 默认条目的分类，站长显式保存的值优先。
+文字搜索与区服、用途筛选共同作用于导航各区，不改变收藏、顺序或本地存档。搜索覆盖名称、简介、网址、作者和分类信息；清除筛选恢复完整目录。个人新增网站可选择区服和多个用途，仅本地保存；旧个人存档缺少当前筛选维度时仍保留可见并说明未分类，已知维度与文字搜索照常筛选，不把未知分类推测为已知值。旧公共覆盖记录缺失分类时沿用同 ID 默认条目的分类，站长显式保存的值优先。
 
 2026-10-06 新增藏身处布局、国服通货行情、PoE2 Wiki、桌面查价、在线角色天赋、技能兼容查询、国服过滤器和腾讯国服官网，共 8 条；移除重复 `tool-regex` 种子后，当时默认总数为 26。核实入口、语言和版本限制见 [网站研究记录](navigation-research-20261006.md)。例如通货监控需进入后选择 POE2，天赋规划和制作模拟的测试版数据需核对游戏版本。
 
@@ -65,7 +64,7 @@
 
 有效缓存可以跨刷新恢复，但每次进入或返回页面仍重新请求网络；失败时显示缓存来源时间。成功响应完整替换目录和缓存，包括空列表及隐藏、删除后的结果，不把旧缓存与新列表合并。缓存写入失败时尽力清掉旧公共缓存，存储不可用不阻止正常网络读取。页面保持打开直至缓存到期时，也会清除过期的公开快照并尝试刷新。
 
-服务端以 `apps/home/data/navigation.ts` 为默认数据，按稳定 `id` 合并 D1 的 `navigation_site_overrides`。后台新增和修改写入覆盖记录，隐藏写入 `hidden`，删除写入删除标记（tombstone）。已有覆盖记录和删除标记优先于代码默认数据，因此重新部署不会把后台修改重置，也不会让已删除的默认卡片复活。没有覆盖记录的默认条目仍可随代码更新。
+服务端以 `apps/home/data/navigation.ts` 为默认数据，按稳定 `id` 合并 D1 的 `navigation_site_overrides`。后台新增和修改写入覆盖记录，隐藏写入 `hidden`，删除写入删除标记（tombstone）。已有覆盖记录和删除标记优先于代码默认数据，因此重新部署不会把后台修改重置，也不会让已删除的默认卡片复活。没有覆盖记录的默认条目仍可随代码更新。三个已移至独立入口的稳定 ID 是公开可见性的例外：共享 isPublicCatalogSite 会固定排除它们，旧覆盖记录即使 hidden=false 也不会使它们再次公开，客户端旧缓存与收藏展示使用相同规则，后台明确显示“已移出导航”。
 
 公共目录编辑保留卡片 ID。个人最爱只保存 ID，后台隐藏或删除不会清除浏览器中的这些 ID：条目不可见时不显示对应最爱卡片，同一 ID 重新显示后仍可按原收藏呈现。用户自己新增的网站与公共目录分开，不受后台公共卡片删除影响。避免在默认数据维护中随意重命名 ID。
 
@@ -95,7 +94,7 @@
 
 会话 Cookie 的路径为 `/`，让后台页面与 `/market/api` 使用同一会话；登录同时清理旧 `/market` 路径 Cookie，退出清理两个路径，避免旧 Cookie 与新会话混用。后台响应不缓存并禁止搜索收录。
 
-「网站卡片」为默认页签，管理当前完整公共目录，包括隐藏卡片。站长可新增、编辑名称、网址、简介、语言、区服、用途、分类、图标短字、作者标注、功能要点、插画、归属目录和显示状态；上移、下移按所属分组的完整顺序处理，搜索和筛选不会把其他卡片从排序请求中遗漏。公共目录最多 500 张卡片，规范化后重复的网址会被拒绝，默认内置工具也可由站长编辑、隐藏或删除。
+「网站卡片」为默认页签，管理当前完整公共目录，包括隐藏卡片。站长可新增、编辑名称、网址、简介、语言、区服、用途、分类、图标短字、作者标注、功能要点、插画、归属目录和显示状态；上移、下移按所属分组的完整顺序处理，搜索和筛选不会把其他卡片从排序请求中遗漏。公共目录最多 500 张卡片，规范化后重复的网址会被拒绝，三个已移至独立入口的内置工具保留记录与编辑能力，但显示“已移出导航”且不可切换为公开；删除目录记录仍不删除原工具实现或存档。
 
 保存得到服务端成功响应后才显示已保存并关闭编辑器；失败保留输入，供修正或重试。切换处理用户推荐不会覆盖当前编辑稿，须先选择保留当前编辑稿或明确放弃后再添加推荐。删除需在页面再次确认，隐藏和删除都不会修改访客浏览器中的收藏记录。会话失效时提示重新登录。
 

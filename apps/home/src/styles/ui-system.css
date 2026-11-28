@@ -1,0 +1,26 @@
+/* Preserve the existing navigation typography and browser defaults; no Preflight. */
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+@import 'tw-animate-css';
+@import '@poe2-page/ui/styles/tokens.css';
+@source '../../../../packages/ui/src';
+
+/* Radix portals replace native dialog positioning and ::backdrop, not its visual design. */
+.navigation-dialog[data-slot='dialog-content'] {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 101;
+  display: block;
+  margin: 0;
+  translate: -50% -50%;
+}
+
+.navigation-dialog-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #040b07c7;
+  backdrop-filter: blur(4px);
+}

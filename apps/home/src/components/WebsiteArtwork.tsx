@@ -1,4 +1,4 @@
-import type { Website } from '../lib/navigation';
+import type { Website } from '../types/navigation';
 import { AtlasArtwork } from './artwork/AtlasArtwork';
 import { JourneyArtwork } from './artwork/JourneyArtwork';
 import { RegexArtwork } from './artwork/RegexArtwork';

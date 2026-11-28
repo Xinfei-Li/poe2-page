@@ -63,6 +63,19 @@ async function runSmoke(t, overrides = {}) {
     }
     if (path.endsWith('.css')) return send(200, 'body {}', { 'Content-Type': 'text/css' });
     if (path.endsWith('.js')) {
+      if (path === '/assets/smoke.js') {
+        return send(
+          200,
+          'import("./lazy-page.js");import(\'./single-page.js\');import(`./template-page.js`);import(`./${runtime}.js`);',
+          { 'Content-Type': 'application/javascript' },
+        );
+      }
+      if (path === overrides.missingChunk) return send(404, 'Not found');
+      if (path === '/assets/template-page.js') {
+        return send(200, 'export { page } from "./nested-page.js";', {
+          'Content-Type': 'application/javascript',
+        });
+      }
       return send(200, '', { 'Content-Type': 'application/javascript' });
     }
     if (path.endsWith('.webp')) return send(200, '', { 'Content-Type': 'image/webp' });
@@ -89,16 +102,33 @@ test('live smoke only reads public resources and rejects anonymous admin access'
   assert.deepEqual(new Set(result.requests.map((request) => request.method)), new Set(['GET']));
   assert.ok(result.requests.every((request) => request.cookie === undefined));
   assert.ok(!result.requests.some((request) => request.path.endsWith('/events')));
-  for (const path of ['/market/api/guestbook', '/market/api/guestbook/admin', '/admin']) {
+  for (const path of [
+    '/market/api/guestbook',
+    '/market/api/guestbook/admin',
+    '/admin',
+    '/assets/lazy-page.js',
+    '/assets/single-page.js',
+    '/assets/template-page.js',
+    '/assets/nested-page.js',
+  ]) {
     assert.ok(
       result.requests.some((request) => request.path === path),
       path,
     );
   }
+  assert.ok(!result.requests.some((request) => request.path.includes('runtime')));
   const summary = JSON.parse(result.stdout);
   assert.equal(summary.publicApis, 4);
   assert.equal(summary.status, 'passed');
 });
+
+for (const name of ['lazy-page.js', 'single-page.js', 'template-page.js']) {
+  test(`smoke fails when the lazy route module ${name} is missing`, async (t) => {
+    const result = await runSmoke(t, { missingChunk: `/assets/${name}` });
+    assert.equal(result.code, 1);
+    assert.ok(result.stderr.includes(name));
+  });
+}
 
 for (const status of ['pending', 'hidden']) {
   test(`smoke fails if ${status} guestbook messages become public`, async (t) => {

@@ -1,0 +1,19 @@
+Shared React UI components for Poe2.page
+
+The button, tabs, checkbox, select, alert-dialog and sonner components were
+moved from apps/market/src/components/ui without changing their public APIs.
+They follow the shadcn/ui Radix component implementation and naming conventions.
+Input, Textarea and Dialog are project adaptations of the same component patterns.
+
+Upstream source: https://github.com/shadcn-ui/ui
+Upstream documentation: https://ui.shadcn.com/docs/components
+Copyright (c) 2023 shadcn. MIT license; the full notice is retained in LICENSE.
+
+Radix UI primitives are consumed as a package dependency, not vendored here.
+Their accessibility, focus management and keyboard behavior are documented at:
+https://www.radix-ui.com/primitives/docs/components/dialog
+
+This source-only workspace is compiled by each consuming Vite application.
+Its shared tokens do not set a body font, page background or application layout.
+Home deliberately imports Tailwind theme/utilities without Preflight; market
+retains its existing Tailwind setup. Each app scans this package for utilities.

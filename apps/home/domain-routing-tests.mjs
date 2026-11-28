@@ -6,16 +6,11 @@ const env = {
   ASSETS: { fetch: async (request) => new Response('asset:' + new URL(request.url).pathname) },
 };
 
-test('xinfei.li redirects permanently to poe2.page with path and query intact', async () => {
-  const response = await worker.fetch(
-    new Request('https://xinfei.li/atlas/editor/?scope=public&id=a%20b'),
-    env,
-  );
-  assert.equal(response.status, 301);
-  assert.equal(
-    response.headers.get('location'),
-    'https://poe2.page/atlas/editor/?scope=public&id=a%20b',
-  );
+test('home application serves its document without owning domain redirects', async () => {
+  const response = await worker.fetch(new Request('https://poe2.page/?source=portal'), env);
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get('location'), null);
+  assert.equal(await response.text(), 'asset:/index.html');
 });
 
 test('poe2.page serves the static asset binding', async () => {

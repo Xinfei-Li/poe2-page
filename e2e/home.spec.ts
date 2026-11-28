@@ -13,15 +13,17 @@ async function expectNoHorizontalOverflow(page: Page) {
     .toBeLessThanOrEqual(1);
 }
 
-test('home and guide entries remain usable without horizontal overflow', async ({ page }) => {
+test('home hides unlisted tools while direct guide URLs remain usable without horizontal overflow', async ({
+  page,
+}) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Poe2.page');
   const directoryPanel = page.locator('main > .directory-panel');
   await expect(directoryPanel).toHaveCount(1);
-  await expect(directoryPanel.locator(':scope > section')).toHaveCount(3);
+  await expect(directoryPanel.locator(':scope > section')).toHaveCount(2);
   await expect(
     directoryPanel.locator(':scope > section').getByRole('heading', { level: 2 }),
-  ).toHaveText(['最爱的网站', '常用网站', '工具目录']);
+  ).toHaveText(['最爱的网站', '常用网站']);
   await expect(page.locator('main > .directory-heading')).toHaveCount(1);
   await expect(
     directoryPanel.locator(
@@ -53,25 +55,17 @@ test('home and guide entries remain usable without horizontal overflow', async (
   }
   await expect(page.locator('.language-badge').first()).toHaveCSS('font-size', '13px');
   await expect(page.locator('.language-badge').first()).toHaveCSS('font-weight', '400');
-  const tools = page.getByRole('region', { name: '工具目录', exact: true });
-  await expect(tools.getByRole('link', { name: '市集存档', exact: true })).toHaveAttribute(
-    'href',
-    '/market/',
-  );
-  await expect(tools.getByRole('link', { name: '异界天赋', exact: true })).toHaveAttribute(
-    'href',
-    '/atlas/',
-  );
-  await expect(tools.getByRole('link', { name: '正则工坊', exact: true })).toHaveCount(0);
+  await expect(page.getByRole('region', { name: '工具目录', exact: true })).toHaveCount(0);
+  await expect(page.getByRole('link', { name: '工具目录', exact: true })).toHaveCount(0);
+  for (const name of ['市集存档', '异界天赋', '开荒指南', '正则工坊'])
+    await expect(page.getByRole('link', { name, exact: true })).toHaveCount(0);
   await expect(page.getByRole('link', { name: '流放工坊', exact: true })).toHaveAttribute(
     'href',
     'https://cnpoe.com/poe2',
   );
-  const guideEntry = tools.getByRole('link', { name: '开荒指南', exact: true });
-  await expect(guideEntry).toBeVisible();
   await expectNoHorizontalOverflow(page);
 
-  await guideEntry.click();
+  await page.goto('/poe2_leveling_guide.html');
   await expect(page).toHaveURL(/\/poe2_leveling_guide\.html$/);
   await expect(
     page.getByRole('heading', { name: 'POE 2 Leveling Guide', exact: true }),

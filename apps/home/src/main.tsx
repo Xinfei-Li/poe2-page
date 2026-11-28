@@ -1,8 +1,6 @@
 import { createRoot } from 'react-dom/client';
-import Home from './pages/Home';
-import NavigationAdmin from './pages/NavigationAdmin';
+import { RouterProvider } from 'react-router/dom';
+import { router } from './app/router';
 import './styles/home.css';
 
-createRoot(document.getElementById('root')!).render(
-  window.location.pathname === '/admin' ? <NavigationAdmin /> : <Home />,
-);
+createRoot(document.getElementById('root')!).render(<RouterProvider router={router} />);

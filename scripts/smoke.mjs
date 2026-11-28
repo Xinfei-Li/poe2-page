@@ -40,6 +40,20 @@ for (const asset of assets) {
   assert.equal(response.status, 200, asset);
   const type = response.headers.get('content-type') || '';
   if (/\.(?:js|css)(?:\?|$)/.test(asset)) assert.doesNotMatch(type, /text\/html/, asset);
+  if (/\.js(?:\?|$)/.test(asset)) {
+    // Inspect module references without executing code or triggering analytics/writes.
+    // Set iteration also visits newly discovered lazy route and shared chunks.
+    const script = await response.text();
+    for (const match of script.matchAll(
+      /\b(?:from|import)\s*(?:\(\s*)?(["'`])([^"'`]+\.js(?:\?[^"'`]*)?)\1/g,
+    )) {
+      // Vite also emits static template literals; do not evaluate interpolated paths.
+      if (match[2].includes('${')) continue;
+      const dependency = new URL(match[2], asset);
+      if (dependency.origin === base.origin) assets.add(dependency.href);
+    }
+    assert.ok(assets.size < 500, 'unexpectedly large module graph');
+  }
 }
 for (const pathname of ['/market/api/archives', '/market/api/atlas-archives']) {
   const response = await get(pathname);
@@ -54,6 +68,10 @@ const { sites } = await catalog.json();
 assert.ok(Array.isArray(sites), 'catalog sites must be an array');
 assert.equal(new Set(sites.map((site) => site.id)).size, sites.length, 'unique catalog IDs');
 for (const site of sites) {
+  assert.ok(
+    !['tool-trade', 'tool-atlas', 'tool-leveling'].includes(site.id),
+    'relocated tools must not appear in the public navigation catalog',
+  );
   assert.equal(typeof site.id, 'string');
   assert.equal(typeof site.title, 'string');
   assert.equal(typeof site.url, 'string');

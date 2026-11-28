@@ -1,6 +1,6 @@
-import homeWorker from './apps/home/worker.ts';
-import { admin } from './apps/market/server/auth.ts';
+import homeWorker, { isHomeAdminPath } from './apps/home/worker.ts';
 import marketWorker from './apps/market/server/market-worker.ts';
+import portalWorker from './apps/portal/worker.ts';
 
 interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> };
@@ -12,44 +12,18 @@ interface Env {
 /** Keep public URLs stable while giving each application its own asset namespace. */
 async function routeRequest(request: Request, env: Env): Promise<Response> {
   const url = new URL(request.url);
-  if (url.hostname === 'xinfei.li') return homeWorker.fetch(request, env);
+  if (url.hostname === 'xinfei.li' || url.pathname.startsWith('/portal-assets/')) {
+    return portalWorker.fetch(request, env);
+  }
+  if (url.pathname === '/xinfei' || url.pathname === '/xinfei/') {
+    if (env.APP_ENV !== 'preview') return new Response('Not found', { status: 404 });
+    url.pathname = '/';
+    return portalWorker.fetch(new Request(url, request), env);
+  }
   if (url.pathname === '/_market' || url.pathname.startsWith('/_market/')) {
     return new Response('Not found', { status: 404 });
   }
-  if (
-    ['/admin', '/admin/', '/market/navigation-admin', '/market/navigation-admin/'].includes(
-      url.pathname,
-    )
-  ) {
-    const headers = new Headers({
-      'Cache-Control': 'no-store',
-      'X-Robots-Tag': 'noindex, nofollow',
-    });
-    if (!['GET', 'HEAD'].includes(request.method)) {
-      headers.set('Allow', 'GET, HEAD');
-      return new Response('Method not allowed', { status: 405, headers });
-    }
-    if (url.pathname !== '/admin') {
-      headers.set('Location', '/admin');
-      return new Response(null, { status: 303, headers });
-    }
-    let isAdmin = false;
-    try {
-      isAdmin = await admin(request, env);
-    } catch {
-      return new Response('服务暂时不可用，请稍后重试。', { status: 503, headers });
-    }
-    if (!isAdmin) {
-      headers.set('Location', '/market/login?next=/admin');
-      return new Response(null, { status: 303, headers });
-    }
-    url.pathname = '/index.html';
-    const page = await homeWorker.fetch(new Request(url, request), env);
-    const response = new Response(page.body, page);
-    response.headers.set('Cache-Control', 'no-store');
-    response.headers.set('X-Robots-Tag', 'noindex, nofollow');
-    return response;
-  }
+  if (isHomeAdminPath(url.pathname)) return homeWorker.fetch(request, env);
   const isMarket = ['/market', '/atlas'].some(
     (prefix) => url.pathname === prefix || url.pathname.startsWith(prefix + '/'),
   );
@@ -65,8 +39,7 @@ async function routeRequest(request: Request, env: Env): Promise<Response> {
       },
     });
   }
-  if (url.pathname === '/') url.pathname = '/index.html';
-  return homeWorker.fetch(new Request(url, request), env);
+  return homeWorker.fetch(request, env);
 }
 
 export default {

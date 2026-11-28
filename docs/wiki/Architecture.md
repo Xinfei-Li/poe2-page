@@ -1,13 +1,21 @@
 # 架构导览与攻略改造
 
-项目包含 `apps/home` 和 `apps/market` 两个前端，共用根目录 `worker.ts` 与 `wrangler.json`。构建后由 `scripts/assemble.mjs` 组装到 `dist`，静态资源与 API 统一从一个 Worker 提供。正式与预览使用独立 D1。
+用户已于 2026-11-28 批准检查通过后，将本页的架构升级与 xinfei.li 入口调整一并发布正式站。最终部署状态、提交 SHA 和验收证据见 [评审与发布记录](https://github.com/Xinfei-Li/poe2-page/wiki/Preview-review) 及关联 PR。
+
+项目采用 React + Vite + TypeScript、React Router Data Mode、shadcn/Radix 共享组件与 Cloudflare Workers/D1。`apps/home` 和 `apps/market` 共用 `packages/ui`，由 npm workspaces 管理，构建后仍组装为一个 Worker；正式与预览使用独立 D1。
+
+首页分为目录、个人导航、留言、管理和统计五个 feature，各自再分组件、状态和逻辑。页面负责组合，路由按需加载，公共首页不预先加载后台页面。共享控件统一交互和主题变量，背景、毛玻璃与卡片布局仍由应用维护。自动依赖检查防止公共组件反向依赖业务模块。
+
+`apps/portal` 的链接数据、HTML、CSS、请求处理分别维护，提供 `xinfei.li` 的四按钮入口。仅导航入口调整，三个工具仍在 `poe2.page` 的原路径运行。代码与域名约定见 [独立入口](https://github.com/Xinfei-Li/poe2-page/wiki/Portal)。
 
 ## 先找对应入口
 
 | 修改内容                       | 入口或权威说明                                                      |
 | ------------------------------ | ------------------------------------------------------------------- |
 | 首页布局                       | `apps/home/src/pages/Home.tsx`                                      |
-| 网站卡片、筛选、留言与后台组件 | `apps/home/src/components`                                          |
+| 网站卡片、筛选、留言与后台组件 | `apps/home/src/features`                                            |
+| 路由、加载失败反馈             | 两套应用的 `src/app`                                                |
+| 共享按钮、表单、弹窗与主题变量 | `packages/ui/src`                                                   |
 | 卡片外观                       | `apps/home/src/styles/home.css`、`website-card-accents.css`         |
 | 默认公共网站数据               | `apps/home/data/navigation.ts`；日常维护优先使用站长后台            |
 | 公共目录、投稿、统计与留言 API | `apps/home/server` 和 `apps/home/shared`                            |

@@ -4,6 +4,8 @@
 
 ## 职责分开
 
+2026-11-23 的预览重构将首页业务放入 `src/features`，路由放入 `src/app`，基础控件放入工作区包 `packages/ui`。每个 feature 继续遵循下面的职责划分；不把业务请求、目录数据或背景样式放进共享 UI 包。精确依赖方向见架构契约。
+
 | 层                  | 负责什么                         |
 | ------------------- | -------------------------------- |
 | `pages`             | 组合页面、组件及控制器 Hook      |
@@ -20,7 +22,7 @@
 
 1. 了解相关代码和兼容契约，明确本次范围。剧情结构改动先读 [攻略兼容契约](https://github.com/Xinfei-Li/poe2-page/blob/main/docs/guide-architecture.md)。
 2. 修改源文件，完成本地预览。页面调整同时检查桌面和手机，保留任务未要求改变的外观与行为。
-3. 运行 `npm run check`；涉及页面交互或存档行为时运行 `npm run check:all`；Worker 路由或部署配置变更还需部署干跑。完整发布门槛见 [发布流程](https://github.com/Xinfei-Li/poe2-page/wiki/Deployment)。
+3. 运行 `npm run check`（含格式、架构依赖边界、类型、单测和构建）；涉及页面交互或存档行为时运行 `npm run check:all`；Worker 路由或部署配置变更还需部署干跑。完整发布门槛见 [发布流程](https://github.com/Xinfei-Li/poe2-page/wiki/Deployment)。
 4. 查看实际差异和暂存区，排除无关改动、密钥、数据库、临时预览与生成文件。修正失败原因，不删除断言或放宽测试来通过检查。
 
 格式由 Prettier 统一，Git 换行使用 LF。动态位置或进度值可由脚本计算，静态外观放在 CSS 中。后端公共写入继续验证身份和来源，不能因为页面隐藏了入口就省略服务端鉴权。
