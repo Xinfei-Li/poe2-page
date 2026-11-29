@@ -1,34 +1,32 @@
-# Poe2.page · 流放之路 2 导航
+# PoE2.page
 
-PoE2.page 网站导航、个人收藏、站长管理与留言板，搭配 `xinfei.li` 独立入口页，由单一 Cloudflare Worker 托管。React 19、Vite、TypeScript 与 React Router 组织前端，shadcn/Radix 基础组件位于 `packages/ui`。原「市集存档」「异界天赋」「开荒指南」已独立拆分为单独项目。详细分层见 [架构契约](docs/architecture.md)。
+PoE2.page 流放之路 2（Path of Exile 2）玩家导航站，采用 Astro 7、Decap CMS（GitHub OAuth）、轻量原生客户端脚本与 Cloudflare Workers 构建。原「市集存档」「异界天赋」「开荒指南」与 `xinfei.li` 入口均已独立拆分为单独项目，本站仅托管 `poe2.page`。详细分层见 [架构契约](docs/architecture.md) 与 [迁移契约](docs/astro-decap-migration.md)。
 
-## 网站入口
+## 线上入口
 
-- [正式网站](https://poe2.page) · [预览网站](https://preview.poe2.page)
-- [xinfei.li 入口预览](https://preview.poe2.page/xinfei/)：纯静态独立入口页。
-- [GitHub Wiki](https://github.com/Xinfei-Li/poe2-page/wiki)：使用、开发、站长管理与发布说明。
+- [PoE2.page](https://poe2.page)：玩家常用网站导航、本机个人收藏/备份（`poe2.page.navigation.v1`）与私密联系作者入口。
+- [xinfei.li](https://xinfei.li)：独立项目 `Xinfei-Li/xinfei-portal` 托管的四按钮静态入口页。
+- [GitHub Wiki](https://github.com/Xinfei-Li/poe2-page/wiki)：使用、开发、内容维护与发布说明。
 
-## 本地上手
+## 本地开发与检查
 
-推荐 Node.js 24，最低版本 22.13；在仓库根目录执行：
+要求 Node.js 24（详见 `.node-version`）。
 
 ```sh
 npm ci
-npx wrangler d1 execute poe2-market --local --file apps/home/server/schema.sql
 npm run dev
 ```
 
-打开终端显示的本地网址。修改源码后重新构建；提交前运行 `npm run check`，交互改动还需运行 `npm run check:all`。首次浏览器安装、完整命令和本地登录见 [开发运行](docs/wiki/Getting-started.md)。
+常用检查命令：
 
-## 文档导航
+```sh
+node --experimental-strip-types scripts/validate-navigation.mjs
+npm run format:check
+npm run check
+npx wrangler deploy --dry-run
+```
 
-| 要做的事                       | 文档                                                                                     |
-| ------------------------------ | ---------------------------------------------------------------------------------------- |
-| 使用导航、收藏和留言板         | [网站使用](docs/wiki/Navigation.md)                                                      |
-| 了解分层、代码规范和提交要求   | [开发规范](docs/wiki/Development.md)                                                     |
-| 本地检查、预览、上传与上线     | [发布流程](docs/wiki/Deployment.md) · [浏览器验收](docs/wiki/Browser-acceptance.md)      |
-| 管理公共卡片、推荐、留言和统计 | [站长管理](docs/wiki/Administration.md)                                                  |
-| 了解项目架构与模块边界         | [架构导览](docs/wiki/Architecture.md) · [架构契约](docs/architecture.md)                 |
-| 查阅界面选择与来源             | [设计决定](docs/wiki/Design-decisions.md) · [数据与许可](docs/wiki/Data-and-licenses.md) |
+## 部署与运维
 
-Wiki 的唯一编辑源在 [docs/wiki](docs/wiki/Home.md)，随代码一起审查，合并后发布；代码契约保留在 [docs](docs/architecture.md)。不在网页 Wiki 和仓库中分别维护两份正文。
+- 仅维护单正式环境（`main` → `poe2-page` Worker → `poe2.page`），不启用云端 preview。
+- 必需的 OAuth / Turnstile / Email 配置与只读验收步骤见 [正式发布说明](docs/wiki/Deployment.md)。

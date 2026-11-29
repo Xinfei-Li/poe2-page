@@ -26,6 +26,9 @@ async function runSmoke(t, overrides = {}) {
     if (['/market/', '/atlas/', '/poe2_leveling_guide.html'].includes(path)) {
       return send(404, 'Not found');
     }
+    if (path === '/xinfei/' || path === '/portal-assets/portal.css') {
+      return send(overrides.portalStatus ?? 404, 'Not found');
+    }
     if (path === '/api/guestbook' || path === '/api/guestbook/admin') {
       return send(overrides.guestbookStatus ?? 404, 'Not found');
     }
@@ -85,7 +88,7 @@ async function runSmoke(t, overrides = {}) {
   }
 }
 
-test('live smoke verifies Astro pages, Decap config, private contact 405, retired guestbook 404, and OAuth status', async (t) => {
+test('live smoke verifies Astro pages, Decap config, private contact 405, retired guestbook/portal 404, and OAuth status', async (t) => {
   const result = await runSmoke(t);
   assert.equal(result.code, 0, result.stderr);
   assert.deepEqual(new Set(result.requests.map((req) => req.method)), new Set(['GET']));
@@ -99,10 +102,14 @@ test('live smoke verifies Astro pages, Decap config, private contact 405, retire
   assert.equal(JSON.parse(configured.stdout).cmsAuthStatus, 302);
 });
 
-test('smoke fails if retired public guestbook endpoint reappears', async (t) => {
+test('smoke fails if retired public guestbook or extracted portal route reappears', async (t) => {
   const result = await runSmoke(t, { guestbookStatus: 200 });
   assert.equal(result.code, 1);
-  assert.match(result.stderr, /retired guestbook route must return 404/);
+  assert.match(result.stderr, /retired route must return 404/);
+
+  const portalLeak = await runSmoke(t, { portalStatus: 200 });
+  assert.equal(portalLeak.code, 1);
+  assert.match(portalLeak.stderr, /retired route must return 404/);
 });
 
 test('smoke fails if Decap config leaks client_secret', async (t) => {

@@ -56,10 +56,15 @@ assert.doesNotMatch(cmsConfigText, /client_secret/i, 'Decap config must never em
 const contactGet = await get('/api/contact');
 assert.equal(contactGet.status, 405, '/api/contact must reject GET');
 
-// Retired public guestbook endpoints must stay removed.
-for (const retired of ['/api/guestbook', '/api/guestbook/admin']) {
+// Retired public guestbook and extracted portal routes must stay 404 on poe2.page.
+for (const retired of [
+  '/api/guestbook',
+  '/api/guestbook/admin',
+  '/xinfei/',
+  '/portal-assets/portal.css',
+]) {
   const res = await get(retired);
-  assert.equal(res.status, 404, `retired guestbook route must return 404: ${retired}`);
+  assert.equal(res.status, 404, `retired route must return 404: ${retired}`);
 }
 
 // Decap OAuth auth endpoint either redirects cleanly to GitHub (302) or blocks fail-closed (503).

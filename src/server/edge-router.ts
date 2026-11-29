@@ -1,8 +1,6 @@
 import { runWithCloudflareEnv } from './cloudflare-env.ts';
-import { handlePortalRequest } from './portal.ts';
 
 export interface EdgeRouterEnv {
-  LOCAL_PORTAL?: '1';
   [key: string]: unknown;
 }
 
@@ -29,6 +27,33 @@ export function isSeparatedRoute(pathname: string): boolean {
   return false;
 }
 
+/**
+ * Retired portal paths previously hosted on poe2-page before xinfei.li was extracted
+ * into the standalone Xinfei-Li/xinfei-portal project and Worker.
+ */
+export function isRetiredPortalPath(pathname: string): boolean {
+  return (
+    pathname === '/xinfei' ||
+    pathname === '/xinfei/' ||
+    pathname === '/portal-assets' ||
+    pathname.startsWith('/portal-assets/')
+  );
+}
+
+/**
+ * Main site serves poe2.page only (plus workers.dev and local loopback for dev/testing).
+ * Independent hosts such as xinfei.li and unknown hosts must never render a portal or main app here.
+ */
+export function isAllowedMainHost(hostname: string): boolean {
+  const host = hostname.toLowerCase();
+  if (host === 'poe2.page') return true;
+  if (host === '127.0.0.1' || host === 'localhost' || host === '::1' || host === '[::1]') {
+    return true;
+  }
+  if (host.endsWith('.workers.dev')) return true;
+  return false;
+}
+
 export async function routeEdgeRequest<Env extends EdgeRouterEnv, Ctx = unknown>(
   request: Request,
   env: Env,
@@ -37,19 +62,11 @@ export async function routeEdgeRequest<Env extends EdgeRouterEnv, Ctx = unknown>
 ): Promise<Response> {
   const url = new URL(request.url);
 
-  if (url.hostname === 'xinfei.li' || url.pathname.startsWith('/portal-assets/')) {
-    return handlePortalRequest(request);
+  if (!isAllowedMainHost(url.hostname)) {
+    return new Response('Not found', { status: 404 });
   }
 
-  if (url.pathname === '/xinfei' || url.pathname === '/xinfei/') {
-    if (env.LOCAL_PORTAL !== '1') {
-      return new Response('Not found', { status: 404 });
-    }
-    url.pathname = '/';
-    return handlePortalRequest(new Request(url, request));
-  }
-
-  if (isSeparatedRoute(url.pathname)) {
+  if (isRetiredPortalPath(url.pathname) || isSeparatedRoute(url.pathname)) {
     return new Response('Not found', { status: 404 });
   }
 
