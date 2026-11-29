@@ -67,6 +67,7 @@ node --experimental-strip-types scripts/validate-navigation.mjs
 node --experimental-strip-types scripts/validate-navigation.mjs
 npm run format:check
 npm run check
+npm run test:e2e
 npx wrangler deploy --dry-run
 node scripts/smoke.mjs https://poe2.page
 ```

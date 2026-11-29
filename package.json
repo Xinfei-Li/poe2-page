@@ -12,8 +12,9 @@
     "preview": "astro preview --port 8816",
     "typecheck": "astro check",
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
-    "format": "prettier --write src public/admin tests astro.config.mjs package.json",
-    "format:check": "prettier --check src public/admin tests astro.config.mjs package.json",
+    "test:e2e": "playwright test",
+    "format": "prettier --write src public/admin tests e2e scripts astro.config.mjs playwright.config.ts package.json",
+    "format:check": "prettier --check src public/admin tests e2e scripts astro.config.mjs playwright.config.ts package.json",
     "check": "npm run typecheck && npm test && npm run build"
   },
   "dependencies": {
@@ -23,6 +24,7 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@cloudflare/workers-types": "^5.20261119.1",
+    "@playwright/test": "^1.63.0",
     "prettier": "^3.8.1",
     "typescript": "^5.9.3",
     "wrangler": "^4.166.0"
