@@ -45,7 +45,7 @@
 - `data`：首页文案、导航、词条、天赋索引、筛选配置和示例档案。
 - `styles`：页面或共享样式。动态位置等确需运行时计算的样式仍由对应组件设置。
 
-已有天赋编辑器是独立 SVG 页面：`public/atlas/index.html` 是视图，`style.css` 是样式，`data.js` 是地图数据，`plan.js` 是模型，`app-v2.js` 是交互，`archive-ui.js` 和 `image-export-ui.js` 负责各自界面。`image-export.js` 独立负责图像生成。旧 `app.js` 保留来源，但不由页面加载。
+已有天赋编辑器是独立 SVG 页面：`public/atlas/index.html` 是视图，`style.css` 是样式，`data.js` 是地图数据，`plan.js` 是模型，`app-v2.js` 是交互，`archive-ui.js` 和 `image-export-ui.js` 负责各自界面。`image-export.js` 独立负责图像生成。
 
 ## 后端边界
 

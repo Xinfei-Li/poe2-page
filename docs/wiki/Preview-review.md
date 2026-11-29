@@ -8,7 +8,7 @@
 
 实现从最新 main 建立功能分支后承接已经完成的 preview 架构改造，分支 `feat/xinfei-portal`。此轮没有数据库迁移，不删除旧工具或改写存档。用户随后明确授权“检查好了直接上正式站”。先完成 preview 的当前提交检查与只读验收，再通过 preview → main 发布；此次正式发布同时包含此前的架构改造。
 
-本地验收已完成：格式、架构依赖、类型、构建和 160 项代码测试通过，108 项桌面/手机浏览器验收全部通过，正式与预览部署干跑通过。已检查 [四按钮桌面截图](https://github.com/Xinfei-Li/poe2-page/blob/preview/docs/reviews/2026-11-28/xinfei-desktop.png) 和 [手机截图](https://github.com/Xinfei-Li/poe2-page/blob/preview/docs/reviews/2026-11-28/xinfei-mobile.png)，截图中末项亮框为键盘焦点；[导航桌面截图](https://github.com/Xinfei-Li/poe2-page/blob/preview/docs/reviews/2026-11-28/home-desktop.png) 和 [手机截图](https://github.com/Xinfei-Li/poe2-page/blob/preview/docs/reviews/2026-11-28/home-mobile.png) 保留原背景、毛玻璃和 A 版渐变。
+本地验收已完成：格式、架构依赖、类型、构建和 160 项代码测试通过，108 项桌面/手机浏览器验收全部通过，正式与预览部署干跑通过。已人工检查四按钮桌面/手机截图（末项亮框为键盘焦点）及导航桌面/手机截图（保留原背景、毛玻璃和 A 版渐变；历史截图文件存档于提交 `db8c1f1`）。
 
 GitHub CI、Cloudflare 对应提交及只读 smoke 的最终证据记录在 [本轮 PR](https://github.com/Xinfei-Li/poe2-page/pulls?q=is%3Apr+head%3Afeat%2Fxinfei-portal)，不以本地通过代替云端成功；正式站发布状态以发布记录为准。
 
@@ -36,7 +36,7 @@ GitHub CI、Cloudflare 对应提交及只读 smoke 的最终证据记录在 [本
 - `npm run check` 通过：格式、架构依赖、类型、150 项代码测试、两应用及共享 UI 构建。
 - `npm run check:all` 的 100 项桌面/手机浏览器验收通过；补充旧 `/index.html`、`/market/index.html` 和天赋分享链接兼容后，8 项路由/弹窗验收再次通过。新增的两个直达网址用例也纳入 CI 全量套件。
 - 正式与预览部署干跑通过；无数据库迁移、无生产绑定改动。依赖审计为 0 项告警。
-- 已人工审查 [桌面截图](https://github.com/Xinfei-Li/poe2-page/blob/preview/docs/reviews/2026-11-23/home-desktop.png) 和 [手机截图](https://github.com/Xinfei-Li/poe2-page/blob/preview/docs/reviews/2026-11-23/home-mobile.png)，背景、双层毛玻璃、A 渐变和首屏卡片正常。
+- 已人工审查桌面与手机截图（背景、双层毛玻璃、A 渐变和首屏卡片正常；历史截图文件存档于提交 `db8c1f1`）。
 
 这轮解决的是代码组织、复用、路由隔离和错误恢复，不宣称已完成视觉重设计或性能指标优化。市集编辑器仍有大于 500 kB 的独立代码块，已从目录页按需拆开；后续应结合真实加载测量再细分词条数据。没有调高警告阈值来掩盖它。
 
@@ -181,11 +181,7 @@ GitHub CI、Cloudflare 对应提交及只读 smoke 的最终证据记录在 [本
 
 ### 2026-10-07 本地验收截图
 
-截图来自一次性本地环境，默认中卡、没有个人收藏；手机视口为 412 × 839，桌面为 1280 × 720。截图不代表真实访客的网络加载速度。
-
-![手机首页](https://raw.githubusercontent.com/Xinfei-Li/poe2-page/preview/docs/previews/navigation-usability/mobile.png)
-
-![桌面首页](https://raw.githubusercontent.com/Xinfei-Li/poe2-page/preview/docs/previews/navigation-usability/desktop.png)
+截图来自一次性本地环境，默认中卡、没有个人收藏；手机视口为 412 × 839，桌面为 1280 × 720。历史截图文件已从工作树清理以减小仓库体积，原始 PNG 保留在 Git 历史提交 `db8c1f1` 中。
 
 ### 历史预览阶段的查看重点
 

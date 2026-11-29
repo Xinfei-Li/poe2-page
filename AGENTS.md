@@ -15,7 +15,7 @@
 ## 省 Token 与按需工作流
 
 - **按需读文档**：本文件为唯一必读入口；其余 `docs/` 仅在修改对应模块时按小节查阅，禁止为小改动通读 `docs/navigation-home.md`、`docs/wiki/Deployment.md` 或历史交接副本 `.local/orca/HANDOFF.txt`。
-- **跳过历史噪音目录**：日常检索默认排除 `docs/legacy/`、`docs/reviews/`、`docs/navigation-research-*.md` 与 `docs/wiki/Preview-review.md`。
+- **跳过历史噪音文档**：日常检索默认排除 `docs/navigation-research-*.md` 与 `docs/wiki/Preview-review.md`。
 - **分级检查与压缩输出**：开发迭代期只跑与改动直接相关的最小检查（如 `typecheck`、`check:architecture` 或目标单测）；整合/提交 PR 前再统一执行一次完整 `npm run check`（涉及交互或存档跑 `npm run check:all`，涉及 Worker/部署跑 `npm run deploy:check`），禁止多代理重复跑全量验收。长日志优先经 `rtk` / `context-mode` 或尾部截断输出。
 - **自动浏览器验收边界**：仅使用脚本生成的本地环境，禁止指向正式站或线上数据库。
 
