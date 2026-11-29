@@ -88,8 +88,26 @@ assert.equal(adminPage.status, 303, 'anonymous visitors cannot load the admin pa
 assert.equal(adminPage.headers.get('location'), '/login?next=/admin');
 assert.equal(adminPage.headers.get('cache-control'), 'no-store');
 assert.equal(await adminPage.text(), '');
-for (const removed of ['/market/', '/atlas/', '/poe2_leveling_guide.html']) {
-  assert.equal((await get(removed)).status, 404, `separated route must be 404: ${removed}`);
+const isLocalOrigin = ['127.0.0.1', 'localhost', '::1'].includes(base.hostname);
+if (isLocalOrigin) {
+  for (const removed of ['/market/', '/atlas/', '/poe2_leveling_guide.html']) {
+    assert.equal(
+      (await get(removed)).status,
+      404,
+      `separated route must be 404 locally: ${removed}`,
+    );
+  }
+} else {
+  for (const mounted of ['/market/', '/atlas/', '/poe2_leveling_guide.html']) {
+    assert.equal(
+      (await get(mounted)).status,
+      200,
+      `Scheme A mounted worker route must be 200: ${mounted}`,
+    );
+  }
+  for (const invalid of ['/marketplace', '/atlas-extra', '/assets/base.css.map']) {
+    assert.equal((await get(invalid)).status, 404, `non-allowlisted route must be 404: ${invalid}`);
+  }
 }
 console.log(
   JSON.stringify({
