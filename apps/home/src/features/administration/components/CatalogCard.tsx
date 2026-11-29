@@ -52,7 +52,7 @@ export function CatalogCard({
         <span className="submission-url">{site.url}</span>
       )}
       {site.description && <p className="submission-description">{site.description}</p>}
-      {unlisted && <p>入口已移至 xinfei.li；保留原网址、后台记录和存档，不在本站公共导航显示。</p>}
+      {unlisted && <p>该工具已独立拆分项目，不在本站公共导航显示。</p>}
       <p className="catalog-card-metadata">
         {site.category}
         {site.authorLabel && ` · ${site.authorLabel}`}

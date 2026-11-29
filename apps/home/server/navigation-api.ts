@@ -1,6 +1,6 @@
-import { admin, hash } from '../../market/server/auth.ts';
+import { admin, hash } from './auth.ts';
 import { readJson } from './read-json.ts';
-import { json } from '../../market/server/http.ts';
+import { json } from './http.ts';
 import { submissionInput, submissionStatuses } from '../shared/navigation-validation.ts';
 
 interface DatabaseStatement {
@@ -15,7 +15,7 @@ interface NavigationEnv {
   ADMIN_PASSWORD?: string;
 }
 
-const collectionPath = '/market/api/navigation/submissions';
+const collectionPath = '/api/navigation/submissions';
 
 const hour = 60 * 60 * 1000;
 const columns = 'id,title,url,description,language,status,created_at AS createdAt';

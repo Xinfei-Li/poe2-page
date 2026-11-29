@@ -1,7 +1,7 @@
 import type { Route } from '@playwright/test';
 import { test, expect } from './fixtures';
 
-const catalogPath = '**/market/api/navigation/catalog';
+const catalogPath = '**/api/navigation/catalog';
 const cacheKey = 'poe2.page.public-catalog.v1';
 const maxAge = 24 * 60 * 60 * 1000;
 const site = {

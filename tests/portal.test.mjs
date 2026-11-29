@@ -7,14 +7,9 @@ const env = {
     fetch: async (request) => new Response(new URL(request.url).pathname),
   },
 };
-const destinations = [
-  'https://poe2.page/',
-  'https://poe2.page/market/',
-  'https://poe2.page/atlas/',
-  'https://poe2.page/poe2_leveling_guide.html',
-];
+const destinations = ['https://poe2.page/'];
 
-test('xinfei.li serves four tool destinations without redirecting or starting the home application', async () => {
+test('xinfei.li serves the portal destination without redirecting or starting the home application', async () => {
   for (const path of ['/', '/index.html', '/?source=bookmark']) {
     const response = await worker.fetch(new Request('https://xinfei.li' + path), env);
     assert.equal(response.status, 200);

@@ -1,5 +1,5 @@
-import { admin, hash } from '../../market/server/auth.ts';
-import { json } from '../../market/server/http.ts';
+import { admin, hash } from './auth.ts';
+import { json } from './http.ts';
 import { guestbookInput, guestbookStatuses, guestbookUpdate } from '../shared/guestbook.ts';
 import type { Statement } from './navigation-catalog-api.ts';
 import { readJson } from './read-json.ts';
@@ -8,7 +8,7 @@ interface GuestbookEnv {
   DB: { prepare(sql: string): Statement };
   ADMIN_PASSWORD?: string;
 }
-const publicPath = '/market/api/guestbook';
+const publicPath = '/api/guestbook';
 const adminPath = publicPath + '/admin';
 const hour = 3_600_000;
 const columns =

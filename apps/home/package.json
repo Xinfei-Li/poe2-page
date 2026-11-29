@@ -7,7 +7,7 @@
     "node": ">=22.13.0"
   },
   "scripts": {
-    "build": "tsc --noEmit && vite build && node scripts/copy-guides.mjs",
+    "build": "tsc --noEmit && vite build && node scripts/copy-static.mjs",
     "test": "node --experimental-strip-types --test domain-routing-tests.mjs",
     "preview": "vite preview --host 127.0.0.1 --port 8788",
     "typecheck": "tsc --noEmit"

@@ -1,5 +1,4 @@
-import homeWorker, { isHomeAdminPath } from './apps/home/worker.ts';
-import marketWorker from './apps/market/server/market-worker.ts';
+import homeWorker from './apps/home/worker.ts';
 import portalWorker from './apps/portal/worker.ts';
 
 interface Env {
@@ -9,7 +8,14 @@ interface Env {
   APP_ENV?: 'preview';
 }
 
-/** Keep public URLs stable while giving each application its own asset namespace. */
+function isSeparatedRoute(pathname: string): boolean {
+  if (pathname === '/_market' || pathname.startsWith('/_market/')) return true;
+  if (pathname === '/market' || pathname.startsWith('/market/')) return true;
+  if (pathname === '/atlas' || pathname.startsWith('/atlas/')) return true;
+  if (/^\/poe2_[a-z0-9_]+(?:_guide|_codex)\.html$/i.test(pathname)) return true;
+  return false;
+}
+
 async function routeRequest(request: Request, env: Env): Promise<Response> {
   const url = new URL(request.url);
   if (url.hostname === 'xinfei.li' || url.pathname.startsWith('/portal-assets/')) {
@@ -20,24 +26,8 @@ async function routeRequest(request: Request, env: Env): Promise<Response> {
     url.pathname = '/';
     return portalWorker.fetch(new Request(url, request), env);
   }
-  if (url.pathname === '/_market' || url.pathname.startsWith('/_market/')) {
+  if (isSeparatedRoute(url.pathname)) {
     return new Response('Not found', { status: 404 });
-  }
-  if (isHomeAdminPath(url.pathname)) return homeWorker.fetch(request, env);
-  const isMarket = ['/market', '/atlas'].some(
-    (prefix) => url.pathname === prefix || url.pathname.startsWith(prefix + '/'),
-  );
-  if (isMarket) {
-    return marketWorker.fetch(request, {
-      ...env,
-      ASSETS: {
-        fetch(assetRequest: Request) {
-          const assetUrl = new URL(assetRequest.url);
-          assetUrl.pathname = '/_market' + assetUrl.pathname;
-          return env.ASSETS.fetch(new Request(assetUrl, assetRequest));
-        },
-      },
-    });
   }
   return homeWorker.fetch(request, env);
 }

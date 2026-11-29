@@ -32,6 +32,6 @@ Poe2.page 是流放之路 2 的非官方玩家导航，包含网站收藏、剧�
 
 2026-10-07 导航改进与实心收藏星标的历史评审记录保留在 [评审及发布记录](https://github.com/Xinfei-Li/poe2-page/wiki/Preview-review)。2026-10-10 六项资源、分类及页脚的预览部署与只读验收已通过，见 [PR #7 验收记录](https://github.com/Xinfei-Li/poe2-page/pull/7#issuecomment-6094577959)；该结果不代替追加 PoE2 Lens 后的检查。
 
-README 保留简介和最短上手。架构、API、存档兼容与迁移契约继续随代码放在 [docs](https://github.com/Xinfei-Li/poe2-page/tree/main/docs)，本手册只提供必要导览。历史资料 `docs/legacy` 供查阅来源，不能作为现行部署步骤。
+README 保留简介和最短上手。架构、API、存档兼容与迁移契约继续随代码放在 [docs](https://github.com/Xinfei-Li/poe2-page/tree/main/docs)，本手册只提供必要导览。
 
 文档中的流程和验收范围不代表某次发布已通过。实际检查、部署版本和回退点以对应提交、PR、GitHub Actions 与 Cloudflare 部署记录为准。

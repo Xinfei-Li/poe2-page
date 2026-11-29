@@ -66,7 +66,7 @@ const setup = launch([
   '--persist-to',
   persistPath,
   '--file',
-  path.join(root, 'apps', 'market', 'schema.sql'),
+  path.join(root, 'apps', 'home', 'server', 'schema.sql'),
 ]);
 const setupCode = await new Promise((resolve, reject) => {
   setup.on('error', reject);

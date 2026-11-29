@@ -1,6 +1,6 @@
 import type { CatalogInput, CatalogSite } from '../../../../shared/navigation-catalog';
 
-const endpoint = '/market/api/navigation/sites';
+const endpoint = '/api/navigation/sites';
 
 export class CatalogAdminError extends Error {
   constructor(

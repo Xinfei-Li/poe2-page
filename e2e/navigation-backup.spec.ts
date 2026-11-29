@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { test, expect } from './fixtures';
 
 const storageKey = 'poe2.page.navigation.v1';
-const submissionPath = '/market/api/navigation/submissions';
+const submissionPath = '/api/navigation/submissions';
 const personal = (id: string, url = `https://example.com/${id}`) => ({
   id: `custom:${id}`,
   title: `备份测试 ${id}`,

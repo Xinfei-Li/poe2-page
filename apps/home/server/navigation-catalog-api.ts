@@ -9,8 +9,8 @@ import {
   type CatalogInput,
   type CatalogSite,
 } from '../shared/navigation-catalog.ts';
-import { admin } from '../../market/server/auth.ts';
-import { json } from '../../market/server/http.ts';
+import { admin } from './auth.ts';
+import { json } from './http.ts';
 import { readJson } from './read-json.ts';
 
 export interface Statement {
@@ -31,8 +31,8 @@ interface OverrideRow {
   deleted: number;
 }
 
-const catalogPath = '/market/api/navigation/catalog';
-const sitesPath = '/market/api/navigation/sites';
+const catalogPath = '/api/navigation/catalog';
+const sitesPath = '/api/navigation/sites';
 const defaultJson = JSON.stringify(websiteCatalog);
 const defaultSites = new Map(websiteCatalog.map((site) => [site.id, site]));
 const effectiveIdsSql = `

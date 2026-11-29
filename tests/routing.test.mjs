@@ -3,8 +3,9 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import worker from '../worker.ts';
-import { hash } from '../apps/market/server/auth.ts';
-import { returnPath } from '../apps/market/server/views/login-page.ts';
+import { hash } from '../apps/home/server/auth.ts';
+import { returnPath } from '../apps/home/server/login-page.ts';
+
 const env = {
   ASSETS: {
     fetch: async (request) =>
@@ -13,24 +14,30 @@ const env = {
 };
 const request = (path, options) =>
   worker.fetch(new Request('https://poe2.page' + path, options), env);
-test('homepage and guide assets are independent of the market bundle', async () => {
-  for (const [url, asset] of [
-    ['/', '/index.html'],
-    ['/poe2_act1_guide.html', '/poe2_act1_guide.html'],
-    ['/assets/progress.js', '/assets/progress.js'],
-    ['/market/', '/_market/index.html'],
-    ['/market/editor', '/_market/index.html'],
-    ['/atlas/', '/_market/index.html'],
-    ['/atlas/editor/', '/_market/atlas/index.html'],
-    ['/market/assets/app.js', '/_market/assets/app.js'],
-    ['/atlas/plan.js', '/_market/atlas/plan.js'],
-  ])
-    assert.equal(await (await request(url)).text(), asset);
+
+test('homepage serves its own document while separated tool routes return 404', async () => {
+  assert.equal(await (await request('/')).text(), '/index.html');
+  assert.equal(await (await request('/home/world.webp')).text(), '/home/world.webp');
+  for (const removed of [
+    '/market',
+    '/market/',
+    '/market/editor',
+    '/atlas',
+    '/atlas/',
+    '/atlas/editor/',
+    '/_market',
+    '/_market/index.html',
+    '/poe2_leveling_guide.html',
+    '/poe2_act1_guide.html',
+    '/poe2_crafting_codex.html',
+  ]) {
+    assert.equal((await request(removed)).status, 404, removed);
+  }
 });
 
 test('the separate navigation admin page requires a valid session before serving its application', async (t) => {
   const db = new DatabaseSync(':memory:');
-  db.exec(readFileSync(new URL('../apps/market/schema.sql', import.meta.url), 'utf8'));
+  db.exec(readFileSync(new URL('../apps/home/server/schema.sql', import.meta.url), 'utf8'));
   t.after(() => db.close());
   const DB = {
     prepare(sql) {
@@ -57,21 +64,25 @@ test('the separate navigation admin page requires a valid session before serving
     await hash(expiredToken),
     Date.now() - 1,
   );
-  for (const cookie of ['', `market_session=${'a'.repeat(64)}`, `market_session=${expiredToken}`]) {
+  for (const cookie of [
+    '',
+    `poe2_admin_session=${'a'.repeat(64)}`,
+    `poe2_admin_session=${expiredToken}`,
+  ]) {
     for (const method of ['GET', 'HEAD']) {
       const response = await worker.fetch(
         new Request('https://poe2.page' + path, { method, headers: { cookie } }),
         protectedEnv,
       );
       assert.equal(response.status, 303);
-      assert.equal(response.headers.get('location'), '/market/login?next=/admin');
+      assert.equal(response.headers.get('location'), '/login?next=/admin');
       assert.equal(response.headers.get('cache-control'), 'no-store');
       assert.equal(response.headers.get('x-robots-tag'), 'noindex, nofollow');
       assert.equal(await response.text(), '');
     }
   }
   const login = await worker.fetch(
-    new Request('https://poe2.page/market/login', {
+    new Request('https://poe2.page/login', {
       method: 'POST',
       headers: {
         origin: 'https://poe2.page',
@@ -84,14 +95,10 @@ test('the separate navigation admin page requires a valid session before serving
   assert.equal(login.status, 303);
   assert.equal(login.headers.get('location'), path);
   const cookies = login.headers.getSetCookie();
-  assert.equal(cookies.length, 2);
+  assert.equal(cookies.length, 1);
   assert.match(
     cookies[0],
-    /^market_session=[a-f0-9]{64}; Path=\/; HttpOnly; Secure; SameSite=Strict; Max-Age=28800$/,
-  );
-  assert.equal(
-    cookies[1],
-    'market_session=; Path=/market; HttpOnly; Secure; SameSite=Strict; Max-Age=0',
+    /^poe2_admin_session=[a-f0-9]{64}; Path=\/; HttpOnly; Secure; SameSite=Strict; Max-Age=28800$/,
   );
   const cookie = login.headers.get('set-cookie').split(';')[0];
   for (const environment of [protectedEnv, { ...protectedEnv, APP_ENV: 'preview' }]) {
@@ -105,11 +112,8 @@ test('the separate navigation admin page requires a valid session before serving
     assert.equal(response.headers.get('x-robots-tag'), 'noindex, nofollow');
     assert.equal(response.headers.get('x-poe2-environment'), environment.APP_ENV ?? null);
   }
-  const publicMarket = await worker.fetch(new Request('https://poe2.page/market/'), protectedEnv);
-  assert.equal(publicMarket.status, 200);
-  assert.equal(await publicMarket.text(), '/_market/index.html');
   const api = await worker.fetch(
-    new Request('https://poe2.page/market/api/navigation/submissions'),
+    new Request('https://poe2.page/api/navigation/submissions'),
     protectedEnv,
   );
   assert.equal(api.status, 403);
@@ -127,15 +131,15 @@ test('the separate navigation admin page requires a valid session before serving
     await hash(legacyToken),
     Date.now() + 60_000,
   );
-  const bothCookies = `market_session=${legacyToken}; ${cookie}`;
+  const bothCookies = `poe2_admin_session=${legacyToken}; ${cookie}`;
   const ambiguous = await worker.fetch(
     new Request('https://poe2.page/admin', { headers: { cookie: bothCookies } }),
     protectedEnv,
   );
   assert.equal(ambiguous.status, 303);
-  assert.equal(ambiguous.headers.get('location'), '/market/login?next=/admin');
+  assert.equal(ambiguous.headers.get('location'), '/login?next=/admin');
   const logout = await worker.fetch(
-    new Request('https://poe2.page/market/logout?next=/admin', {
+    new Request('https://poe2.page/logout?next=/admin', {
       method: 'POST',
       headers: { origin: 'https://poe2.page', cookie: bothCookies },
     }),
@@ -143,8 +147,7 @@ test('the separate navigation admin page requires a valid session before serving
   );
   assert.equal(logout.status, 303);
   assert.deepEqual(logout.headers.getSetCookie(), [
-    'market_session=; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=0',
-    'market_session=; Path=/market; HttpOnly; Secure; SameSite=Strict; Max-Age=0',
+    'poe2_admin_session=; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=0',
   ]);
   assert.equal(logout.headers.get('cache-control'), 'no-store');
   assert.equal(db.prepare('SELECT COUNT(*) AS n FROM sessions').get().n, 0);
@@ -164,9 +167,9 @@ test('private navigation redirects retain preview isolation and authentication f
   const preview = await worker.fetch(new Request(path), { ...env, APP_ENV: 'preview' });
   assert.equal(preview.status, 303);
   assert.equal(preview.headers.get('x-poe2-environment'), 'preview');
-  assert.equal(preview.headers.get('location'), '/market/login?next=/admin');
+  assert.equal(preview.headers.get('location'), '/login?next=/admin');
   const unavailable = await worker.fetch(
-    new Request(path, { headers: { cookie: `market_session=${'a'.repeat(64)}` } }),
+    new Request(path, { headers: { cookie: `poe2_admin_session=${'a'.repeat(64)}` } }),
     {
       ...env,
       DB: {
@@ -181,8 +184,9 @@ test('private navigation redirects retain preview isolation and authentication f
   assert.equal(unavailable.headers.get('x-robots-tag'), 'noindex, nofollow');
   assert.doesNotMatch(await unavailable.text(), /index\.html|Synthetic database outage/);
 });
+
 test('legacy admin links canonicalize before authentication and login destinations are a strict whitelist', async () => {
-  for (const path of ['/market/navigation-admin', '/market/navigation-admin/', '/admin/']) {
+  for (const path of ['/admin/']) {
     for (const method of ['GET', 'HEAD']) {
       const response = await request(path + '?next=https://evil.example', { method });
       assert.equal(response.status, 303);
@@ -194,9 +198,6 @@ test('legacy admin links canonicalize before authentication and login destinatio
     assert.equal((await request(path, { method: 'POST' })).status, 405);
   }
   assert.equal(returnPath('/admin'), '/admin');
-  assert.equal(returnPath('/market/navigation-admin'), '/admin');
-  assert.equal(returnPath('/atlas/'), '/atlas/');
-  assert.equal(returnPath('/market/atlas/'), '/atlas/');
   for (const next of [
     null,
     'https://evil.example',
@@ -206,41 +207,28 @@ test('legacy admin links canonicalize before authentication and login destinatio
     '/admin/../evil',
     '/%61dmin',
     '/admin\n',
-    '\"><script>alert(1)</script>',
+    '"><script>alert(1)</script>',
   ]) {
-    assert.equal(returnPath(next), '/market/');
-    const response = await request('/market/login?next=' + encodeURIComponent(next ?? ''));
-    assert.match(await response.text(), /name="next" value="\/market\/"/);
+    assert.equal(returnPath(next), '/admin');
+    const response = await request('/login?next=' + encodeURIComponent(next ?? ''));
+    assert.match(await response.text(), /name="next" value="\/admin"/);
   }
 });
-test('redirects preserve query strings and legacy paths', async () => {
-  const r = await worker.fetch(
-    new Request('https://xinfei.li/atlas/editor/?scope=local&id=a%20b'),
-    env,
-  );
-  assert.equal(r.status, 301);
-  assert.equal(r.headers.get('location'), 'https://poe2.page/atlas/editor/?scope=local&id=a%20b');
-  const canonical = await request('/market/atlas/editor/?id=x');
-  assert.equal(canonical.status, 308);
-  assert.equal(canonical.headers.get('location'), 'https://poe2.page/atlas/editor/?id=x');
-});
-test('internal asset namespace is never exposed as a second public app', async () => {
-  for (const url of ['/_market', '/_market/index.html', '/_market/atlas/index.html'])
-    assert.equal((await request(url)).status, 404);
-});
+
 test('cross-origin writes are refused before accessing D1', async () => {
-  const r = await request('/market/api/archives', {
+  const r = await request('/api/navigation/submissions', {
     method: 'POST',
     headers: { origin: 'https://example.invalid' },
     body: '{}',
   });
   assert.equal(r.status, 403);
 });
+
 test('login view loads separate stylesheet with a restrictive CSP', async () => {
-  const r = await request('/market/login');
+  const r = await request('/login');
   assert.equal(r.status, 200);
   const html = await r.text();
-  assert.match(html, /href="\/market\/login.css"/);
+  assert.match(html, /href="\/home\/login\.css"/);
   assert.doesNotMatch(html, /style="/);
   assert.match(r.headers.get('content-security-policy'), /style-src 'self'/);
 });

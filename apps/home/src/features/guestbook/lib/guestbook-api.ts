@@ -6,7 +6,7 @@ import {
   type GuestbookUpdate,
 } from '../../../../shared/guestbook';
 
-const endpoint = '/market/api/guestbook';
+const endpoint = '/api/guestbook';
 export const guestbookPageSize = 20;
 export type GuestbookFilter = GuestbookStatus | 'all';
 export interface GuestbookPage {

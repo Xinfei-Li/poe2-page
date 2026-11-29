@@ -18,7 +18,7 @@ export class NavigationAnalyticsError extends Error {
 
 function track(event: NavigationEvent): void {
   try {
-    void fetch('/market/api/navigation/events', {
+    void fetch('/api/navigation/events', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       credentials: 'omit',
@@ -43,7 +43,7 @@ export async function fetchNavigationAnalytics(
   days: AnalyticsRange,
   signal: AbortSignal,
 ): Promise<NavigationAnalyticsSnapshot> {
-  const response = await fetch(`/market/api/navigation/analytics?days=${days}`, {
+  const response = await fetch(`/api/navigation/analytics?days=${days}`, {
     credentials: 'same-origin',
     cache: 'no-store',
     headers: { Accept: 'application/json' },

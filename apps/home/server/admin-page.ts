@@ -1,18 +1,12 @@
-import { admin } from '../../market/server/auth.ts';
+import { admin } from './auth.ts';
 
 export interface HomePageEnv {
   ASSETS: { fetch(request: Request): Promise<Response> };
   DB?: unknown;
 }
 
-const adminPaths = new Set([
-  '/admin',
-  '/admin/',
-  '/market/navigation-admin',
-  '/market/navigation-admin/',
-]);
+const adminPaths = new Set(['/admin', '/admin/']);
 
-/** Legacy admin URLs belong to home even though they use the market prefix. */
 export function isHomeAdminPath(pathname: string): boolean {
   return adminPaths.has(pathname);
 }
@@ -43,7 +37,7 @@ export async function homeAdminPage(
     return new Response('服务暂时不可用，请稍后重试。', { status: 503, headers });
   }
   if (!isAdmin) {
-    headers.set('Location', '/market/login?next=/admin');
+    headers.set('Location', '/login?next=/admin');
     return new Response(null, { status: 303, headers });
   }
   const assetUrl = new URL(url);

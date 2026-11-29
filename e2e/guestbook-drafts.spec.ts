@@ -3,7 +3,7 @@ import type { Page } from '@playwright/test';
 import { test, expect } from './fixtures';
 import { loginToAdmin } from './helpers/navigation';
 
-const endpoint = '/market/api/guestbook';
+const endpoint = '/api/guestbook';
 
 async function openGuestbookManagement(page: Page) {
   await page.getByRole('tab', { name: '留言管理', exact: true }).click();

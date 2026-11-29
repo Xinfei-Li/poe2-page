@@ -4,9 +4,9 @@ import type { Page } from '@playwright/test';
 import { test, expect } from './fixtures';
 import { loginToAdmin, withIndependentVisitor } from './helpers/navigation';
 
-const catalogPath = '/market/api/navigation/catalog';
-const adminPath = '/market/api/navigation/sites';
-const submissionPath = '/market/api/navigation/submissions';
+const catalogPath = '/api/navigation/catalog';
+const adminPath = '/api/navigation/sites';
+const submissionPath = '/api/navigation/submissions';
 
 function sample(label: string) {
   const id = randomUUID();
@@ -48,39 +48,6 @@ async function deleteCard(page: Page, title: string) {
   await confirmation.getByRole('button', { name: '确认删除', exact: true }).click();
   await expect(card).toHaveCount(0);
 }
-
-test('unlisted tool records explain their new entrance and cannot be made public from admin controls', async ({
-  page,
-}) => {
-  await page.route(`**${adminPath}`, async (route) => {
-    if (route.request().method() !== 'GET') return route.continue();
-    const response = await route.fetch();
-    const body = await response.json();
-    const ids = ['tool-trade', 'tool-atlas', 'tool-leveling'];
-    await route.fulfill({
-      response,
-      json: {
-        ...body,
-        sites: body.sites.map((site: { id: string }) =>
-          ids.includes(site.id) ? { ...site, hidden: false } : site,
-        ),
-      },
-    });
-  });
-  await loginToAdmin(page);
-  for (const title of ['市集存档', '异界天赋', '开荒指南']) {
-    const card = record(page, title);
-    await expect(card).toContainText('入口已移至 xinfei.li');
-    await expect(card.locator('.submission-status')).toHaveText('已移出导航');
-    await expect(card.getByRole('button', { name: '已移出导航', exact: true })).toBeDisabled();
-    await card.getByRole('button', { name: '编辑', exact: true }).click();
-    const editor = page.getByRole('region', { name: '编辑公共卡片', exact: true });
-    await expect(editor.getByLabel('显示在公共目录', { exact: true })).not.toBeChecked();
-    await expect(editor.getByLabel('显示在公共目录', { exact: true })).toBeDisabled();
-    await expect(editor.getByRole('button', { name: '保存记录', exact: true })).toBeVisible();
-    await editor.getByRole('button', { name: '取消编辑', exact: true }).click();
-  }
-});
 
 test('admins publish, edit, reorder, hide and delete public cards without erasing visitor favorites', async ({
   page,
@@ -238,7 +205,7 @@ test('public visits and clicks update the protected aggregate analytics dashboar
   baseURL,
 }, testInfo) => {
   await loginToAdmin(page);
-  const path = '/market/api/navigation/analytics?days=1';
+  const path = '/api/navigation/analytics?days=1';
   // Chromium sends the Secure admin cookie to loopback HTTP; the Node API client does not.
   const snapshot = () =>
     page.evaluate(async (url) => {
@@ -251,7 +218,7 @@ test('public visits and clicks update the protected aggregate analytics dashboar
     expect((await visitor.request.get(path)).status()).toBe(403);
     const clicked = visitor.waitForRequest(
       (request) =>
-        new URL(request.url()).pathname === '/market/api/navigation/events' &&
+        new URL(request.url()).pathname === '/api/navigation/events' &&
         request.postDataJSON()?.type === 'click',
     );
     // Keep this acceptance test entirely local while verifying an outbound card click.

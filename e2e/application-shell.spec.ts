@@ -5,23 +5,6 @@ test('direct document URLs preserve existing navigation and query/hash state', a
   await page.goto('/index.html?source=legacy#websites');
   await expect(page.getByRole('heading', { name: 'Poe2.page', exact: true })).toBeVisible();
   await expect(page).toHaveURL(/\/index\.html\?source=legacy#websites$/);
-  await page.goto('/market/index.html?source=legacy');
-  await expect(page.getByRole('heading', { name: '市集档案目录', exact: true })).toBeVisible();
-  await expect(page).toHaveURL(/\/market\/index\.html\?source=legacy$/);
-  const plan = Buffer.from(
-    JSON.stringify({
-      format: 'poe2-atlas-branches',
-      version: 2,
-      dataVersion: 'legacy-route',
-      selected: [],
-      choices: {},
-      keyNodes: [],
-    }),
-  ).toString('base64url');
-  await page.goto('/atlas/#plan=' + plan);
-  await expect(page).toHaveURL((url) => url.pathname === '/atlas/editor/');
-  await expect(page.locator('#count')).toHaveText('0');
-  await expect(page.getByRole('textbox', { name: '搜索天赋名称或分支效果' })).toBeVisible();
 });
 
 test('public navigation loads without downloading administration code', async ({ page }) => {

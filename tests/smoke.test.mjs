@@ -22,25 +22,29 @@ async function runSmoke(t, overrides = {}) {
       });
       response.end(isJson ? JSON.stringify(value) : value);
     };
-    if (path === '/_market/index.html') return send(404, 'Not found');
-    if (['/market/navigation-admin', '/market/navigation-admin/', '/admin/'].includes(path)) {
+    if (
+      ['/_market/index.html', '/market/', '/atlas/', '/poe2_leveling_guide.html'].includes(path)
+    ) {
+      return send(404, 'Not found');
+    }
+    if (['/admin/'].includes(path)) {
       return send(303, '', { Location: '/admin', 'Cache-Control': 'no-store' });
     }
     if (path === '/admin') {
       return send(303, '', {
-        Location: overrides.adminRedirect ?? '/market/login?next=/admin',
+        Location: overrides.adminRedirect ?? '/login?next=/admin',
         'Cache-Control': 'no-store',
       });
     }
     if (['/market/api/archives', '/market/api/atlas-archives'].includes(path)) {
       return send(200, { archives: [], isAdmin: false });
     }
-    if (path === '/market/api/navigation/catalog') {
+    if (path === '/api/navigation/catalog') {
       return send(200, {
         sites: [{ id: 'sample', title: 'Sample', url: 'https://example.com/', hidden: false }],
       });
     }
-    if (path === '/market/api/guestbook') {
+    if (path === '/api/guestbook') {
       return send(200, {
         messages: [
           {
@@ -55,10 +59,10 @@ async function runSmoke(t, overrides = {}) {
         hasMore: false,
       });
     }
-    if (path === '/market/api/guestbook/admin') {
+    if (path === '/api/guestbook/admin') {
       return send(overrides.guestbookAdminStatus ?? 403, { error: 'Only administrators' });
     }
-    if (/^\/market\/api\/navigation\/(submissions|sites|analytics)$/.test(path)) {
+    if (/^\/api\/navigation\/(submissions|sites|analytics)$/.test(path)) {
       return send(403, { error: 'Only administrators' });
     }
     if (path.endsWith('.css')) return send(200, 'body {}', { 'Content-Type': 'text/css' });
@@ -103,8 +107,8 @@ test('live smoke only reads public resources and rejects anonymous admin access'
   assert.ok(result.requests.every((request) => request.cookie === undefined));
   assert.ok(!result.requests.some((request) => request.path.endsWith('/events')));
   for (const path of [
-    '/market/api/guestbook',
-    '/market/api/guestbook/admin',
+    '/api/guestbook',
+    '/api/guestbook/admin',
     '/admin',
     '/assets/lazy-page.js',
     '/assets/single-page.js',
@@ -118,7 +122,7 @@ test('live smoke only reads public resources and rejects anonymous admin access'
   }
   assert.ok(!result.requests.some((request) => request.path.includes('runtime')));
   const summary = JSON.parse(result.stdout);
-  assert.equal(summary.publicApis, 4);
+  assert.equal(summary.publicApis, 2);
   assert.equal(summary.status, 'passed');
 });
 
@@ -152,7 +156,7 @@ test('smoke fails if anonymous visitors can read guestbook moderation', async (t
 
 test('smoke fails if admin login redirects back to an outdated path', async (t) => {
   const result = await runSmoke(t, {
-    adminRedirect: '/market/login?next=/market/navigation-admin',
+    adminRedirect: '/login?next=/legacy-admin',
   });
   assert.equal(result.code, 1);
   assert.match(result.stderr, /AssertionError/);

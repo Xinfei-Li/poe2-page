@@ -2,21 +2,21 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
 import { readFileSync } from 'node:fs';
-import worker from '../apps/market/server/market-worker.ts';
+import worker from '../apps/home/worker.ts';
 import { guestbookApi } from '../apps/home/server/guestbook-api.ts';
 import {
   guestbookInput,
   guestbookMessage,
   guestbookUpdate,
 } from '../apps/home/shared/guestbook.ts';
-import { hash } from '../apps/market/server/auth.ts';
+import { hash } from '../apps/home/server/auth.ts';
 
 const origin = 'https://poe2.page';
-const publicPath = '/market/api/guestbook';
+const publicPath = '/api/guestbook';
 const adminPath = publicPath + '/admin';
 function setup(t) {
   const db = new DatabaseSync(':memory:');
-  db.exec(readFileSync(new URL('../apps/market/schema.sql', import.meta.url), 'utf8'));
+  db.exec(readFileSync(new URL('../apps/home/server/schema.sql', import.meta.url), 'utf8'));
   t.after(() => db.close());
   const env = {
     ADMIN_PASSWORD: 'guestbook-test-secret',
@@ -67,7 +67,7 @@ function setup(t) {
     return (path = adminPath, method = 'GET', body, options = {}) =>
       request(path, method, body, {
         ...options,
-        headers: { cookie: `market_session=${token}`, ...options.headers },
+        headers: { cookie: `poe2_admin_session=${token}`, ...options.headers },
       });
   };
   return { db, env, request, login };
@@ -118,7 +118,11 @@ test('every management method rejects anonymous, forged and expired sessions', a
     Date.now() - 1,
   );
   const id = crypto.randomUUID();
-  for (const cookie of ['', `market_session=${token}`, `market_session=${'c'.repeat(64)}`]) {
+  for (const cookie of [
+    '',
+    `poe2_admin_session=${token}`,
+    `poe2_admin_session=${'c'.repeat(64)}`,
+  ]) {
     for (const [path, method, body] of [
       [adminPath, 'GET'],
       [adminPath + '/' + id, 'PATCH', { status: 'published' }],
@@ -292,7 +296,7 @@ test('moderation can reply, publish, hide, clear a reply and delete without alte
   assert.equal((await admin(path, 'DELETE')).status, 404);
   assert.equal((await admin(path, 'PATCH', { reply: 'missing' })).status, 404);
   assert.equal((await (await request()).json()).messages.length, 0);
-  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM archives').get().n, 0);
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM navigation_submissions').get().n, 0);
 });
 
 test('pagination, filters and malformed management changes stay bounded', async (t) => {

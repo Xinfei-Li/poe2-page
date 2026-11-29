@@ -17,12 +17,12 @@ test('the home application guards its own admin document and canonicalizes legac
       },
     },
   };
-  for (const path of ['/admin', '/admin/', '/market/navigation-admin']) {
+  for (const path of ['/admin', '/admin/']) {
     const response = await homeWorker.fetch(request(path), env);
     assert.equal(response.status, 303);
     assert.equal(
       response.headers.get('location'),
-      path === '/admin' ? '/market/login?next=/admin' : '/admin',
+      path === '/admin' ? '/login?next=/admin' : '/admin',
     );
     assert.equal(response.headers.get('cache-control'), 'no-store');
     assert.equal(response.headers.get('x-robots-tag'), 'noindex, nofollow');
@@ -41,7 +41,7 @@ test('the home API boundary passes unrelated requests through without touching D
       },
     },
   };
-  for (const path of ['/market/api/archives', '/market/login', '/atlas/', '/unknown']) {
+  for (const path of ['/market/api/archives', '/login', '/atlas/', '/unknown']) {
     assert.equal(await homeApi(request(path), env), null);
   }
 });
@@ -55,23 +55,23 @@ test('all home API families retain source checks and private read authorization'
     },
   };
   for (const path of [
-    '/market/api/navigation/submissions',
-    '/market/api/navigation/sites',
-    '/market/api/navigation/analytics',
-    '/market/api/guestbook/admin',
+    '/api/navigation/submissions',
+    '/api/navigation/sites',
+    '/api/navigation/analytics',
+    '/api/guestbook/admin',
   ]) {
     const response = await homeApi(request(path), env);
     assert.equal(response.status, 403);
     assert.equal(response.headers.get('cache-control'), 'no-store');
   }
   for (const path of [
-    '/market/api/navigation/submissions',
-    '/market/api/navigation/catalog',
-    '/market/api/navigation/sites',
-    '/market/api/navigation/events',
-    '/market/api/navigation/analytics',
-    '/market/api/guestbook',
-    '/market/api/guestbook/admin',
+    '/api/navigation/submissions',
+    '/api/navigation/catalog',
+    '/api/navigation/sites',
+    '/api/navigation/events',
+    '/api/navigation/analytics',
+    '/api/guestbook',
+    '/api/guestbook/admin',
   ]) {
     for (const headers of [{}, { origin: 'https://elsewhere.example' }]) {
       const response = await homeApi(request(path, { method: 'POST', headers }), env);
@@ -80,9 +80,9 @@ test('all home API families retain source checks and private read authorization'
     }
   }
   for (const [path, method] of [
-    ['/market/api/navigation/catalog', 'HEAD'],
-    ['/market/api/navigation/events', 'GET'],
-    ['/market/api/guestbook', 'HEAD'],
+    ['/api/navigation/catalog', 'HEAD'],
+    ['/api/navigation/events', 'GET'],
+    ['/api/guestbook', 'HEAD'],
   ]) {
     const response = await homeApi(request(path, { method }), env);
     assert.equal(response.status, 405);
@@ -90,7 +90,7 @@ test('all home API families retain source checks and private read authorization'
 });
 
 test('home API outages retain the host error response and preview headers', async () => {
-  const response = await worker.fetch(request('/market/api/navigation/catalog'), {
+  const response = await worker.fetch(request('/api/navigation/catalog'), {
     APP_ENV: 'preview',
     ASSETS: {
       async fetch() {
@@ -108,6 +108,6 @@ test('home API outages retain the host error response and preview headers', asyn
   assert.equal(response.headers.get('x-robots-tag'), 'noindex, nofollow');
   assert.equal(response.headers.get('x-poe2-environment'), 'preview');
   assert.deepEqual(await response.json(), {
-    error: '服务暂时不可用，请导出本地备份并稍后重试。',
+    error: '服务暂时不可用，请稍后重试。',
   });
 });
