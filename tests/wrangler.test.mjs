@@ -23,4 +23,8 @@ test('wrangler.json binds poe2.page only (never xinfei.li or preview) with Astro
   assert.equal(config.vars?.CONTACT_ALLOWED_ORIGIN, 'https://poe2.page');
   // Production D1 database stays untouched in Cloudflare; poe2-page Worker no longer binds it.
   assert.equal(config.d1_databases, undefined);
+
+  // Astro config disables unused sessions so @astrojs/cloudflare does not provision a SESSION KV namespace.
+  const astroConfig = readFileSync(new URL('../astro.config.mjs', import.meta.url), 'utf8');
+  assert.match(astroConfig, /session:\s*false/);
 });

@@ -168,6 +168,10 @@ test.describe('PoE2.page Astro + Decap CMS interactive acceptance', () => {
     if (testInfo.project.name === 'desktop') {
       await page.screenshot({ path: path.join(shotDir, 'desktop-contact-unconfigured.png') });
     }
+
+    // Keyboard Escape closes the native contact dialog cleanly
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
   });
 
   test('contact modal validates all five categories and handles mocked 200, 429, and 502 responses without sending real mail', async ({
