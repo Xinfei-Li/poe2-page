@@ -74,7 +74,7 @@ export function CatalogEditor({ draft, nextPosition, pending, error, onSave, onC
       <h3 id="catalog-editor-title">{heading}</h3>
       <p>
         {unlisted
-          ? '此工具入口已移至 xinfei.li。可维护保留记录，不能从这里重新公开。'
+          ? '此工具已独立拆分项目，不能从这里重新公开。'
           : '保存后更新所有访客看到的公共目录。隐藏和删除不会修改访客浏览器中的收藏记录。'}
       </p>
       <form onSubmit={(event) => void submit(event)}>
