@@ -1,36 +1,30 @@
 {
   "name": "poe2-page",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
   "engines": {
     "node": ">=22.13.0"
   },
-  "workspaces": [
-    "apps/home",
-    "packages/ui"
-  ],
   "scripts": {
-    "dev": "npm run build && wrangler dev",
-    "build": "npm run build --workspaces && node scripts/assemble.mjs",
-    "test": "npm run test --workspaces --if-present && node --experimental-strip-types --test tests/*.test.mjs",
-    "typecheck": "tsc --noEmit && npm run typecheck --workspaces && tsc --noEmit -p tsconfig.e2e.json",
-    "format": "prettier --write .",
-    "format:check": "prettier --check .",
-    "check:architecture": "node scripts/check-architecture.mjs",
-    "check": "npm run format:check && npm run check:architecture && npm run typecheck && npm test && npm run build",
-    "deploy:check": "wrangler deploy --dry-run",
-    "deploy": "npm run check:all && wrangler deploy && npm run smoke -- https://poe2.page",
-    "smoke": "node scripts/smoke.mjs",
-    "smoke:portal": "node scripts/smoke-portal.mjs",
-    "test:e2e": "playwright test",
-    "check:all": "npm run check && npm run test:e2e",
-    "check:cloudflare": "npm run check && node scripts/check-cloudflare.mjs"
+    "dev": "astro dev --port 8816",
+    "build": "astro build",
+    "preview": "astro preview --port 8816",
+    "typecheck": "astro check",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "format": "prettier --write src public/admin tests astro.config.mjs package.json",
+    "format:check": "prettier --check src public/admin tests astro.config.mjs package.json",
+    "check": "npm run typecheck && npm test && npm run build"
+  },
+  "dependencies": {
+    "@astrojs/cloudflare": "^14.4.9",
+    "astro": "^7.4.13"
   },
   "devDependencies": {
-    "@playwright/test": "1.63.0",
-    "prettier": "3.8.1",
-    "typescript": "5.9.3",
-    "wrangler": "4.166.0"
+    "@astrojs/check": "^0.9.12",
+    "@cloudflare/workers-types": "^5.20261119.1",
+    "prettier": "^3.8.1",
+    "typescript": "^5.9.3",
+    "wrangler": "^4.166.0"
   }
 }

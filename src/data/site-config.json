@@ -1,0 +1,11 @@
+{
+  "contactEmail": "",
+  "bilibiliLabel": "B站:墨客Mok3",
+  "bilibiliUrl": "https://space.bilibili.com/143541859",
+  "githubUrl": "https://github.com/Xinfei-Li/poe2-page",
+  "turnstileSiteKey": "",
+  "monitoring": {
+    "webAnalyticsUrl": "https://dash.cloudflare.com/?to=/:account/web-analytics",
+    "workerObservabilityUrl": "https://dash.cloudflare.com/?to=/:account/workers/services/view/poe2-page/production/observability/logs"
+  }
+}
