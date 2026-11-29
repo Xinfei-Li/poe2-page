@@ -21,7 +21,7 @@ test('preview uses a separate Worker and D1 without production domains', () => {
 
 test('preview pages, redirects and errors are marked noindex without changing production', async () => {
   const env = { ASSETS: { fetch: async () => new Response('<h1>Site</h1>') } };
-  for (const path of ['/', '/market/login', '/market/atlas/editor/', '/_market/index.html']) {
+  for (const path of ['/', '/login', '/market/atlas/editor/', '/_market/index.html']) {
     const request = new Request('https://preview.example' + path);
     const preview = await worker.fetch(request, { ...env, APP_ENV: 'preview' });
     const production = await worker.fetch(request, env);

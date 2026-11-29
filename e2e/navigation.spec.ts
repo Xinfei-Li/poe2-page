@@ -3,7 +3,7 @@ import type { Page } from '@playwright/test';
 import { test, expect } from './fixtures';
 import { loginToAdmin, withIndependentVisitor } from './helpers/navigation';
 
-const submissionPath = '/market/api/navigation/submissions';
+const submissionPath = '/api/navigation/submissions';
 const storageKey = 'poe2.page.navigation.v1';
 type Language = 'zh-Hant' | 'zh-Hans' | 'en' | 'all';
 

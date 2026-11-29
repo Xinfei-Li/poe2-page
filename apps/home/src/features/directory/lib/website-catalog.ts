@@ -24,7 +24,7 @@ export function parseWebsiteCatalog(value: unknown): CatalogSite[] {
 }
 
 export async function fetchWebsiteCatalog(signal: AbortSignal): Promise<CatalogSite[]> {
-  const response = await fetch('/market/api/navigation/catalog', {
+  const response = await fetch('/api/navigation/catalog', {
     headers: { Accept: 'application/json' },
     credentials: 'same-origin',
     cache: 'no-store',

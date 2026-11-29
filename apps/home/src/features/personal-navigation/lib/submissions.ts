@@ -1,7 +1,7 @@
 import type { WebsiteInput } from './navigation';
 
 export async function submitWebsite(site: WebsiteInput): Promise<void> {
-  const response = await fetch('/market/api/navigation/submissions', {
+  const response = await fetch('/api/navigation/submissions', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     credentials: 'same-origin',

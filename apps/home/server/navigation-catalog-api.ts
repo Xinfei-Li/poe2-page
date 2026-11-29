@@ -31,8 +31,8 @@ interface OverrideRow {
   deleted: number;
 }
 
-const catalogPath = '/market/api/navigation/catalog';
-const sitesPath = '/market/api/navigation/sites';
+const catalogPath = '/api/navigation/catalog';
+const sitesPath = '/api/navigation/sites';
 const defaultJson = JSON.stringify(websiteCatalog);
 const defaultSites = new Map(websiteCatalog.map((site) => [site.id, site]));
 const effectiveIdsSql = `

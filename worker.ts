@@ -1,4 +1,4 @@
-import homeWorker, { isHomeAdminPath } from './apps/home/worker.ts';
+import homeWorker from './apps/home/worker.ts';
 import portalWorker from './apps/portal/worker.ts';
 
 interface Env {
@@ -10,17 +10,9 @@ interface Env {
 
 function isSeparatedRoute(pathname: string): boolean {
   if (pathname === '/_market' || pathname.startsWith('/_market/')) return true;
+  if (pathname === '/market' || pathname.startsWith('/market/')) return true;
   if (pathname === '/atlas' || pathname.startsWith('/atlas/')) return true;
   if (/^\/poe2_[a-z0-9_]+(?:_guide|_codex)\.html$/i.test(pathname)) return true;
-  if (pathname === '/market' || pathname.startsWith('/market/')) {
-    const allowed =
-      isHomeAdminPath(pathname) ||
-      pathname === '/market/login' ||
-      pathname === '/market/logout' ||
-      pathname.startsWith('/market/api/navigation') ||
-      pathname.startsWith('/market/api/guestbook');
-    return !allowed;
-  }
   return false;
 }
 

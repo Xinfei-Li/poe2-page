@@ -3,7 +3,7 @@ import type { Page } from '@playwright/test';
 import { test, expect } from './fixtures';
 import { loginToAdmin, withIndependentVisitor } from './helpers/navigation';
 
-const endpoint = '/market/api/guestbook';
+const endpoint = '/api/guestbook';
 const management = `${endpoint}/admin`;
 
 function publicMessages(page: Page) {
@@ -71,11 +71,13 @@ test('guestbook moderation is private until approval, escapes text, and keeps ro
     });
     await expect(visible).toHaveCount(0);
     expect(
-      (await visitor.context().cookies()).some((cookie) => cookie.name === 'market_session'),
+      (await visitor.context().cookies()).some((cookie) => cookie.name === 'poe2_admin_session'),
     ).toBe(false);
 
     await loginToAdmin(page);
-    const sessions = (await context.cookies()).filter((cookie) => cookie.name === 'market_session');
+    const sessions = (await context.cookies()).filter(
+      (cookie) => cookie.name === 'poe2_admin_session',
+    );
     expect(sessions).toHaveLength(1);
     expect(sessions[0]).toMatchObject({
       path: '/',
@@ -166,20 +168,19 @@ test('guestbook moderation is private until approval, escapes text, and keeps ro
 
     const loggedOut = page.waitForResponse(
       (response) =>
-        new URL(response.url()).pathname === '/market/logout' &&
-        response.request().method() === 'POST',
+        new URL(response.url()).pathname === '/logout' && response.request().method() === 'POST',
     );
     await page.getByRole('button', { name: '退出登录', exact: true }).click();
     expect((await loggedOut).status()).toBe(303);
     await expect(page).toHaveURL(
-      (url) => url.pathname === '/market/login' && url.searchParams.get('next') === '/admin',
+      (url) => url.pathname === '/login' && url.searchParams.get('next') === '/admin',
     );
-    expect((await context.cookies()).filter((cookie) => cookie.name === 'market_session')).toEqual(
-      [],
-    );
+    expect(
+      (await context.cookies()).filter((cookie) => cookie.name === 'poe2_admin_session'),
+    ).toEqual([]);
     await page.goto('/admin');
     await expect(page).toHaveURL(
-      (url) => url.pathname === '/market/login' && url.searchParams.get('next') === '/admin',
+      (url) => url.pathname === '/login' && url.searchParams.get('next') === '/admin',
     );
     await expect(page.getByRole('heading', { name: '站长登录', exact: true })).toBeVisible();
     await expect(page.getByRole('heading', { name: '站长管理', exact: true })).toHaveCount(0);

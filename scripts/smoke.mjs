@@ -9,7 +9,7 @@ const get = (path, options = {}) =>
     credentials: 'omit',
     signal: AbortSignal.timeout(20000),
   });
-const pages = ['/', '/market/login'];
+const pages = ['/', '/login'];
 const assets = new Set([new URL('/home/world.webp', base).href]);
 for (const pathname of pages) {
   const response = await get(pathname);
@@ -41,7 +41,7 @@ for (const asset of assets) {
     assert.ok(assets.size < 500, 'unexpectedly large module graph');
   }
 }
-const catalog = await get('/market/api/navigation/catalog');
+const catalog = await get('/api/navigation/catalog');
 assert.equal(catalog.status, 200, 'public navigation catalog');
 const { sites } = await catalog.json();
 assert.ok(Array.isArray(sites), 'catalog sites must be an array');
@@ -56,7 +56,7 @@ for (const site of sites) {
   assert.equal(typeof site.url, 'string');
   assert.equal(site.hidden, false, 'hidden sites must not appear in the public catalog');
 }
-const guestbook = await get('/market/api/guestbook');
+const guestbook = await get('/api/guestbook');
 assert.equal(guestbook.status, 200, 'public guestbook');
 const guestbookData = await guestbook.json();
 assert.ok(Array.isArray(guestbookData.messages), 'guestbook messages must be an array');
@@ -68,15 +68,15 @@ for (const message of guestbookData.messages) {
   }
 }
 for (const name of ['submissions', 'sites', 'analytics']) {
-  const response = await get(`/market/api/navigation/${name}`);
+  const response = await get(`/api/navigation/${name}`);
   assert.equal(response.status, 403, `anonymous visitors cannot read navigation ${name}`);
 }
 assert.equal(
-  (await get('/market/api/guestbook/admin')).status,
+  (await get('/api/guestbook/admin')).status,
   403,
   'anonymous visitors cannot read guestbook moderation',
 );
-for (const path of ['/market/navigation-admin', '/market/navigation-admin/', '/admin/']) {
+for (const path of ['/admin/']) {
   const legacyPage = await get(path, { redirect: 'manual' });
   assert.equal(legacyPage.status, 303, 'legacy admin routes redirect to the canonical entry');
   assert.equal(legacyPage.headers.get('location'), '/admin', path);
@@ -85,7 +85,7 @@ for (const path of ['/market/navigation-admin', '/market/navigation-admin/', '/a
 }
 const adminPage = await get('/admin', { redirect: 'manual' });
 assert.equal(adminPage.status, 303, 'anonymous visitors cannot load the admin page');
-assert.equal(adminPage.headers.get('location'), '/market/login?next=/admin');
+assert.equal(adminPage.headers.get('location'), '/login?next=/admin');
 assert.equal(adminPage.headers.get('cache-control'), 'no-store');
 assert.equal(await adminPage.text(), '');
 for (const removed of ['/market/', '/atlas/', '/poe2_leveling_guide.html']) {

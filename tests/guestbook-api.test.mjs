@@ -12,7 +12,7 @@ import {
 import { hash } from '../apps/home/server/auth.ts';
 
 const origin = 'https://poe2.page';
-const publicPath = '/market/api/guestbook';
+const publicPath = '/api/guestbook';
 const adminPath = publicPath + '/admin';
 function setup(t) {
   const db = new DatabaseSync(':memory:');
@@ -67,7 +67,7 @@ function setup(t) {
     return (path = adminPath, method = 'GET', body, options = {}) =>
       request(path, method, body, {
         ...options,
-        headers: { cookie: `market_session=${token}`, ...options.headers },
+        headers: { cookie: `poe2_admin_session=${token}`, ...options.headers },
       });
   };
   return { db, env, request, login };
@@ -118,7 +118,11 @@ test('every management method rejects anonymous, forged and expired sessions', a
     Date.now() - 1,
   );
   const id = crypto.randomUUID();
-  for (const cookie of ['', `market_session=${token}`, `market_session=${'c'.repeat(64)}`]) {
+  for (const cookie of [
+    '',
+    `poe2_admin_session=${token}`,
+    `poe2_admin_session=${'c'.repeat(64)}`,
+  ]) {
     for (const [path, method, body] of [
       [adminPath, 'GET'],
       [adminPath + '/' + id, 'PATCH', { status: 'published' }],

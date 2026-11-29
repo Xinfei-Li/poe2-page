@@ -8,7 +8,7 @@ interface GuestbookEnv {
   DB: { prepare(sql: string): Statement };
   ADMIN_PASSWORD?: string;
 }
-const publicPath = '/market/api/guestbook';
+const publicPath = '/api/guestbook';
 const adminPath = publicPath + '/admin';
 const hour = 3_600_000;
 const columns =

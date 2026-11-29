@@ -40,7 +40,7 @@ export async function loginToAdmin(page: Page) {
   if (!password) throw new Error('Missing disposable E2E password.');
   await page.goto('/admin');
   await expect(page).toHaveURL(
-    (url) => url.pathname === '/market/login' && url.searchParams.get('next') === '/admin',
+    (url) => url.pathname === '/login' && url.searchParams.get('next') === '/admin',
   );
   await expect(page.getByRole('heading', { name: '站长登录', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: '网站投稿管理', exact: true })).toHaveCount(0);

@@ -16,10 +16,8 @@ export default {
     if (
       p === '/login' ||
       p === '/logout' ||
-      p === '/market/login' ||
-      p === '/market/logout' ||
-      p.startsWith('/market/api/navigation') ||
-      p.startsWith('/market/api/guestbook')
+      p.startsWith('/api/navigation') ||
+      p.startsWith('/api/guestbook')
     ) {
       try {
         if (

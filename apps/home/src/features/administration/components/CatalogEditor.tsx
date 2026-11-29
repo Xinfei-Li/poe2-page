@@ -96,7 +96,7 @@ export function CatalogEditor({ draft, nextPosition, pending, error, onSave, onC
               required
               maxLength={2048}
               defaultValue={initial?.url ?? ''}
-              placeholder="https://example.com 或 /market/"
+              placeholder="https://example.com"
               inputMode="url"
               autoCapitalize="off"
               spellCheck={false}

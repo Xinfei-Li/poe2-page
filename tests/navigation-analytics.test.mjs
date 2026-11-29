@@ -12,8 +12,8 @@ import { websiteCatalog } from '../apps/home/data/navigation.ts';
 import { hash } from '../apps/home/server/auth.ts';
 
 const origin = 'https://poe2.page';
-const events = '/market/api/navigation/events';
-const analytics = '/market/api/navigation/analytics';
+const events = '/api/navigation/events';
+const analytics = '/api/navigation/analytics';
 const site = websiteCatalog[0];
 const dayLength = 86_400_000;
 
@@ -80,7 +80,7 @@ function setup(t) {
       await hash(token),
       Date.now() + 60_000,
     );
-    return `market_session=${token}`;
+    return `poe2_admin_session=${token}`;
   };
   const summary = async (days = 7) => {
     const response = await request(`${analytics}?days=${days}`, 'GET', undefined, {
@@ -150,7 +150,7 @@ test('analytics origin, media type and actual streamed body size are enforced', 
     413,
   );
   assert.equal((await request(events)).status, 405);
-  assert.equal(await request('/market/api/unrelated'), null);
+  assert.equal(await request('/api/unrelated'), null);
 });
 
 test('concurrent counts are atomic and snapshots contain UTC totals without visitor details', async (t) => {
@@ -335,7 +335,11 @@ test('analytics requires a valid admin session and a whitelisted range', async (
     await hash(expiredToken),
     Date.now() - 1,
   );
-  for (const cookie of ['', `market_session=${'c'.repeat(64)}`, `market_session=${expiredToken}`]) {
+  for (const cookie of [
+    '',
+    `poe2_admin_session=${'c'.repeat(64)}`,
+    `poe2_admin_session=${expiredToken}`,
+  ]) {
     const response = await request(analytics, 'GET', undefined, { headers: { cookie } });
     assert.equal(response.status, 403);
     assert.deepEqual(Object.keys(await response.json()), ['error']);

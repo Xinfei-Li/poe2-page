@@ -19,7 +19,7 @@ export function NavigationAdminWorkspace({ state }: { state: NavigationAdministr
         <div className="navigation-admin-header-actions">
           <a href="/">返回首页 ↗</a>
           {!needsLogin && (
-            <form method="post" action="/market/logout?next=/admin">
+            <form method="post" action="/logout?next=/admin">
               <Button type="submit">退出登录</Button>
             </form>
           )}
@@ -37,7 +37,7 @@ export function NavigationAdminWorkspace({ state }: { state: NavigationAdministr
           >
             <h2 id="navigation-admin-login-title">请先登录站长后台</h2>
             <p>会话已过期，请重新登录后继续管理。</p>
-            <a className="navigation-admin-login-link" href="/market/login?next=/admin">
+            <a className="navigation-admin-login-link" href="/login?next=/admin">
               站长登录
             </a>
           </section>

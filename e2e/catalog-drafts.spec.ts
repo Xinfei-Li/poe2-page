@@ -14,10 +14,10 @@ test('recommendation handoff preserves a failed editor draft until the administr
     status: 'pending',
     createdAt: Date.now(),
   };
-  await page.route('**/market/api/navigation/submissions?*', async (route) => {
+  await page.route('**/api/navigation/submissions?*', async (route) => {
     await route.fulfill({ json: { submissions: [recommendation], hasMore: false } });
   });
-  await page.route('**/market/api/navigation/sites', async (route) => {
+  await page.route('**/api/navigation/sites', async (route) => {
     if (route.request().method() === 'POST') {
       await route.fulfill({
         status: 400,
@@ -81,7 +81,7 @@ test('a public card with optional description and features omitted is never labe
     position: 0,
     hidden: false,
   };
-  await page.route('**/market/api/navigation/catalog', async (route) => {
+  await page.route('**/api/navigation/catalog', async (route) => {
     await route.fulfill({ json: { sites: [site] } });
   });
   await page.goto('/');

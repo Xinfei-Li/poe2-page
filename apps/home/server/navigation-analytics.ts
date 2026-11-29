@@ -11,8 +11,8 @@ import { readJson } from './read-json.ts';
 import { isPublicCatalogSite } from '../shared/navigation-catalog.ts';
 
 type AnalyticsEnv = Parameters<typeof readNavigationCatalog>[0] & { ADMIN_PASSWORD?: string };
-const eventsPath = '/market/api/navigation/events';
-const analyticsPath = '/market/api/navigation/analytics';
+const eventsPath = '/api/navigation/events';
+const analyticsPath = '/api/navigation/analytics';
 const minute = 60_000;
 const dayLength = 86_400_000;
 

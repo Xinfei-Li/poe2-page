@@ -7,7 +7,7 @@ import { navigationApi } from '../apps/home/server/navigation-api.ts';
 import { hash } from '../apps/home/server/auth.ts';
 
 const origin = 'https://poe2.page';
-const endpoint = '/market/api/navigation/submissions';
+const endpoint = '/api/navigation/submissions';
 const sample = (suffix = '') => ({
   title: '我的 PoE 工具',
   url: `https://example.com/${suffix}`,
@@ -62,12 +62,9 @@ function setup(t) {
     return options.direct ? navigationApi(req, env) : marketWorker.fetch(req, env);
   };
   const login = async () => {
-    const response = await request(
-      '/market/login',
-      'POST',
-      'password=navigation-unit-test-secret',
-      { headers: { 'content-type': 'application/x-www-form-urlencoded' } },
-    );
+    const response = await request('/login', 'POST', 'password=navigation-unit-test-secret', {
+      headers: { 'content-type': 'application/x-www-form-urlencoded' },
+    });
     assert.equal(response.status, 303);
     return response.headers.get('set-cookie').split(';')[0];
   };
@@ -145,7 +142,11 @@ test('anonymous, forged and expired sessions cannot inspect or mutate the inbox'
     await hash(expiredToken),
     Date.now() - 1000,
   );
-  for (const cookie of ['', `market_session=${'b'.repeat(64)}`, `market_session=${expiredToken}`]) {
+  for (const cookie of [
+    '',
+    `poe2_admin_session=${'b'.repeat(64)}`,
+    `poe2_admin_session=${expiredToken}`,
+  ]) {
     for (const [path, method, body] of [
       [endpoint, 'GET'],
       [`${endpoint}/${id}`, 'PATCH', { status: 'reviewed' }],

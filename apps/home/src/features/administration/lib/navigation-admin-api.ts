@@ -17,7 +17,7 @@ export interface SubmissionPage {
 }
 
 export const SUBMISSION_PAGE_SIZE = 50;
-const endpoint = '/market/api/navigation/submissions';
+const endpoint = '/api/navigation/submissions';
 
 export class NavigationAdminError extends Error {
   constructor(

@@ -33,7 +33,7 @@ test('home hides unlisted tools while direct guide URLs remain usable without ho
   await expect(page.locator('.navigation-footer')).toContainText('非官方玩家导航');
   await expect(page.locator('.navigation-footer')).not.toContainText(/domistae|MIT/);
   await expect(
-    page.locator('a[href^="/market/navigation-admin"], a[href="/admin"], a[href^="/market/login"]'),
+    page.locator('a[href^="/market/navigation-admin"], a[href="/admin"], a[href^="/login"]'),
   ).toHaveCount(0);
   await expect(page.getByRole('link', { name: '站长后台', exact: true })).toHaveCount(0);
   await expect(page.getByRole('button', { name: '显示设置', exact: true })).toHaveCount(0);

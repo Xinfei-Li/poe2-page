@@ -39,7 +39,7 @@ export function NavigationAnalytics() {
         </p>
       )}
       {analytics.unauthorized && (
-        <a className="navigation-admin-login-link" href="/market/login?next=/admin">
+        <a className="navigation-admin-login-link" href="/login?next=/admin">
           重新登录
         </a>
       )}

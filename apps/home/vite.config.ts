@@ -5,7 +5,9 @@ export default defineConfig({
   build: { outDir: 'dist', assetsDir: 'assets/home' },
   server: {
     proxy: {
-      '/market': 'http://127.0.0.1:8787',
+      '/api': 'http://127.0.0.1:8787',
+      '/login': 'http://127.0.0.1:8787',
+      '/logout': 'http://127.0.0.1:8787',
     },
   },
 });

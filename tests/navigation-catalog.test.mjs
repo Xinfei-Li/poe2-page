@@ -19,8 +19,8 @@ import {
 import { hash } from '../apps/home/server/auth.ts';
 
 const origin = 'https://poe2.page';
-const collection = '/market/api/navigation/sites';
-const publicPath = '/market/api/navigation/catalog';
+const collection = '/api/navigation/sites';
+const publicPath = '/api/navigation/catalog';
 const input = (name = 'new') => ({
   title: `网站 ${name}`,
   url: `https://example.com/${name}`,
@@ -101,7 +101,7 @@ function setup(t) {
     return options.direct ? navigationCatalogApi(req, env) : worker.fetch(req, env);
   };
   const login = async () => {
-    const result = await request('/market/login', 'POST', 'password=catalog-unit-test', {
+    const result = await request('/login', 'POST', 'password=catalog-unit-test', {
       headers: { 'content-type': 'application/x-www-form-urlencoded' },
     });
     assert.equal(result.status, 303);
@@ -334,7 +334,11 @@ test('catalog management rejects anonymous, forged and expired sessions on every
   sql
     .prepare('INSERT INTO sessions(token,expires) VALUES(?,?)')
     .run(await hash(expired), Date.now() - 1);
-  for (const cookie of ['', `market_session=${expired}`, `market_session=${'b'.repeat(64)}`]) {
+  for (const cookie of [
+    '',
+    `poe2_admin_session=${expired}`,
+    `poe2_admin_session=${'b'.repeat(64)}`,
+  ]) {
     for (const [path, method, body] of [
       [collection, 'GET'],
       [collection, 'POST', input()],
