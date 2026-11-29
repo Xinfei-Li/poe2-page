@@ -22,72 +22,57 @@ async function runSmoke(t, overrides = {}) {
       });
       response.end(isJson ? JSON.stringify(value) : value);
     };
-    if (
-      ['/_market/index.html', '/market/', '/atlas/', '/poe2_leveling_guide.html'].includes(path)
-    ) {
+
+    if (['/market/', '/atlas/', '/poe2_leveling_guide.html'].includes(path)) {
       return send(404, 'Not found');
     }
-    if (['/admin/'].includes(path)) {
-      return send(303, '', { Location: '/admin', 'Cache-Control': 'no-store' });
+    if (path === '/api/guestbook' || path === '/api/guestbook/admin') {
+      return send(overrides.guestbookStatus ?? 404, 'Not found');
     }
-    if (path === '/admin') {
-      return send(303, '', {
-        Location: overrides.adminRedirect ?? '/login?next=/admin',
-        'Cache-Control': 'no-store',
+    if (path === '/api/contact') {
+      return send(overrides.contactGetStatus ?? 405, {
+        ok: false,
+        code: 'METHOD_NOT_ALLOWED',
+        message: '仅支持 POST 请求。',
       });
     }
-    if (['/market/api/archives', '/market/api/atlas-archives'].includes(path)) {
-      return send(200, { archives: [], isAdmin: false });
-    }
-    if (path === '/api/navigation/catalog') {
-      return send(200, {
-        sites: [{ id: 'sample', title: 'Sample', url: 'https://example.com/', hidden: false }],
+    if (path === '/api/cms/auth') {
+      if (overrides.cmsAuthConfigured) {
+        return send(302, '', {
+          Location:
+            'https://github.com/login/oauth/authorize?client_id=abc&code_challenge_method=S256',
+        });
+      }
+      return send(overrides.cmsAuthStatus ?? 503, {
+        ok: false,
+        code: 'CMS_OAUTH_NOT_CONFIGURED',
+        message: 'GitHub OAuth 尚未配置完成。',
       });
     }
-    if (path === '/api/guestbook') {
-      return send(200, {
-        messages: [
-          {
-            id: '00000000-0000-4000-8000-000000000001',
-            name: '访客',
-            content: '公开留言',
-            reply: '站长回复',
-            status: overrides.messageStatus ?? 'published',
-            ...overrides.messageExtra,
-          },
-        ],
-        hasMore: false,
-      });
+    if (path === '/admin/config.yml') {
+      return send(
+        200,
+        overrides.cmsConfig ?? 'backend:\n  name: github\n  repo: Xinfei-Li/poe2-page\n',
+        { 'Content-Type': 'text/yaml; charset=utf-8' },
+      );
     }
-    if (path === '/api/guestbook/admin') {
-      return send(overrides.guestbookAdminStatus ?? 403, { error: 'Only administrators' });
-    }
-    if (/^\/api\/navigation\/(submissions|sites|analytics)$/.test(path)) {
-      return send(403, { error: 'Only administrators' });
+    if (path === '/admin/') {
+      return send(200, '<!doctype html><title>CMS</title>');
     }
     if (path.endsWith('.css')) return send(200, 'body {}', { 'Content-Type': 'text/css' });
     if (path.endsWith('.js')) {
       if (path === '/assets/smoke.js') {
-        return send(
-          200,
-          'import("./lazy-page.js");import(\'./single-page.js\');import(`./template-page.js`);import(`./${runtime}.js`);',
-          { 'Content-Type': 'application/javascript' },
-        );
+        return send(200, 'import("./chunk.js");', { 'Content-Type': 'application/javascript' });
       }
       if (path === overrides.missingChunk) return send(404, 'Not found');
-      if (path === '/assets/template-page.js') {
-        return send(200, 'export { page } from "./nested-page.js";', {
-          'Content-Type': 'application/javascript',
-        });
-      }
       return send(200, '', { 'Content-Type': 'application/javascript' });
     }
-    if (path.endsWith('.webp')) return send(200, '', { 'Content-Type': 'image/webp' });
     return send(
       200,
       '<!doctype html><link rel="stylesheet" href="/assets/smoke.css"><script src="/assets/smoke.js"></script>',
     );
   });
+
   server.listen(0, '127.0.0.1');
   await once(server, 'listening');
   t.after(() => new Promise((resolve) => server.close(resolve)));
@@ -100,64 +85,38 @@ async function runSmoke(t, overrides = {}) {
   }
 }
 
-test('live smoke only reads public resources and rejects anonymous admin access', async (t) => {
+test('live smoke verifies Astro pages, Decap config, private contact 405, retired guestbook 404, and OAuth status', async (t) => {
   const result = await runSmoke(t);
   assert.equal(result.code, 0, result.stderr);
-  assert.deepEqual(new Set(result.requests.map((request) => request.method)), new Set(['GET']));
-  assert.ok(result.requests.every((request) => request.cookie === undefined));
-  assert.ok(!result.requests.some((request) => request.path.endsWith('/events')));
-  for (const path of [
-    '/api/guestbook',
-    '/api/guestbook/admin',
-    '/admin',
-    '/assets/lazy-page.js',
-    '/assets/single-page.js',
-    '/assets/template-page.js',
-    '/assets/nested-page.js',
-  ]) {
-    assert.ok(
-      result.requests.some((request) => request.path === path),
-      path,
-    );
-  }
-  assert.ok(!result.requests.some((request) => request.path.includes('runtime')));
+  assert.deepEqual(new Set(result.requests.map((req) => req.method)), new Set(['GET']));
+  assert.ok(result.requests.every((req) => req.cookie === undefined));
   const summary = JSON.parse(result.stdout);
-  assert.equal(summary.publicApis, 2);
   assert.equal(summary.status, 'passed');
+  assert.equal(summary.cmsAuthStatus, 503);
+
+  const configured = await runSmoke(t, { cmsAuthConfigured: true });
+  assert.equal(configured.code, 0, configured.stderr);
+  assert.equal(JSON.parse(configured.stdout).cmsAuthStatus, 302);
 });
 
-for (const name of ['lazy-page.js', 'single-page.js', 'template-page.js']) {
-  test(`smoke fails when the lazy route module ${name} is missing`, async (t) => {
-    const result = await runSmoke(t, { missingChunk: `/assets/${name}` });
-    assert.equal(result.code, 1);
-    assert.ok(result.stderr.includes(name));
-  });
-}
-
-for (const status of ['pending', 'hidden']) {
-  test(`smoke fails if ${status} guestbook messages become public`, async (t) => {
-    const result = await runSmoke(t, { messageStatus: status });
-    assert.equal(result.code, 1);
-    assert.match(result.stderr, /only approved messages may be public/);
-  });
-}
-
-test('smoke fails if public messages expose internal deduplication data', async (t) => {
-  const result = await runSmoke(t, { messageExtra: { fingerprint: 'private-deduplication-key' } });
+test('smoke fails if retired public guestbook endpoint reappears', async (t) => {
+  const result = await runSmoke(t, { guestbookStatus: 200 });
   assert.equal(result.code, 1);
-  assert.match(result.stderr, /internal guestbook fields must remain private/);
+  assert.match(result.stderr, /retired guestbook route must return 404/);
 });
 
-test('smoke fails if anonymous visitors can read guestbook moderation', async (t) => {
-  const result = await runSmoke(t, { guestbookAdminStatus: 200 });
+test('smoke fails if Decap config leaks client_secret', async (t) => {
+  const result = await runSmoke(t, { cmsConfig: 'client_secret: leaked' });
   assert.equal(result.code, 1);
-  assert.match(result.stderr, /anonymous visitors cannot read guestbook moderation/);
+  assert.match(result.stderr, /must never embed client_secret/);
 });
 
-test('smoke fails if admin login redirects back to an outdated path', async (t) => {
-  const result = await runSmoke(t, {
-    adminRedirect: '/login?next=/legacy-admin',
-  });
-  assert.equal(result.code, 1);
-  assert.match(result.stderr, /AssertionError/);
+test('smoke fails if /api/contact accepts GET or a JS chunk is missing', async (t) => {
+  const badContact = await runSmoke(t, { contactGetStatus: 200 });
+  assert.equal(badContact.code, 1);
+  assert.match(badContact.stderr, /\/api\/contact must reject GET/);
+
+  const missingJs = await runSmoke(t, { missingChunk: '/assets/chunk.js' });
+  assert.equal(missingJs.code, 1);
+  assert.match(missingJs.stderr, /chunk\.js/);
 });

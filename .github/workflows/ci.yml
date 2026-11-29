@@ -17,6 +17,11 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - name: Validate navigation catalog JSON
+        run: |
+          if [ -f src/data/navigation.json ]; then
+            node --experimental-strip-types scripts/validate-navigation.mjs
+          fi
       - run: npm run check
       - run: npx playwright install --with-deps --only-shell chromium
       - run: npm run test:e2e
