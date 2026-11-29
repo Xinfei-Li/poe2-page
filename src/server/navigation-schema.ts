@@ -51,9 +51,10 @@ export type NavigationArtwork = (typeof navigationArtworks)[number];
 export const navigationSections = ['websites', 'tools'] as const;
 export type NavigationSection = (typeof navigationSections)[number];
 
+/** Matches Decap CMS config (`public/admin/config.yml`) and UI (`src/scripts/types.ts`). */
 export interface NavigationCategory {
-  id: SiteTopic;
-  label: string;
+  id: string;
+  name: string;
   order: number;
 }
 
@@ -87,11 +88,24 @@ export interface D1NavigationOverrideRow {
   deleted: number;
 }
 
-export const defaultNavigationCategories: NavigationCategory[] = siteTopics.map((id, order) => ({
-  id,
-  label: topicLabels[id],
-  order,
-}));
+export const defaultNavigationCategories: NavigationCategory[] = [
+  { id: 'official', name: '官方', order: 0 },
+  { id: 'trade', name: '交易', order: 1 },
+  { id: 'database', name: '数据库', order: 2 },
+  { id: 'wiki', name: '百科', order: 3 },
+  { id: 'builds', name: 'BD', order: 4 },
+  { id: 'skills', name: '技能', order: 5 },
+  { id: 'filters', name: '过滤器', order: 6 },
+  { id: 'tools', name: '工具', order: 7 },
+  { id: 'online-tools', name: '在线工具', order: 8 },
+  { id: 'economy', name: '物价', order: 9 },
+  { id: 'price-check', name: '查价', order: 10 },
+  { id: 'guides', name: '攻略', order: 11 },
+  { id: 'documents', name: '攻略文档', order: 12 },
+  { id: 'community', name: '社区', order: 13 },
+  { id: 'hideout', name: '藏身处', order: 14 },
+  { id: 'discounts', name: '折扣', order: 15 },
+];
 
 const unlistedToolIds = new Set(['tool-trade', 'tool-atlas', 'tool-leveling']);
 
@@ -141,6 +155,10 @@ export function isSiteTopic(value: unknown): value is SiteTopic {
 
 export function isNavigationLanguage(value: unknown): value is NavigationLanguage {
   return typeof value === 'string' && (navigationLanguages as readonly string[]).includes(value);
+}
+
+export function isCategoryId(value: unknown): value is string {
+  return typeof value === 'string' && /^[a-z0-9][a-z0-9-]{0,39}$/.test(value);
 }
 
 export function isNavigationSiteId(value: unknown): value is string {
@@ -307,7 +325,7 @@ export function validateNavigationSite(value: unknown): NavigationSite | null {
     topics = [...body.topics];
   }
 
-  const normalized: NavigationSite = {
+  return {
     id,
     title,
     url,
@@ -324,7 +342,6 @@ export function validateNavigationSite(value: unknown): NavigationSite | null {
     position: body.position as number,
     hidden: body.hidden,
   };
-  return normalized;
 }
 
 export function detectForbiddenPrivateKeys(value: unknown, path = '$'): string[] {
@@ -344,9 +361,9 @@ export function detectForbiddenPrivateKeys(value: unknown, path = '$'): string[]
 }
 
 /**
- * Apply D1 navigation_site_overrides rows over default seed entries.
- * Mirrors apps/home/server/navigation-catalog-api.ts override and tombstone semantics,
- * and strips the three separated tools (tool-trade, tool-atlas, tool-leveling).
+ * Apply D1 navigation_site_overrides rows over base seed entries.
+ * Mirrors original override and tombstone semantics, and strips the three separated tools
+ * (tool-trade, tool-atlas, tool-leveling).
  */
 export function mergeNavigationOverrides(
   seeds: readonly NavigationSite[],
@@ -408,8 +425,8 @@ export function buildNavigationDocument(
 
   const normalizedCategories = [...categories]
     .map((category) => ({
-      id: category.id,
-      label: category.label.trim(),
+      id: category.id.trim(),
+      name: category.name.trim(),
       order: category.order,
     }))
     .sort((a, b) => a.order - b.order || a.id.localeCompare(b.id));
@@ -460,21 +477,21 @@ export function validateNavigationDocument(
         return;
       }
       const cat = rawCategory as Record<string, unknown>;
-      const badKeys = Object.keys(cat).filter((key) => !['id', 'label', 'order'].includes(key));
+      const badKeys = Object.keys(cat).filter((key) => !['id', 'name', 'order'].includes(key));
       if (badKeys.length) {
         errors.push(`categories[${index}] has unsupported keys: ${badKeys.join(', ')}`);
       }
-      if (!isSiteTopic(cat.id)) {
-        errors.push(`categories[${index}].id is not a valid topic id.`);
+      if (!isCategoryId(cat.id)) {
+        errors.push(`categories[${index}].id must be a valid slug.`);
         return;
       }
       if (categoryIds.has(cat.id)) {
         errors.push(`Duplicate category id: ${cat.id}`);
         return;
       }
-      const label = cleanText(cat.label, 40);
-      if (!label) {
-        errors.push(`categories[${index}].label must be 1..40 printable characters.`);
+      const name = cleanText(cat.name, 40);
+      if (!name) {
+        errors.push(`categories[${index}].name must be 1..40 printable characters.`);
         return;
       }
       if (!Number.isSafeInteger(cat.order) || (cat.order as number) < 0) {
@@ -482,7 +499,7 @@ export function validateNavigationDocument(
         return;
       }
       categoryIds.add(cat.id);
-      categories.push({ id: cat.id, label, order: cat.order as number });
+      categories.push({ id: cat.id, name, order: cat.order as number });
     });
   }
 
@@ -512,13 +529,6 @@ export function validateNavigationDocument(
       if (siteUrls.has(site.url)) {
         errors.push(`Duplicate site url: ${site.url}`);
         return;
-      }
-      if (site.topics && categoryIds.size > 0) {
-        for (const topic of site.topics) {
-          if (!categoryIds.has(topic)) {
-            errors.push(`sites[${index}] references unknown topic "${topic}".`);
-          }
-        }
       }
       siteIds.add(site.id);
       siteUrls.add(site.url);

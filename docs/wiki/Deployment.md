@@ -6,7 +6,7 @@
 | ---- | ------ | ----------- | --------------------------------------------------------- | -------------------------------------------------------------- |
 | 正式 | `main` | `poe2-page` | Astro `^7.4.13` + `@astrojs/cloudflare ^14.4.9` + Node 24 | [poe2.page](https://poe2.page)、[xinfei.li](https://xinfei.li) |
 
-- 项目采用**单正式环境**发布（`preview_urls: false`，不建云端 `preview` 环境），日常开发通过本地构建、单测、路由校验与 Playwright E2E 验证，正式上线后配合 Cloudflare Workers 版本回退（`wrangler rollback`）保障恢复能力。
+- 项目采用**单正式环境**发布（`preview_urls: false`，不建云端 `preview` 环境），日常开发通过本地 `astro check`、单测、`astro build`、`wrangler deploy --dry-run` 与本地 Worker 烟雾验证，正式上线后配合 Cloudflare Workers 版本回退（`wrangler rollback`）保障恢复能力。
 - 方案 A 拆仓后的三个工具独立仓库（`poe2-market`、`poe2-atlas`、`poe2-leveling-guide`）各自以独立 Worker Routes 挂载至 `poe2.page` 对应路径；`src/server/worker.ts` 对 `/market/*`、`/_market/*`、`/atlas/*` 与 `/poe2_*_(guide|codex).html` 返回 404，避免本地或回落路由冲突。
 - `xinfei.li` 继续由 `poe2-page` Worker 托管四按钮入口（`src/server/portal.ts`），正式 `poe2.page/xinfei/` 返回 404（仅本地 `LOCAL_PORTAL=1` 开启）。
 - 旧 D1 数据库 `poe2-market`（`78a33a77-81a0-4e68-a861-ff3552dbacf3`）**原样保留在 Cloudflare 账号中，不删除任何表或数据**；主站切换至 Git/Decap CMS 真相源（`src/data/navigation.json`）后，`poe2-page` Worker 不再绑定该 D1。
@@ -26,9 +26,9 @@ node --experimental-strip-types scripts/migrate-navigation.mjs
 node --experimental-strip-types scripts/validate-navigation.mjs
 ```
 
-## 必需的线上配置（Secrets 与平台绑定）
+## 必需的线上配置（Secrets、前台公开配置与平台绑定）
 
-配置缺失时 `/api/cms/*` 与 `/api/contact` 均按 fail-closed 返回 `503`，绝不伪造成功：
+配置缺失时 `/api/cms/*` 与 `/api/contact` 均按 fail-closed 返回 `503`，前台联系表单提交按钮保持禁用，绝不伪造成功：
 
 1. **Decap CMS GitHub OAuth（`/api/cms/auth` + `/api/cms/callback`）**
    - 在 GitHub 创建 OAuth App，Authorization callback URL 固定填 `https://poe2.page/api/cms/callback`。
@@ -41,14 +41,16 @@ node --experimental-strip-types scripts/validate-navigation.mjs
      npx wrangler secret put CMS_OAUTH_COOKIE_SECRET
      ```
 2. **私密联系表单人机验证（Cloudflare Turnstile）**
-   - 在 Cloudflare Turnstile 为 `poe2.page` 创建站点密钥对；前台仅配置公开 Site Key，后端设置 Secret：
-     ```sh
-     npx wrangler secret put TURNSTILE_SECRET_KEY
-     ```
+   - 在 Cloudflare Turnstile 为 `poe2.page` 创建站点密钥对：
+     - 前台公开 Site Key：在构建环境设置 `PUBLIC_TURNSTILE_SITE_KEY`（或写入 `src/data/site-config.json` 的 `turnstileSiteKey`）。
+     - 后端 Secret Key：
+       ```sh
+       npx wrangler secret put TURNSTILE_SECRET_KEY
+       ```
 3. **私密联系表单发信（优先 Cloudflare Email 已验证收件地址）**
    - 在 Cloudflare Email Service / Email Routing 为发信域名完成 SPF/DKIM/DMARC 校验，并验证收件人邮箱。
    - 在根目录 `wrangler.json` 的 `send_email[0]` 补齐 `"destination_address": "<已验证收件邮箱>"`，在平台层锁定固定收件人防中继。
-   - 设置固定发件人与收件人 Secret：
+   - 设置固定发件人与收件人 Secret，并按需提供前台公开联系邮箱 `PUBLIC_CONTACT_EMAIL`（或 `src/data/site-config.json` 的 `contactEmail`）：
      ```sh
      npx wrangler secret put CONTACT_TO_EMAIL
      npx wrangler secret put CONTACT_FROM_EMAIL
@@ -61,10 +63,11 @@ node --experimental-strip-types scripts/validate-navigation.mjs
 
 ```sh
 node --experimental-strip-types scripts/validate-navigation.mjs
-npm run check:all
-npm run deploy:check
-npm run smoke -- https://poe2.page
-npm run smoke:portal -- https://xinfei.li/
+npm run format:check
+npm run check
+npx wrangler deploy --dry-run
+node scripts/smoke.mjs https://poe2.page
+node scripts/smoke-portal.mjs https://xinfei.li/
 ```
 
 线上只读检查仅发送 `GET`，不执行页面脚本、不登录、不发送真实邮件。

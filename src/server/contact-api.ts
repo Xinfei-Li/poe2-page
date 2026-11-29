@@ -1,3 +1,4 @@
+import { getEmailMessageConstructor } from './cloudflare-env.ts';
 import { jsonResponse, parseTrustedOrigin, readBoundedJson, sha256Base64Url } from './http.ts';
 import { publicWebsiteUrl } from './navigation-schema.ts';
 
@@ -416,14 +417,11 @@ async function sendViaCloudflareEmail(email: OutgoingMimeEmail, env: ContactApiE
   if (!env.CONTACT_EMAIL || typeof env.CONTACT_EMAIL.send !== 'function') {
     throw new Error('CONTACT_EMAIL binding is unavailable.');
   }
-  const specifier = 'cloudflare:email';
-  const mod = (await import(/* @vite-ignore */ specifier)) as {
-    EmailMessage?: new (from: string, to: string, raw: string) => unknown;
-  };
-  if (typeof mod?.EmailMessage !== 'function') {
+  const EmailMessageCtor = getEmailMessageConstructor();
+  if (typeof EmailMessageCtor !== 'function') {
     throw new Error('cloudflare:email EmailMessage runtime is unavailable.');
   }
-  const message = new mod.EmailMessage(email.from, email.to, email.raw);
+  const message = new EmailMessageCtor(email.from, email.to, email.raw);
   await env.CONTACT_EMAIL.send(message);
 }
 

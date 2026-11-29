@@ -1,3 +1,4 @@
+import { runWithCloudflareEnv } from './cloudflare-env.ts';
 import { handlePortalRequest } from './portal.ts';
 
 export interface EdgeRouterEnv {
@@ -52,5 +53,5 @@ export async function routeEdgeRequest<Env extends EdgeRouterEnv, Ctx = unknown>
     return new Response('Not found', { status: 404 });
   }
 
-  return nextHandler(request, env, ctx);
+  return runWithCloudflareEnv(env, () => nextHandler(request, env, ctx));
 }

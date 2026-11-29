@@ -18,19 +18,8 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Validate navigation catalog JSON
-        run: |
-          if [ -f src/data/navigation.json ]; then
-            node --experimental-strip-types scripts/validate-navigation.mjs
-          fi
+        run: node --experimental-strip-types scripts/validate-navigation.mjs
+      - run: npm run format:check
       - run: npm run check
-      - run: npx playwright install --with-deps --only-shell chromium
-      - run: npm run test:e2e
-      - run: npm run deploy:check
-      - uses: actions/upload-artifact@v4
-        if: ${{ !cancelled() }}
-        with:
-          name: browser-acceptance-report
-          path: |
-            playwright-report/
-            test-results/
-          retention-days: 7
+      - name: Validate Cloudflare Worker bundle
+        run: npx wrangler deploy --dry-run

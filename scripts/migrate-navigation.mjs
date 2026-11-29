@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import {
   buildNavigationDocument,
+  defaultNavigationCategories,
   detectForbiddenPrivateKeys,
   mergeNavigationOverrides,
 } from '../src/server/navigation-schema.ts';
@@ -16,6 +17,7 @@ function parseArgs(argv) {
     sourceUrl: null,
     liveJsonPath: null,
     d1OverridesPath: null,
+    seedJsonPath: null,
     outPath: DEFAULT_OUTPUT_PATH,
     dryRun: false,
   };
@@ -30,6 +32,8 @@ function parseArgs(argv) {
       options.liveJsonPath = argv[++i];
     } else if (arg === '--d1-overrides') {
       options.d1OverridesPath = argv[++i];
+    } else if (arg === '--seed-json') {
+      options.seedJsonPath = argv[++i];
     } else if (arg === '--out') {
       options.outPath = path.resolve(argv[++i]);
     } else if (arg === '--help' || arg === '-h') {
@@ -65,21 +69,24 @@ export function extractD1OverrideRows(payload) {
   );
 }
 
-export async function loadSeedCatalog(
-  seedModulePath = path.join(repoRoot, 'apps', 'home', 'data', 'navigation.ts'),
-) {
-  const mod = await import(pathToFileURL(seedModulePath).href);
-  if (!Array.isArray(mod.websiteCatalog)) {
-    throw new Error(`Could not load websiteCatalog from ${seedModulePath}`);
+async function loadBaseNavigation(seedJsonPath = DEFAULT_OUTPUT_PATH) {
+  const raw = await readFile(seedJsonPath, 'utf8');
+  const parsed = JSON.parse(raw);
+  const sites = Array.isArray(parsed) ? parsed : parsed?.sites;
+  const categories = Array.isArray(parsed?.categories)
+    ? parsed.categories
+    : defaultNavigationCategories;
+  if (!Array.isArray(sites)) {
+    throw new Error(`Base navigation JSON at ${seedJsonPath} must contain a sites array.`);
   }
-  return mod.websiteCatalog;
+  return { sites, categories };
 }
 
 export async function migrateNavigation({
   sourceUrl = null,
   liveJsonPath = null,
   d1OverridesPath = null,
-  seedModulePath = path.join(repoRoot, 'apps', 'home', 'data', 'navigation.ts'),
+  seedJsonPath = DEFAULT_OUTPUT_PATH,
   fetchImpl = fetch,
 } = {}) {
   const chosenSources = [sourceUrl, liveJsonPath, d1OverridesPath].filter(Boolean);
@@ -87,13 +94,21 @@ export async function migrateNavigation({
     throw new Error('Specify at most one source: --source-url, --live-json, or --d1-overrides.');
   }
 
+  let existingCategories = defaultNavigationCategories;
+  try {
+    const base = await loadBaseNavigation(seedJsonPath);
+    if (base.categories.length) existingCategories = base.categories;
+  } catch {
+    // Use default categories when base file does not exist yet.
+  }
+
   if (d1OverridesPath) {
     const raw = await readFile(d1OverridesPath, 'utf8');
     const parsed = JSON.parse(raw);
     const rows = extractD1OverrideRows(parsed);
-    const seeds = await loadSeedCatalog(seedModulePath);
-    const mergedSites = mergeNavigationOverrides(seeds, rows);
-    return buildNavigationDocument(mergedSites);
+    const base = await loadBaseNavigation(seedJsonPath);
+    const mergedSites = mergeNavigationOverrides(base.sites, rows);
+    return buildNavigationDocument(mergedSites, base.categories);
   }
 
   let catalogPayload;
@@ -125,7 +140,7 @@ export async function migrateNavigation({
   if (!catalogPayload || !Array.isArray(catalogPayload.sites)) {
     throw new Error('Live catalog payload must be an object containing a "sites" array.');
   }
-  return buildNavigationDocument(catalogPayload.sites);
+  return buildNavigationDocument(catalogPayload.sites, existingCategories);
 }
 
 export function serializeNavigationDocument(document) {
@@ -143,6 +158,7 @@ export async function runMigrationCli(argv = process.argv.slice(2)) {
         `  --source-url <url>      Read-only live public catalog URL (default: ${DEFAULT_SOURCE_URL})`,
         '  --live-json <path>      Local read-only JSON snapshot in { sites: [...] } shape',
         '  --d1-overrides <path>   Read-only D1 navigation_site_overrides JSON export',
+        `  --seed-json <path>      Base navigation JSON for --d1-overrides (default: ${DEFAULT_OUTPUT_PATH})`,
         `  --out <path>            Output path (default: ${DEFAULT_OUTPUT_PATH})`,
         '  --dry-run               Validate and summarize without writing the output file',
       ].join('\n'),
@@ -154,6 +170,7 @@ export async function runMigrationCli(argv = process.argv.slice(2)) {
     sourceUrl: options.sourceUrl,
     liveJsonPath: options.liveJsonPath,
     d1OverridesPath: options.d1OverridesPath,
+    seedJsonPath: options.seedJsonPath || DEFAULT_OUTPUT_PATH,
   });
   const serialized = serializeNavigationDocument(document);
 

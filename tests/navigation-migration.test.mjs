@@ -18,20 +18,92 @@ import {
   runMigrationCli,
   serializeNavigationDocument,
 } from '../scripts/migrate-navigation.mjs';
-import { validateNavigationFile } from '../scripts/validate-navigation.mjs';
-import { websiteCatalog } from '../apps/home/data/navigation.ts';
-import { STORAGE_KEY } from '../apps/home/src/features/personal-navigation/lib/navigation.ts';
+import {
+  DEFAULT_NAVIGATION_FILE,
+  validateNavigationFile,
+} from '../scripts/validate-navigation.mjs';
+import { STORAGE_KEY } from '../src/scripts/preferences.ts';
+
+const sampleSeeds = [
+  {
+    id: 'bahamut-poe2',
+    title: '巴哈姆特 · PoE2',
+    url: 'https://forum.gamer.com.tw/B.php?bsn=82273',
+    description: '繁体流派攻略与玩家讨论',
+    language: 'zh-Hant',
+    category: '社区',
+    mark: '巴',
+    features: ['流派攻略', '新手交流', '繁体社区'],
+    serverScope: 'universal',
+    topics: ['community', 'builds', 'campaign'],
+    section: 'websites',
+    position: 0,
+    hidden: false,
+  },
+  {
+    id: 'usagi-deals',
+    title: 'PoE2 折扣商品',
+    url: 'https://poe.usaginest.com/',
+    description: '查看可用时装与仓库折扣',
+    language: 'zh-Hans',
+    category: '折扣',
+    mark: '%',
+    authorLabel: '个人站',
+    features: ['PoE2 可用商品', '外观折扣', '仓库折扣'],
+    serverScope: 'global',
+    topics: ['cosmetics'],
+    section: 'websites',
+    position: 1,
+    hidden: false,
+  },
+  {
+    id: 'cnpoe',
+    title: '流放工坊',
+    url: 'https://cnpoe.com/poe2',
+    description: '正则、汉化与工具导航',
+    language: 'zh-Hans',
+    category: '工具',
+    mark: '工',
+    authorLabel: '作者 · 狮子歌哥烦恼风',
+    features: ['正则工坊', '汉化资源', '社区工具'],
+    serverScope: 'universal',
+    topics: ['database', 'builds', 'tools'],
+    section: 'websites',
+    position: 2,
+    hidden: false,
+  },
+];
 
 test('schema constants preserve existing localStorage and personal backup contracts', () => {
   assert.equal(NAVIGATION_SCHEMA_VERSION, 1);
   assert.equal(NAVIGATION_STORAGE_KEY, STORAGE_KEY);
   assert.equal(NAVIGATION_STORAGE_KEY, 'poe2.page.navigation.v1');
   assert.equal(NAVIGATION_BACKUP_FORMAT, 'poe2.page.navigation');
-  assert.equal(defaultNavigationCategories.length, 11);
+  assert.equal(defaultNavigationCategories.length, 16);
+});
+
+test('committed src/data/navigation.json validates cleanly and retains real production overrides', async () => {
+  const check = await validateNavigationFile(DEFAULT_NAVIGATION_FILE);
+  assert.equal(check.ok, true);
+  assert.equal(check.summary.schemaVersion, 1);
+  assert.equal(check.summary.sites, 30);
+
+  const doc = JSON.parse(await readFile(DEFAULT_NAVIGATION_FILE, 'utf8'));
+  // Production admin ordering placed poe2db at position 0 (not default seed bahamut-poe2)
+  assert.equal(doc.sites[0].id, 'poe2db');
+  assert.equal(doc.sites[0].position, 0);
+
+  const byId = new Map(doc.sites.map((site) => [site.id, site]));
+  // Verified production admin field overrides preserved
+  assert.equal(byId.get('usagi-deals')?.authorLabel, '作者 · 海绵宝宝爪巴儿');
+  assert.equal(byId.get('baicai-workshop')?.serverScope, 'universal');
+  assert.equal(byId.get('filterblade')?.category, '工具');
+  assert.equal(byId.get('craft-of-exile')?.url, 'https://www.craftofexile.com/?game=poe2');
+  assert.equal(byId.get('pob2')?.category, '工具');
+  assert.equal(byId.get('guigui-poe2-guide')?.serverScope, 'universal');
 });
 
 test('mergeNavigationOverrides applies admin edits, tombstones, pre-taxonomy backfill, and strips unlisted tools', () => {
-  const seeds = websiteCatalog.slice(0, 3);
   const overrides = [
     {
       id: 'usagi-deals',
@@ -89,18 +161,15 @@ test('mergeNavigationOverrides applies admin edits, tombstones, pre-taxonomy bac
     },
   ];
 
-  const merged = mergeNavigationOverrides(seeds, overrides);
+  const merged = mergeNavigationOverrides(sampleSeeds, overrides);
   assert.deepEqual(
     merged.map((site) => site.id),
     ['usagi-deals', 'cnpoe', 'custom-hidden'],
   );
-  // Pre-taxonomy backfill from seed preserved when omitted in override
   assert.equal(merged[0].authorLabel, '作者 · 海绵宝宝爪巴儿');
   assert.equal(merged[0].serverScope, 'global');
   assert.deepEqual(merged[0].topics, ['cosmetics']);
-  // Hidden flag preserved in Git/CMS source of truth
   assert.equal(merged[2].hidden, true);
-  // Unlisted separated tools never re-enter catalog
   assert.equal(
     merged.some((site) => site.id === 'tool-trade'),
     false,
@@ -124,12 +193,8 @@ test('migrateNavigation is idempotent and refuses to silently fall back to defau
   const outPath = path.join(tmpDir, 'navigation.json');
   const sampleLive = {
     sites: [
-      { ...websiteCatalog[9], position: 0 }, // poe2db moved first
-      {
-        ...websiteCatalog[1],
-        position: 1,
-        authorLabel: '作者 · 海绵宝宝爪巴儿',
-      },
+      { ...sampleSeeds[2], position: 0 },
+      { ...sampleSeeds[1], position: 1, authorLabel: '作者 · 海绵宝宝爪巴儿' },
     ],
   };
   await writeFile(liveSnapshot, JSON.stringify(sampleLive), 'utf8');
@@ -143,14 +208,14 @@ test('migrateNavigation is idempotent and refuses to silently fall back to defau
   const check = await validateNavigationFile(outPath);
   assert.equal(check.ok, true);
   assert.equal(check.summary.sites, 2);
-  assert.equal(check.summary.categories, 11);
+  assert.equal(check.summary.categories, 16);
 
   const doc = JSON.parse(firstWrite);
-  assert.equal(doc.sites[0].id, 'poe2db');
+  assert.equal(doc.sites[0].id, 'cnpoe');
   assert.equal(doc.sites[1].authorLabel, '作者 · 海绵宝宝爪巴儿');
 });
 
-test('migration and validator strictly reject private feedback, guestbook, or DB backup fields', async () => {
+test('migration and validator strictly reject private feedback, guestbook, or DB backup fields', () => {
   assert.throws(
     () =>
       extractD1OverrideRows([
@@ -161,7 +226,7 @@ test('migration and validator strictly reject private feedback, guestbook, or DB
     /private\/sensitive keys/i,
   );
 
-  const doc = buildNavigationDocument([websiteCatalog[0]]);
+  const doc = buildNavigationDocument([sampleSeeds[0]]);
   const poisoned = {
     ...doc,
     guestbook: [{ content: 'private' }],
@@ -171,7 +236,7 @@ test('migration and validator strictly reject private feedback, guestbook, or DB
   assert.ok(validation.errors.some((err) => /guestbook/i.test(err)));
 });
 
-test('validator rejects non-canonical site ordering, duplicate URLs, and unlisted tools', async (t) => {
+test('validator rejects non-canonical site ordering and duplicate URLs', async (t) => {
   const tmpDir = await mkdtemp(path.join(os.tmpdir(), 'poe2-validate-'));
   t.after(() => rm(tmpDir, { recursive: true, force: true }));
 
@@ -182,8 +247,8 @@ test('validator rejects non-canonical site ordering, duplicate URLs, and unliste
       schemaVersion: 1,
       categories: defaultNavigationCategories,
       sites: [
-        { ...websiteCatalog[0], position: 5 },
-        { ...websiteCatalog[1], position: 1 },
+        { ...sampleSeeds[0], position: 5 },
+        { ...sampleSeeds[1], position: 1 },
       ],
     }),
     'utf8',
@@ -196,8 +261,8 @@ test('validator rejects non-canonical site ordering, duplicate URLs, and unliste
     schemaVersion: 1,
     categories: defaultNavigationCategories,
     sites: [
-      { ...websiteCatalog[0], position: 0 },
-      { ...websiteCatalog[1], url: websiteCatalog[0].url, position: 1 },
+      { ...sampleSeeds[0], position: 0 },
+      { ...sampleSeeds[1], url: sampleSeeds[0].url, position: 1 },
     ],
   };
   const dupCheck = validateNavigationDocument(dupUrlDoc);

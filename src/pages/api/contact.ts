@@ -10,7 +10,7 @@ interface RouteContext {
 }
 
 export async function POST(context: RouteContext): Promise<Response> {
-  const env = await resolveCloudflareEnv<ContactApiEnv>(context.locals);
+  const env = await resolveCloudflareEnv<ContactApiEnv>();
   return handleContactPost(context.request, env);
 }
 

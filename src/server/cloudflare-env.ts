@@ -1,14 +1,35 @@
+import { AsyncLocalStorage } from 'node:async_hooks';
+
+export type EmailMessageConstructor = new (from: string, to: string, raw: string) => unknown;
+
+const requestEnvStorage = new AsyncLocalStorage<Record<string, unknown>>();
+let registeredEmailMessageCtor: EmailMessageConstructor | null = null;
+
+export function setEmailMessageConstructor(ctor: EmailMessageConstructor): void {
+  registeredEmailMessageCtor = ctor;
+}
+
+export function getEmailMessageConstructor(): EmailMessageConstructor | null {
+  return registeredEmailMessageCtor;
+}
+
 /**
- * Resolve Cloudflare Workers bindings across Astro/Cloudflare adapter versions:
- * - Astro 6/7 (@astrojs/cloudflare v13/v14): native `cloudflare:workers` module `env`
- * - Astro 5 (@astrojs/cloudflare v12): `context.locals.runtime.env`
+ * Bind the active Cloudflare Worker `env` to the current async execution context.
+ * Invoked by `routeEdgeRequest` in `src/server/worker.ts` before delegating to Astro.
  */
-export async function resolveCloudflareEnv<T extends object>(
-  locals?: Record<string, unknown>,
-): Promise<T> {
-  const runtimeEnv = (locals?.runtime as { env?: T } | undefined)?.env;
-  if (runtimeEnv && typeof runtimeEnv === 'object') {
-    return runtimeEnv;
+export function runWithCloudflareEnv<R>(env: Record<string, unknown>, fn: () => R): R {
+  return requestEnvStorage.run(env, fn);
+}
+
+/**
+ * Resolve Cloudflare Workers bindings for Astro API routes.
+ * Prefers the per-request AsyncLocalStorage env injected by `src/server/worker.ts`,
+ * falling back to `cloudflare:workers` when invoked outside the custom Worker wrapper.
+ */
+export async function resolveCloudflareEnv<T extends object>(): Promise<T> {
+  const bound = requestEnvStorage.getStore();
+  if (bound && typeof bound === 'object') {
+    return bound as T;
   }
   try {
     const specifier = 'cloudflare:workers';
@@ -17,7 +38,7 @@ export async function resolveCloudflareEnv<T extends object>(
       return mod.env;
     }
   } catch {
-    // Outside Cloudflare workerd (e.g., Node unit tests), callers inject env directly.
+    // Outside Cloudflare workerd (e.g. Node unit tests), callers inject env directly.
   }
   return {} as T;
 }

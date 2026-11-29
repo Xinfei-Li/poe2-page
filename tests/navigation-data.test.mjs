@@ -1,0 +1,43 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import rawNav from '../src/data/navigation.json' with { type: 'json' };
+import rawConfig from '../src/data/site-config.json' with { type: 'json' };
+
+test('src/data/navigation.json matches schemaVersion 1 and preserves all legacy site IDs', () => {
+  assert.equal(rawNav.schemaVersion, 1);
+  assert.ok(Array.isArray(rawNav.categories) && rawNav.categories.length > 0);
+  assert.ok(Array.isArray(rawNav.sites) && rawNav.sites.length === 30);
+
+  const ids = new Set(rawNav.sites.map((s) => s.id));
+  assert.equal(ids.size, rawNav.sites.length, 'site IDs must be unique');
+  for (const requiredId of ['bahamut-poe2', 'poe2db', 'poe2-trade', 'poe2lens', 'cnpoe']) {
+    assert.ok(ids.has(requiredId), `must preserve legacy ID: ${requiredId}`);
+  }
+  for (const forbidden of ['tool-trade', 'tool-atlas', 'tool-leveling']) {
+    assert.ok(!ids.has(forbidden), `separated tool must not appear in public sites: ${forbidden}`);
+  }
+});
+
+test('site-config.json does not fabricate contact email and preserves Bilibili channel', () => {
+  assert.equal(rawConfig.contactEmail, '');
+  assert.equal(rawConfig.bilibiliUrl, 'https://space.bilibili.com/143541859');
+  assert.equal(rawConfig.bilibiliLabel, 'B站:墨客Mok3');
+});
+
+test('Decap CMS admin files match PoE2 统筹 OAuth and monitoring contract', () => {
+  const yml = readFileSync(new URL('../public/admin/config.yml', import.meta.url), 'utf8');
+  assert.match(yml, /name:\s*github/);
+  assert.match(yml, /repo:\s*Xinfei-Li\/poe2-page/);
+  assert.match(yml, /branch:\s*main/);
+  assert.match(yml, /base_url:\s*https:\/\/poe2\.page/);
+  assert.match(yml, /auth_endpoint:\s*\/api\/cms\/auth/);
+  assert.match(yml, /local_backend:\s*true/);
+  assert.match(yml, /file:\s*src\/data\/navigation\.json/);
+
+  const html = readFileSync(new URL('../public/admin/index.html', import.meta.url), 'utf8');
+  assert.match(html, /noindex,\s*nofollow/);
+  assert.match(html, /decap-cms@3\.18\.0/);
+  assert.match(html, /web-analytics/);
+  assert.match(html, /observability/);
+});

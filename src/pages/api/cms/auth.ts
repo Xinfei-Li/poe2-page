@@ -10,7 +10,7 @@ interface RouteContext {
 }
 
 export async function GET(context: RouteContext): Promise<Response> {
-  const env = await resolveCloudflareEnv<CmsOAuthEnv>(context.locals);
+  const env = await resolveCloudflareEnv<CmsOAuthEnv>();
   return handleCmsAuth(context.request, env);
 }
 
