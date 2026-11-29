@@ -4,11 +4,14 @@
 
 ## 当前入口
 
-| 按钮      | 固定目标             |
-| --------- | -------------------- |
-| PoE2.page | <https://poe2.page/> |
+| 按钮      | 固定目标                                     | 承载 Worker                     |
+| --------- | -------------------------------------------- | ------------------------------- |
+| PoE2.page | <https://poe2.page/>                         | `poe2-page`                     |
+| 市集存档  | <https://poe2.page/market/>                  | `poe2-market`（独立仓）         |
+| 异界天赋  | <https://poe2.page/atlas/>                   | `poe2-atlas`（独立仓）          |
+| 开荒指南  | <https://poe2.page/poe2_leveling_guide.html> | `poe2-leveling-guide`（独立仓） |
 
-原「市集存档」「异界天赋」「开荒指南」已从页面和 `poe2-page` 仓库中彻底拆分至独立项目，不再由本站托管。页面不加载 JavaScript，没有登录、统计上报或数据写入。
+页面为纯静态四按钮入口，不加载 JavaScript，没有登录、统计上报或数据写入；三个自建工具由方案 A 独立 Worker 挂载于同域名路径。
 
 ## 维护与验收
 
