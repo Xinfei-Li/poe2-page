@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
 import { readFileSync } from 'node:fs';
-import worker from '../apps/market/server/market-worker.ts';
+import worker from '../apps/home/worker.ts';
 import {
   navigationCatalogApi,
   readNavigationSite,
@@ -16,7 +16,7 @@ import {
   compareCatalogSites,
   isPublicCatalogSite,
 } from '../apps/home/shared/navigation-catalog.ts';
-import { hash } from '../apps/market/server/auth.ts';
+import { hash } from '../apps/home/server/auth.ts';
 
 const origin = 'https://poe2.page';
 const collection = '/market/api/navigation/sites';
@@ -39,7 +39,7 @@ const payload = ({ id: _id, ...site }) => site;
 
 function setup(t) {
   const sql = new DatabaseSync(':memory:');
-  sql.exec(readFileSync(new URL('../apps/market/schema.sql', import.meta.url), 'utf8'));
+  sql.exec(readFileSync(new URL('../apps/home/server/schema.sql', import.meta.url), 'utf8'));
   t.after(() => sql.close());
   const state = { failBatchAt: -1, beforeBatch: null, batchCalls: 0 };
   const DB = {
@@ -118,12 +118,11 @@ test('public catalog exposes the shared classified defaults without creating ove
   assert.equal(response.status, 200);
   assert.equal(response.headers.get('cache-control'), 'no-store');
   const { sites } = await response.json();
-  assert.equal(sites.length, websiteCatalog.length - 3);
+  assert.equal(sites.length, websiteCatalog.length);
   assert.deepEqual(sites, websiteCatalog.filter(isPublicCatalogSite).sort(compareCatalogSites));
   assert.ok(sites.every((site) => catalogSite(site) && !site.hidden));
   assert.equal(sql.prepare('SELECT COUNT(*) AS n FROM navigation_site_overrides').get().n, 0);
 });
-
 test('single-site lookup preserves defaults, saved metadata, hidden cards and tombstones', async (t) => {
   const { sql, env } = setup(t);
   const seed = websiteCatalog[0];
@@ -143,21 +142,25 @@ test('single-site lookup preserves defaults, saved metadata, hidden cards and to
   assert.equal(await readNavigationSite(env, 'unknown-site'), null);
   assert.equal(await readNavigationSite(env, "' OR 1=1 --"), null);
 });
-
-test('unlisted tools stay available to admins but old visible overrides never return to the public catalog', async (t) => {
+test('unlisted tools stay available to admins when legacy overrides exist but never return to the public catalog', async (t) => {
   const { sql, env, login, request } = setup(t);
   const adminRequest = await login();
-  const tools = websiteCatalog.filter((site) =>
-    ['tool-trade', 'tool-atlas', 'tool-leveling'].includes(site.id),
-  );
-  assert.equal(tools.length, 3);
+  const tools = [
+    { id: 'tool-trade', title: '市集存档', url: '/market/', position: 0 },
+    { id: 'tool-atlas', title: '异界天赋', url: '/atlas/', position: 1 },
+    { id: 'tool-leveling', title: '开荒指南', url: '/poe2_leveling_guide.html', position: 2 },
+  ];
   for (const tool of tools) {
-    assert.equal(tool.hidden, true);
     const legacy = {
-      ...payload(tool),
-      hidden: false,
       title: `${tool.title} 旧记录`,
+      url: tool.url,
+      description: '历史工具记录',
+      language: 'zh-Hans',
+      category: '本站工具',
+      mark: '工',
       section: 'websites',
+      position: tool.position,
+      hidden: false,
     };
     sql
       .prepare(
@@ -178,7 +181,6 @@ test('unlisted tools stay available to admins but old visible overrides never re
     before,
   );
 });
-
 test('single-site lookup validates saved data without falling back to a default card', async (t) => {
   const { sql, env } = setup(t);
   const seed = websiteCatalog[0];
@@ -189,7 +191,6 @@ test('single-site lookup validates saved data without falling back to a default 
     .run(seed.id, JSON.stringify({ ...payload(seed), url: 'javascript:alert(1)' }), Date.now());
   await assert.rejects(readNavigationSite(env, seed.id), /Invalid saved navigation catalog/);
 });
-
 test('legacy default overrides gain only missing taxonomy without changing saved card details or writing during reads', async (t) => {
   const { sql, env, login, request } = setup(t);
   const adminRequest = await login();
@@ -225,7 +226,6 @@ test('legacy default overrides gain only missing taxonomy without changing saved
   assert.equal(await readNavigationSite(env, seed.id), null);
   assert.ok(!(await (await adminRequest()).json()).sites.some((site) => site.id === seed.id));
 });
-
 test('explicit unknown scope and empty topics survive while each absent taxonomy field falls back independently', async (t) => {
   const { sql, env, login } = setup(t);
   const adminRequest = await login();
@@ -249,7 +249,6 @@ test('explicit unknown scope and empty topics survive while each absent taxonomy
     assert.deepEqual(listed, direct);
   }
 });
-
 test('a legacy custom card with no matching seed receives no guessed taxonomy', async (t) => {
   const { sql, env, login, request } = setup(t);
   const id = `site:${crypto.randomUUID()}`;
@@ -272,7 +271,6 @@ test('a legacy custom card with no matching seed receives no guessed taxonomy', 
     );
   }
 });
-
 test('optional taxonomy accepts legacy inputs, persists all supported scopes and permits an explicit empty classification', async (t) => {
   const { login, request, env } = setup(t);
   const adminRequest = await login();
@@ -299,7 +297,6 @@ test('optional taxonomy accepts legacy inputs, persists all supported scopes and
     assert.deepEqual(payload(await readNavigationSite(env, site.id)), cleared);
   }
 });
-
 test('invalid taxonomy never creates a card or alters an existing classification', async (t) => {
   const { sql, login } = setup(t);
   const adminRequest = await login();
@@ -331,7 +328,6 @@ test('invalid taxonomy never creates a card or alters an existing classification
   }
   assert.deepEqual(sql.prepare('SELECT * FROM navigation_site_overrides').all(), before);
 });
-
 test('catalog management rejects anonymous, forged and expired sessions on every method', async (t) => {
   const { request, sql } = setup(t);
   const expired = 'a'.repeat(64);
@@ -342,8 +338,8 @@ test('catalog management rejects anonymous, forged and expired sessions on every
     for (const [path, method, body] of [
       [collection, 'GET'],
       [collection, 'POST', input()],
-      [`${collection}/tool-trade`, 'PUT', input()],
-      [`${collection}/tool-trade`, 'DELETE'],
+      [`${collection}/${websiteCatalog[1].id}`, 'PUT', input()],
+      [`${collection}/${websiteCatalog[1].id}`, 'DELETE'],
       [`${collection}/reorder`, 'POST', { ids: websiteCatalog.map((site) => site.id) }],
     ]) {
       const response = await request(path, method, body, { headers: { cookie } });
@@ -353,15 +349,14 @@ test('catalog management rejects anonymous, forged and expired sessions on every
   }
   assert.equal(sql.prepare('SELECT COUNT(*) AS n FROM navigation_site_overrides').get().n, 0);
 });
-
 test('all catalog writes verify Origin at the worker and direct API boundaries', async (t) => {
   const { login, sql } = setup(t);
   const adminRequest = await login();
   for (const direct of [true, false]) {
     for (const [path, method, body] of [
       [collection, 'POST', input()],
-      [`${collection}/tool-trade`, 'PUT', input()],
-      [`${collection}/tool-trade`, 'DELETE'],
+      [`${collection}/${websiteCatalog[1].id}`, 'PUT', input()],
+      [`${collection}/${websiteCatalog[1].id}`, 'DELETE'],
       [`${collection}/reorder`, 'POST', { ids: websiteCatalog.map((site) => site.id) }],
     ]) {
       for (const source of ['https://evil.example', 'https://poe2.page.evil.example', 'null'])
@@ -377,13 +372,8 @@ test('all catalog writes verify Origin at the worker and direct API boundaries',
   }
   assert.equal(sql.prepare('SELECT COUNT(*) AS n FROM navigation_site_overrides').get().n, 0);
 });
-
 test('admins create, edit and hide a public card while private archives and submissions remain unchanged', async (t) => {
   const { login, request, sql } = setup(t);
-  sql
-    .prepare('INSERT INTO archives(id,title,data,updated_at) VALUES(?,?,?,?)')
-    .run('market', 'keep', '{}', 1);
-  sql.prepare('INSERT INTO atlas_archives(id,data,updated_at) VALUES(?,?,?)').run('atlas', '{}', 1);
   const adminRequest = await login();
   const created = await adminRequest(collection, 'POST', input());
   assert.equal(created.status, 201);
@@ -413,11 +403,8 @@ test('admins create, edit and hide a public card while private archives and subm
     200,
   );
   assert.ok((await (await request(publicPath)).json()).sites.some((entry) => entry.id === site.id));
-  assert.equal(sql.prepare('SELECT id FROM archives').get().id, 'market');
-  assert.equal(sql.prepare('SELECT id FROM atlas_archives').get().id, 'atlas');
   assert.equal(sql.prepare('SELECT COUNT(*) AS n FROM navigation_submissions').get().n, 0);
 });
-
 test('default edits, hidden cards and deletion tombstones survive a fresh module load', async (t) => {
   const { login, request, env, sql } = setup(t);
   const adminRequest = await login();
@@ -425,15 +412,10 @@ test('default edits, hidden cards and deletion tombstones survive a fresh module
   const defaultEdited = websiteCatalog.find((site) => site.id === editedId);
   const edit = { ...payload(defaultEdited), title: '站长的版本', hidden: true };
   assert.equal((await adminRequest(`${collection}/${editedId}`, 'PUT', edit)).status, 200);
-  assert.equal((await adminRequest(`${collection}/tool-trade`, 'DELETE')).status, 200);
+  assert.equal((await adminRequest(`${collection}/${websiteCatalog[1].id}`, 'DELETE')).status, 200);
   assert.equal(
-    (
-      await adminRequest(
-        `${collection}/tool-trade`,
-        'PUT',
-        payload(websiteCatalog.find((site) => site.id === 'tool-trade')),
-      )
-    ).status,
+    (await adminRequest(`${collection}/${websiteCatalog[1].id}`, 'PUT', payload(websiteCatalog[1])))
+      .status,
     404,
   );
   const fresh = await import(
@@ -441,18 +423,18 @@ test('default edits, hidden cards and deletion tombstones survive a fresh module
   );
   const publicResponse = await fresh.navigationCatalogApi(new Request(origin + publicPath), env);
   const published = (await publicResponse.json()).sites;
-  assert.ok(!published.some((site) => [editedId, 'tool-trade'].includes(site.id)));
+  assert.ok(!published.some((site) => [editedId, websiteCatalog[1].id].includes(site.id)));
   const saved = (await (await adminRequest()).json()).sites.find((site) => site.id === editedId);
   assert.equal(saved.title, '站长的版本');
   assert.equal(saved.hidden, true);
   assert.equal(
-    sql.prepare('SELECT deleted FROM navigation_site_overrides WHERE id=?').get('tool-trade')
-      .deleted,
+    sql
+      .prepare('SELECT deleted FROM navigation_site_overrides WHERE id=?')
+      .get(websiteCatalog[1].id).deleted,
     1,
   );
   assert.equal((await request(publicPath)).status, 200);
 });
-
 test('safe relative tool URLs normalize without allowing origin escape, script URLs or private hosts', async (t) => {
   const { login, sql } = setup(t);
   const adminRequest = await login();
@@ -481,7 +463,6 @@ test('safe relative tool URLs normalize without allowing origin escape, script U
   assert.equal((await good.json()).site.url, '/new-tool/?q=a%20b#help');
   assert.equal(sql.prepare('SELECT COUNT(*) AS n FROM navigation_site_overrides').get().n, 1);
 });
-
 test('normalized URL duplicates are conflicts for both defaults and concurrent new cards', async (t) => {
   const { login, sql } = setup(t);
   const adminRequest = await login();
@@ -498,11 +479,10 @@ test('normalized URL duplicates are conflicts for both defaults and concurrent n
   assert.deepEqual(responses.map((response) => response.status).sort(), [201, 409]);
   assert.equal(sql.prepare('SELECT COUNT(*) AS n FROM navigation_site_overrides').get().n, 1);
   assert.equal(
-    (await adminRequest(`${collection}/tool-trade`, 'PUT', duplicateDefault)).status,
+    (await adminRequest(`${collection}/${websiteCatalog[1].id}`, 'PUT', duplicateDefault)).status,
     409,
   );
 });
-
 test('card input limits, exact fields and bounded JSON reject malformed admin requests', async (t) => {
   const { login, sql } = setup(t);
   const adminRequest = await login();
@@ -543,7 +523,6 @@ test('card input limits, exact fields and bounded JSON reject malformed admin re
   );
   assert.equal(sql.prepare('SELECT COUNT(*) AS n FROM navigation_site_overrides').get().n, 0);
 });
-
 test('reorder persists all cards atomically, retains sections and preserves hidden cards', async (t) => {
   const { login, request, state } = setup(t);
   const adminRequest = await login();
@@ -561,9 +540,8 @@ test('reorder persists all cards atomically, retains sections and preserves hidd
     assert.equal(site.section, before.find((original) => original.id === site.id).section);
   assert.equal(sites.find((site) => site.id === websiteCatalog[0].id).hidden, true);
   assert.deepEqual((await (await adminRequest()).json()).sites, sites);
-  assert.equal((await (await request(publicPath)).json()).sites.length, websiteCatalog.length - 4);
+  assert.equal((await (await request(publicPath)).json()).sites.length, websiteCatalog.length - 1);
 });
-
 test('reorder rejects missing, unknown or repeated ids without making partial changes', async (t) => {
   const { login, sql, state } = setup(t);
   const adminRequest = await login();
@@ -585,7 +563,6 @@ test('reorder rejects missing, unknown or repeated ids without making partial ch
   );
   assert.equal(sql.prepare('SELECT COUNT(*) AS n FROM navigation_site_overrides').get().n, 0);
 });
-
 test('reorder detects a concurrent new card and does not overwrite concurrent metadata edits', async (t) => {
   const { login, sql, state } = setup(t);
   const adminRequest = await login();
@@ -622,7 +599,6 @@ test('reorder detects a concurrent new card and does not overwrite concurrent me
       before,
     );
 });
-
 test('the five hundred site cap also holds for concurrent creates and tombstones free capacity', async (t) => {
   const { login, sql, request } = setup(t);
   const adminRequest = await login();
@@ -637,11 +613,11 @@ test('the five hundred site cap also holds for concurrent creates and tombstones
   ]);
   assert.deepEqual(responses.map((response) => response.status).sort(), [201, 409]);
   assert.equal((await (await adminRequest()).json()).sites.length, 500);
-  assert.equal((await (await request(publicPath)).json()).sites.length, 497);
-  assert.equal((await adminRequest(`${collection}/tool-trade`, 'DELETE')).status, 200);
+  assert.equal((await (await request(publicPath)).json()).sites.length, 500);
+  assert.equal((await adminRequest(`${collection}/${websiteCatalog[1].id}`, 'DELETE')).status, 200);
   assert.equal((await adminRequest(collection, 'POST', input('replacement'))).status, 201);
   assert.equal((await (await adminRequest()).json()).sites.length, 500);
-  assert.equal((await (await request(publicPath)).json()).sites.length, 498);
+  assert.equal((await (await request(publicPath)).json()).sites.length, 500);
   const ids = (await (await adminRequest()).json()).sites.map((site) => site.id).reverse();
   const reordered = await adminRequest(`${collection}/reorder`, 'POST', { ids });
   assert.equal(reordered.status, 200);
@@ -649,7 +625,6 @@ test('the five hundred site cap also holds for concurrent creates and tombstones
   assert.equal(sites.length, 500);
   for (const site of sites) assert.equal(site.position, ids.indexOf(site.id));
 });
-
 test('deleting a new card keeps a tombstone, frees its URL, and cannot modify unknown ids', async (t) => {
   const { login, sql } = setup(t);
   const adminRequest = await login();
@@ -664,7 +639,6 @@ test('deleting a new card keeps a tombstone, frees its URL, and cannot modify un
   assert.equal((await adminRequest(`${collection}/unknown`, 'PUT', input())).status, 404);
   assert.equal((await adminRequest(collection, 'POST', input())).status, 201);
 });
-
 test('shared schema rejects invalid response ids and only yields safe normalized cards', () => {
   const site = catalogSite({
     id: 'site:12345678-1234-1234-1234-123456789012',
@@ -678,7 +652,6 @@ test('shared schema rejects invalid response ids and only yields safe normalized
   assert.equal(catalogInput({ ...input(), id: 'not-input' }), null);
   assert.equal(catalogWebsiteUrl('/%2f%2fexternal.example'), null);
 });
-
 test('the catalog migration is additive and repeatable without changing saved user data', () => {
   const sql = new DatabaseSync(':memory:');
   try {
@@ -729,15 +702,11 @@ test('directory refresh retires only the duplicate tool and fills a missing usag
     insert.run('usagi-deals', JSON.stringify(usagi));
     insert.run(websiteCatalog[0].id, JSON.stringify(otherDefault));
     insert.run(customId, JSON.stringify(input('custom-preserved')));
-    sql
-      .prepare('INSERT INTO archives(id,title,data,updated_at) VALUES(?,?,?,?)')
-      .run('existing-market', '已存市集', '{"saved":true}', 5);
     const othersBefore = sql
       .prepare(
         "SELECT * FROM navigation_site_overrides WHERE id NOT IN ('tool-regex','usagi-deals') ORDER BY id",
       )
       .all();
-    const archiveBefore = sql.prepare('SELECT * FROM archives').all();
     const oldUsagi = sql
       .prepare("SELECT * FROM navigation_site_overrides WHERE id='usagi-deals'")
       .get();
@@ -761,7 +730,6 @@ test('directory refresh retires only the duplicate tool and fills a missing usag
         .all(),
       othersBefore,
     );
-    assert.deepEqual(sql.prepare('SELECT * FROM archives').all(), archiveBefore);
     const duplicate = sql
       .prepare("SELECT * FROM navigation_site_overrides WHERE id='tool-regex'")
       .get();
@@ -770,7 +738,6 @@ test('directory refresh retires only the duplicate tool and fills a missing usag
     assert.equal(await readNavigationSite(env, 'tool-regex'), null);
   }
 });
-
 test('directory refresh never creates an usagi override or revives an already deleted usagi card', (t) => {
   const { sql } = setup(t);
   const migration = readFileSync(

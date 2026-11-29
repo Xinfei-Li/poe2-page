@@ -1,5 +1,5 @@
-import { admin, hash } from '../../market/server/auth.ts';
-import { json } from '../../market/server/http.ts';
+import { admin, hash } from './auth.ts';
+import { json } from './http.ts';
 import { guestbookInput, guestbookStatuses, guestbookUpdate } from '../shared/guestbook.ts';
 import type { Statement } from './navigation-catalog-api.ts';
 import { readJson } from './read-json.ts';

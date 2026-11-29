@@ -2,9 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
 import { readFileSync } from 'node:fs';
-import marketWorker from '../apps/market/server/market-worker.ts';
+import marketWorker from '../apps/home/worker.ts';
 import { navigationApi } from '../apps/home/server/navigation-api.ts';
-import { hash } from '../apps/market/server/auth.ts';
+import { hash } from '../apps/home/server/auth.ts';
 
 const origin = 'https://poe2.page';
 const endpoint = '/market/api/navigation/submissions';
@@ -17,7 +17,7 @@ const sample = (suffix = '') => ({
 
 function setup(t) {
   const db = new DatabaseSync(':memory:');
-  db.exec(readFileSync(new URL('../apps/market/schema.sql', import.meta.url), 'utf8'));
+  db.exec(readFileSync(new URL('../apps/home/server/schema.sql', import.meta.url), 'utf8'));
   t.after(() => db.close());
   const DB = {
     prepare(sql) {
@@ -109,10 +109,7 @@ test('anonymous users submit only an isolated website record, and only admins ca
   const storedLimit = db.prepare('SELECT ip_hash FROM navigation_submission_limits').get();
   assert.match(storedLimit.ip_hash, /^[0-9a-f]{64}$/);
   assert.notEqual(storedLimit.ip_hash, await hash('203.0.113.10'));
-  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM archives').get().n, 0);
-  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM atlas_archives').get().n, 0);
 });
-
 test('all navigation writes require the exact Origin at both API and worker boundaries', async (t) => {
   const { request, login, db, inbox } = setup(t);
   const cookie = await login();
@@ -139,7 +136,6 @@ test('all navigation writes require the exact Origin at both API and worker boun
   }
   assert.equal(db.prepare('SELECT status FROM navigation_submissions').get().status, 'pending');
 });
-
 test('anonymous, forged and expired sessions cannot inspect or mutate the inbox', async (t) => {
   const { request, db, inbox } = setup(t);
   assert.equal((await request(endpoint, 'POST', sample())).status, 202);
@@ -162,7 +158,6 @@ test('anonymous, forged and expired sessions cannot inspect or mutate the inbox'
   }
   assert.equal(db.prepare('SELECT COUNT(*) AS n FROM navigation_submissions').get().n, 1);
 });
-
 test('unsafe destinations, credentials and local/private IP spellings are rejected', async (t) => {
   const { request, db } = setup(t);
   for (const url of [
@@ -198,7 +193,6 @@ test('unsafe destinations, credentials and local/private IP spellings are reject
   }
   assert.equal(db.prepare('SELECT COUNT(*) AS n FROM navigation_submissions').get().n, 0);
 });
-
 test('public URLs normalize and language codes are accepted without fetching destinations', async (t) => {
   const { request, login } = setup(t);
   for (const [index, language] of ['zh-Hant', 'zh-Hans', 'en', 'all'].entries()) {
@@ -222,7 +216,6 @@ test('public URLs normalize and language codes are accepted without fetching des
     ),
   );
 });
-
 test('only expected website fields are stored and malformed or oversized requests are refused', async (t) => {
   const { request, db } = setup(t);
   for (const body of [
@@ -251,7 +244,6 @@ test('only expected website fields are stored and malformed or oversized request
   );
   assert.equal(db.prepare('SELECT COUNT(*) AS n FROM navigation_submissions').get().n, 0);
 });
-
 test('repeated URLs are private, deduplicated for one hour and never overwrite an earlier submission', async (t) => {
   const { db, request, inbox, login } = setup(t);
   const first = await request(endpoint, 'POST', sample());
@@ -278,7 +270,6 @@ test('repeated URLs are private, deduplicated for one hour and never overwrite a
   assert.equal((await inbox(cookie)).length, 2);
   assert.equal(db.prepare('SELECT COUNT(*) AS n FROM navigation_submissions').get().n, 2);
 });
-
 test('atomic rate limits allow twenty hourly attempts per IP, clean expired buckets and recover', async (t) => {
   const { db, request } = setup(t);
   const responses = await Promise.all(
@@ -304,7 +295,6 @@ test('atomic rate limits allow twenty hourly attempts per IP, clean expired buck
   assert.equal(db.prepare('SELECT COUNT(*) AS n FROM navigation_submission_limits').get().n, 1);
   assert.equal(db.prepare('SELECT count FROM navigation_submission_limits').get().count, 1);
 });
-
 test('concurrent identical submissions create only one inbox entry', async (t) => {
   const { request, db } = setup(t);
   const responses = await Promise.all(
@@ -316,20 +306,8 @@ test('concurrent identical submissions create only one inbox entry', async (t) =
   }
   assert.equal(db.prepare('SELECT COUNT(*) AS n FROM navigation_submissions').get().n, 1);
 });
-
 test('admins can paginate, filter, review and delete without mutating public market or atlas archives', async (t) => {
   const { request, login, db } = setup(t);
-  db.prepare('INSERT INTO archives(id,title,data,updated_at) VALUES(?,?,?,?)').run(
-    'keep-market',
-    'keep',
-    '{}',
-    1,
-  );
-  db.prepare('INSERT INTO atlas_archives(id,data,updated_at) VALUES(?,?,?)').run(
-    'keep-atlas',
-    '{}',
-    1,
-  );
   for (let i = 0; i < 4; i++)
     assert.equal((await request(endpoint, 'POST', sample(String(i)))).status, 202);
   const cookie = await login();
@@ -360,10 +338,7 @@ test('admins can paginate, filter, review and delete without mutating public mar
     (await adminRequest(`${endpoint}/${ids[0]}`, 'PATCH', { status: 'pending' })).status,
     404,
   );
-  assert.equal(db.prepare('SELECT id FROM archives').get().id, 'keep-market');
-  assert.equal(db.prepare('SELECT id FROM atlas_archives').get().id, 'keep-atlas');
 });
-
 test('invalid admin parameters and SQL-shaped data cannot alter other records or tables', async (t) => {
   const { request, login, db, inbox } = setup(t);
   const title = "'); DROP TABLE archives; --";
@@ -387,9 +362,8 @@ test('invalid admin parameters and SQL-shaped data cannot alter other records or
     assert.equal((await adminRequest(`${endpoint}/${id}`, 'PATCH', body)).status, 400);
   assert.equal((await adminRequest(`${endpoint}/invalid-id`, 'DELETE')).status, 400);
   assert.equal((await adminRequest(endpoint, 'PUT', {})).status, 405);
-  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM archives').get().n, 0);
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM guestbook_messages').get().n, 0);
 });
-
 test('the additive migration is repeatable on an existing database without touching saved data', () => {
   const db = new DatabaseSync(':memory:');
   try {

@@ -37,7 +37,7 @@ function imports(source) {
   return values;
 }
 
-for (const project of ['packages/ui', 'apps/home', 'apps/market']) {
+for (const project of ['packages/ui', 'apps/home']) {
   const projectRoot = path.join(root, project);
   const configPath = path.join(projectRoot, 'tsconfig.json');
   const config = ts.readConfigFile(configPath, ts.sys.readFile);

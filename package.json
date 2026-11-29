@@ -8,7 +8,6 @@
   },
   "workspaces": [
     "apps/home",
-    "apps/market",
     "packages/ui"
   ],
   "scripts": {

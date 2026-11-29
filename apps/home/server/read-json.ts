@@ -1,4 +1,4 @@
-import { json } from '../../market/server/http.ts';
+import { json } from './http.ts';
 
 export async function readJson(
   request: Request,

@@ -379,58 +379,11 @@ const commonSeeds: CatalogSeed[] = [
   },
 ];
 
-const toolSeeds: CatalogSeed[] = [
-  {
-    id: 'tool-trade',
-    title: '市集存档',
-    url: '/market/',
-    description: '保存筛选，一键打开官方交易',
-    language: 'zh-Hans',
-    category: '本站工具',
-    serverScope: 'global',
-    topics: ['economy', 'tools'],
-    mark: '市',
-    features: ['保存搜索条件', '管理市集存档', '打开官方交易'],
-    artwork: 'trade',
-  },
-  {
-    id: 'tool-atlas',
-    title: '异界天赋',
-    url: '/atlas/',
-    description: '规划分支，保存与分享方案',
-    language: 'zh-Hans',
-    category: '本站工具',
-    serverScope: 'universal',
-    topics: ['builds', 'tools'],
-    mark: '图',
-    features: ['异界天赋加点', '多分支方案', '保存与分享'],
-    artwork: 'atlas',
-  },
-  {
-    id: 'tool-leveling',
-    authorLabel: '攻略原作 · domistae',
-    title: '开荒指南',
-    url: '/poe2_leveling_guide.html',
-    description: '章节路线、任务清单与进度',
-    language: 'en',
-    category: '本站攻略',
-    serverScope: 'universal',
-    topics: ['campaign', 'tools'],
-    mark: '路',
-    features: ['分章节路线', '任务完成清单', '进度保存与导入导出'],
-    artwork: 'leveling',
-  },
-];
 export const commonWebsites: CatalogSite[] = commonSeeds.map((site, position) => ({
   ...site,
   section: 'websites',
   position,
   hidden: false,
 }));
-export const toolWebsites: CatalogSite[] = toolSeeds.map((site, position) => ({
-  ...site,
-  section: 'tools',
-  position,
-  hidden: true,
-}));
+export const toolWebsites: CatalogSite[] = [];
 export const websiteCatalog: CatalogSite[] = [...commonWebsites, ...toolWebsites];

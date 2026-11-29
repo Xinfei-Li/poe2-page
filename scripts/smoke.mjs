@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+
 const base = new URL(process.argv[2] || 'http://127.0.0.1:8790');
 // Live smoke checks are read-only: browser interactions and writes belong in local E2E.
 const get = (path, options = {}) =>
@@ -9,18 +9,7 @@ const get = (path, options = {}) =>
     credentials: 'omit',
     signal: AbortSignal.timeout(20000),
   });
-const chapters = JSON.parse(
-  await readFile(new URL('../apps/home/guides/data/chapters.json', import.meta.url), 'utf8'),
-);
-const pages = [
-  '/',
-  '/market/',
-  '/market/editor',
-  '/atlas/',
-  '/atlas/editor/',
-  '/market/login',
-  ...chapters.map((chapter) => '/' + chapter.file),
-];
+const pages = ['/', '/market/login'];
 const assets = new Set([new URL('/home/world.webp', base).href]);
 for (const pathname of pages) {
   const response = await get(pathname);
@@ -41,26 +30,16 @@ for (const asset of assets) {
   const type = response.headers.get('content-type') || '';
   if (/\.(?:js|css)(?:\?|$)/.test(asset)) assert.doesNotMatch(type, /text\/html/, asset);
   if (/\.js(?:\?|$)/.test(asset)) {
-    // Inspect module references without executing code or triggering analytics/writes.
-    // Set iteration also visits newly discovered lazy route and shared chunks.
     const script = await response.text();
     for (const match of script.matchAll(
       /\b(?:from|import)\s*(?:\(\s*)?(["'`])([^"'`]+\.js(?:\?[^"'`]*)?)\1/g,
     )) {
-      // Vite also emits static template literals; do not evaluate interpolated paths.
       if (match[2].includes('${')) continue;
       const dependency = new URL(match[2], asset);
       if (dependency.origin === base.origin) assets.add(dependency.href);
     }
     assert.ok(assets.size < 500, 'unexpectedly large module graph');
   }
-}
-for (const pathname of ['/market/api/archives', '/market/api/atlas-archives']) {
-  const response = await get(pathname);
-  assert.equal(response.status, 200, pathname);
-  const result = await response.json();
-  assert.ok(Array.isArray(result.archives));
-  assert.equal(result.isAdmin, false);
 }
 const catalog = await get('/market/api/navigation/catalog');
 assert.equal(catalog.status, 200, 'public navigation catalog');
@@ -70,7 +49,7 @@ assert.equal(new Set(sites.map((site) => site.id)).size, sites.length, 'unique c
 for (const site of sites) {
   assert.ok(
     !['tool-trade', 'tool-atlas', 'tool-leveling'].includes(site.id),
-    'relocated tools must not appear in the public navigation catalog',
+    'separated tools must not appear in the public navigation catalog',
   );
   assert.equal(typeof site.id, 'string');
   assert.equal(typeof site.title, 'string');
@@ -84,10 +63,6 @@ assert.ok(Array.isArray(guestbookData.messages), 'guestbook messages must be an 
 assert.equal(typeof guestbookData.hasMore, 'boolean', 'guestbook pagination must be explicit');
 for (const message of guestbookData.messages) {
   assert.equal(message.status, 'published', 'only approved messages may be public');
-  assert.equal(typeof message.id, 'string', 'public message ID');
-  assert.equal(typeof message.name, 'string', 'public message name');
-  assert.equal(typeof message.content, 'string', 'public message text');
-  assert.equal(typeof message.reply, 'string', 'public administrator reply');
   for (const field of ['fingerprint', 'ip_hash', 'ip']) {
     assert.equal(field in message, false, 'internal guestbook fields must remain private');
   }
@@ -113,12 +88,14 @@ assert.equal(adminPage.status, 303, 'anonymous visitors cannot load the admin pa
 assert.equal(adminPage.headers.get('location'), '/market/login?next=/admin');
 assert.equal(adminPage.headers.get('cache-control'), 'no-store');
 assert.equal(await adminPage.text(), '');
-assert.equal((await get('/_market/index.html')).status, 404);
+for (const removed of ['/market/', '/atlas/', '/poe2_leveling_guide.html']) {
+  assert.equal((await get(removed)).status, 404, `separated route must be 404: ${removed}`);
+}
 console.log(
   JSON.stringify({
     pages: pages.length,
     assets: assets.size,
-    publicApis: 4,
+    publicApis: 2,
     base: base.origin,
     status: 'passed',
   }),

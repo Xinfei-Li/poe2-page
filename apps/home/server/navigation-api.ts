@@ -1,6 +1,6 @@
-import { admin, hash } from '../../market/server/auth.ts';
+import { admin, hash } from './auth.ts';
 import { readJson } from './read-json.ts';
-import { json } from '../../market/server/http.ts';
+import { json } from './http.ts';
 import { submissionInput, submissionStatuses } from '../shared/navigation-validation.ts';
 
 interface DatabaseStatement {

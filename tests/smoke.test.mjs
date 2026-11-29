@@ -22,7 +22,11 @@ async function runSmoke(t, overrides = {}) {
       });
       response.end(isJson ? JSON.stringify(value) : value);
     };
-    if (path === '/_market/index.html') return send(404, 'Not found');
+    if (
+      ['/_market/index.html', '/market/', '/atlas/', '/poe2_leveling_guide.html'].includes(path)
+    ) {
+      return send(404, 'Not found');
+    }
     if (['/market/navigation-admin', '/market/navigation-admin/', '/admin/'].includes(path)) {
       return send(303, '', { Location: '/admin', 'Cache-Control': 'no-store' });
     }
@@ -118,7 +122,7 @@ test('live smoke only reads public resources and rejects anonymous admin access'
   }
   assert.ok(!result.requests.some((request) => request.path.includes('runtime')));
   const summary = JSON.parse(result.stdout);
-  assert.equal(summary.publicApis, 4);
+  assert.equal(summary.publicApis, 2);
   assert.equal(summary.status, 'passed');
 });
 

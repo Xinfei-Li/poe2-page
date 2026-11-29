@@ -1,4 +1,4 @@
-import { admin } from '../../market/server/auth.ts';
+import { admin } from './auth.ts';
 
 export interface HomePageEnv {
   ASSETS: { fetch(request: Request): Promise<Response> };

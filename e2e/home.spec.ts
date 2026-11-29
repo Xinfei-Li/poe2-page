@@ -64,19 +64,4 @@ test('home hides unlisted tools while direct guide URLs remain usable without ho
     'https://cnpoe.com/poe2',
   );
   await expectNoHorizontalOverflow(page);
-
-  await page.goto('/poe2_leveling_guide.html');
-  await expect(page).toHaveURL(/\/poe2_leveling_guide\.html$/);
-  await expect(
-    page.getByRole('heading', { name: 'POE 2 Leveling Guide', exact: true }),
-  ).toBeVisible();
-  await expect(page.locator('a.act-link')).toHaveCount(5);
-  await expectNoHorizontalOverflow(page);
-  await page.getByRole('link', { name: /^Act IV — Karui Archipelago/ }).click();
-  await expect(page).toHaveURL(/\/poe2_act4_guide\.html$/);
-  await expect(page.getByRole('heading', { name: 'Act IV — Wraeclast Awakens' })).toBeVisible();
-  await expect(page.locator('#progressTextComplete')).toHaveText('0 / 69');
-  await expect(page.getByRole('button', { name: 'Import Progress', exact: true })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Export Progress', exact: true })).toBeVisible();
-  await expectNoHorizontalOverflow(page);
 });

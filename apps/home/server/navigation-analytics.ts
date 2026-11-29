@@ -1,5 +1,5 @@
-import { admin, hash } from '../../market/server/auth.ts';
-import { json } from '../../market/server/http.ts';
+import { admin, hash } from './auth.ts';
+import { json } from './http.ts';
 import {
   analyticsRanges,
   navigationEvent,

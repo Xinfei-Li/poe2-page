@@ -9,8 +9,8 @@ import {
   type CatalogInput,
   type CatalogSite,
 } from '../shared/navigation-catalog.ts';
-import { admin } from '../../market/server/auth.ts';
-import { json } from '../../market/server/http.ts';
+import { admin } from './auth.ts';
+import { json } from './http.ts';
 import { readJson } from './read-json.ts';
 
 export interface Statement {

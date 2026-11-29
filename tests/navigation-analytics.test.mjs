@@ -9,7 +9,7 @@ import {
   trackSiteClick,
 } from '../apps/home/src/features/analytics/lib/navigation-analytics.ts';
 import { websiteCatalog } from '../apps/home/data/navigation.ts';
-import { hash } from '../apps/market/server/auth.ts';
+import { hash } from '../apps/home/server/auth.ts';
 
 const origin = 'https://poe2.page';
 const events = '/market/api/navigation/events';
@@ -19,7 +19,7 @@ const dayLength = 86_400_000;
 
 function setup(t) {
   const db = new DatabaseSync(':memory:');
-  db.exec(readFileSync(new URL('../apps/market/schema.sql', import.meta.url), 'utf8'));
+  db.exec(readFileSync(new URL('../apps/home/server/schema.sql', import.meta.url), 'utf8'));
   const migration = readFileSync(
     new URL('../migrations/0003-navigation-analytics.sql', import.meta.url),
     'utf8',
@@ -213,8 +213,8 @@ test('hidden, deleted and unknown sites cannot add clicks; historical clicks sur
   ).run(site.id, JSON.stringify({ ...site, hidden: true }), Date.now());
   assert.equal((await request(events, 'POST', { type: 'click', siteId: site.id })).status, 400);
   const hidden = await summary();
-  assert.equal(hidden.hiddenSites, 4);
-  assert.equal(hidden.publicSites, websiteCatalog.length - 4);
+  assert.equal(hidden.hiddenSites, 1);
+  assert.equal(hidden.publicSites, websiteCatalog.length - 1);
   assert.equal(hidden.topSites[0].hidden, true);
   db.prepare('UPDATE navigation_site_overrides SET deleted=1,data_json=NULL WHERE id=?').run(
     site.id,
@@ -261,21 +261,38 @@ test('a click uses one indexed lookup regardless of unrelated saved cards', asyn
 test('unlisted tools reject new navigation clicks even when a legacy override is visible and retain historical statistics', async (t) => {
   const { request, db, summary } = setup(t);
   const today = new Date().toISOString().slice(0, 10);
-  for (const id of ['tool-trade', 'tool-atlas', 'tool-leveling']) {
-    const tool = websiteCatalog.find((site) => site.id === id);
+  const legacyTools = [
+    { id: 'tool-trade', title: '市集存档', url: '/market/' },
+    { id: 'tool-atlas', title: '异界天赋', url: '/atlas/' },
+    { id: 'tool-leveling', title: '开荒指南', url: '/poe2_leveling_guide.html' },
+  ];
+  for (const [position, tool] of legacyTools.entries()) {
     db.prepare(
       'INSERT INTO navigation_site_overrides(id,data_json,deleted,updated_at) VALUES(?,?,0,7)',
-    ).run(id, JSON.stringify({ ...tool, hidden: false }));
+    ).run(
+      tool.id,
+      JSON.stringify({
+        title: tool.title,
+        url: tool.url,
+        description: '历史工具记录',
+        language: 'zh-Hans',
+        category: '本站工具',
+        mark: '工',
+        section: 'tools',
+        position,
+        hidden: false,
+      }),
+    );
     db.prepare('INSERT INTO navigation_daily_clicks(day,site_id,clicks) VALUES(?,?,4)').run(
       today,
-      id,
+      tool.id,
     );
-    assert.equal((await request(events, 'POST', { type: 'click', siteId: id })).status, 400);
+    assert.equal((await request(events, 'POST', { type: 'click', siteId: tool.id })).status, 400);
   }
   const result = await summary();
   assert.equal(result.totalClicks, 12);
   assert.equal(result.hiddenSites, 3);
-  assert.equal(result.publicSites, websiteCatalog.length - 3);
+  assert.equal(result.publicSites, websiteCatalog.length);
   assert.ok(result.topSites.every((site) => site.hidden && !site.deleted && site.url));
 });
 
