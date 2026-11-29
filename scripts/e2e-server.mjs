@@ -28,7 +28,7 @@ await writeFile(
       html_handling: 'none',
       not_found_handling: 'none',
     },
-    vars: { APP_ENV: 'preview' },
+    vars: { LOCAL_PORTAL: '1' },
     d1_databases: [
       {
         binding: 'DB',

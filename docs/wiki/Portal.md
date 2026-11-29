@@ -1,6 +1,6 @@
 # xinfei.li 独立入口
 
-本页说明 `xinfei.li` 入口页维护方式。预览地址为 [preview.poe2.page/xinfei/](https://preview.poe2.page/xinfei/)；正式 `poe2.page/xinfei/` 返回 404。
+本页说明 `xinfei.li` 入口页维护方式。正式站 `poe2.page/xinfei/` 返回 404；本地 E2E 测试通过 `LOCAL_PORTAL=1` 在 `127.0.0.1:8795/xinfei/` 验收同一视图。
 
 ## 当前入口
 
@@ -21,4 +21,4 @@
 - `apps/portal/worker.ts`：入口响应与只读方法；根 `worker.ts` 按主机及预览环境分流。
 - `scripts/assemble.mjs`：把样式复制到 `dist/portal-assets/portal.css`。
 
-线上入口只读检查使用 `npm run smoke:portal -- https://preview.poe2.page/xinfei/` 或 `https://xinfei.li/`；主站检查执行 `npm run smoke`。
+线上入口只读检查使用 `npm run smoke:portal -- https://xinfei.li/`；主站检查执行 `npm run smoke -- https://poe2.page`。

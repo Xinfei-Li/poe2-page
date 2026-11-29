@@ -40,22 +40,20 @@ test('portal handles HEAD and rejects writes before touching application state',
   }
 });
 
-test('portal preview is isolated from production and uses the same four-link page', async () => {
+test('local portal alias is isolated from production and uses the same four-link page', async () => {
   for (const path of ['/xinfei', '/xinfei/']) {
-    const url = 'https://preview.poe2.page' + path;
-    const response = await worker.fetch(new Request(url), { ...env, APP_ENV: 'preview' });
+    const url = 'http://127.0.0.1:8795' + path;
+    const response = await worker.fetch(new Request(url), { ...env, LOCAL_PORTAL: '1' });
     assert.equal(response.status, 200);
     assert.equal(response.headers.get('location'), null);
-    assert.equal(response.headers.get('x-poe2-environment'), 'preview');
-    assert.equal(response.headers.get('x-robots-tag'), 'noindex, nofollow');
     const actual = await worker.fetch(new Request('https://xinfei.li/'), env);
     assert.equal(await response.text(), await actual.text());
     assert.equal((await worker.fetch(new Request('https://poe2.page' + path), env)).status, 404);
   }
 });
 
-test('portal stylesheet is served on its own host and in preview without a cross-domain redirect', async () => {
-  for (const origin of ['https://xinfei.li', 'https://preview.poe2.page']) {
+test('portal stylesheet is served on its own host and local test origin without a cross-domain redirect', async () => {
+  for (const origin of ['https://xinfei.li', 'http://127.0.0.1:8795']) {
     const response = await worker.fetch(new Request(origin + '/portal-assets/portal.css'), env);
     assert.equal(response.status, 200);
     assert.equal(response.headers.get('location'), null);
