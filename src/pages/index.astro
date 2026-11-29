@@ -1,5 +1,33 @@
 ---
-import navigation from '../data/navigation.json';
+import '../styles/home.css';
+import rawNav from '../data/navigation.json';
+import rawConfig from '../data/site-config.json';
+import Header from '../components/Header.astro';
+import ContactDialog from '../components/ContactDialog.astro';
+import PersonalDialogs from '../components/PersonalDialogs.astro';
+import Footer from '../components/Footer.astro';
+import {
+  languageLabels,
+  serverScopeLabels,
+  siteTopics,
+  topicLabels,
+  type CatalogSite,
+  type NavigationData,
+  type SitePublicConfig,
+} from '../scripts/types.ts';
+import { isPublicCatalogSite, siteDomain } from '../scripts/filters.ts';
+
+const navigation = rawNav as NavigationData;
+const publicSites: CatalogSite[] = [...navigation.sites]
+  .filter(isPublicCatalogSite)
+  .sort((a, b) => a.position - b.position || a.id.localeCompare(b.id));
+
+const config: SitePublicConfig = {
+  ...rawConfig,
+  contactEmail: (import.meta.env.PUBLIC_CONTACT_EMAIL as string | undefined)?.trim() || rawConfig.contactEmail,
+  turnstileSiteKey:
+    (import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undefined)?.trim() || rawConfig.turnstileSiteKey,
+};
 ---
 
 <!doctype html>
@@ -7,12 +35,159 @@ import navigation from '../data/navigation.json';
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>PoE2.page</title>
+    <meta name="description" content="PoE2.page 流放之路 2（Path of Exile 2）非官方玩家常用网站导航。" />
+    <link rel="icon" type="image/svg+xml" href="/home/favicon.svg" />
+    <title>PoE2.page · 流放之路 2 玩家导航</title>
   </head>
   <body>
-    <main>
-      <h1>PoE2.page</h1>
-      <p>Sites loaded: {navigation.sites.length}</p>
-    </main>
+    <a class="skip-link" href="#directory-panel">跳到网站目录</a>
+    <div id="poe2-app-root" data-card-size="medium">
+      <Header />
+
+      <main class="navigation-shell">
+        <div class="directory-heading">
+          <div>
+            <p class="directory-kicker">PATH OF EXILE 2 DIRECTORY</p>
+            <p class="directory-caption">精选 PoE2 常用工具、资料库与攻略社区，个人收藏仅保存在本机浏览器</p>
+          </div>
+          <label class="site-search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="M20 20l-3.5-3.5"></path>
+            </svg>
+            <span class="sr-only">搜索网站</span>
+            <input id="site-search-input" type="search" placeholder="搜索站名、用途、域名..." autocomplete="off" />
+          </label>
+        </div>
+
+        <div id="storage-notice" class="navigation-notice" role="status" hidden></div>
+
+        <section class="navigation-filters" aria-label="目录筛选">
+          <div class="filter-row">
+            <span class="filter-label">区服</span>
+            <div class="filter-options" role="group" aria-label="区服筛选">
+              <button type="button" data-scope-filter="all" aria-pressed="true">全部</button>
+              <button type="button" data-scope-filter="global" aria-pressed="false">国际服</button>
+              <button type="button" data-scope-filter="china" aria-pressed="false">国服</button>
+              <button type="button" data-scope-filter="universal" aria-pressed="false">通用</button>
+            </div>
+          </div>
+
+          <div class="filter-row filter-topic-row" id="filter-topic-row" data-expanded="false">
+            <span class="filter-label">用途</span>
+            <button type="button" class="filter-disclosure" id="btn-toggle-topics" aria-expanded="false">
+              <span>按用途筛选</span>
+              <span>展开 / 收起 ▾</span>
+            </button>
+            <div class="filter-options filter-topics" role="group" aria-label="用途筛选">
+              <button type="button" data-topic-filter="all" aria-pressed="true">全部用途</button>
+              {
+                siteTopics.map((topic) => (
+                  <button type="button" data-topic-filter={topic} aria-pressed="false">
+                    {topicLabels[topic]}
+                    <span data-topic-count={topic}>
+                      {publicSites.filter((s) => s.topics?.includes(topic)).length}
+                    </span>
+                  </button>
+                ))
+              }
+            </div>
+          </div>
+
+          <div class="filter-feedback" id="filter-feedback" hidden>
+            <span id="filter-summary"></span>
+            <button type="button" id="btn-reset-filters">清除全部筛选</button>
+          </div>
+        </section>
+
+        <div class="directory-panel" id="directory-panel">
+          <section class="directory-section directory-section--empty-favorites" id="favorites">
+            <div class="section-heading">
+              <div>
+                <span class="section-number">01</span>
+                <h2>最爱的网站</h2>
+                <span class="section-count">0</span>
+              </div>
+              <p class="section-hint">收藏仅保存在当前浏览器</p>
+            </div>
+            <p class="empty-favorites-hint">点击卡片上的星标，将网站放在这里。</p>
+          </section>
+
+          <section class="directory-section" id="websites">
+            <div class="section-heading">
+              <div>
+                <span class="section-number">02</span>
+                <h2>常用网站</h2>
+                <span class="section-count">{publicSites.length}</span>
+              </div>
+            </div>
+            <div class="website-grid">
+              {
+                publicSites.map((site) => {
+                  const primaryTopic = site.topics?.[0];
+                  const scope = site.serverScope ?? 'unknown';
+                  return (
+                    <article
+                      class="website-card"
+                      data-site-id={site.id}
+                      data-topic={primaryTopic}
+                    >
+                      <a class="website-link" href={site.url} target="_blank" rel="noopener noreferrer">
+                        <span class="website-mark" aria-hidden="true">{site.mark}</span>
+                        <span class="website-copy">
+                          <h3>{site.title}</h3>
+                          {site.description && <p class="website-description">{site.description}</p>}
+                          {site.authorLabel && <span class="website-author">{site.authorLabel}</span>}
+                          <span class="website-domain">{siteDomain(site.url)}</span>
+                          <span class="website-taxonomy">
+                            <span class="website-scope">{serverScopeLabels[scope]}</span>
+                            {(site.topics ?? []).slice(0, 3).map((t) => (
+                              <span>{topicLabels[t]}</span>
+                            ))}
+                          </span>
+                          {site.features && site.features.length > 0 && (
+                            <ul class="website-features">
+                              {site.features.map((f) => (
+                                <li>{f}</li>
+                              ))}
+                            </ul>
+                          )}
+                        </span>
+                      </a>
+                      <span class="language-badge" title="网站语言">{languageLabels[site.language]}</span>
+                      <div class="website-actions">
+                        <button
+                          type="button"
+                          class="icon-button favorite-button"
+                          data-toggle-fav={site.id}
+                          aria-pressed="false"
+                          title="加入收藏"
+                          aria-label={`收藏 ${site.title}`}
+                        >
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                            <polygon points="12 2.5 14.9 8.6 21.6 9.5 16.7 14.1 17.9 20.8 12 17.5 6.1 20.8 7.3 14.1 2.4 9.5 9.1 8.6 12 2.5" />
+                          </svg>
+                        </button>
+                      </div>
+                    </article>
+                  );
+                })
+              }
+            </div>
+          </section>
+        </div>
+
+        <Footer config={config} />
+      </main>
+    </div>
+
+    <ContactDialog config={config} />
+    <PersonalDialogs />
+
+    <script id="poe2-catalog-data" type="application/json" set:html={JSON.stringify(navigation.sites)} />
+    <script id="poe2-site-config" type="application/json" set:html={JSON.stringify(config)} />
+    <script>
+      import '../scripts/home-app.ts';
+    </script>
   </body>
 </html>
