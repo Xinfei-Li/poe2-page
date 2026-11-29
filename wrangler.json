@@ -29,23 +29,5 @@
       "database_name": "poe2-market",
       "database_id": "78a33a77-81a0-4e68-a861-ff3552dbacf3"
     }
-  ],
-  "env": {
-    "preview": {
-      "name": "poe2-page-preview",
-      "workers_dev": true,
-      "preview_urls": false,
-      "routes": [{ "pattern": "preview.poe2.page", "custom_domain": true }],
-      "vars": {
-        "APP_ENV": "preview"
-      },
-      "d1_databases": [
-        {
-          "binding": "DB",
-          "database_name": "poe2-page-preview",
-          "database_id": "684f92d8-1cf7-4b67-b213-f294ef195e9c"
-        }
-      ]
-    }
-  }
+  ]
 }

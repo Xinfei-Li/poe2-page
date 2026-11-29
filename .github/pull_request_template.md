@@ -10,7 +10,7 @@
 
 - [ ] 已检查本次 diff 与暂存区，无密钥、数据库、备份和临时文件
 - [ ] `npm run check:all`
-- [ ] `npm run deploy:check` 与 `npm run deploy:preview:check`
+- [ ] `npm run deploy:check`
 - [ ] 已更新相关文档，README 保持简洁
 
 ## 发布与回退

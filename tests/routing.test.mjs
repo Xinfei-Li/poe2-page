@@ -101,17 +101,14 @@ test('the separate navigation admin page requires a valid session before serving
     /^poe2_admin_session=[a-f0-9]{64}; Path=\/; HttpOnly; Secure; SameSite=Strict; Max-Age=28800$/,
   );
   const cookie = login.headers.get('set-cookie').split(';')[0];
-  for (const environment of [protectedEnv, { ...protectedEnv, APP_ENV: 'preview' }]) {
-    const response = await worker.fetch(
-      new Request('https://poe2.page' + path, { headers: { cookie } }),
-      environment,
-    );
-    assert.equal(response.status, 200);
-    assert.equal(await response.text(), '/index.html');
-    assert.equal(response.headers.get('cache-control'), 'no-store');
-    assert.equal(response.headers.get('x-robots-tag'), 'noindex, nofollow');
-    assert.equal(response.headers.get('x-poe2-environment'), environment.APP_ENV ?? null);
-  }
+  const response = await worker.fetch(
+    new Request('https://poe2.page' + path, { headers: { cookie } }),
+    protectedEnv,
+  );
+  assert.equal(response.status, 200);
+  assert.equal(await response.text(), '/index.html');
+  assert.equal(response.headers.get('cache-control'), 'no-store');
+  assert.equal(response.headers.get('x-robots-tag'), 'noindex, nofollow');
   const api = await worker.fetch(
     new Request('https://poe2.page/api/navigation/submissions'),
     protectedEnv,
@@ -162,12 +159,11 @@ test('the separate navigation admin page requires a valid session before serving
   );
 });
 
-test('private navigation redirects retain preview isolation and authentication failures never serve the page', async () => {
-  const path = 'https://preview.poe2.page/admin';
-  const preview = await worker.fetch(new Request(path), { ...env, APP_ENV: 'preview' });
-  assert.equal(preview.status, 303);
-  assert.equal(preview.headers.get('x-poe2-environment'), 'preview');
-  assert.equal(preview.headers.get('location'), '/login?next=/admin');
+test('private navigation redirects cleanly and authentication failures never serve the page', async () => {
+  const path = 'https://poe2.page/admin';
+  const anon = await worker.fetch(new Request(path), env);
+  assert.equal(anon.status, 303);
+  assert.equal(anon.headers.get('location'), '/login?next=/admin');
   const unavailable = await worker.fetch(
     new Request(path, { headers: { cookie: `poe2_admin_session=${'a'.repeat(64)}` } }),
     {

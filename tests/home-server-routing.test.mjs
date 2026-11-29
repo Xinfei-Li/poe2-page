@@ -89,9 +89,8 @@ test('all home API families retain source checks and private read authorization'
   }
 });
 
-test('home API outages retain the host error response and preview headers', async () => {
+test('home API outages retain the host error response without falling back to HTML', async () => {
   const response = await worker.fetch(request('/api/navigation/catalog'), {
-    APP_ENV: 'preview',
     ASSETS: {
       async fetch() {
         assert.fail('An API failure must never fall back to an application document');
@@ -105,8 +104,6 @@ test('home API outages retain the host error response and preview headers', asyn
   });
   assert.equal(response.status, 503);
   assert.equal(response.headers.get('cache-control'), 'no-store');
-  assert.equal(response.headers.get('x-robots-tag'), 'noindex, nofollow');
-  assert.equal(response.headers.get('x-poe2-environment'), 'preview');
   assert.deepEqual(await response.json(), {
     error: '服务暂时不可用，请稍后重试。',
   });
