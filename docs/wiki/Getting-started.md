@@ -6,7 +6,7 @@
 
 ```sh
 npm ci
-npx wrangler d1 execute poe2-market --local --file apps/market/schema.sql
+npx wrangler d1 execute poe2-market --local --file apps/home/server/schema.sql
 npm run dev
 ```
 

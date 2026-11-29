@@ -52,7 +52,7 @@ npm run deploy:preview:check
 
 ## 数据库备份与迁移
 
-新本地环境使用 `apps/market/schema.sql` 初始化。已有线上数据库按编号执行缺失迁移，不能用旧初始化或重置脚本覆盖。
+新本地环境使用 `apps/home/server/schema.sql` 初始化。已有线上数据库按编号执行缺失迁移，不能用旧初始化或重置脚本覆盖。
 
 首页导航迁移表、依赖关系和完整 PowerShell 示例只在 [导航迁移契约](https://github.com/Xinfei-Li/poe2-page/blob/main/docs/navigation-home.md#数据库迁移与发布) 维护。每次确认备份和迁移成功后再继续，记录已执行状态，不把迁移当作每次部署的初始化步骤。
 
@@ -94,14 +94,14 @@ npx wrangler secret put ADMIN_PASSWORD --env preview
 本地预览使用本机模拟数据库：
 
 ```sh
-npx wrangler d1 execute DB --env preview --local --file apps/market/schema.sql
+npx wrangler d1 execute DB --env preview --local --file apps/home/server/schema.sql
 npm run dev:preview
 ```
 
 仅在新建或恢复预览数据库时可远程初始化，不能把命令改成正式环境：
 
 ```sh
-npx wrangler d1 execute DB --env preview --remote --file apps/market/schema.sql
+npx wrangler d1 execute DB --env preview --remote --file apps/home/server/schema.sql
 ```
 
 `npm run deploy:preview` 与 `npm run deploy` 是手动发布命令，都会实际部署。日常发布优先遵循上述 PR 和自动部署流程；手动维护仍需使用已验证提交、正确环境和发布后 smoke。
