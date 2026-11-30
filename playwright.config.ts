@@ -1,33 +1,47 @@
-import { randomBytes } from 'node:crypto';
-import { defineConfig, devices } from '@playwright/test';
+import { defineConfig } from '@playwright/test';
 
-// This password belongs only to the disposable local test database.
-process.env.E2E_ADMIN_PASSWORD ||= randomBytes(24).toString('base64url');
+const port = Number(process.env.E2E_PORT || 8798);
+const baseURL = `http://127.0.0.1:${port}`;
 
 export default defineConfig({
   testDir: './e2e',
   fullyParallel: false,
   workers: 1,
-  forbidOnly: Boolean(process.env.CI),
   retries: 0,
-  timeout: 45_000,
-  expect: { timeout: 10_000 },
-  reporter: [['list'], ['html', { open: 'never' }]],
+  timeout: 30_000,
+  expect: { timeout: 8_000 },
+  reporter: [['list']],
   use: {
-    baseURL: 'http://127.0.0.1:8795',
+    baseURL,
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
-    video: 'off',
   },
   projects: [
-    { name: 'desktop', use: { ...devices['Desktop Chrome'] } },
-    { name: 'mobile', use: { ...devices['Pixel 7'] } },
+    {
+      name: 'desktop',
+      use: {
+        browserName: 'chromium',
+        viewport: { width: 1280, height: 800 },
+      },
+    },
+    {
+      name: 'mobile',
+      use: {
+        browserName: 'chromium',
+        viewport: { width: 390, height: 844 },
+        isMobile: true,
+        hasTouch: true,
+      },
+    },
   ],
   webServer: {
-    command: 'node scripts/e2e-server.mjs',
-    url: 'http://127.0.0.1:8795/api/navigation/catalog',
+    command: `node scripts/e2e-server.mjs`,
+    url: baseURL,
     reuseExistingServer: false,
-    timeout: 90_000,
-    env: { E2E_ADMIN_PASSWORD: process.env.E2E_ADMIN_PASSWORD },
+    timeout: 60_000,
+    env: {
+      ...process.env,
+      E2E_PORT: String(port),
+    },
   },
 });

@@ -17,10 +17,14 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - name: Validate navigation catalog JSON
+        run: node --experimental-strip-types scripts/validate-navigation.mjs
+      - run: npm run format:check
       - run: npm run check
       - run: npx playwright install --with-deps --only-shell chromium
       - run: npm run test:e2e
-      - run: npm run deploy:check
+      - name: Validate Cloudflare Worker bundle
+        run: npx wrangler deploy --dry-run
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:

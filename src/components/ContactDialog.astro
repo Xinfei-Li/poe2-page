@@ -1,0 +1,133 @@
+---
+import { CONTACT_CATEGORIES, type SitePublicConfig } from '../scripts/types.ts';
+
+interface Props {
+  config: SitePublicConfig;
+}
+
+const { config } = Astro.props;
+const hasEmail = Boolean(config.contactEmail);
+const hasTurnstile = Boolean(config.turnstileSiteKey);
+const canSubmit = hasEmail && hasTurnstile;
+---
+
+<dialog class="navigation-dialog" id="dialog-contact" aria-labelledby="contact-dialog-title">
+  <header>
+    <h2 id="contact-dialog-title">联系作者</h2>
+    <button type="button" class="icon-button" data-close-dialog aria-label="关闭弹窗">✕</button>
+  </header>
+
+  <div class="contact-channels">
+    <div class="contact-channel-card">
+      <strong>Email 我</strong>
+      {
+        hasEmail ? (
+          <>
+            <span id="contact-email-text">{config.contactEmail}</span>
+            <div class="contact-channel-actions">
+              <a href={`mailto:${config.contactEmail}`}>发邮件</a>
+              <button type="button" id="btn-copy-email" data-email={config.contactEmail}>复制邮箱</button>
+            </div>
+          </>
+        ) : (
+          <span>暂未配置公开联系邮箱，请通过 B站 私信联系</span>
+        )
+      }
+    </div>
+
+    <a class="contact-channel-card" href={config.bilibiliUrl} target="_blank" rel="noopener noreferrer">
+      <strong>我的 B站</strong>
+      <span>{config.bilibiliLabel} ↗</span>
+    </a>
+
+    <a class="contact-channel-card" href={config.githubUrl} target="_blank" rel="noopener noreferrer">
+      <strong>GitHub 仓库</strong>
+      <span>Xinfei-Li/poe2-page ↗</span>
+    </a>
+  </div>
+
+  <form class="website-form" id="contact-form" novalidate>
+    <div class="field-group">
+      <span>问题分类</span>
+      <div class="contact-categories" role="group" aria-label="问题分类">
+        {
+          CONTACT_CATEGORIES.map((item, idx) => (
+            <button
+              type="button"
+              class="contact-cat-btn"
+              data-contact-category={item.id}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+            >
+              {item.label}
+            </button>
+          ))
+        }
+      </div>
+      <input type="hidden" name="category" id="contact-category-input" value="bug" />
+    </div>
+
+    <div id="contact-site-fields" hidden>
+      <div class="field-group" style="margin-bottom: 12px;">
+        <label for="contact-website-name">网站名称 <span id="contact-site-req-mark">*</span></label>
+        <input id="contact-website-name" name="websiteName" type="text" maxlength="60" placeholder="例如：PoE2DB 编年史" />
+      </div>
+      <div class="field-group">
+        <label for="contact-website-url">网站链接（http/https）<span id="contact-url-req-mark">*</span></label>
+        <input id="contact-website-url" name="websiteUrl" type="url" maxlength="2048" placeholder="https://example.com" />
+      </div>
+    </div>
+
+    <label>
+      <span>直接留言（仅发送给站长，不会公开展示）</span>
+      <textarea
+        id="contact-message"
+        name="message"
+        minlength="10"
+        maxlength="4000"
+        required
+        placeholder="请描述遇到的问题、推荐理由或建议（10–4000 字）..."
+      ></textarea>
+      <div class="field-meta">
+        <span>请勿填写账号密码或敏感信息</span>
+        <span id="contact-char-count">0 / 4000</span>
+      </div>
+    </label>
+
+    <label>
+      <span>回复邮箱（可选，方便站长回复你）</span>
+      <input id="contact-reply-email" name="replyEmail" type="email" maxlength="160" placeholder="可选：you@example.com" />
+    </label>
+
+    <div class="honeypot-field" aria-hidden="true">
+      <label>
+        <span>Leave blank</span>
+        <input type="text" name="honeypot" id="contact-honeypot" tabindex="-1" autocomplete="off" />
+      </label>
+    </div>
+
+    <div id="contact-turnstile-wrap">
+      {
+        hasTurnstile ? (
+          <div id="contact-turnstile-widget" data-sitekey={config.turnstileSiteKey}></div>
+        ) : (
+          <p class="form-note">人机验证（Turnstile）尚未配置，表单提交暂不可用。</p>
+        )
+      }
+    </div>
+
+    {
+      !hasEmail && (
+        <p class="form-note">站长尚未配置收件邮箱（PUBLIC_CONTACT_EMAIL），直接留言提交已禁用。</p>
+      )
+    }
+
+    <div id="contact-feedback" role="status" aria-live="polite" hidden></div>
+
+    <footer class="dialog-footer">
+      <button type="button" class="quiet-button" data-close-dialog>取消</button>
+      <button type="submit" class="primary-button" id="contact-submit-btn" disabled={!canSubmit}>
+        发送私密留言
+      </button>
+    </footer>
+  </form>
+</dialog>

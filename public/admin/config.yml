@@ -1,0 +1,124 @@
+backend:
+  name: github
+  repo: Xinfei-Li/poe2-page
+  branch: main
+  base_url: https://poe2.page
+  auth_endpoint: /api/cms/auth
+
+# Prevent local dev from writing directly to remote main (use `npx decap-server` locally)
+local_backend: true
+
+locale: zh_Hans
+site_url: https://poe2.page
+display_url: https://poe2.page
+media_folder: public/home
+public_folder: /home
+
+collections:
+  - name: directory
+    label: 网址导航目录
+    editor:
+      preview: false
+    files:
+      - name: navigation
+        label: PoE2.page 收录站点与分类
+        file: src/data/navigation.json
+        format: json
+        fields:
+          - label: Schema Version
+            name: schemaVersion
+            widget: hidden
+            default: 1
+
+          - label: 分类列表（保留原 ID，勿随意重编号）
+            name: categories
+            widget: list
+            summary: '{{fields.order}} · {{fields.name}} ({{fields.id}})'
+            fields:
+              - { label: 分类 ID, name: id, widget: string }
+              - { label: 分类名称, name: name, widget: string }
+              - {
+                  label: 排序位置,
+                  name: order,
+                  widget: number,
+                  value_type: int,
+                  min: 0,
+                  default: 0,
+                }
+
+          - label: 网站卡片列表
+            name: sites
+            widget: list
+            summary: '{{fields.position}} · {{fields.title}} [{{fields.category}}]'
+            fields:
+              - label: 站点唯一 ID（保留旧 ID 以兼容用户星标收藏）
+                name: id
+                widget: string
+                pattern:
+                  [
+                    '^[a-z0-9][a-z0-9-]{0,63}$|^site:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$',
+                    '请使用小写字母/数字/连字符，或保留原 UUID 编号',
+                  ]
+              - { label: 网站名称, name: title, widget: string }
+              - { label: 公开网址（http/https）, name: url, widget: string }
+              - { label: 简短描述, name: description, widget: string, required: false, default: '' }
+              - label: 网站语言
+                name: language
+                widget: select
+                default: zh-Hans
+                options:
+                  - { label: 简体中文, value: zh-Hans }
+                  - { label: 繁体中文, value: zh-Hant }
+                  - { label: 英文, value: en }
+                  - { label: 多语言, value: all }
+              - { label: 分类标签, name: category, widget: string }
+              - label: 适用区服
+                name: serverScope
+                widget: select
+                required: false
+                default: unknown
+                options:
+                  - { label: 通用, value: universal }
+                  - { label: 国际服, value: global }
+                  - { label: 国服, value: china }
+                  - { label: 待核实, value: unknown }
+              - label: 用途主题（多选）
+                name: topics
+                widget: select
+                multiple: true
+                required: false
+                options:
+                  - { label: 剧情攻略, value: campaign }
+                  - { label: BD 配装, value: builds }
+                  - { label: 资料查询, value: database }
+                  - { label: 攻略文档, value: documents }
+                  - { label: 交易物价, value: economy }
+                  - { label: 物品过滤, value: filters }
+                  - { label: 藏身处, value: hideout }
+                  - { label: 论坛社区, value: community }
+                  - { label: 官方资讯, value: official }
+                  - { label: 实用工具, value: tools }
+                  - { label: 外观折扣, value: cosmetics }
+              - { label: 卡片徽标（1-4字）, name: mark, widget: string }
+              - { label: 作者/来源说明（可选）, name: authorLabel, widget: string, required: false }
+              - label: 特点摘要（最多 6 条，大卡片显示）
+                name: features
+                widget: list
+                required: false
+                field: { label: 特点, name: item, widget: string }
+              - label: 所属区块
+                name: section
+                widget: select
+                default: websites
+                options:
+                  - { label: 常用网站, value: websites }
+                  - { label: 工具目录, value: tools }
+              - {
+                  label: 排序位置（整数）,
+                  name: position,
+                  widget: number,
+                  value_type: int,
+                  min: 0,
+                  default: 0,
+                }
+              - { label: 隐藏此卡片, name: hidden, widget: boolean, default: false }
