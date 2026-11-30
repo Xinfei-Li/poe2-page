@@ -19,8 +19,9 @@ test('src/data/navigation.json matches schemaVersion 1 and preserves all legacy 
   }
 });
 
-test('site-config.json does not fabricate contact email and preserves Bilibili channel', () => {
-  assert.equal(rawConfig.contactEmail, '');
+test('site-config.json exposes configured contact email, Turnstile site key, and Bilibili channel', () => {
+  assert.equal(rawConfig.contactEmail, 'mo.k3@outlook.com');
+  assert.equal(rawConfig.turnstileSiteKey, '0x4AAAAAAGY_o2ZhdXv-UG_Q');
   assert.equal(rawConfig.bilibiliUrl, 'https://space.bilibili.com/143541859');
   assert.equal(rawConfig.bilibiliLabel, 'B站:墨客Mok3');
 });
