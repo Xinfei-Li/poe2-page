@@ -1,9 +1,9 @@
 {
-  "contactEmail": "",
+  "contactEmail": "mo.k3@outlook.com",
   "bilibiliLabel": "B站:墨客Mok3",
   "bilibiliUrl": "https://space.bilibili.com/143541859",
   "githubUrl": "https://github.com/Xinfei-Li/poe2-page",
-  "turnstileSiteKey": "",
+  "turnstileSiteKey": "0x4AAAAAAGY_o2ZhdXv-UG_Q",
   "monitoring": {
     "webAnalyticsUrl": "https://dash.cloudflare.com/?to=/:account/web-analytics",
     "workerObservabilityUrl": "https://dash.cloudflare.com/?to=/:account/workers/services/view/poe2-page/production/observability/logs"

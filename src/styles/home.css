@@ -24,8 +24,16 @@ body {
   margin: 0;
   min-width: 320px;
   overflow-x: clip;
-  background: #0e1115 url('/home/world.webp') no-repeat fixed top center;
-  background-size: cover;
+  background-color: #0e1115;
+  background-image:
+    url('/home/world.webp'),
+    url('data:image/webp;base64,UklGRsQAAABXRUJQVlA4ILgAAABwBwCdASpAADgAPsFapkynpaOiLBgI0PAYCWcA0qwn/+/wj/Jal0Lw/pGS9+MrYPbFfoVvQhddJxT5LjZ7yp6FiWBrwAD+9qnrQV3lqSqs4d2jLBziwyeFDrRZ5j3hmDrn8ZKYR1WaXrPl/aCE67GgOCP/rII3AuRBRzzO+6uJeEB0xCN1mxyHL51lKAfUUcMv2SvPeQwO7VImVUH9onLaX5ej3U9OnH4caprS6FkW4TVkrODnIAAA');
+  background-repeat: no-repeat, no-repeat;
+  background-attachment: fixed, fixed;
+  background-position:
+    top center,
+    top center;
+  background-size: cover, cover;
   font-size: 14px;
   line-height: 1.6;
 }
@@ -972,6 +980,12 @@ svg {
 }
 
 @media (max-width: 800px) {
+  body {
+    background-image:
+      url('/home/world-mobile.webp'),
+      url('data:image/webp;base64,UklGRsQAAABXRUJQVlA4ILgAAABwBwCdASpAADgAPsFapkynpaOiLBgI0PAYCWcA0qwn/+/wj/Jal0Lw/pGS9+MrYPbFfoVvQhddJxT5LjZ7yp6FiWBrwAD+9qnrQV3lqSqs4d2jLBziwyeFDrRZ5j3hmDrn8ZKYR1WaXrPl/aCE67GgOCP/rII3AuRBRzzO+6uJeEB0xCN1mxyHL51lKAfUUcMv2SvPeQwO7VImVUH9onLaX5ej3U9OnH4caprS6FkW4TVkrODnIAAA');
+    background-attachment: scroll, scroll;
+  }
   .directory-panel {
     padding: 16px 12px;
   }

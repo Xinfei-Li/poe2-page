@@ -151,22 +151,29 @@ test.describe('PoE2.page Astro + Decap CMS interactive acceptance', () => {
     await expect(page.locator('#favorites [data-site-id="usagi-deals"]')).toBeVisible();
   });
 
-  test('contact modal disables submission cleanly when unconfigured and preserves Bilibili/GitHub links', async ({
+  test('contact modal displays configured Email, Turnstile widget, and Bilibili/GitHub links', async ({
     page,
   }, testInfo) => {
+    await page.route('https://challenges.cloudflare.com/turnstile/v0/api.js*', async (route) => {
+      await route.fulfill({ status: 200, contentType: 'application/javascript', body: '' });
+    });
     await page.goto('/');
     await page.locator('[data-open-contact]').first().click();
 
     const dialog = page.locator('#dialog-contact');
     await expect(dialog).toBeVisible();
-    await expect(page.locator('#contact-submit-btn')).toBeDisabled();
-    await expect(dialog).toContainText('Turnstile');
+    await expect(page.locator('#contact-submit-btn')).toBeEnabled();
+    await expect(dialog.locator('a[href="mailto:mo.k3@outlook.com"]')).toBeVisible();
+    await expect(dialog.locator('#contact-turnstile-widget')).toHaveAttribute(
+      'data-sitekey',
+      '0x4AAAAAAGY_o2ZhdXv-UG_Q',
+    );
     await expect(dialog).toContainText('B站:墨客Mok3');
     await expect(dialog.locator('a[href="https://space.bilibili.com/143541859"]')).toBeVisible();
     await expect(dialog.locator('a[href="https://github.com/Xinfei-Li/poe2-page"]')).toBeVisible();
 
     if (testInfo.project.name === 'desktop') {
-      await page.screenshot({ path: path.join(shotDir, 'desktop-contact-unconfigured.png') });
+      await page.screenshot({ path: path.join(shotDir, 'desktop-contact-configured.png') });
     }
 
     // Keyboard Escape closes the native contact dialog cleanly
@@ -177,22 +184,6 @@ test.describe('PoE2.page Astro + Decap CMS interactive acceptance', () => {
   test('contact modal validates all five categories and handles mocked 200, 429, and 502 responses without sending real mail', async ({
     page,
   }, testInfo) => {
-    // Inject non-secret test public config & mock Turnstile script so we can test full form UI without real mail/Turnstile
-    await page.route('/', async (route) => {
-      const response = await route.fetch();
-      let html = await response.text();
-      html = html
-        .replace('"contactEmail":""', '"contactEmail":"test-mock@example.invalid"')
-        .replace('"turnstileSiteKey":""', '"turnstileSiteKey":"test-site-key"')
-        .replace('disabled=""', '')
-        .replace('id="contact-submit-btn" disabled', 'id="contact-submit-btn"')
-        .replace(
-          '<p class="form-note">人机验证（Turnstile）尚未配置，表单提交暂不可用。</p>',
-          '<div id="contact-turnstile-widget" data-sitekey="test-site-key"></div>',
-        );
-      await route.fulfill({ response, body: html });
-    });
-
     await page.route('https://challenges.cloudflare.com/turnstile/v0/api.js*', async (route) => {
       await route.fulfill({
         status: 200,
