@@ -85,494 +85,725 @@
   ],
   "sites": [
     {
-      "id": "lakemem0ry-poe2-tools",
-      "title": "PoE2 做装模拟 & 正则",
-      "url": "https://lakemem0ry.github.io/poe_2_tools/",
-      "description": "中文做装模拟与市集词缀正则",
-      "language": "all",
-      "category": "工具",
-      "mark": "装",
-      "authorLabel": "作者 · LMemory氿忆",
-      "features": ["全机制做装模拟", "实时概率与DPS", "市集词缀正则"],
-      "serverScope": "universal",
-      "topics": ["tools", "database"],
-      "section": "websites",
-      "position": 0,
-      "hidden": false,
-      "homeGroup": "daily",
-      "needsProxy": true
-    },
-    {
-      "id": "poe2db",
-      "title": "PoE2DB 编年史",
-      "url": "https://poe2db.tw/cn/",
-      "description": "装备、技能与词缀资料",
-      "language": "all",
-      "category": "数据库",
-      "mark": "DB",
-      "features": ["物品数据库", "技能资料", "词缀查询"],
-      "serverScope": "universal",
-      "topics": ["database", "builds"],
+      "homeGroup": "essential",
+      "topics": [
+        "database",
+        "builds"
+      ],
       "section": "websites",
       "position": 1,
       "hidden": false,
-      "homeGroup": "essential"
+      "mark": "DB",
+      "url": "https://poe2db.tw/cn/",
+      "serverScope": "universal",
+      "title": "PoE2DB 编年史",
+      "language": "all",
+      "id": "poe2db",
+      "description": "装备、技能与词缀资料",
+      "features": [
+        "物品数据库",
+        "技能资料",
+        "词缀查询"
+      ],
+      "category": "数据库"
     },
     {
-      "id": "cnpoe",
-      "title": "流放工坊",
-      "url": "https://cnpoe.com/poe2",
-      "description": "正则、汉化与工具导航",
+      "homeGroup": "daily",
+      "topics": [
+        "tools",
+        "database"
+      ],
+      "section": "websites",
+      "authorLabel": "作者 · LMemory氿忆",
+      "position": 0,
+      "hidden": false,
+      "mark": "装",
+      "url": "https://lakemem0ry.github.io/poe_2_tools/",
+      "serverScope": "universal",
+      "needsProxy": true,
+      "title": "PoE2 做装模拟 & 正则",
+      "language": "all",
+      "id": "lakemem0ry-poe2-tools",
+      "description": "中文做装模拟与市集词缀正则",
+      "features": [
+        "全机制做装模拟",
+        "实时概率与DPS",
+        "市集词缀正则"
+      ],
+      "category": "工具"
+    },
+    {
+      "topics": [
+        "economy",
+        "tools",
+        "filters",
+        "database"
+      ],
+      "section": "websites",
+      "authorLabel": "作者 · 棱镜poe2lens",
+      "position": 6,
+      "hidden": false,
+      "mark": "镜",
+      "url": "https://poe2lens.com/",
+      "serverScope": "unknown",
+      "title": "PoE2 Lens 工具箱",
       "language": "zh-Hans",
-      "category": "工具",
-      "mark": "工",
+      "id": "poe2lens",
+      "description": "物价、收益计算与过滤器编辑",
+      "features": [
+        "进入后选择 PoE2",
+        "物价与收益参考",
+        "在线过滤器编辑"
+      ],
+      "category": "工具"
+    },
+    {
+      "topics": [
+        "database",
+        "builds",
+        "tools"
+      ],
+      "section": "websites",
       "authorLabel": "作者 · 狮子歌哥烦恼风",
-      "features": ["正则工坊", "汉化资源", "社区工具"],
-      "serverScope": "universal",
-      "topics": ["database", "builds", "tools"],
-      "section": "websites",
       "position": 2,
-      "hidden": false
-    },
-    {
-      "id": "usagi-deals",
-      "title": "PoE2 折扣商品",
-      "url": "https://poe.usaginest.com/",
-      "description": "查看可用时装与仓库折扣",
-      "language": "zh-Hans",
-      "category": "折扣",
-      "mark": "%",
-      "authorLabel": "作者 · 海绵宝宝爪巴儿",
-      "features": ["PoE2 可用商品", "外观折扣", "仓库折扣"],
-      "serverScope": "global",
-      "topics": ["cosmetics"],
-      "section": "websites",
-      "position": 3,
-      "hidden": false
-    },
-    {
-      "id": "baicai-workshop",
-      "title": "白菜工坊",
-      "url": "https://www.poe2ggg.com/",
-      "description": "做装模拟、过滤器与物价",
-      "language": "zh-Hans",
-      "category": "工具",
-      "mark": "白",
-      "authorLabel": "个人站",
-      "features": ["做装模拟", "物品过滤器", "物价查询"],
+      "hidden": false,
+      "mark": "工",
+      "url": "https://cnpoe.com/poe2",
       "serverScope": "universal",
-      "topics": ["filters", "database", "economy", "tools"],
-      "section": "websites",
-      "position": 4,
-      "hidden": false
+      "title": "流放工坊",
+      "language": "zh-Hans",
+      "id": "cnpoe",
+      "description": "正则、汉化与工具导航",
+      "features": [
+        "正则工坊",
+        "汉化资源",
+        "社区工具"
+      ],
+      "category": "工具"
     },
     {
-      "id": "poe2-official",
-      "title": "PoE2 官网",
-      "url": "https://pathofexile2.com/en",
-      "description": "公告、赛季与游戏资讯",
-      "language": "en",
-      "category": "官方",
-      "mark": "II",
-      "features": ["官方公告", "赛季资讯", "游戏介绍"],
+      "topics": [
+        "cosmetics"
+      ],
+      "section": "websites",
+      "authorLabel": "作者 · 海绵宝宝爪巴儿",
+      "position": 3,
+      "hidden": false,
+      "mark": "%",
+      "url": "https://poe.usaginest.com/",
       "serverScope": "global",
-      "topics": ["official"],
+      "title": "PoE2 折扣商品",
+      "language": "zh-Hans",
+      "id": "usagi-deals",
+      "description": "查看可用时装与仓库折扣",
+      "features": [
+        "PoE2 可用商品",
+        "外观折扣",
+        "仓库折扣"
+      ],
+      "category": "折扣"
+    },
+    {
+      "topics": [
+        "filters",
+        "database",
+        "economy",
+        "tools"
+      ],
+      "section": "websites",
+      "authorLabel": "个人站",
+      "position": 4,
+      "hidden": false,
+      "mark": "白",
+      "url": "https://www.poe2ggg.com/",
+      "serverScope": "universal",
+      "title": "白菜工坊",
+      "language": "zh-Hans",
+      "id": "baicai-workshop",
+      "description": "做装模拟、过滤器与物价",
+      "features": [
+        "做装模拟",
+        "物品过滤器",
+        "物价查询"
+      ],
+      "category": "工具"
+    },
+    {
+      "homeGroup": "daily",
+      "topics": [
+        "documents",
+        "database"
+      ],
+      "section": "websites",
+      "authorLabel": "作者 · LPY仙人",
+      "position": 25,
+      "hidden": false,
+      "mark": "册",
+      "url": "https://docs.qq.com/doc/DRnNZZGd4RkJFeXh1",
+      "serverScope": "unknown",
+      "title": "流放之路2异界百科全书",
+      "language": "zh-Hans",
+      "id": "lpy-atlas-encyclopedia",
+      "description": "玩家整理的异界攻略与资料",
+      "features": [
+        "腾讯文档",
+        "异界攻略",
+        "留意区服与版本差异"
+      ],
+      "category": "攻略文档"
+    },
+    {
+      "homeGroup": "essential",
+      "topics": [
+        "official"
+      ],
       "section": "websites",
       "position": 5,
       "hidden": false,
-      "homeGroup": "essential"
-    },
-    {
-      "id": "poe2lens",
-      "title": "PoE2 Lens 工具箱",
-      "url": "https://poe2lens.com/",
-      "description": "物价、收益计算与过滤器编辑",
-      "language": "zh-Hans",
-      "category": "工具",
-      "mark": "镜",
-      "authorLabel": "作者 · 棱镜poe2lens",
-      "features": ["进入后选择 PoE2", "物价与收益参考", "在线过滤器编辑"],
-      "serverScope": "unknown",
-      "topics": ["economy", "tools", "filters", "database"],
-      "section": "websites",
-      "position": 6,
-      "hidden": false
-    },
-    {
-      "id": "caimogu-poe2",
-      "title": "踩蘑菇 · 国际服",
-      "url": "https://poe2.caimogu.cc/",
-      "description": "国际服资料与玩家攻略",
-      "language": "zh-Hans",
-      "category": "社区",
-      "mark": "蘑",
-      "features": ["国际服资料", "流派分享", "玩家讨论"],
+      "mark": "II",
+      "url": "https://pathofexile2.com/en",
       "serverScope": "global",
-      "topics": ["community", "database", "builds", "campaign"],
-      "section": "websites",
-      "position": 7,
-      "hidden": false
+      "title": "PoE2 官网",
+      "language": "en",
+      "id": "poe2-official",
+      "description": "公告、赛季与游戏资讯",
+      "features": [
+        "官方公告",
+        "赛季资讯",
+        "游戏介绍"
+      ],
+      "category": "官方"
     },
     {
-      "id": "caimogu-poe2-cn",
-      "title": "踩蘑菇 · 国服",
-      "url": "https://poe2cn.caimogu.cc/",
-      "description": "国服资料、流派与攻略",
-      "language": "zh-Hans",
-      "category": "社区",
-      "mark": "蘑",
-      "features": ["国服资料", "流派分享", "玩家讨论"],
-      "serverScope": "china",
-      "topics": ["community", "database", "builds", "campaign"],
+      "topics": [
+        "community",
+        "database",
+        "builds",
+        "campaign"
+      ],
       "section": "websites",
       "position": 8,
-      "hidden": false
+      "hidden": false,
+      "mark": "蘑",
+      "url": "https://poe2cn.caimogu.cc/",
+      "serverScope": "china",
+      "title": "踩蘑菇 · 国服",
+      "language": "zh-Hans",
+      "id": "caimogu-poe2-cn",
+      "description": "国服资料、流派与攻略",
+      "features": [
+        "国服资料",
+        "流派分享",
+        "玩家讨论"
+      ],
+      "category": "社区"
     },
     {
-      "id": "poe2-trade",
-      "title": "官方交易",
-      "url": "https://www.pathofexile.com/trade2",
-      "description": "搜索装备与通货交易",
-      "language": "en",
-      "category": "交易",
-      "mark": "⇄",
-      "features": ["装备筛选", "通货兑换", "联系卖家"],
-      "serverScope": "global",
-      "topics": ["economy", "official"],
+      "homeGroup": "essential",
+      "topics": [
+        "economy",
+        "official"
+      ],
       "section": "websites",
       "position": 9,
       "hidden": false,
-      "homeGroup": "essential"
+      "mark": "⇄",
+      "url": "https://www.pathofexile.com/trade2",
+      "serverScope": "global",
+      "title": "官方交易",
+      "language": "en",
+      "id": "poe2-trade",
+      "description": "搜索装备与通货交易",
+      "features": [
+        "装备筛选",
+        "通货兑换",
+        "联系卖家"
+      ],
+      "category": "交易"
     },
     {
-      "id": "poe-ninja",
-      "title": "poe.ninja",
-      "url": "https://poe.ninja/poe2/builds",
-      "description": "热门流派与角色搭配",
-      "language": "en",
-      "category": "BD",
-      "mark": "N",
-      "authorLabel": "作者 · Rasmus",
-      "features": ["热门流派", "角色装备", "天赋搭配"],
-      "serverScope": "global",
-      "topics": ["builds", "economy", "database"],
+      "homeGroup": "essential",
+      "topics": [
+        "builds",
+        "economy",
+        "database"
+      ],
       "section": "websites",
+      "authorLabel": "作者 · Rasmus",
       "position": 10,
       "hidden": false,
-      "homeGroup": "essential"
+      "mark": "N",
+      "url": "https://poe.ninja/poe2/builds",
+      "serverScope": "global",
+      "title": "poe.ninja",
+      "language": "en",
+      "id": "poe-ninja",
+      "description": "热门流派与角色搭配",
+      "features": [
+        "热门流派",
+        "角色装备",
+        "天赋搭配"
+      ],
+      "category": "BD"
     },
     {
-      "id": "mobalytics",
-      "title": "Mobalytics",
-      "url": "https://mobalytics.gg/poe-2",
-      "description": "流派攻略与开荒参考",
-      "language": "en",
-      "category": "BD",
-      "mark": "M",
-      "features": ["开荒构筑", "技能搭配", "流派指南"],
-      "serverScope": "universal",
-      "topics": ["builds", "campaign", "database", "tools"],
+      "topics": [
+        "builds",
+        "campaign",
+        "database",
+        "tools"
+      ],
       "section": "websites",
       "position": 11,
-      "hidden": false
-    },
-    {
-      "id": "filterblade",
-      "title": "FilterBlade",
-      "url": "https://www.filterblade.xyz/?game=Poe2",
-      "description": "自定义掉落物品过滤器",
-      "language": "en",
-      "category": "工具",
-      "mark": "F",
-      "authorLabel": "团队 · NeverSink 等",
-      "features": ["掉落过滤", "自定义规则", "过滤器导出"],
-      "serverScope": "global",
-      "topics": ["filters", "tools"],
-      "section": "websites",
-      "position": 12,
-      "hidden": false
-    },
-    {
-      "id": "bahamut-poe2",
-      "title": "巴哈姆特 · PoE2",
-      "url": "https://forum.gamer.com.tw/B.php?bsn=82273",
-      "description": "繁体流派攻略与玩家讨论",
-      "language": "zh-Hant",
-      "category": "社区",
-      "mark": "巴",
-      "features": ["流派攻略", "新手交流", "繁体社区"],
+      "hidden": false,
+      "mark": "M",
+      "url": "https://mobalytics.gg/poe-2",
       "serverScope": "universal",
-      "topics": ["community", "builds", "campaign"],
+      "title": "Mobalytics",
+      "language": "en",
+      "id": "mobalytics",
+      "description": "流派攻略与开荒参考",
+      "features": [
+        "开荒构筑",
+        "技能搭配",
+        "流派指南"
+      ],
+      "category": "BD"
+    },
+    {
+      "topics": [
+        "filters",
+        "tools"
+      ],
+      "section": "websites",
+      "authorLabel": "团队 · NeverSink 等",
+      "position": 12,
+      "hidden": false,
+      "mark": "F",
+      "url": "https://www.filterblade.xyz/?game=Poe2",
+      "serverScope": "global",
+      "title": "FilterBlade",
+      "language": "en",
+      "id": "filterblade",
+      "description": "自定义掉落物品过滤器",
+      "features": [
+        "掉落过滤",
+        "自定义规则",
+        "过滤器导出"
+      ],
+      "category": "工具"
+    },
+    {
+      "topics": [
+        "community",
+        "builds",
+        "campaign"
+      ],
       "section": "websites",
       "position": 13,
       "hidden": false,
-      "needsProxy": true
+      "mark": "巴",
+      "url": "https://forum.gamer.com.tw/B.php?bsn=82273",
+      "serverScope": "universal",
+      "needsProxy": true,
+      "title": "巴哈姆特 · PoE2",
+      "language": "zh-Hant",
+      "id": "bahamut-poe2",
+      "description": "繁体流派攻略与玩家讨论",
+      "features": [
+        "流派攻略",
+        "新手交流",
+        "繁体社区"
+      ],
+      "category": "社区"
     },
     {
-      "id": "poe2-codex",
-      "title": "流放 Codex",
-      "url": "https://domistae.github.io/poe2-leveling/index.html",
-      "description": "剧情、终局与做装指南",
-      "language": "en",
-      "category": "攻略",
-      "mark": "CX",
-      "authorLabel": "个人站 · domistae",
-      "features": ["剧情指引", "终局攻略", "做装指南"],
-      "serverScope": "universal",
-      "topics": ["campaign", "database", "tools"],
+      "topics": [
+        "campaign",
+        "database",
+        "tools"
+      ],
       "section": "websites",
+      "authorLabel": "个人站 · domistae",
       "position": 14,
-      "hidden": false
+      "hidden": false,
+      "mark": "CX",
+      "url": "https://domistae.github.io/poe2-leveling/index.html",
+      "serverScope": "universal",
+      "title": "流放 Codex",
+      "language": "en",
+      "id": "poe2-codex",
+      "description": "剧情、终局与做装指南",
+      "features": [
+        "剧情指引",
+        "终局攻略",
+        "做装指南"
+      ],
+      "category": "攻略"
     },
     {
-      "id": "craft-of-exile",
-      "title": "Craft of Exile",
-      "url": "https://www.craftofexile.com/?game=poe2",
-      "description": "装备制作模拟与计算",
-      "language": "en",
-      "category": "工具",
-      "mark": "C",
-      "features": ["制作模拟", "词缀组合", "概率计算"],
-      "serverScope": "universal",
-      "topics": ["database", "tools"],
+      "homeGroup": "essential",
+      "topics": [
+        "database",
+        "tools"
+      ],
       "section": "websites",
       "position": 15,
       "hidden": false,
-      "homeGroup": "essential"
+      "mark": "C",
+      "url": "https://www.craftofexile.com/?game=poe2",
+      "serverScope": "universal",
+      "title": "Craft of Exile",
+      "language": "en",
+      "id": "craft-of-exile",
+      "description": "装备制作模拟与计算",
+      "features": [
+        "制作模拟",
+        "词缀组合",
+        "概率计算"
+      ],
+      "category": "工具"
     },
     {
-      "id": "pob2",
-      "title": "Path of Building 2",
-      "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2",
-      "description": "离线配装与伤害计算",
-      "language": "en",
-      "category": "工具",
-      "mark": "PB",
-      "features": ["离线配装", "天赋规划", "伤害计算"],
-      "serverScope": "universal",
-      "topics": ["builds", "tools"],
+      "homeGroup": "essential",
+      "topics": [
+        "builds",
+        "tools"
+      ],
       "section": "websites",
       "position": 16,
       "hidden": false,
-      "homeGroup": "essential"
+      "mark": "PB",
+      "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2",
+      "serverScope": "universal",
+      "title": "Path of Building 2",
+      "language": "en",
+      "id": "pob2",
+      "description": "离线配装与伤害计算",
+      "features": [
+        "离线配装",
+        "天赋规划",
+        "伤害计算"
+      ],
+      "category": "工具"
     },
     {
-      "id": "hideoutshowcase-poe2",
-      "title": "HideoutShowcase · PoE2",
-      "url": "https://hideoutshowcase.com/hideouts/search?game_version=2&has_mtx=2&hideout_type=0&page=1&search_period=0",
-      "description": "浏览 PoE2 藏身处布局",
-      "language": "en",
-      "category": "藏身处",
-      "mark": "屋",
-      "features": ["PoE2 布局筛选", "基础藏身处与装饰", "导入前核对版本"],
-      "serverScope": "universal",
-      "topics": ["hideout"],
+      "topics": [
+        "hideout"
+      ],
       "section": "websites",
       "position": 17,
-      "hidden": false
+      "hidden": false,
+      "mark": "屋",
+      "url": "https://hideoutshowcase.com/hideouts/search?game_version=2&has_mtx=2&hideout_type=0&page=1&search_period=0",
+      "serverScope": "universal",
+      "title": "HideoutShowcase · PoE2",
+      "language": "en",
+      "id": "hideoutshowcase-poe2",
+      "description": "浏览 PoE2 藏身处布局",
+      "features": [
+        "PoE2 布局筛选",
+        "基础藏身处与装饰",
+        "导入前核对版本"
+      ],
+      "category": "藏身处"
     },
     {
-      "id": "poecurrency-cn",
-      "title": "国服通货监控",
-      "url": "https://poecurrency.top/",
-      "description": "国服通货行情与走势",
-      "language": "zh-Hans",
-      "category": "物价",
-      "mark": "价",
-      "features": ["进入后选择 POE2", "每小时价格记录", "OCR 行情仅供参考"],
-      "serverScope": "china",
-      "topics": ["economy", "tools"],
+      "topics": [
+        "economy",
+        "tools"
+      ],
       "section": "websites",
       "position": 18,
-      "hidden": false
+      "hidden": false,
+      "mark": "价",
+      "url": "https://poecurrency.top/",
+      "serverScope": "china",
+      "title": "国服通货监控",
+      "language": "zh-Hans",
+      "id": "poecurrency-cn",
+      "description": "国服通货行情与走势",
+      "features": [
+        "进入后选择 POE2",
+        "每小时价格记录",
+        "OCR 行情仅供参考"
+      ],
+      "category": "物价"
     },
     {
-      "id": "poe2-wiki",
-      "title": "PoE2 Wiki",
-      "url": "https://www.poe2wiki.net/wiki/Path_of_Exile_2_Wiki",
-      "description": "机制、任务与物品百科",
-      "language": "en",
-      "category": "百科",
-      "mark": "W",
-      "features": ["机制说明", "剧情与终局百科", "内容按版本核对"],
-      "serverScope": "universal",
-      "topics": ["database", "campaign"],
+      "topics": [
+        "database",
+        "campaign"
+      ],
       "section": "websites",
       "position": 19,
-      "hidden": false
+      "hidden": false,
+      "mark": "W",
+      "url": "https://www.poe2wiki.net/wiki/Path_of_Exile_2_Wiki",
+      "serverScope": "universal",
+      "title": "PoE2 Wiki",
+      "language": "en",
+      "id": "poe2-wiki",
+      "description": "机制、任务与物品百科",
+      "features": [
+        "机制说明",
+        "剧情与终局百科",
+        "内容按版本核对"
+      ],
+      "category": "百科"
     },
     {
-      "id": "exiled-exchange-2",
-      "title": "Exiled Exchange 2",
-      "url": "https://kvan7.github.io/Exiled-Exchange-2/download",
-      "description": "游戏内物品查价工具",
-      "language": "en",
-      "category": "查价",
-      "mark": "EE",
-      "features": ["物品快捷查价", "需安装桌面程序", "国服支持未确认"],
-      "serverScope": "global",
-      "topics": ["economy", "tools"],
+      "topics": [
+        "economy",
+        "tools"
+      ],
       "section": "websites",
       "position": 20,
-      "hidden": false
+      "hidden": false,
+      "mark": "EE",
+      "url": "https://kvan7.github.io/Exiled-Exchange-2/download",
+      "serverScope": "global",
+      "title": "Exiled Exchange 2",
+      "language": "en",
+      "id": "exiled-exchange-2",
+      "description": "游戏内物品查价工具",
+      "features": [
+        "物品快捷查价",
+        "需安装桌面程序",
+        "国服支持未确认"
+      ],
+      "category": "查价"
     },
     {
-      "id": "poe2-skill-tree",
-      "title": "PoE2 天赋规划",
-      "url": "https://www.poe2.dev/skill-tree",
-      "description": "在线规划角色天赋与升华",
-      "language": "en",
-      "category": "BD",
-      "mark": "树",
-      "features": ["角色天赋加点", "升华与节点搜索", "测试版，核对游戏版本"],
-      "serverScope": "universal",
-      "topics": ["builds", "tools"],
+      "topics": [
+        "builds",
+        "tools"
+      ],
       "section": "websites",
       "position": 21,
-      "hidden": false
+      "hidden": false,
+      "mark": "树",
+      "url": "https://www.poe2.dev/skill-tree",
+      "serverScope": "universal",
+      "title": "PoE2 天赋规划",
+      "language": "en",
+      "id": "poe2-skill-tree",
+      "description": "在线规划角色天赋与升华",
+      "features": [
+        "角色天赋加点",
+        "升华与节点搜索",
+        "测试版，核对游戏版本"
+      ],
+      "category": "BD"
     },
     {
-      "id": "poe2-skills",
-      "title": "POE2 Skills",
-      "url": "https://poe2skills.com/skill",
-      "description": "技能数值与辅助兼容查询",
-      "language": "en",
-      "category": "技能",
-      "mark": "技",
-      "features": ["技能等级数值", "辅助宝石兼容", "核对所用游戏版本"],
-      "serverScope": "universal",
-      "topics": ["database", "builds", "tools"],
+      "topics": [
+        "database",
+        "builds",
+        "tools"
+      ],
       "section": "websites",
       "position": 22,
-      "hidden": false
+      "hidden": false,
+      "mark": "技",
+      "url": "https://poe2skills.com/skill",
+      "serverScope": "universal",
+      "title": "POE2 Skills",
+      "language": "en",
+      "id": "poe2-skills",
+      "description": "技能数值与辅助兼容查询",
+      "features": [
+        "技能等级数值",
+        "辅助宝石兼容",
+        "核对所用游戏版本"
+      ],
+      "category": "技能"
     },
     {
-      "id": "yile-filter",
-      "title": "一乐过滤",
-      "url": "https://filtereditor.cn/",
-      "description": "国服 PoE2 过滤器编辑",
-      "language": "zh-Hans",
-      "category": "过滤器",
-      "mark": "滤",
-      "features": ["选择 PoE2 版本", "中文过滤规则", "通货与宝石分级"],
-      "serverScope": "china",
-      "topics": ["filters", "tools"],
+      "topics": [
+        "filters",
+        "tools"
+      ],
       "section": "websites",
       "position": 23,
-      "hidden": false
+      "hidden": false,
+      "mark": "滤",
+      "url": "https://filtereditor.cn/",
+      "serverScope": "china",
+      "title": "一乐过滤",
+      "language": "zh-Hans",
+      "id": "yile-filter",
+      "description": "国服 PoE2 过滤器编辑",
+      "features": [
+        "选择 PoE2 版本",
+        "中文过滤规则",
+        "通货与宝石分级"
+      ],
+      "category": "过滤器"
     },
     {
-      "id": "poe2-cn-official",
-      "title": "PoE2 国服官网",
-      "url": "https://poe2.qq.com/main.shtml",
-      "description": "国服公告、活动与下载",
-      "language": "zh-Hans",
-      "category": "官方",
-      "mark": "官",
-      "features": ["腾讯国服入口", "官方新闻公告", "客户端下载"],
-      "serverScope": "china",
-      "topics": ["official"],
+      "topics": [
+        "official"
+      ],
       "section": "websites",
       "position": 24,
-      "hidden": false
-    },
-    {
-      "id": "lpy-atlas-encyclopedia",
-      "title": "流放之路2异界百科全书",
-      "url": "https://docs.qq.com/doc/DRnNZZGd4RkJFeXh1",
-      "description": "玩家整理的异界攻略与资料",
-      "language": "zh-Hans",
-      "category": "攻略文档",
-      "mark": "册",
-      "authorLabel": "作者 · LPY仙人",
-      "features": ["腾讯文档", "异界攻略", "留意区服与版本差异"],
-      "serverScope": "unknown",
-      "topics": ["documents", "database"],
-      "section": "websites",
-      "position": 25,
       "hidden": false,
-      "homeGroup": "daily"
+      "mark": "官",
+      "url": "https://poe2.qq.com/main.shtml",
+      "serverScope": "china",
+      "title": "PoE2 国服官网",
+      "language": "zh-Hans",
+      "id": "poe2-cn-official",
+      "description": "国服公告、活动与下载",
+      "features": [
+        "腾讯国服入口",
+        "官方新闻公告",
+        "客户端下载"
+      ],
+      "category": "官方"
     },
     {
-      "id": "demoncat-poe2-portal",
-      "title": "惡魔貓 POE2 傳送門",
-      "url": "https://docs.google.com/spreadsheets/d/1ocEV64YaIBxKvZj5igXdim7k7VNXroQPa038mDHzhps/",
-      "description": "攻略、开荒与资源入口汇总",
-      "language": "zh-Hant",
-      "category": "攻略文档",
-      "mark": "猫",
-      "authorLabel": "作者 · 惡魔貓與幾吉點點",
-      "features": ["Google 表格", "作者攻略入口", "访问依赖 Google 服务"],
-      "serverScope": "unknown",
-      "topics": ["documents", "campaign", "builds"],
+      "topics": [
+        "documents",
+        "campaign",
+        "builds"
+      ],
       "section": "websites",
+      "authorLabel": "作者 · 惡魔貓與幾吉點點",
       "position": 26,
       "hidden": false,
-      "needsProxy": true
+      "mark": "猫",
+      "url": "https://docs.google.com/spreadsheets/d/1ocEV64YaIBxKvZj5igXdim7k7VNXroQPa038mDHzhps/",
+      "serverScope": "unknown",
+      "needsProxy": true,
+      "title": "惡魔貓 POE2 傳送門",
+      "language": "zh-Hant",
+      "id": "demoncat-poe2-portal",
+      "description": "攻略、开荒与资源入口汇总",
+      "features": [
+        "Google 表格",
+        "作者攻略入口",
+        "访问依赖 Google 服务"
+      ],
+      "category": "攻略文档"
     },
     {
-      "id": "guigui-poe2-guide",
-      "title": "龟龟流放大本营",
-      "url": "https://www.yuque.com/wudixiaoguigui/gvtzt7",
-      "description": "流放小龟整理的玩家攻略知识库",
-      "language": "zh-Hans",
-      "category": "攻略文档",
-      "mark": "龟",
+      "topics": [
+        "documents",
+        "builds",
+        "campaign",
+        "database"
+      ],
+      "section": "websites",
       "authorLabel": "作者 · 流放小龟",
-      "features": ["语雀知识库", "作者攻略", "留意区服与版本差异"],
-      "serverScope": "universal",
-      "topics": ["documents", "builds", "campaign", "database"],
-      "section": "websites",
       "position": 27,
-      "hidden": false
-    },
-    {
-      "id": "sulo-temple-planner",
-      "title": "Sulo 神庙规划",
-      "url": "https://sulozor.github.io/#/atziri-temple",
-      "description": "在线规划阿兹里神庙布局",
-      "language": "en",
-      "category": "在线工具",
-      "mark": "庙",
-      "authorLabel": "个人站 · Sulo",
-      "features": ["浏览器内规划", "神庙布局", "留意区服与版本差异"],
+      "hidden": false,
+      "mark": "龟",
+      "url": "https://www.yuque.com/wudixiaoguigui/gvtzt7",
       "serverScope": "universal",
-      "topics": ["tools"],
+      "title": "龟龟流放大本营",
+      "language": "zh-Hans",
+      "id": "guigui-poe2-guide",
+      "description": "流放小龟整理的玩家攻略知识库",
+      "features": [
+        "语雀知识库",
+        "作者攻略",
+        "留意区服与版本差异"
+      ],
+      "category": "攻略文档"
+    },
+    {
+      "topics": [
+        "tools"
+      ],
       "section": "websites",
+      "authorLabel": "个人站 · Sulo",
       "position": 28,
-      "hidden": false
+      "hidden": false,
+      "mark": "庙",
+      "url": "https://sulozor.github.io/#/atziri-temple",
+      "serverScope": "universal",
+      "title": "Sulo 神庙规划",
+      "language": "en",
+      "id": "sulo-temple-planner",
+      "description": "在线规划阿兹里神庙布局",
+      "features": [
+        "浏览器内规划",
+        "神庙布局",
+        "留意区服与版本差异"
+      ],
+      "category": "在线工具"
     },
     {
-      "id": "yiguoyu-poe2-docs",
-      "title": "炖了一锅鱼 · 文档总集",
-      "url": "https://docs.qq.com/doc/DRnpERmFpRVFyckZY",
-      "description": "PoE2 新手流程、通货与装备资料",
-      "language": "zh-Hans",
-      "category": "攻略文档",
-      "mark": "鱼",
+      "topics": [
+        "documents",
+        "campaign",
+        "database"
+      ],
+      "section": "websites",
       "authorLabel": "作者 · 炖了一锅鱼",
-      "features": ["进入后选择 PoE2", "腾讯文档总集", "按文档注明版本使用"],
-      "serverScope": "unknown",
-      "topics": ["documents", "campaign", "database"],
-      "section": "websites",
       "position": 29,
-      "hidden": false
+      "hidden": false,
+      "mark": "鱼",
+      "url": "https://docs.qq.com/doc/DRnpERmFpRVFyckZY",
+      "serverScope": "unknown",
+      "title": "炖了一锅鱼 · 文档总集",
+      "language": "zh-Hans",
+      "id": "yiguoyu-poe2-docs",
+      "description": "PoE2 新手流程、通货与装备资料",
+      "features": [
+        "进入后选择 PoE2",
+        "腾讯文档总集",
+        "按文档注明版本使用"
+      ],
+      "category": "攻略文档"
     },
     {
-      "id": "aming-campaign-doc",
-      "title": "阿明 · 完整剧情通关流程",
-      "url": "https://docs.qq.com/doc/DQ1J0aUNUS0poZEtE",
-      "description": "剧情顺序与永久属性收集清单",
-      "language": "zh-Hans",
-      "category": "攻略文档",
-      "mark": "明",
-      "authorLabel": "作者 · 阿明",
-      "features": ["腾讯文档", "剧情与属性清单", "按文档注明版本使用"],
-      "serverScope": "unknown",
-      "topics": ["documents", "campaign"],
+      "topics": [
+        "documents",
+        "campaign"
+      ],
       "section": "websites",
+      "authorLabel": "作者 · 阿明",
       "position": 30,
-      "hidden": false
+      "hidden": false,
+      "mark": "明",
+      "url": "https://docs.qq.com/doc/DQ1J0aUNUS0poZEtE",
+      "serverScope": "unknown",
+      "title": "阿明 · 完整剧情通关流程",
+      "language": "zh-Hans",
+      "id": "aming-campaign-doc",
+      "description": "剧情顺序与永久属性收集清单",
+      "features": [
+        "腾讯文档",
+        "剧情与属性清单",
+        "按文档注明版本使用"
+      ],
+      "category": "攻略文档"
+    },
+    {
+      "topics": [
+        "community",
+        "database",
+        "builds",
+        "campaign"
+      ],
+      "section": "websites",
+      "position": 7,
+      "hidden": false,
+      "mark": "蘑",
+      "url": "https://poe2.caimogu.cc/",
+      "serverScope": "global",
+      "title": "踩蘑菇 · 国际服",
+      "language": "zh-Hans",
+      "id": "caimogu-poe2",
+      "description": "国际服资料与玩家攻略",
+      "features": [
+        "国际服资料",
+        "流派分享",
+        "玩家讨论"
+      ],
+      "category": "社区"
     }
   ]
 }
