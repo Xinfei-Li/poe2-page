@@ -1,10 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import {
-  compareNavigationSites,
-  validateNavigationDocument,
-} from '../src/server/navigation-schema.ts';
+import { validateNavigationDocument } from '../src/server/navigation-schema.ts';
 
 const repoRoot = fileURLToPath(new URL('../', import.meta.url));
 export const DEFAULT_NAVIGATION_FILE = path.join(repoRoot, 'src', 'data', 'navigation.json');
@@ -20,18 +17,6 @@ export async function validateNavigationFile(filePath = DEFAULT_NAVIGATION_FILE)
 
   const result = validateNavigationDocument(parsed);
   if (!result.ok) return result;
-
-  const sorted = [...result.data.sites].sort(compareNavigationSites);
-  const orderingErrors = [];
-  for (let i = 0; i < sorted.length; i++) {
-    if (sorted[i].id !== result.data.sites[i].id) {
-      orderingErrors.push(
-        `sites order is not canonical at index ${i}: expected "${sorted[i].id}", found "${result.data.sites[i].id}".`,
-      );
-      break;
-    }
-  }
-  if (orderingErrors.length) return { ok: false, errors: orderingErrors };
 
   return {
     ok: true,

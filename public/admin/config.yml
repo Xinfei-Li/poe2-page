@@ -52,10 +52,10 @@ collections:
                   default: 0,
                 }
 
-          - label: 网站卡片列表
+          - label: 网站卡片列表（直接拖拽上下排序即可）
             name: sites
             widget: list
-            summary: '{{fields.position}} · {{fields.title}} [{{fields.category}}]'
+            summary: '{{fields.title}} [{{fields.category}}]'
             fields:
               - label: 站点唯一 ID（保留旧 ID 以兼容用户星标收藏）
                 name: id
@@ -120,11 +120,9 @@ collections:
                   - { label: 常用网站, value: websites }
                   - { label: 工具目录, value: tools }
               - {
-                  label: 排序位置（整数）,
+                  label: 排序位置（兼容保留，列表顺序以拖拽为准）,
                   name: position,
-                  widget: number,
-                  value_type: int,
-                  min: 0,
+                  widget: hidden,
                   default: 0,
                 }
               - { label: 隐藏此卡片, name: hidden, widget: boolean, default: false }

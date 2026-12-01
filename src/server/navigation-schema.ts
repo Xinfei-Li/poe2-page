@@ -270,9 +270,14 @@ export function validateNavigationSite(value: unknown): NavigationSite | null {
   const id = isNavigationSiteId(body.id) ? body.id : null;
   const title = cleanText(body.title, 60);
   const url = catalogWebsiteUrl(body.url);
-  const description = cleanText(body.description, 160, true);
+  const description =
+    body.description === undefined || body.description === null
+      ? ''
+      : cleanText(body.description, 160, true);
   const category = cleanText(body.category, 40);
   const mark = cleanText(body.mark, 8);
+  const position = body.position === undefined || body.position === null ? 0 : body.position;
+  const hidden = body.hidden === undefined || body.hidden === null ? false : body.hidden;
 
   if (
     !id ||
@@ -283,23 +288,23 @@ export function validateNavigationSite(value: unknown): NavigationSite | null {
     !category ||
     !mark ||
     (body.section !== 'websites' && body.section !== 'tools') ||
-    !Number.isSafeInteger(body.position) ||
-    (body.position as number) < 0 ||
-    (body.position as number) > 1_000_000 ||
-    typeof body.hidden !== 'boolean'
+    !Number.isSafeInteger(position) ||
+    (position as number) < 0 ||
+    (position as number) > 1_000_000 ||
+    typeof hidden !== 'boolean'
   ) {
     return null;
   }
 
   let authorLabel: string | undefined;
-  if (body.authorLabel !== undefined) {
+  if (body.authorLabel !== undefined && body.authorLabel !== null) {
     const cleaned = cleanText(body.authorLabel, 60, true);
     if (cleaned === null) return null;
     if (cleaned) authorLabel = cleaned;
   }
 
   let features: string[] | undefined;
-  if (body.features !== undefined) {
+  if (body.features !== undefined && body.features !== null) {
     if (!Array.isArray(body.features) || body.features.length > 6) return null;
     const cleaned = body.features.map((item) => cleanText(item, 50));
     if (cleaned.some((item) => item === null)) return null;
@@ -307,7 +312,7 @@ export function validateNavigationSite(value: unknown): NavigationSite | null {
   }
 
   let artwork: NavigationArtwork | undefined;
-  if (body.artwork !== undefined) {
+  if (body.artwork !== undefined && body.artwork !== null && body.artwork !== '') {
     if (
       typeof body.artwork !== 'string' ||
       !(navigationArtworks as readonly string[]).includes(body.artwork)
@@ -318,13 +323,13 @@ export function validateNavigationSite(value: unknown): NavigationSite | null {
   }
 
   let serverScope: ServerScope | undefined;
-  if (body.serverScope !== undefined) {
+  if (body.serverScope !== undefined && body.serverScope !== null && body.serverScope !== '') {
     if (!isServerScope(body.serverScope)) return null;
     serverScope = body.serverScope;
   }
 
   let topics: SiteTopic[] | undefined;
-  if (body.topics !== undefined) {
+  if (body.topics !== undefined && body.topics !== null) {
     if (
       !Array.isArray(body.topics) ||
       body.topics.length > 6 ||
@@ -333,11 +338,11 @@ export function validateNavigationSite(value: unknown): NavigationSite | null {
     ) {
       return null;
     }
-    topics = [...body.topics];
+    if (body.topics.length) topics = [...body.topics];
   }
 
   let homeGroup: HomeGroup | undefined;
-  if (body.homeGroup !== undefined && body.homeGroup !== '') {
+  if (body.homeGroup !== undefined && body.homeGroup !== null && body.homeGroup !== '') {
     if (
       typeof body.homeGroup !== 'string' ||
       !(homeGroups as readonly string[]).includes(body.homeGroup)
@@ -348,7 +353,7 @@ export function validateNavigationSite(value: unknown): NavigationSite | null {
   }
 
   let needsProxy: true | undefined;
-  if (body.needsProxy !== undefined) {
+  if (body.needsProxy !== undefined && body.needsProxy !== null) {
     if (typeof body.needsProxy !== 'boolean') return null;
     if (body.needsProxy) needsProxy = true;
   }
@@ -367,8 +372,8 @@ export function validateNavigationSite(value: unknown): NavigationSite | null {
     ...(serverScope !== undefined ? { serverScope } : {}),
     ...(topics !== undefined ? { topics } : {}),
     section: body.section,
-    position: body.position as number,
-    hidden: body.hidden,
+    position: position as number,
+    hidden,
     ...(homeGroup ? { homeGroup } : {}),
     ...(needsProxy ? { needsProxy } : {}),
   };
@@ -497,7 +502,11 @@ export function validateNavigationDocument(
   }
 
   let dailyPicksLabel: string | undefined;
-  if (doc.dailyPicksLabel !== undefined && doc.dailyPicksLabel !== '') {
+  if (
+    doc.dailyPicksLabel !== undefined &&
+    doc.dailyPicksLabel !== null &&
+    doc.dailyPicksLabel !== ''
+  ) {
     const cleaned = cleanText(doc.dailyPicksLabel, 20);
     if (!cleaned) {
       errors.push('dailyPicksLabel must be 1..20 printable characters.');
