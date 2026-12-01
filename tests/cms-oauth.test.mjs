@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { handleCmsAuth, handleCmsCallback } from '../src/server/cms-oauth.ts';
 import { sha256Base64Url } from '../src/server/http.ts';
 import * as authRoute from '../src/pages/api/cms/auth.ts';
@@ -234,4 +235,12 @@ test('callback rejects mismatched, tampered, or expired state before calling Git
   );
   assert.equal(expired.status, 400);
   assert.equal(fetchCalled, false);
+});
+
+test('public/admin/index.html pins absolute /admin/config.yml so /admin without trailing slash never 404s', () => {
+  const html = readFileSync(new URL('../public/admin/index.html', import.meta.url), 'utf8');
+  assert.match(
+    html,
+    /<link\s+href="\/admin\/config\.yml"\s+type="text\/yaml"\s+rel="cms-config-url"\s*\/>/,
+  );
 });

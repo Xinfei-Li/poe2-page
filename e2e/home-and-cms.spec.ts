@@ -325,7 +325,11 @@ test.describe('PoE2.page Astro + Decap CMS interactive acceptance', () => {
       });
     });
 
-    await page.goto('/admin/');
+    await page.goto('/admin');
+    await expect(page.locator('link[rel="cms-config-url"]')).toHaveAttribute(
+      'href',
+      '/admin/config.yml',
+    );
     await expect(page.locator('.poe2-admin-bar')).toBeVisible();
     await expect(page.locator('a[href*="web-analytics"]')).toBeVisible();
     await expect(page.locator('a[href*="observability"]')).toBeVisible();
