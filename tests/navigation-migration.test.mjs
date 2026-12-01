@@ -16,7 +16,6 @@ import {
   extractD1OverrideRows,
   migrateNavigation,
   runMigrationCli,
-  serializeNavigationDocument,
 } from '../scripts/migrate-navigation.mjs';
 import {
   DEFAULT_NAVIGATION_FILE,
@@ -89,13 +88,9 @@ test('committed src/data/navigation.json validates cleanly and retains real prod
   assert.ok(check.summary.sites >= 30);
 
   const doc = JSON.parse(await readFile(DEFAULT_NAVIGATION_FILE, 'utf8'));
-  // Featured crafting/regex tool pinned at position 0, followed by poe2db
-  assert.equal(doc.sites[0].id, 'lakemem0ry-poe2-tools');
-  assert.equal(doc.sites[0].position, 0);
-  assert.equal(doc.sites[0].url, 'https://lakemem0ry.github.io/poe_2_tools/');
-
   const byId = new Map(doc.sites.map((site) => [site.id, site]));
-  assert.ok((byId.get('poe2db')?.position ?? 999) < (byId.get('bahamut-poe2')?.position ?? 0));
+  assert.equal(byId.get('lakemem0ry-poe2-tools')?.url, 'https://lakemem0ry.github.io/poe_2_tools/');
+  assert.ok(byId.has('poe2db') && byId.has('bahamut-poe2'));
   // Verified production admin field overrides preserved
   assert.equal(byId.get('usagi-deals')?.authorLabel, '作者 · 海绵宝宝爪巴儿');
   assert.equal(byId.get('baicai-workshop')?.serverScope, 'universal');
@@ -238,26 +233,31 @@ test('migration and validator strictly reject private feedback, guestbook, or DB
   assert.ok(validation.errors.some((err) => /guestbook/i.test(err)));
 });
 
-test('validator rejects non-canonical site ordering and duplicate URLs', async (t) => {
+test('validator accepts Decap CMS drag-reordered arrays and optional null fields while rejecting duplicate URLs', async (t) => {
   const tmpDir = await mkdtemp(path.join(os.tmpdir(), 'poe2-validate-'));
   t.after(() => rm(tmpDir, { recursive: true, force: true }));
 
-  const outOfOrder = path.join(tmpDir, 'unordered.json');
+  const reordered = path.join(tmpDir, 'cms-reordered.json');
   await writeFile(
-    outOfOrder,
-    serializeNavigationDocument({
-      schemaVersion: 1,
-      categories: defaultNavigationCategories,
-      sites: [
-        { ...sampleSeeds[0], position: 5 },
-        { ...sampleSeeds[1], position: 1 },
-      ],
-    }),
+    reordered,
+    JSON.stringify(
+      {
+        schemaVersion: 1,
+        dailyPicksLabel: null,
+        categories: defaultNavigationCategories,
+        sites: [
+          { ...sampleSeeds[0], position: 5, authorLabel: null, homeGroup: '', needsProxy: null },
+          { ...sampleSeeds[1], position: 1, features: null, topics: [] },
+        ],
+      },
+      null,
+      2,
+    ),
     'utf8',
   );
-  const orderCheck = await validateNavigationFile(outOfOrder);
-  assert.equal(orderCheck.ok, false);
-  assert.ok(orderCheck.errors.some((err) => /not canonical/i.test(err)));
+  const orderCheck = await validateNavigationFile(reordered);
+  assert.equal(orderCheck.ok, true);
+  assert.equal(orderCheck.summary.sites, 2);
 
   const dupUrlDoc = {
     schemaVersion: 1,

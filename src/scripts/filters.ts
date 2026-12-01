@@ -52,9 +52,7 @@ export function buildDirectorySections(
   options: { groupDefault?: boolean; dailyPicksLabel?: string } = {},
 ): DirectorySection[] {
   const { groupDefault = true, dailyPicksLabel } = options;
-  const publicSites = [...catalog]
-    .filter(isPublicCatalogSite)
-    .sort((a, b) => a.position - b.position || a.id.localeCompare(b.id));
+  const publicSites = catalog.filter(isPublicCatalogSite);
   const allWebsites: Website[] = [...publicSites, ...personalWebsites];
   const favorites = favoriteIds.flatMap((id) => {
     const found = allWebsites.find((site) => site.id === id);

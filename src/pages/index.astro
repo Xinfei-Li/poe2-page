@@ -19,9 +19,7 @@ import {
 } from '../scripts/filters.ts';
 
 const navigation = rawNav as NavigationData;
-const publicSites: CatalogSite[] = [...navigation.sites]
-  .filter(isPublicCatalogSite)
-  .sort((a, b) => a.position - b.position || a.id.localeCompare(b.id));
+const publicSites: CatalogSite[] = navigation.sites.filter(isPublicCatalogSite);
 const sections = buildDirectorySections(navigation.sites, [], [], {
   dailyPicksLabel: navigation.dailyPicksLabel,
 }).filter((section) => section.id !== 'favorites');

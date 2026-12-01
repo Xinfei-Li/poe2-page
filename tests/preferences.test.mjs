@@ -112,7 +112,7 @@ test('default view renders 01 favorites, 02 站长每日推荐(2/10), 03 核心�
     sections.map((s) => [s.id, s.number, s.title]),
     [
       ['favorites', '01', '最爱的网站'],
-      ['daily-picks', '02', '站长每日推荐(2/10)'],
+      ['daily-picks', '02', `站长每日推荐(${rawNav.dailyPicksLabel})`],
       ['essentials', '03', '核心必备'],
       ['websites', '04', '常用网站'],
     ],

@@ -72,7 +72,7 @@ test('homeGroup, dailyPicksLabel, and needsProxy are accepted by schema and conf
 
   const docResult = validateNavigationDocument(rawNav);
   assert.equal(docResult.ok, true);
-  assert.equal(docResult.data.dailyPicksLabel, '2/10');
+  assert.equal(docResult.data.dailyPicksLabel, rawNav.dailyPicksLabel);
 
   const yml = readFileSync(new URL('../public/admin/config.yml', import.meta.url), 'utf8');
   assert.match(yml, /name:\s*dailyPicksLabel/);

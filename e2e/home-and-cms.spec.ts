@@ -4,9 +4,7 @@ import { expect, test } from '@playwright/test';
 import rawNav from '../src/data/navigation.json' with { type: 'json' };
 import { handleCmsAuth, handleCmsCallback } from '../src/server/cms-oauth.ts';
 
-const visibleSites = [...rawNav.sites]
-  .filter((site) => !site.hidden)
-  .sort((a, b) => a.position - b.position);
+const visibleSites = rawNav.sites.filter((site) => !site.hidden);
 const expectedSiteCount = visibleSites.length;
 const dailySites = visibleSites.filter(
   (site) => site.homeGroup === 'daily' && site.section === 'websites',
@@ -51,7 +49,9 @@ test.describe('PoE2.page Astro + Decap CMS interactive acceptance', () => {
 
     // Default view: 02 站长每日推荐(2/10) + 03 核心必备 + 04 常用网站 without duplicates
     await expect(page.locator('#daily-picks .section-number')).toHaveText('02');
-    await expect(page.locator('#daily-picks h2')).toHaveText('站长每日推荐(2/10)');
+    await expect(page.locator('#daily-picks h2')).toHaveText(
+      `站长每日推荐(${rawNav.dailyPicksLabel})`,
+    );
     await expect(page.locator('#daily-picks .website-card')).toHaveCount(dailySites.length);
     await expect(page.locator('#essentials .section-number')).toHaveText('03');
     await expect(page.locator('#essentials h2')).toHaveText('核心必备');
