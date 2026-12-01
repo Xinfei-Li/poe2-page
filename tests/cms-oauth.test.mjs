@@ -244,3 +244,38 @@ test('public/admin/index.html pins absolute /admin/config.yml so /admin without 
     /<link\s+href="\/admin\/config\.yml"\s+type="text\/yaml"\s+rel="cms-config-url"\s*\/>/,
   );
 });
+
+test('server outbound fetch uses workerd-compatible redirect: manual (never redirect: error) and rejects 3xx', async () => {
+  for (const rel of ['../src/server/cms-oauth.ts', '../src/server/contact-api.ts']) {
+    const src = readFileSync(new URL(rel, import.meta.url), 'utf8');
+    assert.doesNotMatch(
+      src,
+      /redirect:\s*['"]error['"]/,
+      `${rel} must use redirect: 'manual' because Cloudflare workerd throws on redirect: 'error'`,
+    );
+  }
+
+  const nowMs = 1_700_000_000_000;
+  const authRes = await handleCmsAuth(new Request('https://poe2.page/api/cms/auth'), baseEnv, {
+    now: () => nowMs,
+  });
+  const cookieHeader = (authRes.headers.get('set-cookie') || '').split(';')[0];
+  const state = new URL(authRes.headers.get('location') || '').searchParams.get('state') || '';
+
+  let seenRedirect = '';
+  const res = await handleCmsCallback(
+    new Request(`https://poe2.page/api/cms/callback?code=abc&state=${encodeURIComponent(state)}`, {
+      headers: { Cookie: cookieHeader },
+    }),
+    baseEnv,
+    {
+      now: () => nowMs + 1000,
+      fetchImpl: async (_url, init) => {
+        seenRedirect = String(init?.redirect ?? '');
+        return new Response(null, { status: 302, headers: { Location: 'https://evil.example' } });
+      },
+    },
+  );
+  assert.equal(seenRedirect, 'manual');
+  assert.equal(res.status, 502);
+});
