@@ -348,7 +348,7 @@ async function verifyRepositoryEditorAccess(
       'User-Agent': 'poe2-page-decap-cms',
       'X-GitHub-Api-Version': '2022-11-28',
     },
-    redirect: 'error',
+    redirect: 'manual',
   });
   if (!response.ok) return false;
   let data: unknown;
@@ -439,7 +439,7 @@ export async function handleCmsCallback(
         redirect_uri: config.callbackUrl,
         code_verifier: stored.cv,
       }),
-      redirect: 'error',
+      redirect: 'manual',
     });
   } catch {
     return renderHandshakeHtml(

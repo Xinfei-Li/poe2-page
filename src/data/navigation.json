@@ -490,7 +490,8 @@
       "topics": ["documents", "database"],
       "section": "websites",
       "position": 25,
-      "hidden": false
+      "hidden": false,
+      "homeGroup": "daily"
     },
     {
       "id": "demoncat-poe2-portal",
