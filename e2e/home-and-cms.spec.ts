@@ -8,9 +8,14 @@ const visibleSites = [...rawNav.sites]
   .filter((site) => !site.hidden)
   .sort((a, b) => a.position - b.position);
 const expectedSiteCount = visibleSites.length;
-const featuredSites = visibleSites.filter((site) => site.featured && site.section === 'websites');
+const dailySites = visibleSites.filter(
+  (site) => site.homeGroup === 'daily' && site.section === 'websites',
+);
+const essentialSites = visibleSites.filter(
+  (site) => site.homeGroup === 'essential' && site.section === 'websites',
+);
 const proxySites = visibleSites.filter((site) => site.needsProxy);
-const expectedFirstSiteId = (featuredSites[0] ?? visibleSites[0])?.id ?? '';
+const expectedFirstSiteId = (dailySites[0] ?? essentialSites[0] ?? visibleSites[0])?.id ?? '';
 
 const shotDir = path.resolve('.local', 'e2e-shots');
 mkdirSync(shotDir, { recursive: true });
@@ -44,19 +49,32 @@ test.describe('PoE2.page Astro + Decap CMS interactive acceptance', () => {
     await expect(page.locator('#dialog-add-site')).toHaveCount(0);
     await expect(page.locator('#dialog-backup')).toHaveCount(0);
 
-    // Default view: 站长精选 group first, then 常用网站 without duplicates
-    await expect(page.locator('#featured h2')).toHaveText('站长精选');
-    await expect(page.locator('#featured .website-card')).toHaveCount(featuredSites.length);
+    // Default view: 02 站长每日推荐(2/10) + 03 核心必备 + 04 常用网站 without duplicates
+    await expect(page.locator('#daily-picks .section-number')).toHaveText('02');
+    await expect(page.locator('#daily-picks h2')).toHaveText('站长每日推荐(2/10)');
+    await expect(page.locator('#daily-picks .website-card')).toHaveCount(dailySites.length);
+    await expect(page.locator('#essentials .section-number')).toHaveText('03');
+    await expect(page.locator('#essentials h2')).toHaveText('核心必备');
+    await expect(page.locator('#essentials .website-card')).toHaveCount(essentialSites.length);
+    await expect(page.locator('#websites .section-number')).toHaveText('04');
     await expect(page.locator('#websites .website-card')).toHaveCount(
-      expectedSiteCount - featuredSites.length,
+      expectedSiteCount - dailySites.length - essentialSites.length,
     );
-    for (const site of featuredSites) {
-      await expect(page.locator(`#featured [data-site-id="${site.id}"]`)).toHaveCount(1);
+    for (const site of dailySites) {
+      await expect(page.locator(`#daily-picks [data-site-id="${site.id}"]`)).toHaveCount(1);
+      await expect(page.locator(`#essentials [data-site-id="${site.id}"]`)).toHaveCount(0);
+      await expect(page.locator(`#websites [data-site-id="${site.id}"]`)).toHaveCount(0);
+    }
+    for (const site of essentialSites) {
+      await expect(page.locator(`#essentials [data-site-id="${site.id}"]`)).toHaveCount(1);
       await expect(page.locator(`#websites [data-site-id="${site.id}"]`)).toHaveCount(0);
     }
 
     // Proxy plane icon only on sites flagged needsProxy, left of the language badge
     await expect(page.locator('.proxy-badge')).toHaveCount(proxySites.length);
+    await expect(page.locator('[data-site-id="lakemem0ry-poe2-tools"] .proxy-badge')).toHaveCount(
+      1,
+    );
     for (const site of proxySites) {
       const badges = page.locator(`[data-site-id="${site.id}"] .card-badges`);
       await expect(badges.locator('.proxy-badge')).toHaveCount(1);
@@ -82,10 +100,11 @@ test.describe('PoE2.page Astro + Decap CMS interactive acceptance', () => {
         .screenshot({ path: path.join(shotDir, 'desktop-proxy-card.png') });
     }
 
-    // 2. Scope filter (china) — featured grouping collapses during active filter
+    // 2. Scope filter (china) — default groups collapse during active filter
     await page.locator('[data-scope-filter="china"]').click();
     await expect(page.locator('#filter-feedback')).toBeVisible();
-    await expect(page.locator('#featured')).toHaveCount(0);
+    await expect(page.locator('#daily-picks')).toHaveCount(0);
+    await expect(page.locator('#essentials')).toHaveCount(0);
     await expect(page.locator('[data-site-id="yile-filter"]')).toBeVisible();
     await expect(page.locator('[data-site-id="poe2-official"]')).toHaveCount(0);
 
@@ -100,10 +119,11 @@ test.describe('PoE2.page Astro + Decap CMS interactive acceptance', () => {
     await expect(page.locator('[data-site-id="yile-filter"]')).toBeVisible();
     await expect(page.locator('#filter-summary')).toContainText('当前匹配');
 
-    // 4. Search filter + reset — featured grouping restores on reset
+    // 4. Search filter + reset — default groups restore on reset
     await page.locator('#btn-reset-filters').click();
     await expect(page.locator('#filter-feedback')).toBeHidden();
-    await expect(page.locator('#featured .website-card')).toHaveCount(featuredSites.length);
+    await expect(page.locator('#daily-picks .website-card')).toHaveCount(dailySites.length);
+    await expect(page.locator('#essentials .website-card')).toHaveCount(essentialSites.length);
     await expect(page.locator('#directory-panel .website-card')).toHaveCount(expectedSiteCount);
 
     await page.locator('#site-search-input').fill('编年史');

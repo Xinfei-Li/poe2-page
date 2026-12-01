@@ -50,23 +50,32 @@ test('Decap CMS admin files match PoE2 统筹 OAuth and monitoring contract', ()
   assert.match(html, /observability/);
 });
 
-test('featured and needsProxy flags are accepted by schema, config.yml, and only stored when true', async () => {
-  const { validateNavigationSite } = await import('../src/server/navigation-schema.ts');
+test('homeGroup, dailyPicksLabel, and needsProxy are accepted by schema and config.yml', async () => {
+  const { validateNavigationDocument, validateNavigationSite } =
+    await import('../src/server/navigation-schema.ts');
   const base = rawNav.sites[0];
-  const { featured: _f, needsProxy: _n, ...plain } = base;
+  const { homeGroup: _g, needsProxy: _n, ...plain } = base;
 
-  const flagged = validateNavigationSite({ ...plain, featured: true, needsProxy: true });
-  assert.equal(flagged?.featured, true);
-  assert.equal(flagged?.needsProxy, true);
+  const daily = validateNavigationSite({ ...plain, homeGroup: 'daily', needsProxy: true });
+  assert.equal(daily?.homeGroup, 'daily');
+  assert.equal(daily?.needsProxy, true);
 
-  const off = validateNavigationSite({ ...plain, featured: false, needsProxy: false });
+  const essential = validateNavigationSite({ ...plain, homeGroup: 'essential' });
+  assert.equal(essential?.homeGroup, 'essential');
+
+  const off = validateNavigationSite({ ...plain, homeGroup: '', needsProxy: false });
   assert.ok(off);
-  assert.ok(!('featured' in off) && !('needsProxy' in off));
+  assert.ok(!('homeGroup' in off) && !('needsProxy' in off));
 
-  assert.equal(validateNavigationSite({ ...plain, featured: 'yes' }), null);
+  assert.equal(validateNavigationSite({ ...plain, homeGroup: 'invalid-group' }), null);
   assert.equal(validateNavigationSite({ ...plain, needsProxy: 1 }), null);
 
+  const docResult = validateNavigationDocument(rawNav);
+  assert.equal(docResult.ok, true);
+  assert.equal(docResult.data.dailyPicksLabel, '2/10');
+
   const yml = readFileSync(new URL('../public/admin/config.yml', import.meta.url), 'utf8');
-  assert.match(yml, /name:\s*featured/);
+  assert.match(yml, /name:\s*dailyPicksLabel/);
+  assert.match(yml, /name:\s*homeGroup/);
   assert.match(yml, /name:\s*needsProxy/);
 });

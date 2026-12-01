@@ -14,7 +14,6 @@ import {
   type SitePublicConfig,
 } from '../scripts/types.ts';
 import {
-  FEATURED_SECTION_HINT,
   buildDirectorySections,
   isPublicCatalogSite,
 } from '../scripts/filters.ts';
@@ -23,9 +22,9 @@ const navigation = rawNav as NavigationData;
 const publicSites: CatalogSite[] = [...navigation.sites]
   .filter(isPublicCatalogSite)
   .sort((a, b) => a.position - b.position || a.id.localeCompare(b.id));
-const sections = buildDirectorySections(navigation.sites, [], []).filter(
-  (section) => section.id !== 'favorites',
-);
+const sections = buildDirectorySections(navigation.sites, [], [], {
+  dailyPicksLabel: navigation.dailyPicksLabel,
+}).filter((section) => section.id !== 'favorites');
 
 const config: SitePublicConfig = {
   ...rawConfig,
@@ -121,23 +120,27 @@ const config: SitePublicConfig = {
           </section>
 
           {
-            sections.map((section) => (
-              <section class="directory-section" id={section.id}>
-                <div class="section-heading">
-                  <div>
-                    <span class="section-number">{section.number}</span>
-                    <h2>{section.title}</h2>
-                    <span class="section-count">{section.sites.length}</span>
+            sections.map((section) => {
+              const countText =
+                section.countLabel !== undefined ? section.countLabel : String(section.sites.length);
+              return (
+                <section class="directory-section" id={section.id}>
+                  <div class="section-heading">
+                    <div>
+                      <span class="section-number">{section.number}</span>
+                      <h2>{section.title}</h2>
+                      {countText && <span class="section-count">{countText}</span>}
+                    </div>
+                    {section.hint && <p class="section-hint">{section.hint}</p>}
                   </div>
-                  {section.id === 'featured' && <p class="section-hint">{FEATURED_SECTION_HINT}</p>}
-                </div>
-                <div class="website-grid">
-                  {section.sites.map((site) => (
-                    <SiteCard site={site} />
-                  ))}
-                </div>
-              </section>
-            ))
+                  <div class="website-grid">
+                    {section.sites.map((site) => (
+                      <SiteCard site={site} />
+                    ))}
+                  </div>
+                </section>
+              );
+            })
           }
         </div>
 
@@ -147,7 +150,12 @@ const config: SitePublicConfig = {
 
     <ContactDialog config={config} />
 
-    <script id="poe2-catalog-data" type="application/json" set:html={JSON.stringify(navigation.sites)} />
+    <script
+      id="poe2-catalog-data"
+      type="application/json"
+      data-daily-picks-label={navigation.dailyPicksLabel ?? ''}
+      set:html={JSON.stringify(navigation.sites)}
+    />
     <script id="poe2-site-config" type="application/json" set:html={JSON.stringify(config)} />
     <script>
       import '../scripts/home-app.ts';

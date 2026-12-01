@@ -30,6 +30,12 @@ collections:
             widget: hidden
             default: 1
 
+          - label: 站长每日推荐进度标注（如 2/10，留空则按每日推荐卡片数/10 自动计算）
+            name: dailyPicksLabel
+            widget: string
+            required: false
+            default: '2/10'
+
           - label: 分类列表（保留原 ID，勿随意重编号）
             name: categories
             widget: list
@@ -122,13 +128,15 @@ collections:
                   default: 0,
                 }
               - { label: 隐藏此卡片, name: hidden, widget: boolean, default: false }
-              - {
-                  label: 站长精选（首页默认显示在「站长精选」分组，不再出现在常用网站）,
-                  name: featured,
-                  widget: boolean,
-                  default: false,
-                  required: false,
-                }
+              - label: 首页默认分组（未筛选时展示）
+                name: homeGroup
+                widget: select
+                required: false
+                default: ''
+                options:
+                  - { label: 常用网站（默认）, value: '' }
+                  - { label: 站长每日推荐, value: daily }
+                  - { label: 核心必备, value: essential }
               - {
                   label: 国内需科学上网（卡片右上角显示小飞机图标）,
                   name: needsProxy,

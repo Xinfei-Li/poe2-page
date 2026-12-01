@@ -1,5 +1,6 @@
 {
   "schemaVersion": 1,
+  "dailyPicksLabel": "2/10",
   "categories": [
     {
       "id": "official",
@@ -97,7 +98,9 @@
       "topics": ["tools", "database"],
       "section": "websites",
       "position": 0,
-      "hidden": false
+      "hidden": false,
+      "homeGroup": "daily",
+      "needsProxy": true
     },
     {
       "id": "poe2db",
@@ -113,7 +116,7 @@
       "section": "websites",
       "position": 1,
       "hidden": false,
-      "featured": true
+      "homeGroup": "essential"
     },
     {
       "id": "cnpoe",
@@ -177,7 +180,7 @@
       "section": "websites",
       "position": 5,
       "hidden": false,
-      "featured": true
+      "homeGroup": "essential"
     },
     {
       "id": "poe2lens",
@@ -239,7 +242,7 @@
       "section": "websites",
       "position": 9,
       "hidden": false,
-      "featured": true
+      "homeGroup": "essential"
     },
     {
       "id": "poe-ninja",
@@ -256,7 +259,7 @@
       "section": "websites",
       "position": 10,
       "hidden": false,
-      "featured": true
+      "homeGroup": "essential"
     },
     {
       "id": "mobalytics",
@@ -335,7 +338,7 @@
       "section": "websites",
       "position": 15,
       "hidden": false,
-      "featured": true
+      "homeGroup": "essential"
     },
     {
       "id": "pob2",
@@ -351,7 +354,7 @@
       "section": "websites",
       "position": 16,
       "hidden": false,
-      "featured": true
+      "homeGroup": "essential"
     },
     {
       "id": "hideoutshowcase-poe2",

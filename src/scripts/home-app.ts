@@ -16,7 +16,6 @@ import {
   type NavigationPreferences,
 } from './preferences.ts';
 import {
-  FEATURED_SECTION_HINT,
   buildDirectorySections,
   matchesWebsite,
   siteDomain,
@@ -104,6 +103,7 @@ export function initHomeApp(): void {
   if (!catalogEl || !configEl || !rootEl) return;
 
   const catalog: CatalogSite[] = JSON.parse(catalogEl.textContent || '[]');
+  const dailyPicksLabel = catalogEl.dataset.dailyPicksLabel || undefined;
   const config: SitePublicConfig = JSON.parse(configEl.textContent || '{}');
 
   let storageError = '';
@@ -150,7 +150,8 @@ export function initHomeApp(): void {
     const hasActiveFilter =
       filters.scope !== 'all' || filters.topic !== 'all' || filters.search.trim().length > 0;
     const sections = buildDirectorySections(catalog, prefs.websites, prefs.favorites, {
-      groupFeatured: !hasActiveFilter,
+      groupDefault: !hasActiveFilter,
+      dailyPicksLabel,
     });
     const panel = document.getElementById('directory-panel');
     if (!panel) return;
@@ -182,15 +183,16 @@ export function initHomeApp(): void {
           : sec.id === 'favorites' && !hasActiveFilter
             ? `<p class="empty-favorites-hint">${escapeHtml(sec.empty)}</p>`
             : `<div class="empty-directory"><p>${hasActiveFilter ? '当前筛选条件下暂无匹配网站。' : escapeHtml(sec.empty)}</p></div>`;
+        const countText = sec.countLabel !== undefined ? sec.countLabel : String(matched.length);
 
         return `<section class="directory-section${sec.id === 'favorites' && !matched.length ? ' directory-section--empty-favorites' : ''}" id="${sec.id}">
   <div class="section-heading">
     <div>
       <span class="section-number">${sec.number}</span>
       <h2>${escapeHtml(sec.title)}</h2>
-      <span class="section-count">${matched.length}</span>
+      ${countText ? `<span class="section-count">${escapeHtml(countText)}</span>` : ''}
     </div>
-    ${sec.id === 'favorites' ? '<p class="section-hint">收藏仅保存在当前浏览器</p>' : ''}${sec.id === 'featured' ? `<p class="section-hint">${escapeHtml(FEATURED_SECTION_HINT)}</p>` : ''}
+    ${sec.hint ? `<p class="section-hint">${escapeHtml(sec.hint)}</p>` : ''}
   </div>
   ${bodyHtml}
 </section>`;

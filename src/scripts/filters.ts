@@ -7,8 +7,10 @@ import {
   type Website,
 } from './types.ts';
 
-export const FEATURED_SECTION_TITLE = '站长精选';
-export const FEATURED_SECTION_HINT = '经典好用 · 站长长期推荐';
+export const DAILY_SECTION_TITLE = '站长每日推荐';
+export const DAILY_SECTION_HINT = '配合 B 站每日工具推荐系列持续更新';
+export const ESSENTIAL_SECTION_TITLE = '核心必备';
+export const ESSENTIAL_SECTION_HINT = '经典好用 · 开荒与查资料必开';
 
 const unlistedToolIds = new Set(['tool-trade', 'tool-atlas', 'tool-leveling']);
 
@@ -22,9 +24,11 @@ export interface DirectoryFilters {
 }
 
 export interface DirectorySection {
-  id: 'favorites' | 'featured' | 'websites' | 'tools';
+  id: 'favorites' | 'daily-picks' | 'essentials' | 'websites' | 'tools';
   title: string;
   number: string;
+  countLabel?: string;
+  hint?: string;
   sites: Website[];
   empty: string;
 }
@@ -45,9 +49,9 @@ export function buildDirectorySections(
   catalog: CatalogSite[],
   personalWebsites: Website[],
   favoriteIds: string[],
-  options: { groupFeatured?: boolean } = {},
+  options: { groupDefault?: boolean; dailyPicksLabel?: string } = {},
 ): DirectorySection[] {
-  const { groupFeatured = true } = options;
+  const { groupDefault = true, dailyPicksLabel } = options;
   const publicSites = [...catalog]
     .filter(isPublicCatalogSite)
     .sort((a, b) => a.position - b.position || a.id.localeCompare(b.id));
@@ -56,13 +60,29 @@ export function buildDirectorySections(
     const found = allWebsites.find((site) => site.id === id);
     return found ? [found] : [];
   });
-  const featuredWebsites = groupFeatured
+  const totalDailyCount = publicSites.filter(
+    (site) => site.section === 'websites' && site.homeGroup === 'daily',
+  ).length;
+  const dailyWebsites = groupDefault
     ? publicSites.filter(
-        (site) => site.featured && site.section === 'websites' && !favoriteIds.includes(site.id),
+        (site) =>
+          site.section === 'websites' &&
+          site.homeGroup === 'daily' &&
+          !favoriteIds.includes(site.id),
+      )
+    : [];
+  const essentialWebsites = groupDefault
+    ? publicSites.filter(
+        (site) =>
+          site.section === 'websites' &&
+          site.homeGroup === 'essential' &&
+          !favoriteIds.includes(site.id),
       )
     : [];
   const commonWebsites = publicSites.filter(
-    (site) => site.section === 'websites' && !(groupFeatured && site.featured),
+    (site) =>
+      site.section === 'websites' &&
+      !(groupDefault && (site.homeGroup === 'daily' || site.homeGroup === 'essential')),
   );
   const toolWebsites = publicSites.filter(
     (site) => site.section === 'tools' && !favoriteIds.includes(site.id),
@@ -72,19 +92,33 @@ export function buildDirectorySections(
       id: 'favorites',
       title: '最爱的网站',
       number: '01',
+      hint: '收藏仅保存在当前浏览器',
       sites: favorites,
       empty: '点击卡片上的星标，将网站放在这里。',
     },
   ];
   let sectionNumber = 2;
   const nextNumber = () => String(sectionNumber++).padStart(2, '0');
-  if (featuredWebsites.length) {
+  if (dailyWebsites.length) {
+    const progress = dailyPicksLabel?.trim() || `${totalDailyCount}/10`;
     sections.push({
-      id: 'featured',
-      title: FEATURED_SECTION_TITLE,
+      id: 'daily-picks',
+      title: `${DAILY_SECTION_TITLE}(${progress})`,
       number: nextNumber(),
-      sites: featuredWebsites,
-      empty: '暂无精选网站。',
+      countLabel: '',
+      hint: DAILY_SECTION_HINT,
+      sites: dailyWebsites,
+      empty: '暂无每日推荐。',
+    });
+  }
+  if (essentialWebsites.length) {
+    sections.push({
+      id: 'essentials',
+      title: ESSENTIAL_SECTION_TITLE,
+      number: nextNumber(),
+      hint: ESSENTIAL_SECTION_HINT,
+      sites: essentialWebsites,
+      empty: '暂无核心必备网站。',
     });
   }
   sections.push({
