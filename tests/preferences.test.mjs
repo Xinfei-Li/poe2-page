@@ -89,12 +89,57 @@ test('publicWebsiteUrl rejects private IPs, localhost, and credentials', () => {
 
 test('directory sections and filters separate favorites and filter by scope/topic/search', () => {
   const sections = buildDirectorySections(rawNav.sites, [], ['poe2db']);
+  const byId = Object.fromEntries(sections.map((s) => [s.id, s]));
   assert.equal(sections[0].id, 'favorites');
   assert.equal(sections[0].sites[0].id, 'poe2db');
-  assert.ok(!sections[1].sites.some((s) => s.id === 'poe2db'));
+  assert.ok(!byId.websites.sites.some((s) => s.id === 'poe2db'));
+  assert.ok(!byId.featured.sites.some((s) => s.id === 'poe2db'));
 
-  const chinaDb = sections[1].sites.filter((s) =>
+  const chinaDb = byId.websites.sites.filter((s) =>
     matchesWebsite(s, { search: '', scope: 'china', topic: 'filters' }),
   );
   assert.ok(chinaDb.some((s) => s.id === 'yile-filter'));
+});
+
+test('站长精选 section sits between favorites and 常用网站 without duplicating cards', () => {
+  const sections = buildDirectorySections(rawNav.sites, [], []);
+  assert.deepEqual(
+    sections.map((s) => [s.id, s.number]),
+    [
+      ['favorites', '01'],
+      ['featured', '02'],
+      ['websites', '03'],
+    ],
+  );
+  const featured = sections[1];
+  assert.equal(featured.title, '站长精选');
+  assert.ok(featured.sites.length > 0 && featured.sites.every((s) => s.featured));
+  const ids = sections.flatMap((s) => s.sites.map((site) => site.id));
+  assert.equal(new Set(ids).size, ids.length);
+  assert.equal(ids.length, rawNav.sites.filter((s) => !s.hidden).length);
+
+  // Without any featured site the section disappears and numbering stays contiguous.
+  const none = buildDirectorySections(
+    rawNav.sites.map(({ featured: _featured, ...site }) => site),
+    [],
+    [],
+  );
+  assert.deepEqual(
+    none.map((s) => [s.id, s.number]),
+    [
+      ['favorites', '01'],
+      ['websites', '02'],
+    ],
+  );
+
+  // Filtered view collapses featured back into 常用网站 so there are no empty featured boxes.
+  const flat = buildDirectorySections(rawNav.sites, [], [], { groupFeatured: false });
+  assert.deepEqual(
+    flat.map((s) => [s.id, s.number]),
+    [
+      ['favorites', '01'],
+      ['websites', '02'],
+    ],
+  );
+  assert.equal(flat[1].sites.length, rawNav.sites.filter((s) => !s.hidden).length);
 });

@@ -112,7 +112,8 @@
       "topics": ["database", "builds"],
       "section": "websites",
       "position": 1,
-      "hidden": false
+      "hidden": false,
+      "featured": true
     },
     {
       "id": "cnpoe",
@@ -175,7 +176,8 @@
       "topics": ["official"],
       "section": "websites",
       "position": 5,
-      "hidden": false
+      "hidden": false,
+      "featured": true
     },
     {
       "id": "poe2lens",
@@ -236,7 +238,8 @@
       "topics": ["economy", "official"],
       "section": "websites",
       "position": 9,
-      "hidden": false
+      "hidden": false,
+      "featured": true
     },
     {
       "id": "poe-ninja",
@@ -252,7 +255,8 @@
       "topics": ["builds", "economy", "database"],
       "section": "websites",
       "position": 10,
-      "hidden": false
+      "hidden": false,
+      "featured": true
     },
     {
       "id": "mobalytics",
@@ -298,7 +302,8 @@
       "topics": ["community", "builds", "campaign"],
       "section": "websites",
       "position": 13,
-      "hidden": false
+      "hidden": false,
+      "needsProxy": true
     },
     {
       "id": "poe2-codex",
@@ -329,7 +334,8 @@
       "topics": ["database", "tools"],
       "section": "websites",
       "position": 15,
-      "hidden": false
+      "hidden": false,
+      "featured": true
     },
     {
       "id": "pob2",
@@ -344,7 +350,8 @@
       "topics": ["builds", "tools"],
       "section": "websites",
       "position": 16,
-      "hidden": false
+      "hidden": false,
+      "featured": true
     },
     {
       "id": "hideoutshowcase-poe2",
@@ -496,7 +503,8 @@
       "topics": ["documents", "campaign", "builds"],
       "section": "websites",
       "position": 26,
-      "hidden": false
+      "hidden": false,
+      "needsProxy": true
     },
     {
       "id": "guigui-poe2-guide",

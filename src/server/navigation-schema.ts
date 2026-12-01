@@ -74,6 +74,10 @@ export interface NavigationSite {
   section: NavigationSection;
   position: number;
   hidden: boolean;
+  /** 站长精选：首页默认视图单独分组展示。 */
+  featured?: boolean;
+  /** 中国大陆通常无法直连，卡片右上角显示小飞机图标。 */
+  needsProxy?: boolean;
 }
 
 export interface NavigationDocument {
@@ -125,6 +129,8 @@ const allowedSiteKeys = new Set([
   'section',
   'position',
   'hidden',
+  'featured',
+  'needsProxy',
 ]);
 
 export const forbiddenPrivateKeys = new Set([
@@ -325,6 +331,18 @@ export function validateNavigationSite(value: unknown): NavigationSite | null {
     topics = [...body.topics];
   }
 
+  let featured: true | undefined;
+  if (body.featured !== undefined) {
+    if (typeof body.featured !== 'boolean') return null;
+    if (body.featured) featured = true;
+  }
+
+  let needsProxy: true | undefined;
+  if (body.needsProxy !== undefined) {
+    if (typeof body.needsProxy !== 'boolean') return null;
+    if (body.needsProxy) needsProxy = true;
+  }
+
   return {
     id,
     title,
@@ -341,6 +359,8 @@ export function validateNavigationSite(value: unknown): NavigationSite | null {
     section: body.section,
     position: body.position as number,
     hidden: body.hidden,
+    ...(featured ? { featured } : {}),
+    ...(needsProxy ? { needsProxy } : {}),
   };
 }
 

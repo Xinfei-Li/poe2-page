@@ -122,3 +122,17 @@ collections:
                   default: 0,
                 }
               - { label: 隐藏此卡片, name: hidden, widget: boolean, default: false }
+              - {
+                  label: 站长精选（首页默认显示在「站长精选」分组，不再出现在常用网站）,
+                  name: featured,
+                  widget: boolean,
+                  default: false,
+                  required: false,
+                }
+              - {
+                  label: 国内需科学上网（卡片右上角显示小飞机图标）,
+                  name: needsProxy,
+                  widget: boolean,
+                  default: false,
+                  required: false,
+                }

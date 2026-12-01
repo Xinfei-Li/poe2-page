@@ -5,24 +5,18 @@ import {
   topicLabels,
   type CardSize,
   type CatalogSite,
-  type ServerScope,
-  type SiteLanguage,
   type SitePublicConfig,
-  type SiteTopic,
   type Website,
 } from './types.ts';
 import {
   STORAGE_KEY,
-  createNavigationBackup,
   emptyPreferences,
-  mergeNavigationBackup,
-  normalizeWebsite,
-  parseNavigationBackup,
   persistPreferences,
   readPreferences,
   type NavigationPreferences,
 } from './preferences.ts';
 import {
+  FEATURED_SECTION_HINT,
   buildDirectorySections,
   matchesWebsite,
   siteDomain,
@@ -50,6 +44,8 @@ function escapeHtml(text: string): string {
     .replaceAll("'", '&#39;');
 }
 
+const PROXY_HINT = '中国大陆可能无法直连，需科学上网';
+
 function renderCardHtml(site: Website, isFavorite: boolean): string {
   const primaryTopic = site.topics?.[0] ?? '';
   const langLabel = languageLabels[site.language] ?? site.language;
@@ -67,11 +63,14 @@ function renderCardHtml(site: Website, isFavorite: boolean): string {
   const authorHtml = site.authorLabel
     ? `<span class="website-author">${escapeHtml(site.authorLabel)}</span>`
     : '';
+  const proxyHtml = site.needsProxy
+    ? `<span class="proxy-badge" role="img" title="${PROXY_HINT}" aria-label="${PROXY_HINT}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 2.5 10.2 13.8"></path><path d="M21.5 2.5 14.6 21.5l-4.4-7.7-7.7-4.4 19-6.9Z"></path></svg></span>`
+    : '';
   const removeBtn = site.custom
     ? `<button type="button" class="icon-button" data-remove-custom="${escapeHtml(site.id)}" title="删除个人网站" aria-label="删除 ${escapeHtml(site.title)}">✕</button>`
     : '';
 
-  return `<article class="website-card" data-site-id="${escapeHtml(site.id)}"${primaryTopic ? ` data-topic="${escapeHtml(primaryTopic)}"` : ''}>
+  return `<article class="website-card" data-site-id="${escapeHtml(site.id)}"${primaryTopic ? ` data-topic="${escapeHtml(primaryTopic)}"` : ''}${site.needsProxy ? ' data-needs-proxy="true"' : ''}>
   <a class="website-link" href="${escapeHtml(site.url)}" target="_blank" rel="noopener noreferrer">
     <span class="website-mark" aria-hidden="true">${escapeHtml(site.mark)}</span>
     <span class="website-copy">
@@ -86,7 +85,7 @@ function renderCardHtml(site: Website, isFavorite: boolean): string {
       ${featuresHtml}
     </span>
   </a>
-  <span class="language-badge" title="网站语言">${escapeHtml(langLabel)}</span>
+  <span class="card-badges">${proxyHtml}<span class="language-badge" title="网站语言">${escapeHtml(langLabel)}</span></span>
   <div class="website-actions">
     ${removeBtn}
     <button type="button" class="icon-button favorite-button${isFavorite ? ' is-favorite' : ''}" data-toggle-fav="${escapeHtml(site.id)}" aria-pressed="${isFavorite ? 'true' : 'false'}" title="${isFavorite ? '取消收藏' : '加入收藏'}" aria-label="${isFavorite ? '取消收藏' : '收藏'} ${escapeHtml(site.title)}">
@@ -148,7 +147,11 @@ export function initHomeApp(): void {
       }
     }
 
-    const sections = buildDirectorySections(catalog, prefs.websites, prefs.favorites);
+    const hasActiveFilter =
+      filters.scope !== 'all' || filters.topic !== 'all' || filters.search.trim().length > 0;
+    const sections = buildDirectorySections(catalog, prefs.websites, prefs.favorites, {
+      groupFeatured: !hasActiveFilter,
+    });
     const panel = document.getElementById('directory-panel');
     if (!panel) return;
 
@@ -166,8 +169,6 @@ export function initHomeApp(): void {
       }
     }
 
-    const hasActiveFilter =
-      filters.scope !== 'all' || filters.topic !== 'all' || filters.search.trim().length > 0;
     let totalMatched = 0;
 
     panel.innerHTML = sections
@@ -189,7 +190,7 @@ export function initHomeApp(): void {
       <h2>${escapeHtml(sec.title)}</h2>
       <span class="section-count">${matched.length}</span>
     </div>
-    ${sec.id === 'favorites' ? '<p class="section-hint">收藏仅保存在当前浏览器</p>' : ''}
+    ${sec.id === 'favorites' ? '<p class="section-hint">收藏仅保存在当前浏览器</p>' : ''}${sec.id === 'featured' ? `<p class="section-hint">${escapeHtml(FEATURED_SECTION_HINT)}</p>` : ''}
   </div>
   ${bodyHtml}
 </section>`;
@@ -288,16 +289,7 @@ export function initHomeApp(): void {
   });
 
   // Dialog open/close helpers
-  const addDialog = document.getElementById('dialog-add-site') as HTMLDialogElement | null;
-  const backupDialog = document.getElementById('dialog-backup') as HTMLDialogElement | null;
   const contactDialog = document.getElementById('dialog-contact') as HTMLDialogElement | null;
-
-  document
-    .getElementById('btn-open-add-site')
-    ?.addEventListener('click', () => addDialog?.showModal());
-  document
-    .getElementById('btn-open-backup')
-    ?.addEventListener('click', () => backupDialog?.showModal());
 
   let turnstileToken = '';
   let turnstileWidgetId: string | undefined;
@@ -347,76 +339,6 @@ export function initHomeApp(): void {
     btn.addEventListener('click', () => {
       btn.closest('dialog')?.close();
     });
-  });
-
-  // Add personal website form
-  const addForm = document.getElementById('add-site-form') as HTMLFormElement | null;
-  const addErr = document.getElementById('add-site-error');
-  addForm?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    if (addErr) addErr.hidden = true;
-    const fd = new FormData(addForm);
-    try {
-      const normalized = normalizeWebsite({
-        title: String(fd.get('title') ?? ''),
-        url: String(fd.get('url') ?? ''),
-        description: String(fd.get('description') ?? ''),
-        language: String(fd.get('language') ?? 'zh-Hans') as SiteLanguage,
-        serverScope: String(fd.get('serverScope') ?? 'universal') as ServerScope,
-        topics: fd.getAll('topics').map(String) as SiteTopic[],
-      });
-      if (prefs.websites.some((w) => w.url === normalized.url)) {
-        throw new Error('该网址已存在于你的个人网站列表中。');
-      }
-      const newSite: Website = {
-        ...normalized,
-        id: `custom:${crypto.randomUUID()}`,
-        category: '我的网站',
-        mark: normalized.title.slice(0, 2),
-        custom: true,
-      };
-      savePrefs({ ...prefs, websites: [...prefs.websites, newSite] });
-      addForm.reset();
-      addDialog?.close();
-    } catch (err) {
-      if (addErr) {
-        addErr.textContent = err instanceof Error ? err.message : '保存失败，请检查表单内容。';
-        addErr.hidden = false;
-      }
-    }
-  });
-
-  // Backup export & import
-  document.getElementById('btn-export-backup')?.addEventListener('click', () => {
-    const backup = createNavigationBackup(prefs);
-    const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `poe2-navigation-backup-${new Date().toISOString().slice(0, 10)}.json`;
-    a.click();
-    URL.revokeObjectURL(url);
-  });
-
-  const importInput = document.getElementById('input-import-backup') as HTMLInputElement | null;
-  const backupFeedback = document.getElementById('backup-feedback');
-  importInput?.addEventListener('change', async () => {
-    const file = importInput.files?.[0];
-    if (!file || !backupFeedback) return;
-    backupFeedback.hidden = false;
-    try {
-      const text = await file.text();
-      const parsed = parseNavigationBackup(text);
-      const { preferences, summary } = mergeNavigationBackup(prefs, parsed, catalog);
-      savePrefs(preferences);
-      backupFeedback.className = 'form-success';
-      backupFeedback.textContent = `导入成功：新增 ${summary.addedWebsites} 个个人网站，合并 ${summary.mergedWebsites} 个重复项，新增 ${summary.addedFavorites} 个收藏。`;
-    } catch (err) {
-      backupFeedback.className = 'form-error';
-      backupFeedback.textContent = err instanceof Error ? err.message : '导入失败。';
-    } finally {
-      importInput.value = '';
-    }
   });
 
   // Copy contact email

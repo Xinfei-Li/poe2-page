@@ -7,6 +7,9 @@ import {
   type Website,
 } from './types.ts';
 
+export const FEATURED_SECTION_TITLE = '站长精选';
+export const FEATURED_SECTION_HINT = '经典好用 · 站长长期推荐';
+
 const unlistedToolIds = new Set(['tool-trade', 'tool-atlas', 'tool-leveling']);
 
 export type ScopeFilter = 'all' | Exclude<ServerScope, 'unknown'>;
@@ -19,7 +22,7 @@ export interface DirectoryFilters {
 }
 
 export interface DirectorySection {
-  id: 'favorites' | 'websites' | 'tools';
+  id: 'favorites' | 'featured' | 'websites' | 'tools';
   title: string;
   number: string;
   sites: Website[];
@@ -42,7 +45,9 @@ export function buildDirectorySections(
   catalog: CatalogSite[],
   personalWebsites: Website[],
   favoriteIds: string[],
+  options: { groupFeatured?: boolean } = {},
 ): DirectorySection[] {
+  const { groupFeatured = true } = options;
   const publicSites = [...catalog]
     .filter(isPublicCatalogSite)
     .sort((a, b) => a.position - b.position || a.id.localeCompare(b.id));
@@ -51,7 +56,14 @@ export function buildDirectorySections(
     const found = allWebsites.find((site) => site.id === id);
     return found ? [found] : [];
   });
-  const commonWebsites = publicSites.filter((site) => site.section === 'websites');
+  const featuredWebsites = groupFeatured
+    ? publicSites.filter(
+        (site) => site.featured && site.section === 'websites' && !favoriteIds.includes(site.id),
+      )
+    : [];
+  const commonWebsites = publicSites.filter(
+    (site) => site.section === 'websites' && !(groupFeatured && site.featured),
+  );
   const toolWebsites = publicSites.filter(
     (site) => site.section === 'tools' && !favoriteIds.includes(site.id),
   );
@@ -63,21 +75,33 @@ export function buildDirectorySections(
       sites: favorites,
       empty: '点击卡片上的星标，将网站放在这里。',
     },
-    {
-      id: 'websites',
-      title: '常用网站',
-      number: '02',
-      sites: [...commonWebsites, ...personalWebsites].filter(
-        (site) => !favoriteIds.includes(site.id),
-      ),
-      empty: '暂无网站。',
-    },
   ];
+  let sectionNumber = 2;
+  const nextNumber = () => String(sectionNumber++).padStart(2, '0');
+  if (featuredWebsites.length) {
+    sections.push({
+      id: 'featured',
+      title: FEATURED_SECTION_TITLE,
+      number: nextNumber(),
+      sites: featuredWebsites,
+      empty: '暂无精选网站。',
+    });
+  }
+  sections.push({
+    id: 'websites',
+    title: '常用网站',
+    number: nextNumber(),
+    sites: [
+      ...commonWebsites.filter((site) => !favoriteIds.includes(site.id)),
+      ...personalWebsites.filter((site) => !favoriteIds.includes(site.id)),
+    ],
+    empty: '暂无网站。',
+  });
   if (toolWebsites.length) {
     sections.push({
       id: 'tools',
       title: '工具目录',
-      number: '03',
+      number: nextNumber(),
       sites: toolWebsites,
       empty: '暂无工具。',
     });

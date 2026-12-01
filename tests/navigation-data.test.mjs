@@ -49,3 +49,24 @@ test('Decap CMS admin files match PoE2 统筹 OAuth and monitoring contract', ()
   assert.match(html, /web-analytics/);
   assert.match(html, /observability/);
 });
+
+test('featured and needsProxy flags are accepted by schema, config.yml, and only stored when true', async () => {
+  const { validateNavigationSite } = await import('../src/server/navigation-schema.ts');
+  const base = rawNav.sites[0];
+  const { featured: _f, needsProxy: _n, ...plain } = base;
+
+  const flagged = validateNavigationSite({ ...plain, featured: true, needsProxy: true });
+  assert.equal(flagged?.featured, true);
+  assert.equal(flagged?.needsProxy, true);
+
+  const off = validateNavigationSite({ ...plain, featured: false, needsProxy: false });
+  assert.ok(off);
+  assert.ok(!('featured' in off) && !('needsProxy' in off));
+
+  assert.equal(validateNavigationSite({ ...plain, featured: 'yes' }), null);
+  assert.equal(validateNavigationSite({ ...plain, needsProxy: 1 }), null);
+
+  const yml = readFileSync(new URL('../public/admin/config.yml', import.meta.url), 'utf8');
+  assert.match(yml, /name:\s*featured/);
+  assert.match(yml, /name:\s*needsProxy/);
+});

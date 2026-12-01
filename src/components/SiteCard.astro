@@ -1,0 +1,75 @@
+---
+import { languageLabels, serverScopeLabels, topicLabels, type Website } from '../scripts/types.ts';
+import { siteDomain } from '../scripts/filters.ts';
+
+interface Props {
+  site: Website;
+}
+
+const { site } = Astro.props;
+const primaryTopic = site.topics?.[0];
+const scope = site.serverScope ?? 'unknown';
+---
+
+<article
+  class="website-card"
+  data-site-id={site.id}
+  data-topic={primaryTopic}
+  data-needs-proxy={site.needsProxy ? 'true' : undefined}
+>
+  <a class="website-link" href={site.url} target="_blank" rel="noopener noreferrer">
+    <span class="website-mark" aria-hidden="true">{site.mark}</span>
+    <span class="website-copy">
+      <h3>{site.title}</h3>
+      {site.description && <p class="website-description">{site.description}</p>}
+      {site.authorLabel && <span class="website-author">{site.authorLabel}</span>}
+      <span class="website-domain">{siteDomain(site.url)}</span>
+      <span class="website-taxonomy">
+        <span class="website-scope">{serverScopeLabels[scope]}</span>
+        {(site.topics ?? []).slice(0, 3).map((t) => <span>{topicLabels[t]}</span>)}
+      </span>
+      {
+        site.features && site.features.length > 0 && (
+          <ul class="website-features">
+            {site.features.map((f) => (
+              <li>{f}</li>
+            ))}
+          </ul>
+        )
+      }
+    </span>
+  </a>
+  <span class="card-badges">
+    {
+      site.needsProxy && (
+        <span
+          class="proxy-badge"
+          role="img"
+          title="中国大陆可能无法直连，需科学上网"
+          aria-label="中国大陆可能无法直连，需科学上网"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21.5 2.5 10.2 13.8" />
+            <path d="M21.5 2.5 14.6 21.5l-4.4-7.7-7.7-4.4 19-6.9Z" />
+          </svg>
+        </span>
+      )
+    }
+    <span class="language-badge" title="网站语言">{languageLabels[site.language]}</span>
+  </span>
+  <div class="website-actions">
+    <button
+      type="button"
+      class="icon-button favorite-button"
+      data-toggle-fav={site.id}
+      aria-pressed="false"
+      title="加入收藏"
+      aria-label={`收藏 ${site.title}`}
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <polygon points="12 2.5 14.9 8.6 21.6 9.5 16.7 14.1 17.9 20.8 12 17.5 6.1 20.8 7.3 14.1 2.4 9.5 9.1 8.6 12 2.5"
+        ></polygon>
+      </svg>
+    </button>
+  </div>
+</article>

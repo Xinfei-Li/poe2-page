@@ -71,6 +71,8 @@ export interface CatalogSite {
   section: 'websites' | 'tools';
   position: number;
   hidden: boolean;
+  featured?: boolean;
+  needsProxy?: boolean;
 }
 
 export interface NavigationData {
@@ -91,6 +93,8 @@ export interface Website {
   features?: string[];
   serverScope?: ServerScope;
   topics?: SiteTopic[];
+  featured?: boolean;
+  needsProxy?: boolean;
   custom?: boolean;
   submissionPending?: boolean;
 }
