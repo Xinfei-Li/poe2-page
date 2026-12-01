@@ -1,7 +1,14 @@
 import { mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { expect, test } from '@playwright/test';
+import rawNav from '../src/data/navigation.json' with { type: 'json' };
 import { handleCmsAuth, handleCmsCallback } from '../src/server/cms-oauth.ts';
+
+const visibleSites = [...rawNav.sites]
+  .filter((site) => !site.hidden)
+  .sort((a, b) => a.position - b.position);
+const expectedSiteCount = visibleSites.length;
+const expectedFirstSiteId = visibleSites[0]?.id ?? '';
 
 const shotDir = path.resolve('.local', 'e2e-shots');
 mkdirSync(shotDir, { recursive: true });
@@ -14,8 +21,8 @@ test.describe('PoE2.page Astro + Decap CMS interactive acceptance', () => {
 
     // 1. Migrated live overrides preserved (not default seed)
     const cards = page.locator('#websites .website-card');
-    await expect(cards).toHaveCount(30);
-    await expect(cards.first()).toHaveAttribute('data-site-id', 'poe2db');
+    await expect(cards).toHaveCount(expectedSiteCount);
+    await expect(cards.first()).toHaveAttribute('data-site-id', expectedFirstSiteId);
     await expect(page.locator('[data-site-id="usagi-deals"]')).toContainText(
       '作者 · 海绵宝宝爪巴儿',
     );
@@ -57,7 +64,7 @@ test.describe('PoE2.page Astro + Decap CMS interactive acceptance', () => {
     // 4. Search filter + reset
     await page.locator('#btn-reset-filters').click();
     await expect(page.locator('#filter-feedback')).toBeHidden();
-    await expect(page.locator('#websites .website-card')).toHaveCount(30);
+    await expect(page.locator('#websites .website-card')).toHaveCount(expectedSiteCount);
 
     await page.locator('#site-search-input').fill('编年史');
     await expect(page.locator('#websites .website-card')).toHaveCount(1);
@@ -66,7 +73,7 @@ test.describe('PoE2.page Astro + Decap CMS interactive acceptance', () => {
       'poe2db',
     );
     await page.locator('#btn-reset-filters').click();
-    await expect(page.locator('#websites .website-card')).toHaveCount(30);
+    await expect(page.locator('#websites .website-card')).toHaveCount(expectedSiteCount);
   });
 
   test('restores legacy localStorage contract, toggles favorites/card size, and imports backup JSON', async ({

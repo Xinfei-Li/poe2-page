@@ -7,12 +7,19 @@ import rawConfig from '../src/data/site-config.json' with { type: 'json' };
 test('src/data/navigation.json matches schemaVersion 1 and preserves all legacy site IDs', () => {
   assert.equal(rawNav.schemaVersion, 1);
   assert.ok(Array.isArray(rawNav.categories) && rawNav.categories.length > 0);
-  assert.ok(Array.isArray(rawNav.sites) && rawNav.sites.length === 30);
+  assert.ok(Array.isArray(rawNav.sites) && rawNav.sites.length >= 30);
 
   const ids = new Set(rawNav.sites.map((s) => s.id));
   assert.equal(ids.size, rawNav.sites.length, 'site IDs must be unique');
-  for (const requiredId of ['bahamut-poe2', 'poe2db', 'poe2-trade', 'poe2lens', 'cnpoe']) {
-    assert.ok(ids.has(requiredId), `must preserve legacy ID: ${requiredId}`);
+  for (const requiredId of [
+    'lakemem0ry-poe2-tools',
+    'bahamut-poe2',
+    'poe2db',
+    'poe2-trade',
+    'poe2lens',
+    'cnpoe',
+  ]) {
+    assert.ok(ids.has(requiredId), `must preserve site ID: ${requiredId}`);
   }
   for (const forbidden of ['tool-trade', 'tool-atlas', 'tool-leveling']) {
     assert.ok(!ids.has(forbidden), `separated tool must not appear in public sites: ${forbidden}`);

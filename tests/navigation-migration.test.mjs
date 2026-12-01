@@ -86,14 +86,16 @@ test('committed src/data/navigation.json validates cleanly and retains real prod
   const check = await validateNavigationFile(DEFAULT_NAVIGATION_FILE);
   assert.equal(check.ok, true);
   assert.equal(check.summary.schemaVersion, 1);
-  assert.equal(check.summary.sites, 30);
+  assert.ok(check.summary.sites >= 30);
 
   const doc = JSON.parse(await readFile(DEFAULT_NAVIGATION_FILE, 'utf8'));
-  // Production admin ordering placed poe2db at position 0 (not default seed bahamut-poe2)
-  assert.equal(doc.sites[0].id, 'poe2db');
+  // Featured crafting/regex tool pinned at position 0, followed by poe2db
+  assert.equal(doc.sites[0].id, 'lakemem0ry-poe2-tools');
   assert.equal(doc.sites[0].position, 0);
+  assert.equal(doc.sites[0].url, 'https://lakemem0ry.github.io/poe_2_tools/');
 
   const byId = new Map(doc.sites.map((site) => [site.id, site]));
+  assert.ok((byId.get('poe2db')?.position ?? 999) < (byId.get('bahamut-poe2')?.position ?? 0));
   // Verified production admin field overrides preserved
   assert.equal(byId.get('usagi-deals')?.authorLabel, '作者 · 海绵宝宝爪巴儿');
   assert.equal(byId.get('baicai-workshop')?.serverScope, 'universal');
