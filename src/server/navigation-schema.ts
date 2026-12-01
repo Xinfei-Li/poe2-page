@@ -51,6 +51,9 @@ export type NavigationArtwork = (typeof navigationArtworks)[number];
 export const navigationSections = ['websites', 'tools'] as const;
 export type NavigationSection = (typeof navigationSections)[number];
 
+export const homeGroups = ['daily', 'essential'] as const;
+export type HomeGroup = (typeof homeGroups)[number];
+
 /** Matches Decap CMS config (`public/admin/config.yml`) and UI (`src/scripts/types.ts`). */
 export interface NavigationCategory {
   id: string;
@@ -74,10 +77,16 @@ export interface NavigationSite {
   section: NavigationSection;
   position: number;
   hidden: boolean;
+  /** 首页默认视图（未筛选时）分组：daily=站长每日推荐，essential=核心必备，留空=常用网站。 */
+  homeGroup?: HomeGroup;
+  /** 中国大陆通常无法直连，卡片右上角显示小飞机图标。 */
+  needsProxy?: boolean;
 }
 
 export interface NavigationDocument {
   schemaVersion: typeof NAVIGATION_SCHEMA_VERSION;
+  /** 站长每日推荐进度标注，如 "2/10"（可选，留空按实际条目数/10 显示）。 */
+  dailyPicksLabel?: string;
   categories: NavigationCategory[];
   sites: NavigationSite[];
 }
@@ -125,6 +134,8 @@ const allowedSiteKeys = new Set([
   'section',
   'position',
   'hidden',
+  'homeGroup',
+  'needsProxy',
 ]);
 
 export const forbiddenPrivateKeys = new Set([
@@ -325,6 +336,23 @@ export function validateNavigationSite(value: unknown): NavigationSite | null {
     topics = [...body.topics];
   }
 
+  let homeGroup: HomeGroup | undefined;
+  if (body.homeGroup !== undefined && body.homeGroup !== '') {
+    if (
+      typeof body.homeGroup !== 'string' ||
+      !(homeGroups as readonly string[]).includes(body.homeGroup)
+    ) {
+      return null;
+    }
+    homeGroup = body.homeGroup as HomeGroup;
+  }
+
+  let needsProxy: true | undefined;
+  if (body.needsProxy !== undefined) {
+    if (typeof body.needsProxy !== 'boolean') return null;
+    if (body.needsProxy) needsProxy = true;
+  }
+
   return {
     id,
     title,
@@ -341,6 +369,8 @@ export function validateNavigationSite(value: unknown): NavigationSite | null {
     section: body.section,
     position: body.position as number,
     hidden: body.hidden,
+    ...(homeGroup ? { homeGroup } : {}),
+    ...(needsProxy ? { needsProxy } : {}),
   };
 }
 
@@ -457,13 +487,23 @@ export function validateNavigationDocument(
 
   const doc = value as Record<string, unknown>;
   const unknownTopKeys = Object.keys(doc).filter(
-    (key) => !['schemaVersion', 'categories', 'sites'].includes(key),
+    (key) => !['schemaVersion', 'dailyPicksLabel', 'categories', 'sites'].includes(key),
   );
   if (unknownTopKeys.length) {
     errors.push(`Unexpected top-level keys: ${unknownTopKeys.join(', ')}`);
   }
   if (doc.schemaVersion !== NAVIGATION_SCHEMA_VERSION) {
     errors.push(`schemaVersion must be ${NAVIGATION_SCHEMA_VERSION}.`);
+  }
+
+  let dailyPicksLabel: string | undefined;
+  if (doc.dailyPicksLabel !== undefined && doc.dailyPicksLabel !== '') {
+    const cleaned = cleanText(doc.dailyPicksLabel, 20);
+    if (!cleaned) {
+      errors.push('dailyPicksLabel must be 1..20 printable characters.');
+    } else {
+      dailyPicksLabel = cleaned;
+    }
   }
 
   const categories: NavigationCategory[] = [];
@@ -541,6 +581,7 @@ export function validateNavigationDocument(
     ok: true,
     data: {
       schemaVersion: NAVIGATION_SCHEMA_VERSION,
+      ...(dailyPicksLabel ? { dailyPicksLabel } : {}),
       categories,
       sites,
     },

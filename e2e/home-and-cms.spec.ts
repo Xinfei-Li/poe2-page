@@ -8,7 +8,14 @@ const visibleSites = [...rawNav.sites]
   .filter((site) => !site.hidden)
   .sort((a, b) => a.position - b.position);
 const expectedSiteCount = visibleSites.length;
-const expectedFirstSiteId = visibleSites[0]?.id ?? '';
+const dailySites = visibleSites.filter(
+  (site) => site.homeGroup === 'daily' && site.section === 'websites',
+);
+const essentialSites = visibleSites.filter(
+  (site) => site.homeGroup === 'essential' && site.section === 'websites',
+);
+const proxySites = visibleSites.filter((site) => site.needsProxy);
+const expectedFirstSiteId = (dailySites[0] ?? essentialSites[0] ?? visibleSites[0])?.id ?? '';
 
 const shotDir = path.resolve('.local', 'e2e-shots');
 mkdirSync(shotDir, { recursive: true });
@@ -20,7 +27,7 @@ test.describe('PoE2.page Astro + Decap CMS interactive acceptance', () => {
     await page.goto('/');
 
     // 1. Migrated live overrides preserved (not default seed)
-    const cards = page.locator('#websites .website-card');
+    const cards = page.locator('#directory-panel .website-card');
     await expect(cards).toHaveCount(expectedSiteCount);
     await expect(cards.first()).toHaveAttribute('data-site-id', expectedFirstSiteId);
     await expect(page.locator('[data-site-id="usagi-deals"]')).toContainText(
@@ -33,6 +40,50 @@ test.describe('PoE2.page Astro + Decap CMS interactive acceptance', () => {
     // No retired public guestbook
     await expect(page.locator('#guestbook')).toHaveCount(0);
 
+    // Caption no longer mentions local-only favorites; add/backup header actions are gone
+    await expect(page.locator('.directory-caption')).toHaveText(
+      '精选 PoE2 常用工具、资料库与攻略社区',
+    );
+    await expect(page.locator('#btn-open-add-site')).toHaveCount(0);
+    await expect(page.locator('#btn-open-backup')).toHaveCount(0);
+    await expect(page.locator('#dialog-add-site')).toHaveCount(0);
+    await expect(page.locator('#dialog-backup')).toHaveCount(0);
+
+    // Default view: 02 站长每日推荐(2/10) + 03 核心必备 + 04 常用网站 without duplicates
+    await expect(page.locator('#daily-picks .section-number')).toHaveText('02');
+    await expect(page.locator('#daily-picks h2')).toHaveText('站长每日推荐(2/10)');
+    await expect(page.locator('#daily-picks .website-card')).toHaveCount(dailySites.length);
+    await expect(page.locator('#essentials .section-number')).toHaveText('03');
+    await expect(page.locator('#essentials h2')).toHaveText('核心必备');
+    await expect(page.locator('#essentials .website-card')).toHaveCount(essentialSites.length);
+    await expect(page.locator('#websites .section-number')).toHaveText('04');
+    await expect(page.locator('#websites .website-card')).toHaveCount(
+      expectedSiteCount - dailySites.length - essentialSites.length,
+    );
+    for (const site of dailySites) {
+      await expect(page.locator(`#daily-picks [data-site-id="${site.id}"]`)).toHaveCount(1);
+      await expect(page.locator(`#essentials [data-site-id="${site.id}"]`)).toHaveCount(0);
+      await expect(page.locator(`#websites [data-site-id="${site.id}"]`)).toHaveCount(0);
+    }
+    for (const site of essentialSites) {
+      await expect(page.locator(`#essentials [data-site-id="${site.id}"]`)).toHaveCount(1);
+      await expect(page.locator(`#websites [data-site-id="${site.id}"]`)).toHaveCount(0);
+    }
+
+    // Proxy plane icon only on sites flagged needsProxy, left of the language badge
+    await expect(page.locator('.proxy-badge')).toHaveCount(proxySites.length);
+    await expect(page.locator('[data-site-id="lakemem0ry-poe2-tools"] .proxy-badge')).toHaveCount(
+      1,
+    );
+    for (const site of proxySites) {
+      const badges = page.locator(`[data-site-id="${site.id}"] .card-badges`);
+      await expect(badges.locator('.proxy-badge')).toHaveCount(1);
+      const proxyBox = await badges.locator('.proxy-badge').boundingBox();
+      const langBox = await badges.locator('.language-badge').boundingBox();
+      expect(proxyBox!.x + proxyBox!.width).toBeLessThanOrEqual(langBox!.x + 1);
+    }
+    await expect(page.locator('[data-site-id="poe2db"] .proxy-badge')).toHaveCount(0);
+
     // No horizontal overflow on desktop or mobile
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
@@ -43,10 +94,17 @@ test.describe('PoE2.page Astro + Decap CMS interactive acceptance', () => {
       path: path.join(shotDir, `${testInfo.project.name}-home.png`),
       fullPage: false,
     });
+    if (testInfo.project.name === 'desktop' && proxySites[0]) {
+      await page
+        .locator(`[data-site-id="${proxySites[0].id}"]`)
+        .screenshot({ path: path.join(shotDir, 'desktop-proxy-card.png') });
+    }
 
-    // 2. Scope filter (china)
+    // 2. Scope filter (china) — default groups collapse during active filter
     await page.locator('[data-scope-filter="china"]').click();
     await expect(page.locator('#filter-feedback')).toBeVisible();
+    await expect(page.locator('#daily-picks')).toHaveCount(0);
+    await expect(page.locator('#essentials')).toHaveCount(0);
     await expect(page.locator('[data-site-id="yile-filter"]')).toBeVisible();
     await expect(page.locator('[data-site-id="poe2-official"]')).toHaveCount(0);
 
@@ -61,24 +119,24 @@ test.describe('PoE2.page Astro + Decap CMS interactive acceptance', () => {
     await expect(page.locator('[data-site-id="yile-filter"]')).toBeVisible();
     await expect(page.locator('#filter-summary')).toContainText('当前匹配');
 
-    // 4. Search filter + reset
+    // 4. Search filter + reset — default groups restore on reset
     await page.locator('#btn-reset-filters').click();
     await expect(page.locator('#filter-feedback')).toBeHidden();
-    await expect(page.locator('#websites .website-card')).toHaveCount(expectedSiteCount);
+    await expect(page.locator('#daily-picks .website-card')).toHaveCount(dailySites.length);
+    await expect(page.locator('#essentials .website-card')).toHaveCount(essentialSites.length);
+    await expect(page.locator('#directory-panel .website-card')).toHaveCount(expectedSiteCount);
 
     await page.locator('#site-search-input').fill('编年史');
-    await expect(page.locator('#websites .website-card')).toHaveCount(1);
-    await expect(page.locator('#websites .website-card').first()).toHaveAttribute(
+    await expect(page.locator('#directory-panel .website-card')).toHaveCount(1);
+    await expect(page.locator('#directory-panel .website-card').first()).toHaveAttribute(
       'data-site-id',
       'poe2db',
     );
     await page.locator('#btn-reset-filters').click();
-    await expect(page.locator('#websites .website-card')).toHaveCount(expectedSiteCount);
+    await expect(page.locator('#directory-panel .website-card')).toHaveCount(expectedSiteCount);
   });
 
-  test('restores legacy localStorage contract, toggles favorites/card size, and imports backup JSON', async ({
-    page,
-  }) => {
+  test('restores legacy localStorage contract, toggles favorites/card size', async ({ page }) => {
     // Seed legacy poe2.page.navigation.v1 before navigation
     await page.addInitScript(() => {
       if (!window.localStorage.getItem('poe2.page.navigation.v1')) {
@@ -123,39 +181,6 @@ test.describe('PoE2.page Astro + Decap CMS interactive acceptance', () => {
     // Toggle favorite on cnpoe
     await page.locator('[data-toggle-fav="cnpoe"]').click();
     await expect(page.locator('#favorites [data-site-id="cnpoe"]')).toBeVisible();
-
-    // Import personal navigation backup JSON
-    await page.locator('#btn-open-backup').click();
-    await expect(page.locator('#dialog-backup')).toBeVisible();
-    const backupPayload = JSON.stringify({
-      format: 'poe2.page.navigation',
-      version: 1,
-      exportedAt: '2026-11-30T00:00:00.000Z',
-      preferences: {
-        size: 'medium',
-        favorites: ['usagi-deals', 'custom:imported-1'],
-        websites: [
-          {
-            id: 'custom:imported-1',
-            title: '导入的测试工具',
-            url: 'https://example.net/poe2-imported',
-            description: '通过个人备份恢复',
-            language: 'en',
-            serverScope: 'global',
-            topics: ['tools'],
-          },
-        ],
-      },
-    });
-    await page.locator('#input-import-backup').setInputFiles({
-      name: 'backup.json',
-      mimeType: 'application/json',
-      buffer: Buffer.from(backupPayload, 'utf8'),
-    });
-    await expect(page.locator('#backup-feedback')).toContainText('导入成功：新增 1 个个人网站');
-    await page.locator('#dialog-backup [data-close-dialog]').first().click();
-    await expect(page.locator('#favorites [data-site-id="custom:imported-1"]')).toBeVisible();
-    await expect(page.locator('#favorites [data-site-id="usagi-deals"]')).toBeVisible();
   });
 
   test('contact modal displays configured Email, Turnstile widget, and Bilibili/GitHub links', async ({

@@ -88,13 +88,67 @@ test('publicWebsiteUrl rejects private IPs, localhost, and credentials', () => {
 });
 
 test('directory sections and filters separate favorites and filter by scope/topic/search', () => {
-  const sections = buildDirectorySections(rawNav.sites, [], ['poe2db']);
+  const sections = buildDirectorySections(rawNav.sites, [], ['poe2db'], {
+    dailyPicksLabel: rawNav.dailyPicksLabel,
+  });
+  const byId = Object.fromEntries(sections.map((s) => [s.id, s]));
   assert.equal(sections[0].id, 'favorites');
   assert.equal(sections[0].sites[0].id, 'poe2db');
-  assert.ok(!sections[1].sites.some((s) => s.id === 'poe2db'));
+  assert.ok(!byId.websites.sites.some((s) => s.id === 'poe2db'));
+  assert.ok(!byId.essentials.sites.some((s) => s.id === 'poe2db'));
+  assert.ok(!byId['daily-picks'].sites.some((s) => s.id === 'poe2db'));
 
-  const chinaDb = sections[1].sites.filter((s) =>
+  const chinaDb = byId.websites.sites.filter((s) =>
     matchesWebsite(s, { search: '', scope: 'china', topic: 'filters' }),
   );
   assert.ok(chinaDb.some((s) => s.id === 'yile-filter'));
+});
+
+test('default view renders 01 favorites, 02 站长每日推荐(2/10), 03 核心必备, 04 常用网站 without duplicates', () => {
+  const sections = buildDirectorySections(rawNav.sites, [], [], {
+    dailyPicksLabel: rawNav.dailyPicksLabel,
+  });
+  assert.deepEqual(
+    sections.map((s) => [s.id, s.number, s.title]),
+    [
+      ['favorites', '01', '最爱的网站'],
+      ['daily-picks', '02', '站长每日推荐(2/10)'],
+      ['essentials', '03', '核心必备'],
+      ['websites', '04', '常用网站'],
+    ],
+  );
+  assert.ok(
+    sections[1].sites.length > 0 && sections[1].sites.every((s) => s.homeGroup === 'daily'),
+  );
+  assert.ok(
+    sections[2].sites.length > 0 && sections[2].sites.every((s) => s.homeGroup === 'essential'),
+  );
+  const ids = sections.flatMap((s) => s.sites.map((site) => site.id));
+  assert.equal(new Set(ids).size, ids.length);
+  assert.equal(ids.length, rawNav.sites.filter((s) => !s.hidden).length);
+
+  // Without any homeGroup the extra sections disappear and numbering stays contiguous.
+  const none = buildDirectorySections(
+    rawNav.sites.map(({ homeGroup: _g, ...site }) => site),
+    [],
+    [],
+  );
+  assert.deepEqual(
+    none.map((s) => [s.id, s.number]),
+    [
+      ['favorites', '01'],
+      ['websites', '02'],
+    ],
+  );
+
+  // Filtered view collapses default groups back into 常用网站 so there are no empty group boxes.
+  const flat = buildDirectorySections(rawNav.sites, [], [], { groupDefault: false });
+  assert.deepEqual(
+    flat.map((s) => [s.id, s.number]),
+    [
+      ['favorites', '01'],
+      ['websites', '02'],
+    ],
+  );
+  assert.equal(flat[1].sites.length, rawNav.sites.filter((s) => !s.hidden).length);
 });

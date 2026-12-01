@@ -49,6 +49,9 @@ export const topicLabels: Record<SiteTopic, string> = {
 
 export type CardSize = 'large' | 'medium' | 'small';
 
+export const homeGroups = ['daily', 'essential'] as const;
+export type HomeGroup = (typeof homeGroups)[number];
+
 export interface CatalogCategory {
   id: string;
   name: string;
@@ -71,10 +74,13 @@ export interface CatalogSite {
   section: 'websites' | 'tools';
   position: number;
   hidden: boolean;
+  homeGroup?: HomeGroup;
+  needsProxy?: boolean;
 }
 
 export interface NavigationData {
   schemaVersion: 1;
+  dailyPicksLabel?: string;
   categories: CatalogCategory[];
   sites: CatalogSite[];
 }
@@ -91,6 +97,8 @@ export interface Website {
   features?: string[];
   serverScope?: ServerScope;
   topics?: SiteTopic[];
+  homeGroup?: HomeGroup;
+  needsProxy?: boolean;
   custom?: boolean;
   submissionPending?: boolean;
 }

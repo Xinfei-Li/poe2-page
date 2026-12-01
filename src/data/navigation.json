@@ -1,5 +1,6 @@
 {
   "schemaVersion": 1,
+  "dailyPicksLabel": "2/10",
   "categories": [
     {
       "id": "official",
@@ -97,7 +98,9 @@
       "topics": ["tools", "database"],
       "section": "websites",
       "position": 0,
-      "hidden": false
+      "hidden": false,
+      "homeGroup": "daily",
+      "needsProxy": true
     },
     {
       "id": "poe2db",
@@ -112,7 +115,8 @@
       "topics": ["database", "builds"],
       "section": "websites",
       "position": 1,
-      "hidden": false
+      "hidden": false,
+      "homeGroup": "essential"
     },
     {
       "id": "cnpoe",
@@ -175,7 +179,8 @@
       "topics": ["official"],
       "section": "websites",
       "position": 5,
-      "hidden": false
+      "hidden": false,
+      "homeGroup": "essential"
     },
     {
       "id": "poe2lens",
@@ -236,7 +241,8 @@
       "topics": ["economy", "official"],
       "section": "websites",
       "position": 9,
-      "hidden": false
+      "hidden": false,
+      "homeGroup": "essential"
     },
     {
       "id": "poe-ninja",
@@ -252,7 +258,8 @@
       "topics": ["builds", "economy", "database"],
       "section": "websites",
       "position": 10,
-      "hidden": false
+      "hidden": false,
+      "homeGroup": "essential"
     },
     {
       "id": "mobalytics",
@@ -298,7 +305,8 @@
       "topics": ["community", "builds", "campaign"],
       "section": "websites",
       "position": 13,
-      "hidden": false
+      "hidden": false,
+      "needsProxy": true
     },
     {
       "id": "poe2-codex",
@@ -329,7 +337,8 @@
       "topics": ["database", "tools"],
       "section": "websites",
       "position": 15,
-      "hidden": false
+      "hidden": false,
+      "homeGroup": "essential"
     },
     {
       "id": "pob2",
@@ -344,7 +353,8 @@
       "topics": ["builds", "tools"],
       "section": "websites",
       "position": 16,
-      "hidden": false
+      "hidden": false,
+      "homeGroup": "essential"
     },
     {
       "id": "hideoutshowcase-poe2",
@@ -496,7 +506,8 @@
       "topics": ["documents", "campaign", "builds"],
       "section": "websites",
       "position": 26,
-      "hidden": false
+      "hidden": false,
+      "needsProxy": true
     },
     {
       "id": "guigui-poe2-guide",

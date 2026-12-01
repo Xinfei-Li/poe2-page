@@ -632,11 +632,37 @@ svg {
   color: var(--site-accent);
 }
 
-/* Language badge: readable 13px, NOT bold */
-.language-badge {
+/* Top-right badges: optional proxy plane (left) + language badge. */
+.card-badges {
   position: absolute;
   top: 13px;
   right: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+  z-index: 2;
+}
+.proxy-badge {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  color: #dfbe77;
+  pointer-events: auto;
+  cursor: help;
+}
+.proxy-badge svg {
+  width: 16px;
+  height: 16px;
+  filter: drop-shadow(0 1px 3px #000);
+}
+.website-card[data-needs-proxy='true'] .website-copy h3 {
+  padding-right: 70px;
+}
+
+/* Language badge: readable 13px, NOT bold */
+.language-badge {
   min-width: 30px;
   padding: 3px 7px;
   border: 1px solid #c4a56cb3;
@@ -648,7 +674,6 @@ svg {
   line-height: 1.4;
   text-align: center;
   pointer-events: none;
-  z-index: 2;
 }
 
 .website-actions {
@@ -923,46 +948,6 @@ svg {
   height: 1px;
   opacity: 0;
   pointer-events: none;
-}
-
-/* Personal website topic checkboxes & backup */
-.personal-website-topics {
-  margin: 0;
-  padding: 12px;
-  border: 1px solid #aa8f533d;
-  border-radius: 4px;
-  color: #ccc1a9;
-  font-size: 12px;
-}
-.personal-website-topics > div {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px;
-}
-.personal-website-topics label {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 28px;
-}
-.personal-website-topics input {
-  accent-color: #b79a60;
-}
-.navigation-backup {
-  display: grid;
-  gap: 16px;
-  font-size: 12px;
-  color: #ccc1a9;
-}
-.navigation-backup section + section {
-  padding-top: 16px;
-  border-top: 1px solid #aa8f533d;
-}
-.navigation-backup h3 {
-  margin: 0 0 8px;
-  color: #e0d3ae;
-  font-size: 14px;
-  font-weight: 500;
 }
 
 /* Responsive */
