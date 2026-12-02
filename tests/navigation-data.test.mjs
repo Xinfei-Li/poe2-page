@@ -32,6 +32,10 @@ test('site-config.json exposes static contact channels (Email, Bilibili, Douyin,
   assert.equal(rawConfig.bilibiliLabel, 'B站:墨客Mok3');
   assert.equal(rawConfig.douyinLabel, '墨客Mok3');
   assert.equal(rawConfig.douyinId, '58536181660');
+  assert.equal(
+    rawConfig.douyinUrl,
+    'https://www.douyin.com/user/MS4wLjABAAAAdZrcPtaJw0FbZOipCZBeW-jAsXSe6lOjnYbzJcWCHBg',
+  );
   assert.equal(rawConfig.githubUrl, 'https://github.com/Xinfei-Li/poe2-page');
   assert.equal('turnstileSiteKey' in rawConfig, false);
 });

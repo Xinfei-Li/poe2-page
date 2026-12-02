@@ -209,6 +209,11 @@ test.describe('PoE2.page Astro + Decap CMS interactive acceptance', () => {
     await expect(dialog.locator('a[href="https://space.bilibili.com/143541859"]')).toBeVisible();
     await expect(dialog).toContainText('墨客Mok3');
     await expect(dialog).toContainText('58536181660');
+    await expect(
+      dialog.locator(
+        'a[href="https://www.douyin.com/user/MS4wLjABAAAAdZrcPtaJw0FbZOipCZBeW-jAsXSe6lOjnYbzJcWCHBg"]',
+      ),
+    ).toBeVisible();
     await expect(dialog.locator('#btn-copy-douyin')).toHaveAttribute(
       'data-copy-text',
       '58536181660',
