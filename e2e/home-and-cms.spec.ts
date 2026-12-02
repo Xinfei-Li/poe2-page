@@ -101,10 +101,22 @@ test.describe('PoE2.page Astro + Decap CMS interactive acceptance', () => {
     await expect(mobalyticsPaid).toHaveCount(1);
     await expect(mobalyticsPaid).toHaveAttribute('data-tooltip', /付费解锁功能/);
 
-    // About poe2.page article section at bottom
+    // About poe2.page article section at bottom: collapsed by default, opens on click
     const aboutSection = page.locator('#about');
+    const aboutDisclosure = page.locator('#about-disclosure');
     await expect(aboutSection).toBeVisible();
     await expect(aboutSection).toContainText('关于poe2.page，以及我的初衷');
+    await expect(aboutDisclosure).not.toHaveAttribute('open', '');
+    await expect(aboutSection.locator('.about-body')).toBeHidden();
+
+    if (testInfo.project.name === 'desktop') {
+      await aboutSection.scrollIntoViewIfNeeded();
+      await page.screenshot({ path: path.join(shotDir, 'desktop-about-collapsed.png') });
+    }
+
+    await aboutSection.locator('.about-summary').click();
+    await expect(aboutDisclosure).toHaveAttribute('open', '');
+    await expect(aboutSection.locator('.about-body')).toBeVisible();
     await expect(aboutSection).toContainText('愿知识自由流通，愿分享不被辜负。');
     await expect(aboutSection).toContainText('—— 流放黄页 · 墨客');
 

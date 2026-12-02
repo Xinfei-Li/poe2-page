@@ -321,6 +321,17 @@ export function initHomeApp(): void {
     });
   });
 
+  // Auto-open About section when jumping via #about anchor
+  const aboutDisclosure = document.getElementById('about-disclosure') as HTMLDetailsElement | null;
+  if (aboutDisclosure) {
+    if (window.location.hash === '#about') aboutDisclosure.open = true;
+    document.querySelectorAll('a[href="#about"]').forEach((link) => {
+      link.addEventListener('click', () => {
+        aboutDisclosure.open = true;
+      });
+    });
+  }
+
   // Cross-tab localStorage sync
   window.addEventListener('storage', (event) => {
     if (event.key !== STORAGE_KEY && event.key !== null) return;
