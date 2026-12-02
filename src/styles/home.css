@@ -461,6 +461,7 @@ svg {
 }
 .website-card:hover,
 .website-card:focus-within {
+  z-index: 12;
   border-color: var(--site-accent);
   background-color: #111614b8;
 }
@@ -563,7 +564,7 @@ svg {
 }
 .website-copy h3 {
   margin: 0 0 5px;
-  padding-right: 42px;
+  padding-right: 52px;
   font-size: 14px;
   font-weight: 500;
   color: var(--site-accent);
@@ -632,33 +633,56 @@ svg {
   color: var(--site-accent);
 }
 
-/* Top-right badges: optional proxy plane (left) + language badge. */
+/* Top-right badges: optional status icons (proxy / download / paid) + language badge. */
 .card-badges {
   position: absolute;
   top: 13px;
   right: 12px;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   pointer-events: none;
-  z-index: 2;
+  z-index: 3;
 }
-.proxy-badge {
+.status-badge {
   display: inline-grid;
   place-items: center;
   width: 22px;
   height: 22px;
-  color: #dfbe77;
+  border-radius: 4px;
   pointer-events: auto;
   cursor: help;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
 }
-.proxy-badge svg {
-  width: 16px;
-  height: 16px;
+.status-badge:hover,
+.status-badge:focus-visible {
+  background: #232824e6;
+}
+.status-badge svg {
+  width: 15px;
+  height: 15px;
   filter: drop-shadow(0 1px 3px #000);
 }
-.website-card[data-needs-proxy='true'] .website-copy h3 {
-  padding-right: 70px;
+.proxy-badge {
+  color: #dfbe77;
+}
+.download-badge {
+  color: #9acfc9;
+}
+.paid-badge {
+  color: #f0c45a;
+}
+
+.website-card[data-badge-count='1'] .website-copy h3 {
+  padding-right: 78px;
+}
+.website-card[data-badge-count='2'] .website-copy h3 {
+  padding-right: 104px;
+}
+.website-card[data-badge-count='3'] .website-copy h3 {
+  padding-right: 130px;
 }
 
 /* Language badge: readable 13px, NOT bold */
@@ -673,7 +697,56 @@ svg {
   font-weight: 400;
   line-height: 1.4;
   text-align: center;
+  white-space: nowrap;
+  pointer-events: auto;
+  cursor: help;
+  transition:
+    border-color 0.15s,
+    background-color 0.15s;
+}
+.language-badge:hover,
+.language-badge:focus-visible {
+  border-color: #e5c686;
+  background: #2b2f29f2;
+}
+
+/* Hover / focus tooltip for status & language badges */
+.badge-tip {
+  position: relative;
+}
+.badge-tip::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+  width: max-content;
+  max-width: 240px;
+  padding: 6px 10px;
+  border: 1px solid #c8ac7299;
+  border-radius: 5px;
+  background: #0d1212f5;
+  color: #efe5cf;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.45;
+  text-align: left;
+  white-space: normal;
+  box-shadow: 0 8px 24px #000a;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(3px);
+  transition:
+    opacity 0.14s ease,
+    transform 0.14s ease,
+    visibility 0.14s ease;
   pointer-events: none;
+  z-index: 30;
+}
+.badge-tip:hover::after,
+.badge-tip:focus-visible::after {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
 }
 
 .website-actions {
@@ -749,6 +822,63 @@ svg {
   margin: 0;
   color: #bdb5a4;
   font-size: 12px;
+}
+
+/* About PoE2.page article section */
+.about-panel {
+  position: relative;
+  margin-top: 28px;
+  padding: 30px 32px 28px;
+  border: 1px solid #aa8f5348;
+  border-radius: 9px;
+  background: linear-gradient(160deg, #101514d6, #0a0e0ed9 60%, #121411d1);
+  backdrop-filter: blur(16px) saturate(0.85);
+  box-shadow:
+    0 12px 34px #0000004d,
+    inset 0 1px #f3dba212;
+}
+.about-header {
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #aa8f5333;
+}
+.about-kicker {
+  margin: 0 0 6px;
+  color: #bfa56e;
+  font:
+    11px FontinSmallCaps,
+    serif;
+  letter-spacing: 0.16em;
+}
+.about-panel h2 {
+  margin: 0;
+  color: #f2ddb1;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.about-body {
+  max-width: 760px;
+  color: #cfc7b5;
+  font-size: 14px;
+  line-height: 1.9;
+}
+.about-body p {
+  margin: 0 0 13px;
+}
+.about-body p:last-child {
+  margin-bottom: 0;
+}
+.about-motto {
+  margin-top: 20px !important;
+  color: #ebd39f;
+  font-size: 15px;
+}
+.about-signature {
+  margin-top: 12px !important;
+  color: #c8b282;
+  text-align: right;
+  font-size: 14px;
 }
 
 /* Footer */
@@ -1108,6 +1238,17 @@ svg {
   .website-actions .icon-button {
     width: 42px;
     height: 42px;
+  }
+  .about-panel {
+    margin-top: 20px;
+    padding: 20px 18px;
+  }
+  .about-panel h2 {
+    font-size: 17px;
+  }
+  .about-body {
+    font-size: 13px;
+    line-height: 1.85;
   }
 }
 

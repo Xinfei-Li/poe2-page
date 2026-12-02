@@ -68,15 +68,18 @@ collections:
               - { label: 网站名称, name: title, widget: string }
               - { label: 公开网址（http/https）, name: url, widget: string }
               - { label: 简短描述, name: description, widget: string, required: false, default: '' }
-              - label: 网站语言
+              - label: 网站语言（简/繁/英）
                 name: language
                 widget: select
                 default: zh-Hans
                 options:
-                  - { label: 简体中文, value: zh-Hans }
-                  - { label: 繁体中文, value: zh-Hant }
-                  - { label: 英文, value: en }
-                  - { label: 多语言, value: all }
+                  - { label: 简体中文（简）, value: zh-Hans }
+                  - { label: 繁体中文（繁）, value: zh-Hant }
+                  - { label: 英文（En）, value: en }
+                  - { label: 简繁中文（简繁）, value: zh-Hans-Hant }
+                  - { label: 繁中 + 英文（繁En）, value: zh-Hant-en }
+                  - { label: 简中 + 英文（简En）, value: zh-Hans-en }
+                  - { label: 简繁英全支持（多语）, value: all }
               - { label: 分类标签, name: category, widget: string }
               - label: 适用区服
                 name: serverScope
@@ -138,6 +141,20 @@ collections:
               - {
                   label: 国内需科学上网（卡片右上角显示小飞机图标）,
                   name: needsProxy,
+                  widget: boolean,
+                  default: false,
+                  required: false,
+                }
+              - {
+                  label: 需要下载内容（卡片右上角显示向下箭头图标，提示安全自负）,
+                  name: requiresDownload,
+                  widget: boolean,
+                  default: false,
+                  required: false,
+                }
+              - {
+                  label: 含付费解锁功能（卡片右上角显示钱币图标）,
+                  name: hasPaidFeatures,
                   widget: boolean,
                   default: false,
                   required: false,

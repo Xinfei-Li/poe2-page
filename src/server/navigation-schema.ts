@@ -3,7 +3,15 @@ export const NAVIGATION_STORAGE_KEY = 'poe2.page.navigation.v1' as const;
 export const NAVIGATION_BACKUP_FORMAT = 'poe2.page.navigation' as const;
 export const MAX_CATALOG_SITES = 500;
 
-export const navigationLanguages = ['zh-Hant', 'zh-Hans', 'en', 'all'] as const;
+export const navigationLanguages = [
+  'zh-Hans',
+  'zh-Hant',
+  'en',
+  'zh-Hans-Hant',
+  'zh-Hant-en',
+  'zh-Hans-en',
+  'all',
+] as const;
 export type NavigationLanguage = (typeof navigationLanguages)[number];
 
 export const serverScopes = ['global', 'china', 'universal', 'unknown'] as const;
@@ -81,6 +89,10 @@ export interface NavigationSite {
   homeGroup?: HomeGroup;
   /** 中国大陆通常无法直连，卡片右上角显示小飞机图标。 */
   needsProxy?: boolean;
+  /** 需下载第三方软件或客户端，卡片右上角显示向下箭头图标。 */
+  requiresDownload?: boolean;
+  /** 网站包含付费解锁功能，卡片右上角显示钱币图标。 */
+  hasPaidFeatures?: boolean;
 }
 
 export interface NavigationDocument {
@@ -136,6 +148,8 @@ const allowedSiteKeys = new Set([
   'hidden',
   'homeGroup',
   'needsProxy',
+  'requiresDownload',
+  'hasPaidFeatures',
 ]);
 
 export const forbiddenPrivateKeys = new Set([
@@ -358,6 +372,18 @@ export function validateNavigationSite(value: unknown): NavigationSite | null {
     if (body.needsProxy) needsProxy = true;
   }
 
+  let requiresDownload: true | undefined;
+  if (body.requiresDownload !== undefined && body.requiresDownload !== null) {
+    if (typeof body.requiresDownload !== 'boolean') return null;
+    if (body.requiresDownload) requiresDownload = true;
+  }
+
+  let hasPaidFeatures: true | undefined;
+  if (body.hasPaidFeatures !== undefined && body.hasPaidFeatures !== null) {
+    if (typeof body.hasPaidFeatures !== 'boolean') return null;
+    if (body.hasPaidFeatures) hasPaidFeatures = true;
+  }
+
   return {
     id,
     title,
@@ -376,6 +402,8 @@ export function validateNavigationSite(value: unknown): NavigationSite | null {
     hidden,
     ...(homeGroup ? { homeGroup } : {}),
     ...(needsProxy ? { needsProxy } : {}),
+    ...(requiresDownload ? { requiresDownload } : {}),
+    ...(hasPaidFeatures ? { hasPaidFeatures } : {}),
   };
 }
 

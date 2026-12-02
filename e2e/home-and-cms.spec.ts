@@ -84,6 +84,36 @@ test.describe('PoE2.page Astro + Decap CMS interactive acceptance', () => {
     }
     await expect(page.locator('[data-site-id="poe2db"] .proxy-badge')).toHaveCount(0);
 
+    // Language badge hover tooltip & bilingual shorthand
+    const webpobLang = page.locator('[data-site-id="webpob"] .language-badge');
+    await expect(webpobLang).toHaveText('简En');
+    await expect(webpobLang).toHaveAttribute('data-tooltip', '支持语言：简体中文、英文');
+    await expect(page.locator('[data-site-id="poe2db"] .language-badge')).toHaveAttribute(
+      'data-tooltip',
+      '支持语言：简体中文、繁体中文、英文',
+    );
+
+    // Download badge (with disclaimer tooltip) & paid features coin badge
+    const pobDownload = page.locator('[data-site-id="pob2"] .download-badge');
+    await expect(pobDownload).toHaveCount(1);
+    await expect(pobDownload).toHaveAttribute('data-tooltip', /本站不对安全性负责/);
+    const mobalyticsPaid = page.locator('[data-site-id="mobalytics"] .paid-badge');
+    await expect(mobalyticsPaid).toHaveCount(1);
+    await expect(mobalyticsPaid).toHaveAttribute('data-tooltip', /付费解锁功能/);
+
+    // About poe2.page article section at bottom
+    const aboutSection = page.locator('#about');
+    await expect(aboutSection).toBeVisible();
+    await expect(aboutSection).toContainText('关于poe2.page，以及我的初衷');
+    await expect(aboutSection).toContainText('愿知识自由流通，愿分享不被辜负。');
+    await expect(aboutSection).toContainText('—— 流放黄页 · 墨客');
+
+    if (testInfo.project.name === 'desktop') {
+      await aboutSection.scrollIntoViewIfNeeded();
+      await page.screenshot({ path: path.join(shotDir, 'desktop-about.png') });
+      await page.evaluate(() => window.scrollTo(0, 0));
+    }
+
     // No horizontal overflow on desktop or mobile
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
