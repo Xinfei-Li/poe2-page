@@ -466,7 +466,7 @@
       "category": "攻略"
     },
     {
-      "homeGroup": "essential",
+      "homeGroup": null,
       "topics": [
         "database",
         "tools"
@@ -489,7 +489,7 @@
       "category": "工具"
     },
     {
-      "homeGroup": "essential",
+      "homeGroup": null,
       "topics": [
         "builds",
         "tools"
