@@ -5,7 +5,6 @@ import rawConfig from '../data/site-config.json';
 import Header from '../components/Header.astro';
 import ContactDialog from '../components/ContactDialog.astro';
 import SiteCard from '../components/SiteCard.astro';
-import AboutSection from '../components/AboutSection.astro';
 import Footer from '../components/Footer.astro';
 import {
   siteTopics,
@@ -140,8 +139,6 @@ const config: SitePublicConfig = {
             })
           }
         </div>
-
-        <AboutSection />
 
         <Footer config={config} />
       </main>
