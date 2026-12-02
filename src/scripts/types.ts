@@ -109,6 +109,7 @@ export interface SitePublicConfig {
   bilibiliUrl: string;
   douyinLabel: string;
   douyinId: string;
+  douyinUrl: string;
   githubUrl: string;
   monitoring: {
     webAnalyticsUrl: string;
