@@ -1,12 +1,39 @@
-export const navigationLanguages = ['zh-Hant', 'zh-Hans', 'en', 'all'] as const;
+export const navigationLanguages = [
+  'zh-Hans',
+  'zh-Hant',
+  'en',
+  'zh-Hans-Hant',
+  'zh-Hant-en',
+  'zh-Hans-en',
+  'all',
+] as const;
 export type SiteLanguage = (typeof navigationLanguages)[number];
 
 export const languageLabels: Record<SiteLanguage, string> = {
   'zh-Hans': '简',
   'zh-Hant': '繁',
-  en: 'EN',
+  en: 'En',
+  'zh-Hans-Hant': '简繁',
+  'zh-Hant-en': '繁En',
+  'zh-Hans-en': '简En',
   all: '多语',
 };
+
+export const languageHints: Record<SiteLanguage, string> = {
+  'zh-Hans': '支持语言：简体中文',
+  'zh-Hant': '支持语言：繁体中文',
+  en: '支持语言：英文',
+  'zh-Hans-Hant': '支持语言：简体中文、繁体中文',
+  'zh-Hant-en': '支持语言：繁体中文、英文',
+  'zh-Hans-en': '支持语言：简体中文、英文',
+  all: '支持语言：简体中文、繁体中文、英文',
+};
+
+export const BADGE_HINTS = {
+  proxy: '中国大陆可能无法直连，需科学上网',
+  download: '需下载第三方软件或本地工具，本站不对安全性负责，请自行甄别',
+  paid: '该网站包含付费解锁功能，付费前请自行甄别',
+} as const;
 
 export const serverScopes = ['global', 'china', 'universal', 'unknown'] as const;
 export type ServerScope = (typeof serverScopes)[number];
@@ -76,6 +103,8 @@ export interface CatalogSite {
   hidden: boolean;
   homeGroup?: HomeGroup;
   needsProxy?: boolean;
+  requiresDownload?: boolean;
+  hasPaidFeatures?: boolean;
 }
 
 export interface NavigationData {
@@ -99,6 +128,8 @@ export interface Website {
   topics?: SiteTopic[];
   homeGroup?: HomeGroup;
   needsProxy?: boolean;
+  requiresDownload?: boolean;
+  hasPaidFeatures?: boolean;
   custom?: boolean;
   submissionPending?: boolean;
 }

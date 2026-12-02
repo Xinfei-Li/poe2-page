@@ -57,25 +57,59 @@ test('Decap CMS admin files match PoE2 统筹 OAuth and monitoring contract', ()
   assert.match(html, /observability/);
 });
 
-test('homeGroup, dailyPicksLabel, and needsProxy are accepted by schema and config.yml', async () => {
+test('homeGroup, dailyPicksLabel, bilingual languages, needsProxy, requiresDownload, and hasPaidFeatures are accepted by schema and config.yml', async () => {
   const { validateNavigationDocument, validateNavigationSite } =
     await import('../src/server/navigation-schema.ts');
   const base = rawNav.sites[0];
-  const { homeGroup: _g, needsProxy: _n, ...plain } = base;
+  const {
+    homeGroup: _g,
+    needsProxy: _n,
+    requiresDownload: _d,
+    hasPaidFeatures: _p,
+    ...plain
+  } = base;
 
-  const daily = validateNavigationSite({ ...plain, homeGroup: 'daily', needsProxy: true });
+  const daily = validateNavigationSite({
+    ...plain,
+    language: 'zh-Hans-en',
+    homeGroup: 'daily',
+    needsProxy: true,
+    requiresDownload: true,
+    hasPaidFeatures: true,
+  });
+  assert.equal(daily?.language, 'zh-Hans-en');
   assert.equal(daily?.homeGroup, 'daily');
   assert.equal(daily?.needsProxy, true);
+  assert.equal(daily?.requiresDownload, true);
+  assert.equal(daily?.hasPaidFeatures, true);
+
+  for (const lang of ['zh-Hans-Hant', 'zh-Hant-en', 'zh-Hans-en', 'all']) {
+    const valid = validateNavigationSite({ ...plain, language: lang });
+    assert.equal(valid?.language, lang, lang);
+  }
 
   const essential = validateNavigationSite({ ...plain, homeGroup: 'essential' });
   assert.equal(essential?.homeGroup, 'essential');
 
-  const off = validateNavigationSite({ ...plain, homeGroup: '', needsProxy: false });
+  const off = validateNavigationSite({
+    ...plain,
+    homeGroup: '',
+    needsProxy: false,
+    requiresDownload: false,
+    hasPaidFeatures: false,
+  });
   assert.ok(off);
-  assert.ok(!('homeGroup' in off) && !('needsProxy' in off));
+  assert.ok(
+    !('homeGroup' in off) &&
+      !('needsProxy' in off) &&
+      !('requiresDownload' in off) &&
+      !('hasPaidFeatures' in off),
+  );
 
   assert.equal(validateNavigationSite({ ...plain, homeGroup: 'invalid-group' }), null);
   assert.equal(validateNavigationSite({ ...plain, needsProxy: 1 }), null);
+  assert.equal(validateNavigationSite({ ...plain, requiresDownload: 'yes' }), null);
+  assert.equal(validateNavigationSite({ ...plain, hasPaidFeatures: 1 }), null);
 
   const docResult = validateNavigationDocument(rawNav);
   assert.equal(docResult.ok, true);
@@ -85,4 +119,9 @@ test('homeGroup, dailyPicksLabel, and needsProxy are accepted by schema and conf
   assert.match(yml, /name:\s*dailyPicksLabel/);
   assert.match(yml, /name:\s*homeGroup/);
   assert.match(yml, /name:\s*needsProxy/);
+  assert.match(yml, /name:\s*requiresDownload/);
+  assert.match(yml, /name:\s*hasPaidFeatures/);
+  assert.match(yml, /value:\s*zh-Hans-Hant/);
+  assert.match(yml, /value:\s*zh-Hant-en/);
+  assert.match(yml, /value:\s*zh-Hans-en/);
 });
