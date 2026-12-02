@@ -828,6 +828,122 @@
         "玩家讨论"
       ],
       "category": "社区"
+    },
+    {
+      "topics": [
+        "economy",
+        "tools"
+      ],
+      "section": "websites",
+      "position": 32,
+      "hidden": false,
+      "mark": "K",
+      "url": "https://lootcharts.com/?game=poe2",
+      "serverScope": "global",
+      "title": "LootCharts 通货行情",
+      "language": "all",
+      "id": "lootcharts-poe2",
+      "description": "PoE2 通货比例与实时 K 线走势",
+      "features": [
+        "通货比例与 K 线",
+        "支持简繁英文切换",
+        "行情仅供参考"
+      ],
+      "category": "物价"
+    },
+    {
+      "topics": [
+        "builds",
+        "campaign",
+        "database"
+      ],
+      "section": "websites",
+      "authorLabel": "作者 · 惡魔貓 DevilCat",
+      "position": 33,
+      "hidden": false,
+      "mark": "猫",
+      "url": "https://devilcatpoe.com/",
+      "serverScope": "universal",
+      "title": "惡魔貓 · 流亡者典籍",
+      "language": "zh-Hant",
+      "id": "devilcat-poe2",
+      "description": "PoE2 流派、开荒路线与做装攻略",
+      "features": [
+        "流派 PoB 与攻略",
+        "开荒章节路线",
+        "装备制作与机制"
+      ],
+      "category": "攻略"
+    },
+    {
+      "topics": [
+        "builds",
+        "tools"
+      ],
+      "section": "websites",
+      "position": 34,
+      "hidden": false,
+      "mark": "PB",
+      "url": "https://pob.cool/poe2",
+      "serverScope": "universal",
+      "title": "pob.cool 在线 PoB",
+      "language": "en",
+      "id": "pob-cool-poe2",
+      "description": "免安装网页版 PoE2 在线 PoB",
+      "features": [
+        "浏览器在线运行",
+        "配装与天赋查看",
+        "免安装客户端"
+      ],
+      "category": "BD"
+    },
+    {
+      "topics": [
+        "documents",
+        "campaign",
+        "builds",
+        "database"
+      ],
+      "section": "websites",
+      "authorLabel": "作者 · B站 POE魔法学院",
+      "position": 35,
+      "hidden": false,
+      "mark": "魔",
+      "url": "https://docs.qq.com/mind/DT214QkFCRVFUR2ZE?mode=mind&subId=8TO9fl",
+      "serverScope": "unknown",
+      "title": "POE魔法学院 · 攻略导图",
+      "language": "zh-Hans",
+      "id": "poe-magic-academy-doc",
+      "description": "B站 POE魔法学院整理的攻略思维导图",
+      "features": [
+        "腾讯文档思维导图",
+        "B站作者整理",
+        "按文档注明版本使用"
+      ],
+      "category": "攻略文档"
+    },
+    {
+      "topics": [
+        "economy",
+        "builds"
+      ],
+      "section": "websites",
+      "authorLabel": "团队 · Spicysushi 等",
+      "position": 36,
+      "hidden": false,
+      "mark": "镜",
+      "url": "https://www.thesettle.shop/poe2",
+      "serverScope": "global",
+      "title": "The Settlers Shop 镜子装",
+      "language": "en",
+      "id": "thesettle-shop-poe2",
+      "description": "低费或免费镜子装复制服务",
+      "features": [
+        "低费/免费镜子复制",
+        "国际服镜子级装备",
+        "交易前核对赛季与费用"
+      ],
+      "category": "交易"
     }
   ]
 }
