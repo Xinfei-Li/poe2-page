@@ -4,6 +4,7 @@ import {
   isAllowedMainHost,
   isRetiredPortalPath,
   isSeparatedRoute,
+  parseExtraAllowedHosts,
   routeEdgeRequest,
 } from '../src/server/edge-router.ts';
 import { resolveCloudflareEnv } from '../src/server/cloudflare-env.ts';
@@ -100,6 +101,62 @@ test('Scheme A separated worker routes return 404 while poe2.page Astro and API 
       nextHandler,
     );
     assert.equal(res.status, 200, delegated);
+    assert.equal(res.headers.get('X-Robots-Tag'), null);
     assert.deepEqual(await res.json(), { path: delegated, origin: 'https://poe2.page' });
   }
+});
+
+test('EXTRA_ALLOWED_HOSTS permits configured SaaS test hosts with noindex while still rejecting xinfei.li and separated routes', async () => {
+  const nextHandler = async (request) =>
+    new Response(
+      JSON.stringify({ host: new URL(request.url).hostname, path: new URL(request.url).pathname }),
+      {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' },
+      },
+    );
+
+  const env = {
+    EXTRA_ALLOWED_HOSTS: ' test.poe2.page, xinfei.li, sub.xinfei.li, https://bad.example/path ',
+  };
+  const parsed = parseExtraAllowedHosts(env.EXTRA_ALLOWED_HOSTS);
+  assert.deepEqual([...parsed], ['test.poe2.page']);
+  assert.equal(isAllowedMainHost('test.poe2.page'), false);
+  assert.equal(isAllowedMainHost('test.poe2.page', env.EXTRA_ALLOWED_HOSTS), true);
+  assert.equal(isAllowedMainHost('xinfei.li', env.EXTRA_ALLOWED_HOSTS), false);
+  assert.equal(isAllowedMainHost('sub.xinfei.li', env.EXTRA_ALLOWED_HOSTS), false);
+
+  const okRes = await routeEdgeRequest(
+    new Request('https://test.poe2.page/'),
+    env,
+    null,
+    nextHandler,
+  );
+  assert.equal(okRes.status, 200);
+  assert.equal(okRes.headers.get('X-Robots-Tag'), 'noindex, nofollow');
+  assert.deepEqual(await okRes.json(), { host: 'test.poe2.page', path: '/' });
+
+  const separatedRes = await routeEdgeRequest(
+    new Request('https://test.poe2.page/market'),
+    env,
+    null,
+    nextHandler,
+  );
+  assert.equal(separatedRes.status, 404);
+
+  const xinfeiRes = await routeEdgeRequest(
+    new Request('https://xinfei.li/'),
+    env,
+    null,
+    nextHandler,
+  );
+  assert.equal(xinfeiRes.status, 404);
+
+  const otherRes = await routeEdgeRequest(
+    new Request('https://other.poe2.page/'),
+    env,
+    null,
+    nextHandler,
+  );
+  assert.equal(otherRes.status, 404);
 });
