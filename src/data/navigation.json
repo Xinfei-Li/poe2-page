@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "dailyPicksLabel": "2/10",
+  "dailyPicksLabel": "3/10",
   "categories": [
     {
       "id": "official",
@@ -251,6 +251,30 @@
         "留意区服与版本差异"
       ],
       "category": "攻略文档"
+    },
+    {
+      "homeGroup": "daily",
+      "topics": [
+        "builds",
+        "tools"
+      ],
+      "section": "websites",
+      "authorLabel": "开源 · zhnpeng",
+      "position": 31,
+      "hidden": false,
+      "mark": "WP",
+      "url": "https://webpob.pages.dev/",
+      "serverScope": "universal",
+      "title": "WebPoB 网页版 PoB",
+      "language": "all",
+      "id": "webpob",
+      "description": "免安装网页配装，支持国服导入",
+      "features": [
+        "PoB 码与链接导入",
+        "国服/官服角色导入",
+        "BD 卡片导出"
+      ],
+      "category": "BD"
     },
     {
       "homeGroup": "essential",
