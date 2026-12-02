@@ -5,7 +5,6 @@ import {
   topicLabels,
   type CardSize,
   type CatalogSite,
-  type SitePublicConfig,
   type Website,
 } from './types.ts';
 import {
@@ -23,16 +22,6 @@ import {
   type ScopeFilter,
   type TopicFilter,
 } from './filters.ts';
-import { submitContact, validateContactDraft } from './contact.ts';
-
-declare global {
-  interface Window {
-    turnstile?: {
-      render(container: HTMLElement, options: Record<string, unknown>): string;
-      reset(widgetId?: string): void;
-    };
-  }
-}
 
 function escapeHtml(text: string): string {
   return text
@@ -98,13 +87,11 @@ function renderCardHtml(site: Website, isFavorite: boolean): string {
 
 export function initHomeApp(): void {
   const catalogEl = document.getElementById('poe2-catalog-data');
-  const configEl = document.getElementById('poe2-site-config');
   const rootEl = document.getElementById('poe2-app-root');
-  if (!catalogEl || !configEl || !rootEl) return;
+  if (!catalogEl || !rootEl) return;
 
   const catalog: CatalogSite[] = JSON.parse(catalogEl.textContent || '[]');
   const dailyPicksLabel = catalogEl.dataset.dailyPicksLabel || undefined;
-  const config: SitePublicConfig = JSON.parse(configEl.textContent || '{}');
 
   let storageError = '';
   let prefs: NavigationPreferences = emptyPreferences();
@@ -293,47 +280,9 @@ export function initHomeApp(): void {
   // Dialog open/close helpers
   const contactDialog = document.getElementById('dialog-contact') as HTMLDialogElement | null;
 
-  let turnstileToken = '';
-  let turnstileWidgetId: string | undefined;
-  let turnstileLoaded = false;
-
-  function loadTurnstileIfNeeded(): void {
-    if (!config.turnstileSiteKey || turnstileLoaded) return;
-    const container = document.getElementById('contact-turnstile-widget');
-    if (!container) return;
-    turnstileLoaded = true;
-    const renderWidget = () => {
-      if (!window.turnstile || !container) return;
-      turnstileWidgetId = window.turnstile.render(container, {
-        sitekey: config.turnstileSiteKey,
-        theme: 'dark',
-        callback: (token: string) => {
-          turnstileToken = token;
-        },
-        'expired-callback': () => {
-          turnstileToken = '';
-        },
-        'error-callback': () => {
-          turnstileToken = '';
-        },
-      });
-    };
-    if (window.turnstile) {
-      renderWidget();
-      return;
-    }
-    const script = document.createElement('script');
-    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
-    script.async = true;
-    script.defer = true;
-    script.onload = renderWidget;
-    document.head.appendChild(script);
-  }
-
   document.querySelectorAll('[data-open-contact]').forEach((el) => {
     el.addEventListener('click', () => {
       contactDialog?.showModal();
-      loadTurnstileIfNeeded();
     });
   });
 
@@ -343,112 +292,22 @@ export function initHomeApp(): void {
     });
   });
 
-  // Copy contact email
-  document.getElementById('btn-copy-email')?.addEventListener('click', async (e) => {
-    const btn = e.currentTarget as HTMLButtonElement;
-    const email = btn.dataset.email || '';
-    if (!email) return;
-    try {
-      await navigator.clipboard.writeText(email);
-      btn.textContent = '已复制';
-      setTimeout(() => {
-        btn.textContent = '复制邮箱';
-      }, 1800);
-    } catch {
-      btn.textContent = email;
-    }
-  });
-
-  // Contact author form (POST /api/contact)
-  const contactForm = document.getElementById('contact-form') as HTMLFormElement | null;
-  const catInput = document.getElementById('contact-category-input') as HTMLInputElement | null;
-  const siteFields = document.getElementById('contact-site-fields');
-  const msgArea = document.getElementById('contact-message') as HTMLTextAreaElement | null;
-  const charCount = document.getElementById('contact-char-count');
-  const contactFeedback = document.getElementById('contact-feedback');
-  const contactSubmitBtn = document.getElementById(
-    'contact-submit-btn',
-  ) as HTMLButtonElement | null;
-
-  document.querySelectorAll<HTMLButtonElement>('[data-contact-category]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const cat = btn.dataset.contactCategory || 'bug';
-      if (catInput) catInput.value = cat;
-      document.querySelectorAll<HTMLButtonElement>('[data-contact-category]').forEach((b) => {
-        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
-      });
-      if (siteFields) {
-        siteFields.hidden = cat !== 'share-site' && cat !== 'broken-link';
+  // Copy contact channel text (Email / Douyin ID)
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-text]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const value = btn.dataset.copyText || '';
+      const defaultLabel = btn.dataset.copyLabel || btn.textContent || '复制';
+      if (!value) return;
+      try {
+        await navigator.clipboard.writeText(value);
+        btn.textContent = '已复制';
+        setTimeout(() => {
+          btn.textContent = defaultLabel;
+        }, 1800);
+      } catch {
+        btn.textContent = value;
       }
-      const req1 = document.getElementById('contact-site-req-mark');
-      const req2 = document.getElementById('contact-url-req-mark');
-      if (req1) req1.hidden = cat !== 'share-site';
-      if (req2) req2.hidden = cat !== 'share-site';
     });
-  });
-
-  msgArea?.addEventListener('input', () => {
-    if (charCount) charCount.textContent = `${msgArea.value.length} / 4000`;
-  });
-
-  contactForm?.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    if (!contactFeedback || !contactSubmitBtn) return;
-
-    if (!config.contactEmail || !config.turnstileSiteKey) {
-      contactFeedback.className = 'form-error';
-      contactFeedback.textContent = '当前站长收件邮箱或人机验证尚未配置，暂不可通过表单提交。';
-      contactFeedback.hidden = false;
-      return;
-    }
-
-    const fd = new FormData(contactForm);
-    const validation = validateContactDraft(
-      {
-        category: String(fd.get('category') ?? 'bug'),
-        message: String(fd.get('message') ?? ''),
-        websiteName: String(fd.get('websiteName') ?? ''),
-        websiteUrl: String(fd.get('websiteUrl') ?? ''),
-        replyEmail: String(fd.get('replyEmail') ?? ''),
-        turnstileToken,
-        honeypot: String(fd.get('honeypot') ?? ''),
-      },
-      true,
-    );
-
-    if (!validation.ok) {
-      contactFeedback.className = 'form-error';
-      contactFeedback.textContent = validation.message;
-      contactFeedback.hidden = false;
-      return;
-    }
-
-    contactSubmitBtn.disabled = true;
-    contactSubmitBtn.textContent = '发送中...';
-    contactFeedback.hidden = true;
-
-    const result = await submitContact(validation.payload);
-    if (result.ok) {
-      contactFeedback.className = 'form-success';
-      contactFeedback.textContent = '留言已私密发送给站长，感谢你的反馈！';
-      contactFeedback.hidden = false;
-      contactForm.reset();
-      if (charCount) charCount.textContent = '0 / 4000';
-      if (siteFields) siteFields.hidden = true;
-      turnstileToken = '';
-      if (window.turnstile && turnstileWidgetId) window.turnstile.reset(turnstileWidgetId);
-    } else {
-      contactFeedback.className = 'form-error';
-      contactFeedback.textContent = result.message;
-      contactFeedback.hidden = false;
-      if (window.turnstile && turnstileWidgetId) {
-        turnstileToken = '';
-        window.turnstile.reset(turnstileWidgetId);
-      }
-    }
-
-    contactSubmitBtn.disabled = false;
-    contactSubmitBtn.textContent = '发送私密留言';
   });
 
   // Cross-tab localStorage sync

@@ -183,162 +183,45 @@ test.describe('PoE2.page Astro + Decap CMS interactive acceptance', () => {
     await expect(page.locator('#favorites [data-site-id="cnpoe"]')).toBeVisible();
   });
 
-  test('contact modal displays configured Email, Turnstile widget, and Bilibili/GitHub links', async ({
+  test('contact modal displays static Email, Bilibili, Douyin, and GitHub cards with silhouette icons and no form/Turnstile', async ({
     page,
   }, testInfo) => {
-    await page.route('https://challenges.cloudflare.com/turnstile/v0/api.js*', async (route) => {
-      await route.fulfill({ status: 200, contentType: 'application/javascript', body: '' });
-    });
     await page.goto('/');
     await page.locator('[data-open-contact]').first().click();
 
     const dialog = page.locator('#dialog-contact');
     await expect(dialog).toBeVisible();
-    await expect(page.locator('#contact-submit-btn')).toBeEnabled();
+    await expect(dialog.locator('form')).toHaveCount(0);
+    await expect(dialog.locator('#contact-turnstile-widget')).toHaveCount(0);
+
+    for (const channel of ['email', 'bilibili', 'douyin', 'github']) {
+      const card = dialog.locator(`[data-channel="${channel}"]`);
+      await expect(card).toBeVisible();
+      await expect(card.locator('svg.contact-channel-icon')).toBeVisible();
+    }
+
     await expect(dialog.locator('a[href="mailto:mo.k3@outlook.com"]')).toBeVisible();
-    await expect(dialog.locator('#contact-turnstile-widget')).toHaveAttribute(
-      'data-sitekey',
-      '0x4AAAAAAGY_o2ZhdXv-UG_Q',
+    await expect(dialog.locator('#btn-copy-email')).toHaveAttribute(
+      'data-copy-text',
+      'mo.k3@outlook.com',
     );
     await expect(dialog).toContainText('B站:墨客Mok3');
     await expect(dialog.locator('a[href="https://space.bilibili.com/143541859"]')).toBeVisible();
+    await expect(dialog).toContainText('墨客Mok3');
+    await expect(dialog).toContainText('58536181660');
+    await expect(dialog.locator('#btn-copy-douyin')).toHaveAttribute(
+      'data-copy-text',
+      '58536181660',
+    );
     await expect(dialog.locator('a[href="https://github.com/Xinfei-Li/poe2-page"]')).toBeVisible();
 
     if (testInfo.project.name === 'desktop') {
-      await page.screenshot({ path: path.join(shotDir, 'desktop-contact-configured.png') });
+      await page.screenshot({ path: path.join(shotDir, 'desktop-contact-static.png') });
     }
 
     // Keyboard Escape closes the native contact dialog cleanly
     await page.keyboard.press('Escape');
     await expect(dialog).toBeHidden();
-  });
-
-  test('contact modal validates all five categories and handles mocked 200, 429, and 502 responses without sending real mail', async ({
-    page,
-  }, testInfo) => {
-    await page.route('https://challenges.cloudflare.com/turnstile/v0/api.js*', async (route) => {
-      await route.fulfill({
-        status: 200,
-        contentType: 'application/javascript',
-        body: `window.turnstile = {
-          render: function(el, opts) {
-            el.textContent = '[Mock Turnstile Verified]';
-            setTimeout(function() { opts.callback('mock-turnstile-token-e2e'); }, 10);
-            return 'mock-widget-1';
-          },
-          reset: function() {}
-        };`,
-      });
-    });
-
-    const receivedBodies: Record<string, unknown>[] = [];
-    let nextContactResponse: {
-      status: number;
-      body: Record<string, unknown>;
-      headers?: Record<string, string>;
-    } = {
-      status: 200,
-      body: { ok: true },
-    };
-
-    await page.route('**/api/contact', async (route) => {
-      receivedBodies.push(route.request().postDataJSON());
-      await route.fulfill({
-        status: nextContactResponse.status,
-        headers: {
-          'Content-Type': 'application/json; charset=utf-8',
-          ...(nextContactResponse.headers ?? {}),
-        },
-        body: JSON.stringify(nextContactResponse.body),
-      });
-    });
-
-    await page.goto('/');
-    await page.locator('[data-open-contact]').first().click();
-    await expect(page.locator('#dialog-contact')).toBeVisible();
-    await expect(page.locator('#contact-turnstile-widget')).toContainText(
-      '[Mock Turnstile Verified]',
-    );
-
-    // Cycle all 5 categories
-    for (const cat of ['bug', 'share-site', 'broken-link', 'suggestion', 'other']) {
-      const btn = page.locator(`[data-contact-category="${cat}"]`);
-      await btn.click();
-      await expect(btn).toHaveAttribute('aria-pressed', 'true');
-      const siteFields = page.locator('#contact-site-fields');
-      if (cat === 'share-site' || cat === 'broken-link') {
-        await expect(siteFields).toBeVisible();
-      } else {
-        await expect(siteFields).toBeHidden();
-      }
-    }
-
-    // Validation: share-site requires valid public URL & >= 10 chars
-    await page.locator('[data-contact-category="share-site"]').click();
-    await page.locator('#contact-website-name').fill('测试工具站');
-    await page.locator('#contact-website-url').fill('http://127.0.0.1/private');
-    await page.locator('#contact-message').fill('推荐一个非常实用的流放之路2资料站。');
-    await page.locator('#contact-submit-btn').click();
-    await expect(page.locator('#contact-feedback')).toContainText('有效的公开 http/https 网址');
-    expect(receivedBodies.length).toBe(0);
-
-    // Valid submit -> mocked 200 ok
-    await page.locator('#contact-website-url').fill('https://poe2db.tw/cn/');
-    await page.locator('#contact-reply-email').fill('player@example.net');
-    if (testInfo.project.name === 'desktop') {
-      await page.screenshot({ path: path.join(shotDir, 'desktop-contact-filled.png') });
-    }
-    await page.locator('#contact-submit-btn').click();
-    await expect(page.locator('#contact-feedback')).toContainText('留言已私密发送给站长');
-    expect(receivedBodies.length).toBe(1);
-    expect(receivedBodies[0]).toMatchObject({
-      category: 'share-site',
-      websiteName: '测试工具站',
-      websiteUrl: 'https://poe2db.tw/cn/',
-      replyEmail: 'player@example.net',
-      turnstileToken: 'mock-turnstile-token-e2e',
-    });
-
-    // Mocked 429 rate-limit response
-    nextContactResponse = {
-      status: 429,
-      headers: { 'Retry-After': '60' },
-      body: { ok: false, code: 'RATE_LIMITED', message: '提交过于频繁，请 1 分钟后再试。' },
-    };
-    await page.locator('[data-contact-category="bug"]').click();
-    await page.locator('#contact-message').fill('测试限流错误反馈展示是否清晰准确。');
-    // Re-trigger mock token after form reset
-    await page.locator('[data-close-dialog]').first().click();
-    await page.locator('[data-open-contact]').first().click();
-    await page.evaluate(() => {
-      // Simulate fresh Turnstile verification callback on reopened modal
-      window.turnstile?.render(document.getElementById('contact-turnstile-widget')!, {
-        callback: () => {},
-      });
-    });
-    // Wait: submit requires token from home-app's callback; test 429/502 via direct page reload so Turnstile callback re-fires cleanly
-    await page.reload();
-    await page.locator('[data-open-contact]').first().click();
-    await expect(page.locator('#contact-turnstile-widget')).toContainText(
-      '[Mock Turnstile Verified]',
-    );
-    await page.locator('#contact-message').fill('测试限流错误反馈展示是否清晰准确。');
-    await page.locator('#contact-submit-btn').click();
-    await expect(page.locator('#contact-feedback')).toContainText('提交过于频繁');
-
-    // Mocked 502 delivery failure (must never fake success)
-    nextContactResponse = {
-      status: 502,
-      body: { ok: false, code: 'EMAIL_DELIVERY_FAILED', message: '消息发送失败，请稍后重试。' },
-    };
-    await page.reload();
-    await page.locator('[data-open-contact]').first().click();
-    await expect(page.locator('#contact-turnstile-widget')).toContainText(
-      '[Mock Turnstile Verified]',
-    );
-    await page.locator('#contact-message').fill('测试邮件发送失败时的错误提示。');
-    await page.locator('#contact-submit-btn').click();
-    await expect(page.locator('#contact-feedback')).toContainText('消息发送失败');
   });
 
   test('Decap CMS /admin/ loads monitoring bar + config.yml and completes real postMessage OAuth handshake fixture', async ({
@@ -529,6 +412,7 @@ test.describe('PoE2.page Astro + Decap CMS interactive acceptance', () => {
       '/_market/',
       '/atlas/',
       '/poe2_leveling_guide.html',
+      '/api/contact',
       '/api/guestbook',
       '/api/guestbook/admin',
     ]) {
@@ -536,21 +420,8 @@ test.describe('PoE2.page Astro + Decap CMS interactive acceptance', () => {
       expect(res.status(), retiredOrSeparated).toBe(404);
     }
 
+    expect((await request.post('/api/contact')).status()).toBe(404);
     expect((await request.get('/api/cms/auth', { maxRedirects: 0 })).status()).toBe(503);
     expect((await request.get('/api/cms/callback', { maxRedirects: 0 })).status()).toBe(503);
-    expect((await request.get('/api/contact')).status()).toBe(405);
-
-    const crossOrigin = await request.post('/api/contact', {
-      headers: { Origin: 'https://evil.example', 'Content-Type': 'application/json' },
-      data: { category: 'bug', message: '这是一条超过十个字的测试反馈。', turnstileToken: 'tok' },
-    });
-    expect(crossOrigin.status()).toBe(403);
-
-    const unconfigured = await request.post('/api/contact', {
-      headers: { Origin: 'https://poe2.page', 'Content-Type': 'application/json' },
-      data: { category: 'bug', message: '这是一条超过十个字的测试反馈。', turnstileToken: 'tok' },
-    });
-    expect(unconfigured.status()).toBe(503);
-    expect((await unconfigured.json()).code).toBe('CONTACT_NOT_CONFIGURED');
   });
 });

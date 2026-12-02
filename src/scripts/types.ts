@@ -103,32 +103,13 @@ export interface Website {
   submissionPending?: boolean;
 }
 
-export const CONTACT_CATEGORIES = [
-  { id: 'bug', label: '报告 Bug' },
-  { id: 'share-site', label: '我有一个好网站要分享' },
-  { id: 'broken-link', label: '站点失效 / 纠错' },
-  { id: 'suggestion', label: '功能建议' },
-  { id: 'other', label: '其他留言' },
-] as const;
-
-export type ContactCategory = (typeof CONTACT_CATEGORIES)[number]['id'];
-
-export interface ContactPayload {
-  category: ContactCategory;
-  message: string;
-  websiteName?: string;
-  websiteUrl?: string;
-  replyEmail?: string;
-  turnstileToken: string;
-  honeypot?: string;
-}
-
 export interface SitePublicConfig {
   contactEmail: string;
   bilibiliLabel: string;
   bilibiliUrl: string;
+  douyinLabel: string;
+  douyinId: string;
   githubUrl: string;
-  turnstileSiteKey: string;
   monitoring: {
     webAnalyticsUrl: string;
     workerObservabilityUrl: string;

@@ -26,11 +26,14 @@ test('src/data/navigation.json matches schemaVersion 1 and preserves all legacy 
   }
 });
 
-test('site-config.json exposes configured contact email, Turnstile site key, and Bilibili channel', () => {
+test('site-config.json exposes static contact channels (Email, Bilibili, Douyin, GitHub) without Turnstile', () => {
   assert.equal(rawConfig.contactEmail, 'mo.k3@outlook.com');
-  assert.equal(rawConfig.turnstileSiteKey, '0x4AAAAAAGY_o2ZhdXv-UG_Q');
   assert.equal(rawConfig.bilibiliUrl, 'https://space.bilibili.com/143541859');
   assert.equal(rawConfig.bilibiliLabel, 'B站:墨客Mok3');
+  assert.equal(rawConfig.douyinLabel, '墨客Mok3');
+  assert.equal(rawConfig.douyinId, '58536181660');
+  assert.equal(rawConfig.githubUrl, 'https://github.com/Xinfei-Li/poe2-page');
+  assert.equal('turnstileSiteKey' in rawConfig, false);
 });
 
 test('Decap CMS admin files match PoE2 统筹 OAuth and monitoring contract', () => {
