@@ -299,30 +299,6 @@
       "category": "官方"
     },
     {
-      "topics": [
-        "community",
-        "database",
-        "builds",
-        "campaign"
-      ],
-      "section": "websites",
-      "position": 8,
-      "hidden": false,
-      "mark": "蘑",
-      "url": "https://poe2cn.caimogu.cc/",
-      "serverScope": "china",
-      "title": "踩蘑菇 · 国服",
-      "language": "zh-Hans",
-      "id": "caimogu-poe2-cn",
-      "description": "国服资料、流派与攻略",
-      "features": [
-        "国服资料",
-        "流派分享",
-        "玩家讨论"
-      ],
-      "category": "社区"
-    },
-    {
       "homeGroup": "essential",
       "topics": [
         "economy",
@@ -438,6 +414,54 @@
         "流派攻略",
         "新手交流",
         "繁体社区"
+      ],
+      "category": "社区"
+    },
+    {
+      "topics": [
+        "community",
+        "database",
+        "builds",
+        "campaign"
+      ],
+      "section": "websites",
+      "position": 8,
+      "hidden": false,
+      "mark": "蘑",
+      "url": "https://poe2cn.caimogu.cc/",
+      "serverScope": "china",
+      "title": "踩蘑菇 · 国服",
+      "language": "zh-Hans",
+      "id": "caimogu-poe2-cn",
+      "description": "国服资料、流派与攻略",
+      "features": [
+        "国服资料",
+        "流派分享",
+        "玩家讨论"
+      ],
+      "category": "社区"
+    },
+    {
+      "topics": [
+        "community",
+        "database",
+        "builds",
+        "campaign"
+      ],
+      "section": "websites",
+      "position": 7,
+      "hidden": false,
+      "mark": "蘑",
+      "url": "https://poe2.caimogu.cc/",
+      "serverScope": "global",
+      "title": "踩蘑菇 · 国际服",
+      "language": "zh-Hans",
+      "id": "caimogu-poe2",
+      "description": "国际服资料与玩家攻略",
+      "features": [
+        "国际服资料",
+        "流派分享",
+        "玩家讨论"
       ],
       "category": "社区"
     },
@@ -645,6 +669,28 @@
     },
     {
       "topics": [
+        "economy",
+        "tools"
+      ],
+      "section": "websites",
+      "position": 32,
+      "hidden": false,
+      "mark": "K",
+      "url": "https://lootcharts.com/?game=poe2",
+      "serverScope": "global",
+      "title": "LootCharts 通货行情",
+      "language": "all",
+      "id": "lootcharts-poe2",
+      "description": "PoE2 通货比例与实时 K 线走势",
+      "features": [
+        "通货比例与 K 线",
+        "支持简繁英文切换",
+        "行情仅供参考"
+      ],
+      "category": "物价"
+    },
+    {
+      "topics": [
         "filters",
         "tools"
       ],
@@ -685,6 +731,52 @@
         "客户端下载"
       ],
       "category": "官方"
+    },
+    {
+      "topics": [
+        "builds",
+        "campaign",
+        "database"
+      ],
+      "section": "websites",
+      "authorLabel": "作者 · 惡魔貓 DevilCat",
+      "position": 33,
+      "hidden": false,
+      "mark": "猫",
+      "url": "https://devilcatpoe.com/",
+      "serverScope": "universal",
+      "title": "惡魔貓 · 流亡者典籍",
+      "language": "zh-Hant",
+      "id": "devilcat-poe2",
+      "description": "PoE2 流派、开荒路线与做装攻略",
+      "features": [
+        "流派 PoB 与攻略",
+        "开荒章节路线",
+        "装备制作与机制"
+      ],
+      "category": "攻略"
+    },
+    {
+      "topics": [
+        "builds",
+        "tools"
+      ],
+      "section": "websites",
+      "position": 34,
+      "hidden": false,
+      "mark": "PB",
+      "url": "https://pob.cool/poe2",
+      "serverScope": "universal",
+      "title": "pob.cool 在线 PoB",
+      "language": "en",
+      "id": "pob-cool-poe2",
+      "description": "免安装网页版 PoE2 在线 PoB",
+      "features": [
+        "浏览器在线运行",
+        "配装与天赋查看",
+        "免安装客户端"
+      ],
+      "category": "BD"
     },
     {
       "topics": [
@@ -761,7 +853,6 @@
     {
       "topics": [
         "documents",
-        "campaign",
         "database"
       ],
       "section": "websites",
@@ -804,98 +895,6 @@
         "按文档注明版本使用"
       ],
       "category": "攻略文档"
-    },
-    {
-      "topics": [
-        "community",
-        "database",
-        "builds",
-        "campaign"
-      ],
-      "section": "websites",
-      "position": 7,
-      "hidden": false,
-      "mark": "蘑",
-      "url": "https://poe2.caimogu.cc/",
-      "serverScope": "global",
-      "title": "踩蘑菇 · 国际服",
-      "language": "zh-Hans",
-      "id": "caimogu-poe2",
-      "description": "国际服资料与玩家攻略",
-      "features": [
-        "国际服资料",
-        "流派分享",
-        "玩家讨论"
-      ],
-      "category": "社区"
-    },
-    {
-      "topics": [
-        "economy",
-        "tools"
-      ],
-      "section": "websites",
-      "position": 32,
-      "hidden": false,
-      "mark": "K",
-      "url": "https://lootcharts.com/?game=poe2",
-      "serverScope": "global",
-      "title": "LootCharts 通货行情",
-      "language": "all",
-      "id": "lootcharts-poe2",
-      "description": "PoE2 通货比例与实时 K 线走势",
-      "features": [
-        "通货比例与 K 线",
-        "支持简繁英文切换",
-        "行情仅供参考"
-      ],
-      "category": "物价"
-    },
-    {
-      "topics": [
-        "builds",
-        "campaign",
-        "database"
-      ],
-      "section": "websites",
-      "authorLabel": "作者 · 惡魔貓 DevilCat",
-      "position": 33,
-      "hidden": false,
-      "mark": "猫",
-      "url": "https://devilcatpoe.com/",
-      "serverScope": "universal",
-      "title": "惡魔貓 · 流亡者典籍",
-      "language": "zh-Hant",
-      "id": "devilcat-poe2",
-      "description": "PoE2 流派、开荒路线与做装攻略",
-      "features": [
-        "流派 PoB 与攻略",
-        "开荒章节路线",
-        "装备制作与机制"
-      ],
-      "category": "攻略"
-    },
-    {
-      "topics": [
-        "builds",
-        "tools"
-      ],
-      "section": "websites",
-      "position": 34,
-      "hidden": false,
-      "mark": "PB",
-      "url": "https://pob.cool/poe2",
-      "serverScope": "universal",
-      "title": "pob.cool 在线 PoB",
-      "language": "en",
-      "id": "pob-cool-poe2",
-      "description": "免安装网页版 PoE2 在线 PoB",
-      "features": [
-        "浏览器在线运行",
-        "配装与天赋查看",
-        "免安装客户端"
-      ],
-      "category": "BD"
     },
     {
       "topics": [
