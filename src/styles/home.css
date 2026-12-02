@@ -872,40 +872,71 @@ svg {
 }
 
 /* Contact Author Modal */
+.contact-intro {
+  margin: 0 0 14px;
+  color: #b5ad9b;
+  font-size: 13px;
+  line-height: 1.5;
+}
 .contact-channels {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
-  margin-bottom: 18px;
+  margin-bottom: 14px;
 }
 .contact-channel-card {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding: 11px 12px;
+  gap: 6px;
+  padding: 13px 14px;
   border: 1px solid #aa8f534d;
   border-radius: 6px;
   background: #0a1010b8;
   color: #e2d9c5;
   font-size: 12px;
-  transition: border-color 0.16s;
+  text-decoration: none;
+  transition:
+    border-color 0.16s,
+    background-color 0.16s;
 }
 .contact-channel-card:hover {
   border-color: #d6b676;
+  background: #101717d6;
+}
+.contact-channel-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.contact-channel-icon {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  color: #e6cc93;
 }
 .contact-channel-card strong {
   color: #f0d8a7;
+  font-size: 13px;
   font-weight: 500;
 }
-.contact-channel-card span {
-  color: #aba391;
-  font-size: 11px;
+.contact-channel-value {
+  color: #c7bfae;
+  font-size: 12px;
+  line-height: 1.45;
   overflow-wrap: anywhere;
+}
+.contact-channel-hint {
+  margin-top: auto;
+  padding-top: 2px;
+  color: #d6bc82;
+  font-size: 11px;
 }
 .contact-channel-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
-  margin-top: 4px;
+  margin-top: auto;
+  padding-top: 4px;
 }
 .contact-channel-actions button,
 .contact-channel-actions a {
@@ -913,41 +944,21 @@ svg {
   background: #1a201e;
   color: #e4d2a5;
   font-size: 11px;
-  padding: 3px 8px;
+  padding: 3px 9px;
   border-radius: 4px;
+  text-decoration: none;
+  cursor: pointer;
+}
+.contact-channel-actions button:hover,
+.contact-channel-actions a:hover {
+  border-color: #d6b676;
+  color: #fff2ce;
 }
 
-.contact-categories {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-.contact-cat-btn {
-  border: 1px solid #aa8f5352;
-  background: #0b1110;
-  color: #c5baa4;
-  padding: 6px 10px;
-  border-radius: 4px;
-  font-size: 12px;
-}
-.contact-cat-btn[aria-pressed='true'] {
-  border-color: #d4b475;
-  background: #8b703b45;
-  color: #fff0c8;
-}
-.field-meta {
-  display: flex;
-  justify-content: space-between;
-  font-size: 11px;
-  color: #9e9684;
-}
-.honeypot-field {
-  position: absolute;
-  left: -9999px;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
-  pointer-events: none;
+@media (max-width: 520px) {
+  .contact-channels {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* Responsive */

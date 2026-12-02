@@ -92,7 +92,7 @@ test('Scheme A separated worker routes return 404 while poe2.page Astro and API 
     assert.equal(isAllowedMainHost(new URL(origin).hostname), true, origin);
   }
 
-  for (const delegated of ['/', '/admin/', '/api/cms/auth', '/api/cms/callback', '/api/contact']) {
+  for (const delegated of ['/', '/admin/', '/api/cms/auth', '/api/cms/callback']) {
     assert.equal(isSeparatedRoute(delegated), false, delegated);
     const res = await routeEdgeRequest(
       new Request('https://poe2.page' + delegated),

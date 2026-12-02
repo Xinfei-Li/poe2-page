@@ -52,12 +52,9 @@ assert.equal(cmsConfig.status, 200, '/admin/config.yml');
 const cmsConfigText = await cmsConfig.text();
 assert.doesNotMatch(cmsConfigText, /client_secret/i, 'Decap config must never embed client_secret');
 
-// Private contact endpoint accepts POST only; GET must never expose submissions.
-const contactGet = await get('/api/contact');
-assert.equal(contactGet.status, 405, '/api/contact must reject GET');
-
-// Retired public guestbook and extracted portal routes must stay 404 on poe2.page.
+// Retired public guestbook, contact API, and extracted portal routes must stay 404 on poe2.page.
 for (const retired of [
+  '/api/contact',
   '/api/guestbook',
   '/api/guestbook/admin',
   '/xinfei/',

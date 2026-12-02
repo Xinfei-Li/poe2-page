@@ -27,8 +27,6 @@ const sections = buildDirectorySections(navigation.sites, [], [], {
 const config: SitePublicConfig = {
   ...rawConfig,
   contactEmail: (import.meta.env.PUBLIC_CONTACT_EMAIL as string | undefined)?.trim() || rawConfig.contactEmail,
-  turnstileSiteKey:
-    (import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undefined)?.trim() || rawConfig.turnstileSiteKey,
 };
 ---
 

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-test('wrangler.json binds poe2.page only (never xinfei.li or preview) with Astro custom worker, observability, rate limits, and email binding', () => {
+test('wrangler.json binds poe2.page and SaaS test route (never xinfei.li or preview) without contact email/ratelimit bindings', () => {
   const raw = readFileSync(new URL('../wrangler.json', import.meta.url), 'utf8');
   const config = JSON.parse(raw);
   assert.equal(config.name, 'poe2-page');
@@ -19,12 +19,12 @@ test('wrangler.json binds poe2.page only (never xinfei.li or preview) with Astro
   assert.equal(config.assets?.binding, 'ASSETS');
   assert.equal(config.assets?.run_worker_first, true);
   assert.equal(config.observability?.enabled, true);
-  assert.equal(config.ratelimits?.[0]?.name, 'CONTACT_RATE_LIMITER');
-  assert.equal(config.send_email?.[0]?.name, 'CONTACT_EMAIL');
+  assert.equal(config.ratelimits, undefined);
+  assert.equal(config.send_email, undefined);
   assert.equal(config.vars?.CMS_ALLOWED_ORIGIN, 'https://poe2.page');
   assert.equal(config.vars?.CMS_GITHUB_REPO, 'Xinfei-Li/poe2-page');
   assert.equal(config.vars?.CMS_GITHUB_SCOPE, 'public_repo');
-  assert.equal(config.vars?.CONTACT_ALLOWED_ORIGIN, 'https://poe2.page');
+  assert.equal(config.vars?.CONTACT_ALLOWED_ORIGIN, undefined);
   assert.equal(config.vars?.EXTRA_ALLOWED_HOSTS, 'test.poe2.page');
   // Production D1 database stays untouched in Cloudflare; poe2-page Worker no longer binds it.
   assert.equal(config.d1_databases, undefined);

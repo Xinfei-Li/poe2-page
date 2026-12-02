@@ -33,11 +33,7 @@ async function runSmoke(t, overrides = {}) {
       return send(overrides.guestbookStatus ?? 404, 'Not found');
     }
     if (path === '/api/contact') {
-      return send(overrides.contactGetStatus ?? 405, {
-        ok: false,
-        code: 'METHOD_NOT_ALLOWED',
-        message: '仅支持 POST 请求。',
-      });
+      return send(overrides.contactStatus ?? 404, 'Not found');
     }
     if (path === '/api/cms/auth') {
       if (overrides.cmsAuthConfigured) {
@@ -88,7 +84,7 @@ async function runSmoke(t, overrides = {}) {
   }
 }
 
-test('live smoke verifies Astro pages, Decap config, private contact 405, retired guestbook/portal 404, and OAuth status', async (t) => {
+test('live smoke verifies Astro pages, Decap config, retired contact/guestbook/portal 404, and OAuth status', async (t) => {
   const result = await runSmoke(t);
   assert.equal(result.code, 0, result.stderr);
   assert.deepEqual(new Set(result.requests.map((req) => req.method)), new Set(['GET']));
@@ -118,10 +114,10 @@ test('smoke fails if Decap config leaks client_secret', async (t) => {
   assert.match(result.stderr, /must never embed client_secret/);
 });
 
-test('smoke fails if /api/contact accepts GET or a JS chunk is missing', async (t) => {
-  const badContact = await runSmoke(t, { contactGetStatus: 200 });
+test('smoke fails if retired /api/contact reappears or a JS chunk is missing', async (t) => {
+  const badContact = await runSmoke(t, { contactStatus: 200 });
   assert.equal(badContact.code, 1);
-  assert.match(badContact.stderr, /\/api\/contact must reject GET/);
+  assert.match(badContact.stderr, /retired route must return 404: \/api\/contact/);
 
   const missingJs = await runSmoke(t, { missingChunk: '/assets/chunk.js' });
   assert.equal(missingJs.code, 1);

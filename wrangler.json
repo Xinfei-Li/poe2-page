@@ -27,26 +27,10 @@
   "observability": {
     "enabled": true
   },
-  "ratelimits": [
-    {
-      "name": "CONTACT_RATE_LIMITER",
-      "namespace_id": "1001",
-      "simple": {
-        "limit": 5,
-        "period": 60
-      }
-    }
-  ],
-  "send_email": [
-    {
-      "name": "CONTACT_EMAIL"
-    }
-  ],
   "vars": {
     "CMS_ALLOWED_ORIGIN": "https://poe2.page",
     "CMS_GITHUB_REPO": "Xinfei-Li/poe2-page",
     "CMS_GITHUB_SCOPE": "public_repo",
-    "CONTACT_ALLOWED_ORIGIN": "https://poe2.page",
     "EXTRA_ALLOWED_HOSTS": "test.poe2.page"
   }
 }

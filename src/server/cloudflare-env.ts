@@ -1,17 +1,6 @@
 import { AsyncLocalStorage } from 'node:async_hooks';
 
-export type EmailMessageConstructor = new (from: string, to: string, raw: string) => unknown;
-
 const requestEnvStorage = new AsyncLocalStorage<Record<string, unknown>>();
-let registeredEmailMessageCtor: EmailMessageConstructor | null = null;
-
-export function setEmailMessageConstructor(ctor: EmailMessageConstructor): void {
-  registeredEmailMessageCtor = ctor;
-}
-
-export function getEmailMessageConstructor(): EmailMessageConstructor | null {
-  return registeredEmailMessageCtor;
-}
 
 /**
  * Bind the active Cloudflare Worker `env` to the current async execution context.

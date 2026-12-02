@@ -246,7 +246,7 @@ test('public/admin/index.html pins absolute /admin/config.yml so /admin without 
 });
 
 test('server outbound fetch uses workerd-compatible redirect: manual (never redirect: error) and rejects 3xx', async () => {
-  for (const rel of ['../src/server/cms-oauth.ts', '../src/server/contact-api.ts']) {
+  for (const rel of ['../src/server/cms-oauth.ts']) {
     const src = readFileSync(new URL(rel, import.meta.url), 'utf8');
     assert.doesNotMatch(
       src,
