@@ -8,23 +8,77 @@ interface Props {
 const { config } = Astro.props;
 ---
 
-<footer class="navigation-footer navigation-footer--with-disclosure">
-  <p>Poe2.page <span>/</span> 非官方玩家导航</p>
-  <div>
-    <a class="owner-channel" href={config.bilibiliUrl} target="_blank" rel="noopener noreferrer">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-        <rect x="3" y="6" width="18" height="13" rx="3"></rect>
-        <path d="M8 3l3 3m5-3l-3 3M9 11v3m6-3v3"></path>
-      </svg>
-      <span>{config.bilibiliLabel}</span>
-    </a>
-    <button type="button" class="footer-contact-link" data-open-contact>联系作者 / 反馈建议</button>
-  </div>
-  <details class="navigation-disclosure">
-    <summary>第三方收录与隐私说明</summary>
-    <div class="navigation-disclosure-content">
-      <p>本站仅整理流放之路 2（Path of Exile 2）相关第三方公开网站链接，各站点内容、版本时效与版权归原站点及作者所有。</p>
-      <p>你的星标收藏与卡片尺寸设置仅保存在当前浏览器本地，不会自动同步至服务器。</p>
+<footer class="navigation-footer navigation-footer--with-disclosure" id="about">
+  <div class="footer-row">
+    <p class="footer-brand">Poe2.page <span>/</span> 非官方玩家导航</p>
+
+    <button
+      type="button"
+      class="footer-disclosure-trigger"
+      id="btn-toggle-privacy"
+      data-footer-toggle="panel-privacy"
+      aria-expanded="false"
+      aria-controls="panel-privacy"
+    >
+      <span class="footer-caret" aria-hidden="true">▸</span>
+      <span>第三方收录与隐私说明</span>
+    </button>
+
+    <button
+      type="button"
+      class="footer-disclosure-trigger"
+      id="btn-toggle-about"
+      data-footer-toggle="panel-about"
+      aria-expanded="false"
+      aria-controls="panel-about"
+    >
+      <span class="footer-caret" aria-hidden="true">▸</span>
+      <span>关于poe2.page，以及我的初衷</span>
+    </button>
+
+    <div class="footer-owner-links">
+      <a class="owner-channel" href={config.bilibiliUrl} target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <rect x="3" y="6" width="18" height="13" rx="3"></rect>
+          <path d="M8 3l3 3m5-3l-3 3M9 11v3m6-3v3"></path>
+        </svg>
+        <span>{config.bilibiliLabel}</span>
+      </a>
+      <button type="button" class="footer-contact-link" data-open-contact>联系作者 / 反馈建议</button>
     </div>
-  </details>
+  </div>
+
+  <div class="navigation-disclosure-content footer-disclosure-panel" id="panel-privacy" hidden>
+    <p>本站仅整理流放之路 2（Path of Exile 2）相关第三方公开网站链接，各站点内容、版本时效与版权归原站点及作者所有。</p>
+    <p>你的星标收藏与卡片尺寸设置仅保存在当前浏览器本地，不会自动同步至服务器。</p>
+  </div>
+
+  <div class="navigation-disclosure-content footer-disclosure-panel footer-about-panel" id="panel-about" hidden>
+    <h3 class="footer-about-title">关于poe2.page，以及我的初衷</h3>
+    <p>大家好啊，我是流放黄页（https://poe2.page）的站长墨客，也是一名普通的流放之路玩家。</p>
+    <p>做这个网站的初衷其实很简单，就是想把自己平时找到的好用网站和工具整理起来，分享给更多有需要的玩家。</p>
+    <p>
+      现在是 AI 时代，人人都可以搓出一个实用的小工具，但并不是每一个用心制作的工具都有机会被大家看到。所以我想做一个开放的导航平台，让好用的工具不再埋没，也让大家少走一些弯路，少花一些冤枉钱。很多东西明明可以免费获取，没必要为信息差买单。
+    </p>
+    <p>
+      我个人的精力和能力终究有限，也不可能发现所有好用的工具。因为我平时只玩国际服，难免会遗漏一些国服玩家常用的资源，还请国服的兄弟们多多包涵。
+    </p>
+    <p>
+      关于网站的访问问题，目前网站部署在海外平台，国内绝大部分地区可以正常流畅访问，但仍有少数地区存在连接问题。考虑到服务器成本和备案等问题，暂时没有特别好的解决方案，也希望大家能够理解。
+    </p>
+    <p>
+      另外，关于插件和需要下载的工具，我还在考虑是否收录。毕竟我无法保证每一个第三方软件的安全性，也不希望因为自己的推荐给大家带来损失。
+    </p>
+    <p>比起把流放黄页做成我一个人的收藏夹，我更希望它能成为所有流放玩家共同维护的资源库。</p>
+    <p>
+      如果大家发现了什么好用的网站，或者自己开发了什么实用的工具，欢迎在评论区留言分享。如果网站有什么不足，也欢迎大家提出建议。
+    </p>
+    <p>
+      也恳请大家在力所能及的范围内，把流放黄页分享给身边的流放玩家。让更多人发现好工具，也让更多用心制作工具的作者被看见。
+    </p>
+    <p>无论国服还是国际服，无论萌新还是老玩家，希望大家都能互帮互助，让流放之路的游戏环境和社区变得更好一点。</p>
+    <p>感谢每一位愿意分享、反馈和支持的朋友。</p>
+    <p class="about-motto">愿知识自由流通，愿分享不被辜负。</p>
+    <p class="about-signature">—— 流放黄页 · 墨客</p>
+  </div>
 </footer>

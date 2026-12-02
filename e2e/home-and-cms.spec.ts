@@ -101,28 +101,53 @@ test.describe('PoE2.page Astro + Decap CMS interactive acceptance', () => {
     await expect(mobalyticsPaid).toHaveCount(1);
     await expect(mobalyticsPaid).toHaveAttribute('data-tooltip', /付费解锁功能/);
 
-    // About poe2.page article section at bottom: collapsed by default, opens on click
-    const aboutSection = page.locator('#about');
-    const aboutDisclosure = page.locator('#about-disclosure');
-    await expect(aboutSection).toBeVisible();
-    await expect(aboutSection).toContainText('关于poe2.page，以及我的初衷');
-    await expect(aboutDisclosure).not.toHaveAttribute('open', '');
-    await expect(aboutSection.locator('.about-body')).toBeHidden();
+    // Footer 4-item aligned row: brand | privacy dropdown | about dropdown | Bilibili + contact
+    const footer = page.locator('footer.navigation-footer');
+    const privacyBtn = page.locator('#btn-toggle-privacy');
+    const aboutBtn = page.locator('#btn-toggle-about');
+    const privacyPanel = page.locator('#panel-privacy');
+    const aboutPanel = page.locator('#panel-about');
+    await expect(footer).toBeVisible();
+    await expect(privacyBtn).toHaveAttribute('aria-expanded', 'false');
+    await expect(aboutBtn).toHaveAttribute('aria-expanded', 'false');
+    await expect(privacyPanel).toBeHidden();
+    await expect(aboutPanel).toBeHidden();
 
     if (testInfo.project.name === 'desktop') {
-      await aboutSection.scrollIntoViewIfNeeded();
-      await page.screenshot({ path: path.join(shotDir, 'desktop-about-collapsed.png') });
+      await footer.scrollIntoViewIfNeeded();
+      const brandBox = await footer.locator('.footer-brand').boundingBox();
+      const privacyBox = await privacyBtn.boundingBox();
+      const aboutBox = await aboutBtn.boundingBox();
+      const ownerBox = await footer.locator('.footer-owner-links').boundingBox();
+      expect(brandBox && privacyBox && aboutBox && ownerBox).toBeTruthy();
+      expect(brandBox!.x).toBeLessThan(privacyBox!.x);
+      expect(privacyBox!.x).toBeLessThan(aboutBox!.x);
+      expect(aboutBox!.x).toBeLessThan(ownerBox!.x);
+      const centerY = (b: { y: number; height: number }) => b.y + b.height / 2;
+      expect(Math.abs(centerY(brandBox!) - centerY(privacyBox!))).toBeLessThanOrEqual(4);
+      expect(Math.abs(centerY(privacyBox!) - centerY(aboutBox!))).toBeLessThanOrEqual(4);
+      expect(Math.abs(centerY(aboutBox!) - centerY(ownerBox!))).toBeLessThanOrEqual(4);
+      await page.screenshot({ path: path.join(shotDir, 'desktop-footer-collapsed.png') });
     }
 
-    await aboutSection.locator('.about-summary').click();
-    await expect(aboutDisclosure).toHaveAttribute('open', '');
-    await expect(aboutSection.locator('.about-body')).toBeVisible();
-    await expect(aboutSection).toContainText('愿知识自由流通，愿分享不被辜负。');
-    await expect(aboutSection).toContainText('—— 流放黄页 · 墨客');
+    await aboutBtn.click();
+    await expect(aboutBtn).toHaveAttribute('aria-expanded', 'true');
+    await expect(aboutPanel).toBeVisible();
+    await expect(aboutPanel).toContainText('关于poe2.page，以及我的初衷');
+    await expect(aboutPanel).toContainText('愿知识自由流通，愿分享不被辜负。');
+    await expect(aboutPanel).toContainText('—— 流放黄页 · 墨客');
 
     if (testInfo.project.name === 'desktop') {
-      await aboutSection.scrollIntoViewIfNeeded();
-      await page.screenshot({ path: path.join(shotDir, 'desktop-about.png') });
+      await footer.scrollIntoViewIfNeeded();
+      await page.screenshot({ path: path.join(shotDir, 'desktop-footer-about-open.png') });
+    }
+
+    await privacyBtn.click();
+    await expect(privacyBtn).toHaveAttribute('aria-expanded', 'true');
+    await expect(privacyPanel).toBeVisible();
+    await expect(aboutPanel).toBeHidden();
+
+    if (testInfo.project.name === 'desktop') {
       await page.evaluate(() => window.scrollTo(0, 0));
     }
 

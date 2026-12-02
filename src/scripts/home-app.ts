@@ -321,16 +321,32 @@ export function initHomeApp(): void {
     });
   });
 
-  // Auto-open About section when jumping via #about anchor
-  const aboutDisclosure = document.getElementById('about-disclosure') as HTMLDetailsElement | null;
-  if (aboutDisclosure) {
-    if (window.location.hash === '#about') aboutDisclosure.open = true;
-    document.querySelectorAll('a[href="#about"]').forEach((link) => {
-      link.addEventListener('click', () => {
-        aboutDisclosure.open = true;
-      });
+  // Footer inline disclosure dropdowns (privacy & about)
+  const footerTriggers = Array.from(
+    document.querySelectorAll<HTMLButtonElement>('[data-footer-toggle]'),
+  );
+  function setFooterPanel(targetId: string | null): void {
+    for (const btn of footerTriggers) {
+      const panelId = btn.dataset.footerToggle || '';
+      const panel = panelId ? document.getElementById(panelId) : null;
+      const shouldOpen = targetId !== null && panelId === targetId;
+      btn.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
+      if (panel) panel.hidden = !shouldOpen;
+    }
+  }
+  for (const btn of footerTriggers) {
+    btn.addEventListener('click', () => {
+      const panelId = btn.dataset.footerToggle || '';
+      const isOpen = btn.getAttribute('aria-expanded') === 'true';
+      setFooterPanel(isOpen ? null : panelId);
     });
   }
+  if (window.location.hash === '#about') setFooterPanel('panel-about');
+  document.querySelectorAll('a[href="#about"]').forEach((link) => {
+    link.addEventListener('click', () => {
+      setFooterPanel('panel-about');
+    });
+  });
 
   // Cross-tab localStorage sync
   window.addEventListener('storage', (event) => {
