@@ -159,6 +159,28 @@
     },
     {
       "topics": [
+        "builds",
+        "tools"
+      ],
+      "section": "websites",
+      "position": 34,
+      "hidden": false,
+      "mark": "PB",
+      "url": "https://pob.cool/poe2",
+      "serverScope": "universal",
+      "title": "pob.cool 在线 PoB",
+      "language": "en",
+      "id": "pob-cool-poe2",
+      "description": "免安装网页版 PoE2 在线 PoB",
+      "features": [
+        "浏览器在线运行",
+        "配装与天赋查看",
+        "免安装客户端"
+      ],
+      "category": "BD"
+    },
+    {
+      "topics": [
         "database",
         "builds",
         "tools"
@@ -240,7 +262,7 @@
       "hidden": false,
       "mark": "册",
       "url": "https://docs.qq.com/doc/DRnNZZGd4RkJFeXh1",
-      "serverScope": "unknown",
+      "serverScope": "universal",
       "title": "流放之路2异界百科全书",
       "language": "zh-Hans",
       "id": "lpy-atlas-encyclopedia",
@@ -347,6 +369,7 @@
       "category": "BD"
     },
     {
+      "hasPaidFeatures": true,
       "topics": [
         "builds",
         "campaign",
@@ -359,7 +382,6 @@
       "mark": "M",
       "url": "https://mobalytics.gg/poe-2",
       "serverScope": "universal",
-      "hasPaidFeatures": true,
       "title": "Mobalytics",
       "language": "en",
       "id": "mobalytics",
@@ -758,28 +780,6 @@
         "装备制作与机制"
       ],
       "category": "攻略"
-    },
-    {
-      "topics": [
-        "builds",
-        "tools"
-      ],
-      "section": "websites",
-      "position": 34,
-      "hidden": false,
-      "mark": "PB",
-      "url": "https://pob.cool/poe2",
-      "serverScope": "universal",
-      "title": "pob.cool 在线 PoB",
-      "language": "en",
-      "id": "pob-cool-poe2",
-      "description": "免安装网页版 PoE2 在线 PoB",
-      "features": [
-        "浏览器在线运行",
-        "配装与天赋查看",
-        "免安装客户端"
-      ],
-      "category": "BD"
     },
     {
       "topics": [
