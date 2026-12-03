@@ -288,7 +288,7 @@
       "url": "https://webpob.pages.dev/",
       "serverScope": "universal",
       "title": "WebPoB 网页版 PoB",
-      "language": "zh-Hans-en",
+      "language": "all",
       "id": "webpob",
       "description": "免安装网页配装，支持国服导入",
       "features": [
