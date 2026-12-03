@@ -2,6 +2,7 @@ import { mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { expect, test } from '@playwright/test';
 import rawNav from '../src/data/navigation.json' with { type: 'json' };
+import { languageHints, languageLabels, type SiteLanguage } from '../src/scripts/types.ts';
 import { handleCmsAuth, handleCmsCallback } from '../src/server/cms-oauth.ts';
 
 const visibleSites = rawNav.sites.filter((site) => !site.hidden);
@@ -84,11 +85,23 @@ test.describe('PoE2.page Astro + Decap CMS interactive acceptance', () => {
     }
     await expect(page.locator('[data-site-id="poe2db"] .proxy-badge')).toHaveCount(0);
 
-    // Language badge hover tooltip & bilingual shorthand
-    const webpobLang = page.locator('[data-site-id="webpob"] .language-badge');
-    await expect(webpobLang).toHaveText('简En');
-    await expect(webpobLang).toHaveAttribute('data-tooltip', '支持语言：简体中文、英文');
+    // Language badge hover tooltip & bilingual shorthand (derived from live navigation.json)
+    const bilingualSites = visibleSites.filter((site) =>
+      ['zh-Hans-Hant', 'zh-Hant-en', 'zh-Hans-en'].includes(site.language),
+    );
+    expect(bilingualSites.length).toBeGreaterThan(0);
+    for (const site of bilingualSites) {
+      const lang = site.language as SiteLanguage;
+      const badge = page.locator(`[data-site-id="${site.id}"] .language-badge`);
+      await expect(badge).toHaveText(languageLabels[lang]);
+      await expect(badge).toHaveAttribute('data-tooltip', languageHints[lang]);
+    }
     await expect(page.locator('[data-site-id="poe2db"] .language-badge')).toHaveAttribute(
+      'data-tooltip',
+      '支持语言：简体中文、繁体中文、英文',
+    );
+    await expect(page.locator('[data-site-id="pobr"] .language-badge')).toHaveText('多语');
+    await expect(page.locator('[data-site-id="pobr"] .language-badge')).toHaveAttribute(
       'data-tooltip',
       '支持语言：简体中文、繁体中文、英文',
     );
