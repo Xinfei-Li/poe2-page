@@ -181,29 +181,6 @@
     },
     {
       "topics": [
-        "builds",
-        "tools"
-      ],
-      "section": "websites",
-      "authorLabel": "开源 · ackness",
-      "position": 37,
-      "hidden": false,
-      "mark": "PR",
-      "url": "https://pobr.win/",
-      "serverScope": "universal",
-      "title": "PoBR 网页版 PoB",
-      "language": "all",
-      "id": "pobr",
-      "description": "Rust/WASM 网页配装与装备提升对比",
-      "features": [
-        "PoB2 码与 WeGame 导入",
-        "买前装备/辅助对比",
-        "简繁英与天赋规划"
-      ],
-      "category": "BD"
-    },
-    {
-      "topics": [
         "database",
         "builds",
         "tools"
@@ -318,6 +295,30 @@
         "PoB 码与链接导入",
         "国服/官服角色导入",
         "BD 卡片导出"
+      ],
+      "category": "BD"
+    },
+    {
+      "homeGroup": "daily",
+      "topics": [
+        "builds",
+        "tools"
+      ],
+      "section": "websites",
+      "authorLabel": "开源 · ackness",
+      "position": 37,
+      "hidden": false,
+      "mark": "PR",
+      "url": "https://pobr.win/",
+      "serverScope": "universal",
+      "title": "PoBR 网页版 PoB",
+      "language": "all",
+      "id": "pobr",
+      "description": "Rust/WASM 网页配装与装备提升对比",
+      "features": [
+        "PoB2 码与 WeGame 导入",
+        "买前装备/辅助对比",
+        "简繁英与天赋规划"
       ],
       "category": "BD"
     },
