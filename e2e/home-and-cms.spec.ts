@@ -14,6 +14,14 @@ const essentialSites = visibleSites.filter(
   (site) => site.homeGroup === 'essential' && site.section === 'websites',
 );
 const proxySites = visibleSites.filter((site) => site.needsProxy);
+const nonProxySite = visibleSites.find((site) => !site.needsProxy);
+const downloadSites = visibleSites.filter((site) => site.requiresDownload);
+const paidSites = visibleSites.filter((site) => site.hasPaidFeatures);
+const authorSite = visibleSites.find((site) => Boolean(site.authorLabel));
+const chinaSite = visibleSites.find(
+  (site) => site.serverScope === 'china' && Array.isArray(site.topics) && site.topics.length > 0,
+);
+const globalOnlySite = visibleSites.find((site) => site.serverScope === 'global');
 const expectedFirstSiteId = (dailySites[0] ?? essentialSites[0] ?? visibleSites[0])?.id ?? '';
 
 const shotDir = path.resolve('.local', 'e2e-shots');
@@ -25,17 +33,19 @@ test.describe('PoE2.page Astro + Decap CMS interactive acceptance', () => {
   }, testInfo) => {
     await page.goto('/');
 
-    // 1. Migrated live overrides preserved (not default seed)
+    // 1. Live catalog rendered accurately from src/data/navigation.json (CMS-edit resilient)
     const cards = page.locator('#directory-panel .website-card');
     await expect(cards).toHaveCount(expectedSiteCount);
     await expect(cards.first()).toHaveAttribute('data-site-id', expectedFirstSiteId);
-    await expect(page.locator('[data-site-id="usagi-deals"]')).toContainText(
-      '作者 · 海绵宝宝爪巴儿',
-    );
-    await expect(page.locator('[data-site-id="craft-of-exile"] a.website-link')).toHaveAttribute(
-      'href',
-      'https://www.craftofexile.com/?game=poe2',
-    );
+    if (authorSite) {
+      await expect(page.locator(`[data-site-id="${authorSite.id}"]`)).toContainText(
+        authorSite.authorLabel!,
+      );
+    }
+    const sampleLinkedSite = visibleSites[0];
+    await expect(
+      page.locator(`[data-site-id="${sampleLinkedSite.id}"] a.website-link`),
+    ).toHaveAttribute('href', sampleLinkedSite.url);
     // No retired public guestbook
     await expect(page.locator('#guestbook')).toHaveCount(0);
 
@@ -73,9 +83,6 @@ test.describe('PoE2.page Astro + Decap CMS interactive acceptance', () => {
 
     // Proxy plane icon only on sites flagged needsProxy, left of the language badge
     await expect(page.locator('.proxy-badge')).toHaveCount(proxySites.length);
-    await expect(page.locator('[data-site-id="lakemem0ry-poe2-tools"] .proxy-badge')).toHaveCount(
-      1,
-    );
     for (const site of proxySites) {
       const badges = page.locator(`[data-site-id="${site.id}"] .card-badges`);
       await expect(badges.locator('.proxy-badge')).toHaveCount(1);
@@ -83,36 +90,37 @@ test.describe('PoE2.page Astro + Decap CMS interactive acceptance', () => {
       const langBox = await badges.locator('.language-badge').boundingBox();
       expect(proxyBox!.x + proxyBox!.width).toBeLessThanOrEqual(langBox!.x + 1);
     }
-    await expect(page.locator('[data-site-id="poe2db"] .proxy-badge')).toHaveCount(0);
+    if (nonProxySite) {
+      await expect(page.locator(`[data-site-id="${nonProxySite.id}"] .proxy-badge`)).toHaveCount(0);
+    }
 
-    // Language badge hover tooltip & bilingual shorthand (derived from live navigation.json)
-    const bilingualSites = visibleSites.filter((site) =>
-      ['zh-Hans-Hant', 'zh-Hant-en', 'zh-Hans-en'].includes(site.language),
-    );
-    expect(bilingualSites.length).toBeGreaterThan(0);
-    for (const site of bilingualSites) {
+    // Language badge hover tooltip & shorthand (derived dynamically from live navigation.json)
+    const checkedLangs = new Set<string>();
+    for (const site of visibleSites) {
       const lang = site.language as SiteLanguage;
+      if (checkedLangs.has(lang)) continue;
+      checkedLangs.add(lang);
       const badge = page.locator(`[data-site-id="${site.id}"] .language-badge`);
       await expect(badge).toHaveText(languageLabels[lang]);
       await expect(badge).toHaveAttribute('data-tooltip', languageHints[lang]);
     }
-    await expect(page.locator('[data-site-id="poe2db"] .language-badge')).toHaveAttribute(
-      'data-tooltip',
-      '支持语言：简体中文、繁体中文、英文',
-    );
-    await expect(page.locator('[data-site-id="pobr"] .language-badge')).toHaveText('多语');
-    await expect(page.locator('[data-site-id="pobr"] .language-badge')).toHaveAttribute(
-      'data-tooltip',
-      '支持语言：简体中文、繁体中文、英文',
-    );
+    expect(checkedLangs.size).toBeGreaterThanOrEqual(3);
 
     // Download badge (with disclaimer tooltip) & paid features coin badge
-    const pobDownload = page.locator('[data-site-id="pob2"] .download-badge');
-    await expect(pobDownload).toHaveCount(1);
-    await expect(pobDownload).toHaveAttribute('data-tooltip', /本站不对安全性负责/);
-    const mobalyticsPaid = page.locator('[data-site-id="mobalytics"] .paid-badge');
-    await expect(mobalyticsPaid).toHaveCount(1);
-    await expect(mobalyticsPaid).toHaveAttribute('data-tooltip', /付费解锁功能/);
+    await expect(page.locator('.download-badge')).toHaveCount(downloadSites.length);
+    for (const site of downloadSites) {
+      await expect(page.locator(`[data-site-id="${site.id}"] .download-badge`)).toHaveAttribute(
+        'data-tooltip',
+        /本站不对安全性负责/,
+      );
+    }
+    await expect(page.locator('.paid-badge')).toHaveCount(paidSites.length);
+    for (const site of paidSites) {
+      await expect(page.locator(`[data-site-id="${site.id}"] .paid-badge`)).toHaveAttribute(
+        'data-tooltip',
+        /付费解锁功能/,
+      );
+    }
 
     // Footer 4-item aligned row: brand | privacy dropdown | about dropdown | Bilibili + contact
     const footer = page.locator('footer.navigation-footer');
@@ -185,8 +193,12 @@ test.describe('PoE2.page Astro + Decap CMS interactive acceptance', () => {
     await expect(page.locator('#filter-feedback')).toBeVisible();
     await expect(page.locator('#daily-picks')).toHaveCount(0);
     await expect(page.locator('#essentials')).toHaveCount(0);
-    await expect(page.locator('[data-site-id="yile-filter"]')).toBeVisible();
-    await expect(page.locator('[data-site-id="poe2-official"]')).toHaveCount(0);
+    if (chinaSite) {
+      await expect(page.locator(`[data-site-id="${chinaSite.id}"]`)).toBeVisible();
+    }
+    if (globalOnlySite) {
+      await expect(page.locator(`[data-site-id="${globalOnlySite.id}"]`)).toHaveCount(0);
+    }
 
     // 3. Topic filter (expand on mobile first)
     if (testInfo.project.name === 'mobile') {
@@ -195,8 +207,11 @@ test.describe('PoE2.page Astro + Decap CMS interactive acceptance', () => {
       await toggle.click();
       await expect(toggle).toHaveAttribute('aria-expanded', 'true');
     }
-    await page.locator('[data-topic-filter="filters"]').click();
-    await expect(page.locator('[data-site-id="yile-filter"]')).toBeVisible();
+    const targetTopic = chinaSite?.topics[0] ?? 'tools';
+    await page.locator(`[data-topic-filter="${targetTopic}"]`).click();
+    if (chinaSite) {
+      await expect(page.locator(`[data-site-id="${chinaSite.id}"]`)).toBeVisible();
+    }
     await expect(page.locator('#filter-summary')).toContainText('当前匹配');
 
     // 4. Search filter + reset — default groups restore on reset
@@ -206,26 +221,28 @@ test.describe('PoE2.page Astro + Decap CMS interactive acceptance', () => {
     await expect(page.locator('#essentials .website-card')).toHaveCount(essentialSites.length);
     await expect(page.locator('#directory-panel .website-card')).toHaveCount(expectedSiteCount);
 
-    await page.locator('#site-search-input').fill('编年史');
-    await expect(page.locator('#directory-panel .website-card')).toHaveCount(1);
-    await expect(page.locator('#directory-panel .website-card').first()).toHaveAttribute(
-      'data-site-id',
-      'poe2db',
-    );
+    const searchTarget = visibleSites[0];
+    await page.locator('#site-search-input').fill(searchTarget.title);
+    await expect(
+      page.locator(`#directory-panel [data-site-id="${searchTarget.id}"]`),
+    ).toBeVisible();
     await page.locator('#btn-reset-filters').click();
     await expect(page.locator('#directory-panel .website-card')).toHaveCount(expectedSiteCount);
   });
 
   test('restores legacy localStorage contract, toggles favorites/card size', async ({ page }) => {
+    const seedFavSite = visibleSites[0];
+    const toggleFavSite = visibleSites.find((site) => site.id !== seedFavSite.id) ?? seedFavSite;
+
     // Seed legacy poe2.page.navigation.v1 before navigation
-    await page.addInitScript(() => {
+    await page.addInitScript((seedId: string) => {
       if (!window.localStorage.getItem('poe2.page.navigation.v1')) {
         window.localStorage.setItem(
           'poe2.page.navigation.v1',
           JSON.stringify({
             version: 1,
             size: 'large',
-            favorites: ['poe2db', 'custom:legacy-1'],
+            favorites: [seedId, 'custom:legacy-1'],
             websites: [
               {
                 id: 'custom:legacy-1',
@@ -240,14 +257,14 @@ test.describe('PoE2.page Astro + Decap CMS interactive acceptance', () => {
           }),
         );
       }
-    });
+    }, seedFavSite.id);
 
     await page.goto('/');
 
     // Legacy size + favorites + custom site restored cleanly
     await expect(page.locator('#poe2-app-root')).toHaveAttribute('data-card-size', 'large');
     await expect(page.locator('#favorites .website-card')).toHaveCount(2);
-    await expect(page.locator('#favorites [data-site-id="poe2db"]')).toBeVisible();
+    await expect(page.locator(`#favorites [data-site-id="${seedFavSite.id}"]`)).toBeVisible();
     await expect(page.locator('#favorites [data-site-id="custom:legacy-1"]')).toBeVisible();
 
     // Switch card size to small and verify persistence
@@ -258,9 +275,9 @@ test.describe('PoE2.page Astro + Decap CMS interactive acceptance', () => {
     );
     expect(storedAfterSize.size).toBe('small');
 
-    // Toggle favorite on cnpoe
-    await page.locator('[data-toggle-fav="cnpoe"]').click();
-    await expect(page.locator('#favorites [data-site-id="cnpoe"]')).toBeVisible();
+    // Toggle favorite on a second visible site
+    await page.locator(`[data-toggle-fav="${toggleFavSite.id}"]`).click();
+    await expect(page.locator(`#favorites [data-site-id="${toggleFavSite.id}"]`)).toBeVisible();
   });
 
   test('contact modal displays static Email, Bilibili, Douyin, and GitHub cards with silhouette icons and no form/Turnstile', async ({
