@@ -205,28 +205,6 @@
     },
     {
       "topics": [
-        "cosmetics"
-      ],
-      "section": "websites",
-      "authorLabel": "作者 · 海绵宝宝爪巴儿",
-      "position": 3,
-      "hidden": false,
-      "mark": "%",
-      "url": "https://poe.usaginest.com/",
-      "serverScope": "global",
-      "title": "PoE2 折扣商品",
-      "language": "zh-Hans",
-      "id": "usagi-deals",
-      "description": "查看可用时装与仓库折扣",
-      "features": [
-        "PoE2 可用商品",
-        "外观折扣",
-        "仓库折扣"
-      ],
-      "category": "折扣"
-    },
-    {
-      "topics": [
         "filters",
         "database",
         "economy",
@@ -321,6 +299,29 @@
         "简繁英与天赋规划"
       ],
       "category": "BD"
+    },
+    {
+      "homeGroup": "daily",
+      "topics": [
+        "cosmetics"
+      ],
+      "section": "websites",
+      "authorLabel": "作者 · 海绵宝宝爪巴儿",
+      "position": 3,
+      "hidden": false,
+      "mark": "%",
+      "url": "https://poe.usaginest.com/",
+      "serverScope": "global",
+      "title": "PoE2 折扣商品",
+      "language": "zh-Hans",
+      "id": "usagi-deals",
+      "description": "查看可用时装与仓库折扣",
+      "features": [
+        "PoE2 可用商品",
+        "外观折扣",
+        "仓库折扣"
+      ],
+      "category": "折扣"
     },
     {
       "homeGroup": "essential",
