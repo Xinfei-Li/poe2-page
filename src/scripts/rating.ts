@@ -8,7 +8,7 @@ export interface EditorialRating {
 export const ratingDimensions = [
   {
     key: 'fit',
-    shortLabel: '用途',
+    shortLabel: '用途匹配度',
     label: '用途匹配度',
     weight: 40,
     levels: [
@@ -59,26 +59,11 @@ export function ratingScore(r?: EditorialRating): number | null {
     if (!validLevel(value)) return null;
     total += value * weight;
   }
-  return total / 100;
+  return total / 50;
 }
 
 export function ratingLabel(r?: EditorialRating) {
   const score = ratingScore(r);
-  return score === null ? '待核验' : score.toFixed(1) + ' / 5';
-}
-export const ratingDisclaimer = '编辑评分，仅供参考。';
-export function ratingExplanation(r?: EditorialRating) {
-  const score = ratingScore(r);
-  if (score === null) return '待核验：' + (r?.note?.trim() || defaultRatingNote);
-  const terms = ratingDimensions.map(
-    ({ key, shortLabel, weight }) => `${shortLabel} ${r![key]}×${weight}%`,
-  );
-  return terms.join(' + ') + ' = ' + score.toFixed(1);
-}
-
-export function ratingBreakdown(r?: EditorialRating) {
-  return ratingScore(r) === null
-    ? ''
-    : ratingDimensions.map(({ key, label }) => label + ' ' + r![key]).join(' · ');
+  return score === null ? '待核验' : String(score);
 }
 export const defaultRatingNote = '尚缺针对该站点用途、来源与使用步骤的编辑核验。';

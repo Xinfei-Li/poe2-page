@@ -416,6 +416,8 @@ svg {
 }
 
 .website-card {
+  display: flex;
+  flex-direction: column;
   position: relative;
   min-width: 0;
   border: 1px solid #b79a6266;
@@ -633,10 +635,17 @@ svg {
 }
 
 /* Top-right badges: optional status icons (proxy / download / paid) + language badge. */
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding: 0 10px 5px;
+}
 .card-badges {
-  position: absolute;
-  top: 13px;
-  right: 12px;
+  margin-left: auto;
   display: flex;
   align-items: center;
   gap: 5px;
@@ -674,41 +683,19 @@ svg {
   color: #f0c45a;
 }
 
-.website-card[data-badge-count='1'] .website-copy h3 {
-  padding-right: 78px;
-}
-.website-card[data-badge-count='2'] .website-copy h3 {
-  padding-right: 104px;
-}
-.website-card[data-badge-count='3'] .website-copy h3 {
-  padding-right: 130px;
-}
-
-/* Language badge: readable 13px, NOT bold */
 .language-badge {
-  min-width: 30px;
-  padding: 3px 7px;
-  border: 1px solid #c4a56cb3;
-  border-radius: 3px;
-  color: #f3dca4;
-  background: #20231fea;
   font-size: 13px;
   font-weight: 400;
-  line-height: 1.4;
-  text-align: center;
-  white-space: nowrap;
-  pointer-events: auto;
+  color: #f3dca4;
   cursor: help;
-  transition:
-    border-color 0.15s,
-    background-color 0.15s;
+  pointer-events: auto;
+  white-space: nowrap;
 }
-.language-badge:hover,
-.language-badge:focus-visible {
-  border-color: #e5c686;
-  background: #2b2f29f2;
+.language-badge:focus-visible,
+.site-rating:focus-visible {
+  outline: 2px solid #e5c686;
+  outline-offset: 2px;
 }
-
 /* Hover / focus tooltip for status & language badges */
 .badge-tip {
   position: relative;
@@ -749,55 +736,51 @@ svg {
 }
 
 .site-rating {
-  margin: 0 46px 6px 12px;
-  color: var(--site-accent);
-  font-size: 13px;
-  line-height: 1.5;
-}
-.site-rating summary {
-  width: fit-content;
-  min-height: 24px;
-  cursor: pointer;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 32px;
+  color: #ebcf90;
+  font: 550 17px/1.2 system-ui;
+  font-variant-numeric: tabular-nums;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: help;
 }
 .rating-hint {
   display: none;
-  font-size: 12px;
-  line-height: 1.5;
-  overflow-wrap: anywhere;
+  position: absolute;
+  z-index: 5;
+  bottom: 100%;
+  left: 0;
+  width: max-content;
+  max-width: 210px;
+  padding: 8px 10px;
+  background: #1c1d1f;
+  color: #eee7db;
+  border: 1px solid #71644b;
+  border-radius: 4px;
+  font: 400 13px/1.6 system-ui;
+  text-align: left;
 }
-.site-rating[open] .rating-hint,
-.site-rating summary:focus-visible .rating-hint {
+.rating-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.rating-stars {
+  color: #ebcf90;
+}
+.site-rating:focus .rating-hint {
   display: block;
 }
 @media (hover: hover) {
-  .site-rating summary:hover .rating-hint {
+  .site-rating:hover .rating-hint {
     display: block;
   }
-}
-.site-rating p {
-  margin: 4px 0;
-}
-.site-rating button,
-#rating-rules button {
-  color: inherit;
-  background: transparent;
-  border: 1px solid currentColor;
-  border-radius: 3px;
-  padding: 4px 8px;
-  cursor: pointer;
-}
-#rating-rules {
-  margin: auto;
-  padding: 20px;
-  max-width: min(32rem, 90vw);
-  max-height: 85dvh;
-  overflow: auto;
-  color: #eadfc8;
-  background: #161918;
-  border: 1px solid #b79a62;
-}
-#rating-rules::backdrop {
-  background: #0008;
 }
 #rating-rules ol {
   padding-inline-start: 2em;
@@ -805,7 +788,7 @@ svg {
 .website-actions {
   position: absolute;
   right: 7px;
-  bottom: 5px;
+  top: 5px;
   display: flex;
   gap: 2px;
   z-index: 2;
