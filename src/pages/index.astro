@@ -1,4 +1,5 @@
 ---
+import { ratingDimensions } from '../scripts/rating.ts';
 import '../styles/home.css';
 import rawNav from '../data/navigation.json';
 import rawConfig from '../data/site-config.json';
@@ -96,6 +97,13 @@ const config: SitePublicConfig = {
             </div>
           </div>
 
+          <div class="filter-row">
+            <span class="filter-label">排序</span>
+            <div class="filter-options" role="group" aria-label="目录排序">
+              <button type="button" data-sort="editor" aria-pressed="true">编辑顺序</button>
+              <button type="button" data-sort="rating" aria-pressed="false">按评分排序</button>
+            </div>
+          </div>
           <div class="filter-feedback" id="filter-feedback" hidden>
             <span id="filter-summary"></span>
             <button type="button" id="btn-reset-filters">清除全部筛选</button>
@@ -144,13 +152,24 @@ const config: SitePublicConfig = {
       </main>
     </div>
 
+    <section id="rating-rules" popover="auto" aria-labelledby="rating-title">
+      <h2 id="rating-title">编辑评分规则</h2>
+      <p>按站点声明的用途为目标玩家评估。三项加权求和，满分 5 分，保留一位小数。缺少关键依据时显示待核验，排序时置后。</p>
+      {ratingDimensions.map((dimension) => (
+        <section>
+          <h3>{dimension.label} · {dimension.weight}%</h3>
+          <ol>{dimension.levels.map((level) => <li>{level}</li>)}</ol>
+        </section>
+      ))}
+      <button type="button" popovertarget="rating-rules" popovertargetaction="hide">关闭规则</button>
+    </section>
     <ContactDialog config={config} />
 
     <script
       id="poe2-catalog-data"
       type="application/json"
       data-daily-picks-label={navigation.dailyPicksLabel ?? ''}
-      set:html={JSON.stringify(navigation.sites)}
+      set:html={JSON.stringify(navigation.sites).replaceAll('<', '\\u003c')}
     />
     <script id="poe2-site-config" type="application/json" set:html={JSON.stringify(config)} />
     <script>

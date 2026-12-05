@@ -1,3 +1,4 @@
+import { ratingDimensions, validLevel, type EditorialRating } from '../scripts/rating.ts';
 export const NAVIGATION_SCHEMA_VERSION = 1 as const;
 export const NAVIGATION_STORAGE_KEY = 'poe2.page.navigation.v1' as const;
 export const NAVIGATION_BACKUP_FORMAT = 'poe2.page.navigation' as const;
@@ -77,6 +78,7 @@ export interface NavigationSite {
   language: NavigationLanguage;
   category: string;
   mark: string;
+  rating?: EditorialRating;
   authorLabel?: string;
   features?: string[];
   artwork?: NavigationArtwork;
@@ -138,6 +140,7 @@ const allowedSiteKeys = new Set([
   'language',
   'category',
   'mark',
+  'rating',
   'authorLabel',
   'features',
   'artwork',
@@ -310,6 +313,21 @@ export function validateNavigationSite(value: unknown): NavigationSite | null {
     return null;
   }
 
+  let rating: EditorialRating | undefined;
+  if (body.rating != null) {
+    if (typeof body.rating !== 'object' || Array.isArray(body.rating)) return null;
+    const raw = body.rating as Record<string, unknown>;
+    if (Object.keys(raw).some((k) => k !== 'note' && !ratingDimensions.some((d) => d.key === k)))
+      return null;
+    const note = cleanText(raw.note, 240);
+    if (!note) return null;
+    rating = { note };
+    for (const { key } of ratingDimensions) {
+      if (raw[key] == null || raw[key] === '') continue;
+      if (!validLevel(raw[key])) return null;
+      rating[key] = raw[key];
+    }
+  }
   let authorLabel: string | undefined;
   if (body.authorLabel !== undefined && body.authorLabel !== null) {
     const cleaned = cleanText(body.authorLabel, 60, true);
@@ -392,6 +410,7 @@ export function validateNavigationSite(value: unknown): NavigationSite | null {
     language: body.language,
     category,
     mark,
+    ...(rating ? { rating } : {}),
     ...(authorLabel !== undefined ? { authorLabel } : {}),
     ...(features !== undefined ? { features } : {}),
     ...(artwork !== undefined ? { artwork } : {}),

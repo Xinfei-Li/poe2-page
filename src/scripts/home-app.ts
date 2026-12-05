@@ -1,3 +1,4 @@
+import { defaultRatingNote, ratingBreakdown, ratingLabel } from './rating.ts';
 import {
   BADGE_HINTS,
   languageHints,
@@ -84,6 +85,9 @@ function renderCardHtml(site: Website, isFavorite: boolean): string {
       ${featuresHtml}
     </span>
   </a>
+  <details class="site-rating"><summary aria-label="${escapeHtml(site.title)} 编辑评分 ${ratingLabel(site.rating)}">${ratingLabel(site.rating)}</summary>
+    <p>${escapeHtml(site.rating?.note ?? defaultRatingNote)}</p><p>${ratingBreakdown(site.rating)}</p>
+    <button type="button" popovertarget="rating-rules">评分规则</button></details>
   <span class="card-badges">${proxyHtml}${downloadHtml}${paidHtml}<span class="language-badge badge-tip" tabindex="0" data-tooltip="${escapeHtml(langHint)}" aria-label="${escapeHtml(langHint)}">${escapeHtml(langLabel)}</span></span>
   <div class="website-actions">
     ${removeBtn}
@@ -114,6 +118,17 @@ export function initHomeApp(): void {
   }
 
   const filters: DirectoryFilters = { search: '', scope: 'all', topic: 'all' };
+
+  let sortByRating = false;
+  document.querySelectorAll<HTMLButtonElement>('[data-sort]').forEach((button) =>
+    button.addEventListener('click', () => {
+      sortByRating = button.dataset.sort === 'rating';
+      document
+        .querySelectorAll<HTMLButtonElement>('[data-sort]')
+        .forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+      renderDirectory();
+    }),
+  );
 
   function savePrefs(next: NavigationPreferences): void {
     prefs = next;
@@ -148,6 +163,7 @@ export function initHomeApp(): void {
     const hasActiveFilter =
       filters.scope !== 'all' || filters.topic !== 'all' || filters.search.trim().length > 0;
     const sections = buildDirectorySections(catalog, prefs.websites, prefs.favorites, {
+      sortByRating,
       groupDefault: !hasActiveFilter,
       dailyPicksLabel,
     });
