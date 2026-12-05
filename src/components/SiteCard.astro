@@ -7,7 +7,7 @@ import {
   topicLabels,
   type Website,
 } from '../scripts/types.ts';
-import { ratingLabel, ratingBreakdown, defaultRatingNote } from '../scripts/rating.ts';
+import { ratingExplanation, ratingDisclaimer, ratingLabel, ratingBreakdown, defaultRatingNote } from '../scripts/rating.ts';
 import { siteDomain } from '../scripts/filters.ts';
 
 interface Props {
@@ -15,6 +15,7 @@ interface Props {
 }
 
 const { site } = Astro.props;
+const explanation = ratingExplanation(site.rating);
 const primaryTopic = site.topics?.[0];
 const scope = site.serverScope ?? 'unknown';
 const langLabel = languageLabels[site.language] ?? site.language;
@@ -57,7 +58,13 @@ const statusBadgeCount =
     </span>
   </a>
   <details class="site-rating">
-    <summary aria-label={site.title + ' 编辑评分 ' + ratingLabel(site.rating)}>{ratingLabel(site.rating)}</summary>
+    <summary
+      aria-label={site.title + ' 编辑评分 ' + ratingLabel(site.rating)}
+      aria-description={explanation + ' ' + ratingDisclaimer}
+    >
+      {ratingLabel(site.rating)}
+      <small class="rating-hint">{explanation}<br />{ratingDisclaimer}</small>
+    </summary>
     <p>{site.rating?.note ?? defaultRatingNote}</p>
     <p>{ratingBreakdown(site.rating)}</p>
     <button type="button" popovertarget="rating-rules">评分规则</button>

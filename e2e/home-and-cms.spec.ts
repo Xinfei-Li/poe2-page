@@ -1,4 +1,4 @@
-import { ratingScore } from '../src/scripts/rating.ts';
+import { ratingExplanation, ratingScore } from '../src/scripts/rating.ts';
 import { mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { expect, test } from '@playwright/test';
@@ -41,11 +41,24 @@ test.describe('PoE2.page Astro + Decap CMS interactive acceptance', () => {
     await page.goto('/');
     const cards = page.locator('.website-card');
     const summary = cards.first().locator('.site-rating summary');
+    const hint = summary.locator('.rating-hint');
+    const site = visibleSites.find((s) => s.id === expectedFirstSiteId)!;
+    await expect(hint).toBeHidden();
     if (isMobile) await summary.tap();
     else {
-      await summary.focus();
+      await summary.hover();
+      await expect(hint).toBeVisible();
+      await page.mouse.move(0, 0);
+      await expect(hint).toBeHidden();
+      await cards.first().locator('.website-link').focus();
+      await page.keyboard.press('Tab');
+      await expect(summary).toBeFocused();
+      await expect(hint).toBeVisible();
       await summary.press('Enter');
     }
+    await expect(hint).toBeVisible();
+    await expect(hint).toContainText(ratingExplanation(site.rating));
+    await expect(hint).toContainText('编辑评分，仅供参考。');
     await expect(cards.first().locator('.site-rating p').first()).toBeVisible();
     await cards.first().getByRole('button', { name: '评分规则' }).click();
     await expect(page.locator('#rating-rules')).toBeVisible();

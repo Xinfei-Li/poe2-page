@@ -1,4 +1,10 @@
-import { defaultRatingNote, ratingBreakdown, ratingLabel } from './rating.ts';
+import {
+  ratingExplanation,
+  ratingDisclaimer,
+  defaultRatingNote,
+  ratingBreakdown,
+  ratingLabel,
+} from './rating.ts';
 import {
   BADGE_HINTS,
   languageHints,
@@ -36,6 +42,7 @@ function escapeHtml(text: string): string {
 }
 
 function renderCardHtml(site: Website, isFavorite: boolean): string {
+  const explanation = escapeHtml(ratingExplanation(site.rating));
   const primaryTopic = site.topics?.[0] ?? '';
   const langLabel = languageLabels[site.language] ?? site.language;
   const langHint = languageHints[site.language] ?? `支持语言：${langLabel}`;
@@ -85,7 +92,7 @@ function renderCardHtml(site: Website, isFavorite: boolean): string {
       ${featuresHtml}
     </span>
   </a>
-  <details class="site-rating"><summary aria-label="${escapeHtml(site.title)} 编辑评分 ${ratingLabel(site.rating)}">${ratingLabel(site.rating)}</summary>
+  <details class="site-rating"><summary aria-label="${escapeHtml(site.title)} 编辑评分 ${ratingLabel(site.rating)}" aria-description="${explanation} ${ratingDisclaimer}">${ratingLabel(site.rating)}<small class="rating-hint">${explanation}<br>${ratingDisclaimer}</small></summary>
     <p>${escapeHtml(site.rating?.note ?? defaultRatingNote)}</p><p>${ratingBreakdown(site.rating)}</p>
     <button type="button" popovertarget="rating-rules">评分规则</button></details>
   <span class="card-badges">${proxyHtml}${downloadHtml}${paidHtml}<span class="language-badge badge-tip" tabindex="0" data-tooltip="${escapeHtml(langHint)}" aria-label="${escapeHtml(langHint)}">${escapeHtml(langLabel)}</span></span>
