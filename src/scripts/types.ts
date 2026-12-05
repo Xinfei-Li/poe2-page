@@ -1,3 +1,4 @@
+import type { EditorialRating } from './rating.ts';
 export const navigationLanguages = [
   'zh-Hans',
   'zh-Hant',
@@ -93,6 +94,7 @@ export interface CatalogSite {
   language: SiteLanguage;
   category: string;
   mark: string;
+  rating?: EditorialRating;
   authorLabel?: string;
   features?: string[];
   artwork?: 'trade' | 'atlas' | 'leveling' | 'regex';
@@ -122,6 +124,7 @@ export interface Website {
   language: SiteLanguage;
   category: string;
   mark: string;
+  rating?: EditorialRating;
   authorLabel?: string;
   features?: string[];
   serverScope?: ServerScope;

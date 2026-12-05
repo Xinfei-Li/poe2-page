@@ -1,3 +1,4 @@
+import { ratingScore } from '../src/scripts/rating.ts';
 import { mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { expect, test } from '@playwright/test';
@@ -28,6 +29,36 @@ const shotDir = path.resolve('.local', 'e2e-shots');
 mkdirSync(shotDir, { recursive: true });
 
 test.describe('PoE2.page Astro + Decap CMS interactive acceptance', () => {
+  test('opens editorial evidence and rules, ranks filtered cards and restores editor groups', async ({
+    page,
+    isMobile,
+  }) => {
+    await page.goto('/');
+    const cards = page.locator('.website-card');
+    const summary = cards.first().locator('.site-rating summary');
+    if (isMobile) await summary.tap();
+    else {
+      await summary.focus();
+      await summary.press('Enter');
+    }
+    await expect(cards.first().locator('.site-rating p').first()).toBeVisible();
+    await cards.first().getByRole('button', { name: '评分规则' }).click();
+    await expect(page.locator('#rating-rules')).toBeVisible();
+    await page.getByRole('button', { name: '关闭规则' }).click();
+    await page.getByRole('button', { name: '按评分排序' }).click();
+    const ranked = visibleSites
+      .slice()
+      .sort((a, b) => (ratingScore(b.rating) ?? 0) - (ratingScore(a.rating) ?? 0));
+    const ids = () => cards.evaluateAll((els) => els.map((el) => el.getAttribute('data-site-id')));
+    expect(await ids()).toEqual(ranked.map((s) => s.id));
+    await page.locator('#site-search-input').fill('PoE2');
+    const filtered = await ids();
+    expect(filtered.length).toBeLessThan(ranked.length);
+    expect(filtered).toEqual(ranked.filter((s) => filtered.includes(s.id)).map((s) => s.id));
+    await page.locator('#site-search-input').fill('');
+    await page.getByRole('button', { name: '编辑顺序' }).click();
+    await expect(cards.first()).toHaveAttribute('data-site-id', expectedFirstSiteId);
+  });
   test('renders migrated production catalog, filters by scope/topic/search, and stays responsive', async ({
     page,
   }, testInfo) => {

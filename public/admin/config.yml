@@ -108,6 +108,40 @@ collections:
                   - { label: 官方资讯, value: official }
                   - { label: 实用工具, value: tools }
                   - { label: 外观折扣, value: cosmetics }
+              - label: 编辑初评（三维齐全后自动计算）
+                name: rating
+                widget: object
+                required: false
+                collapsed: true
+                fields:
+                  - { label: 具体依据或待核验原因, name: note, widget: string }
+                  - {
+                      label: 用途匹配度,
+                      name: fit,
+                      widget: number,
+                      value_type: int,
+                      min: 1,
+                      max: 5,
+                      required: false,
+                    }
+                  - {
+                      label: 可信度,
+                      name: reliability,
+                      widget: number,
+                      value_type: int,
+                      min: 1,
+                      max: 5,
+                      required: false,
+                    }
+                  - {
+                      label: 便利度,
+                      name: ease,
+                      widget: number,
+                      value_type: int,
+                      min: 1,
+                      max: 5,
+                      required: false,
+                    }
               - { label: 卡片徽标（1-4字）, name: mark, widget: string }
               - { label: 作者/来源说明（可选）, name: authorLabel, widget: string, required: false }
               - label: 特点摘要（最多 6 条，大卡片显示）

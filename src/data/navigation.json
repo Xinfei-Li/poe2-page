@@ -105,7 +105,13 @@
         "技能资料",
         "词缀查询"
       ],
-      "category": "数据库"
+      "category": "数据库",
+      "rating": {
+        "note": "编年史按版本列出宝石、物品与具体条目，分类索引可直接定位装备和词缀。",
+        "fit": 5,
+        "reliability": 4,
+        "ease": 5
+      }
     },
     {
       "homeGroup": "daily",
@@ -130,7 +136,13 @@
         "实时概率与DPS",
         "市集词缀正则"
       ],
-      "category": "工具"
+      "category": "工具",
+      "rating": {
+        "note": "项目列出按赛季整理的 PoE2DB 数据、模拟器及正则生成入口；国内访问可能需要代理。",
+        "fit": 5,
+        "reliability": 4,
+        "ease": 2
+      }
     },
     {
       "topics": [
@@ -155,7 +167,13 @@
         "物价与收益参考",
         "在线过滤器编辑"
       ],
-      "category": "工具"
+      "category": "工具",
+      "rating": {
+        "note": "棱镜的工具箱列出物价、倒货和宝石收益模块，须先选游戏，价格用作参考。",
+        "fit": 4,
+        "reliability": 3,
+        "ease": 3
+      }
     },
     {
       "topics": [
@@ -177,7 +195,11 @@
         "配装与天赋查看",
         "免安装客户端"
       ],
-      "category": "BD"
+      "category": "BD",
+      "rating": {
+        "note": "pob.cool 项目公开浏览器版 PoB 源码，PoE2 入口支持免安装查看配装与天赋。",
+        "fit": 5, "reliability": 4, "ease": 4
+      }
     },
     {
       "topics": [
@@ -201,7 +223,13 @@
         "汉化资源",
         "社区工具"
       ],
-      "category": "工具"
+      "category": "工具",
+      "rating": {
+        "note": "狮子歌哥烦恼风的 PoE2 专区集中提供正则、汉化与工具入口，网页直达。",
+        "fit": 4,
+        "reliability": 3,
+        "ease": 4
+      }
     },
     {
       "topics": [
@@ -226,7 +254,13 @@
         "物品过滤器",
         "物价查询"
       ],
-      "category": "工具"
+      "category": "工具",
+      "rating": {
+        "note": "白菜工坊首页列出模拟做装、过滤器和物价排行，站主注明由个人维护。",
+        "fit": 4,
+        "reliability": 3,
+        "ease": 4
+      }
     },
     {
       "homeGroup": "daily",
@@ -250,7 +284,13 @@
         "异界攻略",
         "留意区服与版本差异"
       ],
-      "category": "攻略文档"
+      "category": "攻略文档",
+      "rating": {
+        "note": "LPY仙人整理异界攻略，腾讯文档直达；用作玩家攻略时需核对版本。",
+        "fit": 4,
+        "reliability": 3,
+        "ease": 4
+      }
     },
     {
       "homeGroup": "daily",
@@ -274,7 +314,13 @@
         "国服/官服角色导入",
         "BD 卡片导出"
       ],
-      "category": "BD"
+      "category": "BD",
+      "rating": {
+        "note": "开源 WebPoB 提供配装导入与导出，页面说明首次加载天赋和计算引擎后本地缓存。",
+        "fit": 5,
+        "reliability": 4,
+        "ease": 4
+      }
     },
     {
       "homeGroup": "daily",
@@ -298,7 +344,13 @@
         "买前装备/辅助对比",
         "简繁英与天赋规划"
       ],
-      "category": "BD"
+      "category": "BD",
+      "rating": {
+        "note": "ackness 的开源 Rust 网页配装器支持导入、天赋规划及装备对比，免安装。",
+        "fit": 5,
+        "reliability": 4,
+        "ease": 4
+      }
     },
     {
       "homeGroup": "daily",
@@ -321,7 +373,13 @@
         "外观折扣",
         "仓库折扣"
       ],
-      "category": "折扣"
+      "category": "折扣",
+      "rating": {
+        "note": "作者折扣页可按商品名检索、折扣比例排序，页面注明价格以官方渠道为准。",
+        "fit": 5,
+        "reliability": 3,
+        "ease": 5
+      }
     },
     {
       "homeGroup": "essential",
@@ -343,7 +401,13 @@
         "赛季资讯",
         "游戏介绍"
       ],
-      "category": "官方"
+      "category": "官方",
+      "rating": {
+        "note": "游戏官网直接发布赛季公告与游戏介绍，可从官方入口查看原文。",
+        "fit": 5,
+        "reliability": 5,
+        "ease": 4
+      }
     },
     {
       "homeGroup": "essential",
@@ -366,7 +430,13 @@
         "通货兑换",
         "联系卖家"
       ],
-      "category": "交易"
+      "category": "交易",
+      "rating": {
+        "note": "官方交易页支持按装备条件筛选并联系卖家，查询对象是官方市集挂单。",
+        "fit": 5,
+        "reliability": 5,
+        "ease": 5
+      }
     },
     {
       "homeGroup": "essential",
@@ -391,7 +461,13 @@
         "角色装备",
         "天赋搭配"
       ],
-      "category": "BD"
+      "category": "BD",
+      "rating": {
+        "note": "Rasmus 的角色资料目录按流派浏览角色装备与天赋，适合查搭配样本。",
+        "fit": 4,
+        "reliability": 3,
+        "ease": 5
+      }
     },
     {
       "hasPaidFeatures": true,
@@ -416,7 +492,13 @@
         "技能搭配",
         "流派指南"
       ],
-      "category": "BD"
+      "category": "BD",
+      "rating": {
+        "note": "PoE2 专区列出有版本和更新日期的创作者构筑，开荒与终局都有专门入口。",
+        "fit": 5,
+        "reliability": 3,
+        "ease": 4
+      }
     },
     {
       "topics": [
@@ -439,7 +521,13 @@
         "自定义规则",
         "过滤器导出"
       ],
-      "category": "工具"
+      "category": "工具",
+      "rating": {
+        "note": "NeverSink 团队的 PoE2 网页编辑器覆盖自定义掉落规则及过滤器导出。",
+        "fit": 5,
+        "reliability": 3,
+        "ease": 4
+      }
     },
     {
       "topics": [
@@ -463,7 +551,13 @@
         "新手交流",
         "繁体社区"
       ],
-      "category": "社区"
+      "category": "社区",
+      "rating": {
+        "note": "巴哈姆特 PoE2 讨论板汇集繁中攻略与交流帖，国内访问可能需要额外网络条件。",
+        "fit": 4,
+        "reliability": 3,
+        "ease": 2
+      }
     },
     {
       "topics": [
@@ -487,7 +581,13 @@
         "流派分享",
         "玩家讨论"
       ],
-      "category": "社区"
+      "category": "社区",
+      "rating": {
+        "note": "踩蘑菇的国服专区按章节、终局和职业整理社区攻略，可直接进入对应栏目。",
+        "fit": 4,
+        "reliability": 3,
+        "ease": 4
+      }
     },
     {
       "topics": [
@@ -511,7 +611,13 @@
         "流派分享",
         "玩家讨论"
       ],
-      "category": "社区"
+      "category": "社区",
+      "rating": {
+        "note": "踩蘑菇国际服专区把百科、BD 和玩家攻略分栏，国际服玩家可直接按任务浏览。",
+        "fit": 4,
+        "reliability": 3,
+        "ease": 4
+      }
     },
     {
       "topics": [
@@ -535,7 +641,13 @@
         "终局攻略",
         "做装指南"
       ],
-      "category": "攻略"
+      "category": "攻略",
+      "rating": {
+        "note": "domistae 的剧情清单按补丁标注章节、奖励和天赋点，可逐项对照流程。",
+        "fit": 5,
+        "reliability": 4,
+        "ease": 5
+      }
     },
     {
       "homeGroup": null,
@@ -558,7 +670,13 @@
         "词缀组合",
         "概率计算"
       ],
-      "category": "工具"
+      "category": "工具",
+      "rating": {
+        "note": "PoE2 入口同时列出词缀权重说明、计算器和模拟器，可从网页比较制作方案。",
+        "fit": 5,
+        "reliability": 4,
+        "ease": 4
+      }
     },
     {
       "homeGroup": null,
@@ -582,7 +700,13 @@
         "天赋规划",
         "伤害计算"
       ],
-      "category": "工具"
+      "category": "工具",
+      "rating": {
+        "note": "社区仓库公开配装计算源码，离线客户端覆盖装备、天赋和伤害，需要安装。",
+        "fit": 5,
+        "reliability": 4,
+        "ease": 3
+      }
     },
     {
       "topics": [
@@ -603,7 +727,13 @@
         "基础藏身处与装饰",
         "导入前核对版本"
       ],
-      "category": "藏身处"
+      "category": "藏身处",
+      "rating": {
+        "note": "社区布局库预设 PoE2 筛选，支持按藏身处与商城装饰条件选图，导入前需核对版本。",
+        "fit": 5,
+        "reliability": 3,
+        "ease": 5
+      }
     },
     {
       "topics": [
@@ -625,7 +755,13 @@
         "每小时价格记录",
         "OCR 行情仅供参考"
       ],
-      "category": "物价"
+      "category": "物价",
+      "rating": {
+        "note": "国服站说明每小时记录一笔 OCR 行情并提示识别误差，查看时需切换 POE2。",
+        "fit": 4,
+        "reliability": 4,
+        "ease": 3
+      }
     },
     {
       "topics": [
@@ -647,7 +783,13 @@
         "剧情与终局百科",
         "内容按版本核对"
       ],
-      "category": "百科"
+      "category": "百科",
+      "rating": {
+        "note": "社区 Wiki 的机制、任务和物品百科可直接按词条查阅，具体机制需核对版本。",
+        "fit": 4,
+        "reliability": 3,
+        "ease": 4
+      }
     },
     {
       "topics": [
@@ -670,7 +812,13 @@
         "需安装桌面程序",
         "国服支持未确认"
       ],
-      "category": "查价"
+      "category": "查价",
+      "rating": {
+        "note": "项目下载页列出查价客户端、OCR 指南和常见问题，须下载对应系统版本。",
+        "fit": 4,
+        "reliability": 4,
+        "ease": 3
+      }
     },
     {
       "topics": [
@@ -692,7 +840,10 @@
         "升华与节点搜索",
         "测试版，核对游戏版本"
       ],
-      "category": "BD"
+      "category": "BD",
+      "rating": {
+        "note":"站点注明数据适用 0.5.x，网页版天赋规划器提供升华与节点筛选。", "fit":4,"reliability":4,"ease":5
+      }
     },
     {
       "topics": [
@@ -715,7 +866,10 @@
         "辅助宝石兼容",
         "核对所用游戏版本"
       ],
-      "category": "技能"
+      "category": "技能",
+      "rating": {
+        "note":"站点更新说明注明从游戏客户端提取宝石数据，可按标签查询等级数值和辅助兼容。","fit":5,"reliability":4,"ease":5
+      }
     },
     {
       "topics": [
@@ -737,7 +891,10 @@
         "支持简繁英文切换",
         "行情仅供参考"
       ],
-      "category": "物价"
+      "category": "物价",
+      "rating": {
+        "note": "页面有 K 线、时间周期和市场切换，尚缺 PoE2 行情的数据来源。"
+      }
     },
     {
       "topics": [
@@ -759,7 +916,13 @@
         "中文过滤规则",
         "通货与宝石分级"
       ],
-      "category": "过滤器"
+      "category": "过滤器",
+      "rating": {
+        "note": "国服站分别标注两代过滤器版本，有编辑器、语法教程和下载入口，需选择 PoE2。",
+        "fit": 5,
+        "reliability": 4,
+        "ease": 3
+      }
     },
     {
       "topics": [
@@ -780,7 +943,13 @@
         "官方新闻公告",
         "客户端下载"
       ],
-      "category": "官方"
+      "category": "官方",
+      "rating": {
+        "note": "腾讯国服官网直接发布新闻与活动，并提供国服客户端下载入口。",
+        "fit": 5,
+        "reliability": 5,
+        "ease": 4
+      }
     },
     {
       "topics": [
@@ -804,7 +973,13 @@
         "开荒章节路线",
         "装备制作与机制"
       ],
-      "category": "攻略"
+      "category": "攻略",
+      "rating": {
+        "note": "惡魔貓的攻略站按流派、拓荒和制作分栏，列出作者并注明审稿中的文章。",
+        "fit": 5,
+        "reliability": 3,
+        "ease": 4
+      }
     },
     {
       "topics": [
@@ -829,7 +1004,13 @@
         "作者攻略入口",
         "访问依赖 Google 服务"
       ],
-      "category": "攻略文档"
+      "category": "攻略文档",
+      "rating": {
+        "note": "惡魔貓與幾吉點點的资源表汇总攻略入口，访问依赖 Google 表格。",
+        "fit": 4,
+        "reliability": 3,
+        "ease": 2
+      }
     },
     {
       "topics": [
@@ -854,7 +1035,13 @@
         "作者攻略",
         "留意区服与版本差异"
       ],
-      "category": "攻略文档"
+      "category": "攻略文档",
+      "rating": {
+        "note": "流放小龟的语雀知识库直接提供作者整理的玩家攻略，适用版本需逐篇核对。",
+        "fit": 4,
+        "reliability": 3,
+        "ease": 4
+      }
     },
     {
       "topics": [
@@ -876,7 +1063,13 @@
         "神庙布局",
         "留意区服与版本差异"
       ],
-      "category": "在线工具"
+      "category": "在线工具",
+      "rating": {
+        "note": "Sulo 的网页工具直达神庙布局规划，使用时需核对区服与版本。",
+        "fit": 4,
+        "reliability": 3,
+        "ease": 4
+      }
     },
     {
       "topics": [
@@ -899,7 +1092,13 @@
         "腾讯文档总集",
         "按文档注明版本使用"
       ],
-      "category": "攻略文档"
+      "category": "攻略文档",
+      "rating": {
+        "note": "炖了一锅鱼的腾讯文档总集涵盖通货与装备资料，进入后需再选 PoE2。",
+        "fit": 4,
+        "reliability": 3,
+        "ease": 3
+      }
     },
     {
       "topics": [
@@ -922,7 +1121,13 @@
         "剧情与属性清单",
         "按文档注明版本使用"
       ],
-      "category": "攻略文档"
+      "category": "攻略文档",
+      "rating": {
+        "note": "阿明的腾讯文档按剧情顺序列出永久属性收集清单，可逐项核对。",
+        "fit": 5,
+        "reliability": 3,
+        "ease": 5
+      }
     },
     {
       "topics": [
@@ -947,7 +1152,13 @@
         "B站作者整理",
         "按文档注明版本使用"
       ],
-      "category": "攻略文档"
+      "category": "攻略文档",
+      "rating": {
+        "note": "POE魔法学院在腾讯文档发布攻略思维导图，入口直达作者整理的主题结构。",
+        "fit": 4,
+        "reliability": 3,
+        "ease": 4
+      }
     },
     {
       "topics": [
@@ -970,7 +1181,13 @@
         "国际服镜子级装备",
         "交易前核对赛季与费用"
       ],
-      "category": "交易"
+      "category": "交易",
+      "rating": {
+        "note": "服务团队按赛季与装备类型展示镜子装条目，费用和交易对象需另行核对。",
+        "fit": 4,
+        "reliability": 3,
+        "ease": 5
+      }
     },
     {
       "topics": [
@@ -990,7 +1207,10 @@
         "野兽资料",
         "WorkBuddy 分享页"
       ],
-      "category": "数据库"
+      "category": "数据库",
+      "rating": {
+        "note": "分享页可确认野兽查询工具名称，尚缺数据来源、版本及可查询字段。"
+      }
     },
     {
       "topics": [
@@ -1013,7 +1233,13 @@
         "装备与宝石资料",
         "地图正则生成"
       ],
-      "category": "BD"
+      "category": "BD",
+      "rating": {
+        "note": "ExileDB 标注补丁版本并说明选职业、分配节点、选升华及分享构筑的网页流程。",
+        "fit": 5,
+        "reliability": 4,
+        "ease": 4
+      }
     },
     {
       "topics": [
@@ -1037,7 +1263,13 @@
         "市集结果比较",
         "过滤器编辑"
       ],
-      "category": "查价"
+      "category": "查价",
+      "rating": {
+        "note": "Windows 查价器以同条件市集结果比较装备，官网展示对照样例；需下载客户端。",
+        "fit": 5,
+        "reliability": 4,
+        "ease": 3
+      }
     },
     {
       "topics": [
@@ -1060,7 +1292,13 @@
         "批量查价",
         "PoB 转市集搜索"
       ],
-      "category": "交易"
+      "category": "交易",
+      "rating": {
+        "note": "涂涂游戏的 Chrome／Edge 扩展支持批量查价及 PoB 转搜索，需安装并配置扩展。",
+        "fit": 4,
+        "reliability": 3,
+        "ease": 2
+      }
     },
     {
       "topics": [
@@ -1082,7 +1320,13 @@
         "通货汇率",
         "数据来自 poe.ninja"
       ],
-      "category": "物价"
+      "category": "物价",
+      "rating": {
+        "note": "雷达注明价格来自 poe.ninja 公开接口，可按赛季、时段与流动性筛选涨跌榜。",
+        "fit": 5,
+        "reliability": 4,
+        "ease": 5
+      }
     },
     {
       "topics": [
@@ -1102,7 +1346,10 @@
         "第三方镜像",
         "当前显示原站访问提示"
       ],
-      "category": "BD"
+      "category": "BD",
+      "rating": {
+        "note": "已收录的镜像只确认有原站访问提示，尚缺可浏览的角色样本与同步来源。"
+      }
     },
     {
       "topics": [
@@ -1125,7 +1372,13 @@
         "跨服搜索",
         "装备试穿"
       ],
-      "category": "交易"
+      "category": "交易",
+      "rating": {
+        "note": "项目入口提供插件安装说明，跨服搜索与 PoB 试穿需要配置浏览器扩展。",
+        "fit": 4,
+        "reliability": 3,
+        "ease": 2
+      }
     },
     {
       "topics": [
@@ -1148,7 +1401,13 @@
         "手柄查价",
         "仓库物价覆盖层"
       ],
-      "category": "查价"
+      "category": "查价",
+      "rating": {
+        "note": "作者发布帖附工具下载，涵盖手柄查价和仓库覆盖层，需要安装后使用。",
+        "fit": 4,
+        "reliability": 3,
+        "ease": 3
+      }
     },
     {
       "topics": [
@@ -1171,7 +1430,13 @@
         "游戏内估价",
         "市集搜索"
       ],
-      "category": "查价"
+      "category": "查价",
+      "rating": {
+        "note": "作者在 Overwolf 发布估价与市集搜索工具，使用需下载桌面应用。",
+        "fit": 4,
+        "reliability": 3,
+        "ease": 3
+      }
     },
     {
       "topics": [
@@ -1194,7 +1459,13 @@
         "物品查价",
         "危险地图词缀"
       ],
-      "category": "查价"
+      "category": "查价",
+      "rating": {
+        "note": "项目官网提供安装入口，客户端支持物品查价和危险地图词缀提示。",
+        "fit": 4,
+        "reliability": 3,
+        "ease": 3
+      }
     }
   ]
 }

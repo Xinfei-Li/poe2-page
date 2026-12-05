@@ -1,3 +1,4 @@
+import { ratingScore } from './rating.ts';
 import {
   serverScopeLabels,
   topicLabels,
@@ -49,11 +50,24 @@ export function buildDirectorySections(
   catalog: CatalogSite[],
   personalWebsites: Website[],
   favoriteIds: string[],
-  options: { groupDefault?: boolean; dailyPicksLabel?: string } = {},
+  options: { sortByRating?: boolean; groupDefault?: boolean; dailyPicksLabel?: string } = {},
 ): DirectorySection[] {
   const { groupDefault = true, dailyPicksLabel } = options;
   const publicSites = catalog.filter(isPublicCatalogSite);
   const allWebsites: Website[] = [...publicSites, ...personalWebsites];
+  if (options.sortByRating) {
+    return [
+      {
+        id: 'websites',
+        title: '按评分排序',
+        number: '01',
+        sites: allWebsites.sort(
+          (a, b) => (ratingScore(b.rating) ?? 0) - (ratingScore(a.rating) ?? 0),
+        ),
+        empty: '暂无网站。',
+      },
+    ];
+  }
   const favorites = favoriteIds.flatMap((id) => {
     const found = allWebsites.find((site) => site.id === id);
     return found ? [found] : [];

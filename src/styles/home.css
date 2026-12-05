@@ -540,9 +540,8 @@ svg {
   display: grid;
   grid-template-columns: 34px minmax(0, 1fr);
   gap: 12px;
-  min-height: 148px;
-  height: 100%;
-  padding: 20px 20px 46px;
+  min-height: 118px;
+  padding: 20px 20px 16px;
 }
 
 .website-mark {
@@ -749,6 +748,45 @@ svg {
   transform: translateY(0);
 }
 
+.site-rating {
+  margin: 0 46px 6px 12px;
+  color: var(--site-accent);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.site-rating summary {
+  width: fit-content;
+  min-height: 24px;
+  cursor: pointer;
+}
+.site-rating p {
+  margin: 4px 0;
+}
+.site-rating button,
+#rating-rules button {
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+#rating-rules {
+  margin: auto;
+  padding: 20px;
+  max-width: min(32rem, 90vw);
+  max-height: 85dvh;
+  overflow: auto;
+  color: #eadfc8;
+  background: #161918;
+  border: 1px solid #b79a62;
+}
+#rating-rules::backdrop {
+  background: #0008;
+}
+#rating-rules ol {
+  padding-inline-start: 2em;
+}
 .website-actions {
   position: absolute;
   right: 7px;
@@ -773,8 +811,8 @@ svg {
   gap: 18px;
 }
 [data-card-size='large'] .website-link {
-  min-height: 224px;
-  padding: 26px 24px 48px;
+  min-height: 194px;
+  padding: 26px 24px 18px;
   gap: 16px;
 }
 [data-card-size='large'] .website-copy h3 {
@@ -800,8 +838,8 @@ svg {
   gap: 10px;
 }
 [data-card-size='small'] .website-link {
-  min-height: 100px;
-  padding: 15px 14px 40px;
+  min-height: 70px;
+  padding: 15px 14px 10px;
   gap: 8px;
 }
 
@@ -1164,7 +1202,7 @@ svg {
   }
   [data-card-size='small'] .website-link {
     display: block;
-    padding: 14px 13px 42px;
+    padding: 14px 13px 12px;
   }
   .footer-row {
     align-items: flex-start;
