@@ -971,6 +971,230 @@
         "交易前核对赛季与费用"
       ],
       "category": "交易"
+    },
+    {
+      "topics": [
+        "database"
+      ],
+      "section": "websites",
+      "position": 37,
+      "hidden": false,
+      "mark": "兽",
+      "url": "https://www.workbuddy.link/p/aZgvXmy2EXollKjWtFX73g",
+      "serverScope": "unknown",
+      "title": "流放2 野兽数据查询工具",
+      "language": "zh-Hans",
+      "id": "workbuddy-beasts",
+      "description": "流放2 野兽资料查询入口",
+      "features": [
+        "野兽资料",
+        "WorkBuddy 分享页"
+      ],
+      "category": "数据库"
+    },
+    {
+      "topics": [
+        "builds",
+        "database",
+        "tools"
+      ],
+      "section": "websites",
+      "position": 38,
+      "hidden": false,
+      "mark": "EX",
+      "url": "https://exiledb.com/",
+      "serverScope": "universal",
+      "title": "ExileDB",
+      "language": "en",
+      "id": "exiledb",
+      "description": "按职业规划天赋并分享配点",
+      "features": [
+        "天赋树规划",
+        "装备与宝石资料",
+        "地图正则生成"
+      ],
+      "category": "BD"
+    },
+    {
+      "topics": [
+        "economy",
+        "tools",
+        "filters"
+      ],
+      "section": "websites",
+      "position": 39,
+      "hidden": false,
+      "mark": "盘",
+      "url": "https://shijiluopan.com/",
+      "serverScope": "china",
+      "requiresDownload": true,
+      "title": "市集罗盘",
+      "language": "zh-Hans",
+      "id": "shiji-luopan",
+      "description": "对照国服市集同条件装备报价",
+      "features": [
+        "Windows 查价器",
+        "市集结果比较",
+        "过滤器编辑"
+      ],
+      "category": "查价"
+    },
+    {
+      "topics": [
+        "economy",
+        "tools"
+      ],
+      "section": "websites",
+      "position": 40,
+      "hidden": false,
+      "mark": "涂",
+      "url": "https://www.tutugame.online/tools/poe-trade-lite/",
+      "serverScope": "universal",
+      "requiresDownload": true,
+      "title": "涂涂流放市集助手",
+      "language": "zh-Hans",
+      "id": "tutu-trade-lite",
+      "description": "跨服复用市集搜索并批量查价",
+      "features": [
+        "Chrome / Edge 扩展",
+        "批量查价",
+        "PoB 转市集搜索"
+      ],
+      "category": "交易"
+    },
+    {
+      "topics": [
+        "economy",
+        "database"
+      ],
+      "section": "websites",
+      "position": 41,
+      "hidden": false,
+      "mark": "雷",
+      "url": "https://www.poe2-radar.abrdns.com/",
+      "serverScope": "global",
+      "title": "PoE2 市场雷达",
+      "language": "zh-Hans-Hant",
+      "id": "poe2-market-radar",
+      "description": "追踪国际服传奇装备价格与供需",
+      "features": [
+        "传奇装备涨跌榜",
+        "通货汇率",
+        "数据来自 poe.ninja"
+      ],
+      "category": "物价"
+    },
+    {
+      "topics": [
+        "builds"
+      ],
+      "section": "websites",
+      "position": 42,
+      "hidden": false,
+      "mark": "N",
+      "url": "https://ninja.710421059.xyz/poe2/builds",
+      "serverScope": "global",
+      "title": "poe.ninja BD 镜像",
+      "language": "en",
+      "id": "poe-ninja-mirror",
+      "description": "国际服 BD 的第三方镜像入口",
+      "features": [
+        "第三方镜像",
+        "当前显示原站访问提示"
+      ],
+      "category": "BD"
+    },
+    {
+      "topics": [
+        "economy",
+        "tools"
+      ],
+      "section": "websites",
+      "position": 43,
+      "hidden": false,
+      "mark": "市",
+      "url": "https://poenav.com/",
+      "serverScope": "universal",
+      "requiresDownload": true,
+      "title": "poe-market-tool 市集插件",
+      "language": "zh-Hans",
+      "id": "poe-market-tool",
+      "description": "网页市集搜索管理与 PoB 试穿",
+      "features": [
+        "浏览器插件及安装文档",
+        "跨服搜索",
+        "装备试穿"
+      ],
+      "category": "交易"
+    },
+    {
+      "topics": [
+        "economy",
+        "tools"
+      ],
+      "section": "websites",
+      "position": 44,
+      "hidden": false,
+      "mark": "易",
+      "url": "https://www.caimogu.cc/post/840315.html",
+      "serverScope": "universal",
+      "requiresDownload": true,
+      "title": "易刷 Easy Farm",
+      "language": "zh-Hans",
+      "id": "easy-farm",
+      "description": "国服与国际服游戏内查价",
+      "features": [
+        "作者发布帖与下载附件",
+        "手柄查价",
+        "仓库物价覆盖层"
+      ],
+      "category": "查价"
+    },
+    {
+      "topics": [
+        "economy",
+        "tools"
+      ],
+      "section": "websites",
+      "position": 45,
+      "hidden": false,
+      "mark": "II",
+      "url": "https://www.overwolf.com/app/kyusung4698-poe_overlay_ii",
+      "serverScope": "global",
+      "requiresDownload": true,
+      "title": "PoE Overlay II",
+      "language": "en",
+      "id": "poe-overlay-ii",
+      "description": "在游戏内估价并搜索市集",
+      "features": [
+        "作者 Overwolf 发布页",
+        "游戏内估价",
+        "市集搜索"
+      ],
+      "category": "查价"
+    },
+    {
+      "topics": [
+        "economy",
+        "tools"
+      ],
+      "section": "websites",
+      "position": 46,
+      "hidden": false,
+      "mark": "SK",
+      "url": "https://sidekick-poe.github.io/#installation",
+      "serverScope": "global",
+      "requiresDownload": true,
+      "title": "Sidekick",
+      "language": "en",
+      "id": "sidekick",
+      "description": "在游戏内查询物价与地图词缀",
+      "features": [
+        "项目官网下载",
+        "物品查价",
+        "危险地图词缀"
+      ],
+      "category": "查价"
     }
   ]
 }
