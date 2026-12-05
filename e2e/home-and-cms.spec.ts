@@ -3,10 +3,15 @@ import { mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { expect, test } from '@playwright/test';
 import rawNav from '../src/data/navigation.json' with { type: 'json' };
-import { languageHints, languageLabels, type SiteLanguage } from '../src/scripts/types.ts';
+import {
+  languageHints,
+  languageLabels,
+  type CatalogSite,
+  type SiteLanguage,
+} from '../src/scripts/types.ts';
 import { handleCmsAuth, handleCmsCallback } from '../src/server/cms-oauth.ts';
 
-const visibleSites = rawNav.sites.filter((site) => !site.hidden);
+const visibleSites = (rawNav.sites as CatalogSite[]).filter((site) => !site.hidden);
 const expectedSiteCount = visibleSites.length;
 const dailySites = visibleSites.filter(
   (site) => site.homeGroup === 'daily' && site.section === 'websites',

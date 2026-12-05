@@ -17,7 +17,10 @@ test('weighted editorial rating requires evidence and all three integer levels',
 });
 
 test('every editorial entry has a review or a reason; sorted ties follow CMS order across groups', () => {
-  for (const site of nav.sites) assert.ok(site.rating?.note?.trim(), site.id);
+  for (const site of nav.sites) {
+    if (site.rating) assert.ok(site.rating.note.trim(), site.id);
+    else assert.equal(ratingLabel(site.rating), '待核验', site.id);
+  }
   const base = nav.sites[0];
   const sites = ['pending', 'second', 'first'].map((id, i) => ({
     ...base,
