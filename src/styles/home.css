@@ -759,6 +759,21 @@ svg {
   min-height: 24px;
   cursor: pointer;
 }
+.rating-hint {
+  display: none;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.site-rating[open] .rating-hint,
+.site-rating summary:focus-visible .rating-hint {
+  display: block;
+}
+@media (hover: hover) {
+  .site-rating summary:hover .rating-hint {
+    display: block;
+  }
+}
 .site-rating p {
   margin: 4px 0;
 }

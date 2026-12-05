@@ -8,6 +8,7 @@ export interface EditorialRating {
 export const ratingDimensions = [
   {
     key: 'fit',
+    shortLabel: '用途',
     label: '用途匹配度',
     weight: 40,
     levels: [
@@ -20,6 +21,7 @@ export const ratingDimensions = [
   },
   {
     key: 'reliability',
+    shortLabel: '可信度',
     label: '资料或功能可信度',
     weight: 40,
     levels: [
@@ -32,6 +34,7 @@ export const ratingDimensions = [
   },
   {
     key: 'ease',
+    shortLabel: '便利度',
     label: '使用便利度',
     weight: 20,
     levels: [
@@ -63,6 +66,16 @@ export function ratingLabel(r?: EditorialRating) {
   const score = ratingScore(r);
   return score === null ? '待核验' : score.toFixed(1) + ' / 5';
 }
+export const ratingDisclaimer = '编辑评分，仅供参考。';
+export function ratingExplanation(r?: EditorialRating) {
+  const score = ratingScore(r);
+  if (score === null) return '待核验：' + (r?.note?.trim() || defaultRatingNote);
+  const terms = ratingDimensions.map(
+    ({ key, shortLabel, weight }) => `${shortLabel} ${r![key]}×${weight}%`,
+  );
+  return terms.join(' + ') + ' = ' + score.toFixed(1);
+}
+
 export function ratingBreakdown(r?: EditorialRating) {
   return ratingScore(r) === null
     ? ''
