@@ -1,16 +1,14 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import nav from '../src/data/navigation.json' with { type: 'json' };
-import { ratingExplanation, ratingLabel, ratingScore } from '../src/scripts/rating.ts';
+import { ratingLabel, ratingScore } from '../src/scripts/rating.ts';
 import { buildDirectorySections } from '../src/scripts/filters.ts';
 import { validateNavigationSite } from '../src/server/navigation-schema.ts';
 
 test('weighted editorial rating requires evidence and all three integer levels', () => {
   const base = { note: '依据', fit: 1, reliability: 3, ease: 5 };
-  assert.equal(ratingExplanation(base), '用途 1×40% + 可信度 3×40% + 便利度 5×20% = 2.6');
-  assert.equal(ratingExplanation({ note: '缺少来源', fit: 5 }), '待核验：缺少来源');
-  assert.match(ratingExplanation(), /待核验：尚缺/);
-  assert.equal(ratingLabel(base), '2.6 / 5');
+  assert.equal(ratingLabel(base), '5.2');
+  assert.equal(ratingLabel({ ...base, fit: 5, reliability: 5 }), '10');
   for (const ease of [undefined, 0, 1.5, 6, '5'])
     assert.equal(ratingScore({ ...base, ease }), null);
   assert.equal(ratingScore({ ...base, note: ' ' }), null);

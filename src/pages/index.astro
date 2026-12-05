@@ -1,5 +1,4 @@
 ---
-import { ratingDimensions } from '../scripts/rating.ts';
 import '../styles/home.css';
 import rawNav from '../data/navigation.json';
 import rawConfig from '../data/site-config.json';
@@ -152,17 +151,6 @@ const config: SitePublicConfig = {
       </main>
     </div>
 
-    <section id="rating-rules" popover="auto" aria-labelledby="rating-title">
-      <h2 id="rating-title">编辑评分规则</h2>
-      <p>按站点声明的用途为目标玩家评估。三项加权求和，满分 5 分，保留一位小数。缺少关键依据时显示待核验，排序时置后。</p>
-      {ratingDimensions.map((dimension) => (
-        <section>
-          <h3>{dimension.label} · {dimension.weight}%</h3>
-          <ol>{dimension.levels.map((level) => <li>{level}</li>)}</ol>
-        </section>
-      ))}
-      <button type="button" popovertarget="rating-rules" popovertargetaction="hide">关闭规则</button>
-    </section>
     <ContactDialog config={config} />
 
     <script

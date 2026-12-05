@@ -7,7 +7,7 @@ import {
   topicLabels,
   type Website,
 } from '../scripts/types.ts';
-import { ratingExplanation, ratingDisclaimer, ratingLabel, ratingBreakdown, defaultRatingNote } from '../scripts/rating.ts';
+import { renderRating } from '../scripts/rating-view.ts';
 import { siteDomain } from '../scripts/filters.ts';
 
 interface Props {
@@ -15,7 +15,6 @@ interface Props {
 }
 
 const { site } = Astro.props;
-const explanation = ratingExplanation(site.rating);
 const primaryTopic = site.topics?.[0];
 const scope = site.serverScope ?? 'unknown';
 const langLabel = languageLabels[site.language] ?? site.language;
@@ -57,78 +56,69 @@ const statusBadgeCount =
       }
     </span>
   </a>
-  <details class="site-rating">
-    <summary
-      aria-label={site.title + ' 编辑评分 ' + ratingLabel(site.rating)}
-      aria-description={explanation + ' ' + ratingDisclaimer}
-    >
-      {ratingLabel(site.rating)}
-      <small class="rating-hint">{explanation}<br />{ratingDisclaimer}</small>
-    </summary>
-    <p>{site.rating?.note ?? defaultRatingNote}</p>
-    <p>{ratingBreakdown(site.rating)}</p>
-    <button type="button" popovertarget="rating-rules">评分规则</button>
-  </details>
-  <span class="card-badges">
-    {
-      site.needsProxy && (
-        <span
-          class="status-badge proxy-badge badge-tip"
-          role="img"
-          tabindex="0"
-          data-tooltip={BADGE_HINTS.proxy}
-          aria-label={BADGE_HINTS.proxy}
-        >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21.5 2.5 10.2 13.8" />
-            <path d="M21.5 2.5 14.6 21.5l-4.4-7.7-7.7-4.4 19-6.9Z" />
-          </svg>
-        </span>
-      )
-    }
-    {
-      site.requiresDownload && (
-        <span
-          class="status-badge download-badge badge-tip"
-          role="img"
-          tabindex="0"
-          data-tooltip={BADGE_HINTS.download}
-          aria-label={BADGE_HINTS.download}
-        >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 4v11" />
-            <path d="m7.5 10.5 4.5 4.5 4.5-4.5" />
-            <path d="M5 19.5h14" />
-          </svg>
-        </span>
-      )
-    }
-    {
-      site.hasPaidFeatures && (
-        <span
-          class="status-badge paid-badge badge-tip"
-          role="img"
-          tabindex="0"
-          data-tooltip={BADGE_HINTS.paid}
-          aria-label={BADGE_HINTS.paid}
-        >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="9" />
-            <path d="M14.7 9.1c-.4-.9-1.4-1.5-2.7-1.5-1.5 0-2.6.8-2.6 1.9 0 1.2 1.1 1.7 2.6 2 1.6.3 2.8.8 2.8 2.1 0 1.3-1.2 2.1-2.8 2.1-1.4 0-2.5-.6-2.9-1.6" />
-            <path d="M12 6.2v11.6" />
-          </svg>
-        </span>
-      )
-    }
-    <span
-      class="language-badge badge-tip"
-      tabindex="0"
-      data-tooltip={langHint}
-      aria-label={langHint}
-    >
-      {langLabel}
+  <div class="card-footer">
+    <Fragment set:html={renderRating(site.rating)} />
+    <span class="card-badges">
+      {
+        site.needsProxy && (
+          <span
+            class="status-badge proxy-badge badge-tip"
+            role="img"
+            tabindex="0"
+            data-tooltip={BADGE_HINTS.proxy}
+            aria-label={BADGE_HINTS.proxy}
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21.5 2.5 10.2 13.8" />
+              <path d="M21.5 2.5 14.6 21.5l-4.4-7.7-7.7-4.4 19-6.9Z" />
+            </svg>
+          </span>
+        )
+      }
+      {
+        site.requiresDownload && (
+          <span
+            class="status-badge download-badge badge-tip"
+            role="img"
+            tabindex="0"
+            data-tooltip={BADGE_HINTS.download}
+            aria-label={BADGE_HINTS.download}
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 4v11" />
+              <path d="m7.5 10.5 4.5 4.5 4.5-4.5" />
+              <path d="M5 19.5h14" />
+            </svg>
+          </span>
+        )
+      }
+      {
+        site.hasPaidFeatures && (
+          <span
+            class="status-badge paid-badge badge-tip"
+            role="img"
+            tabindex="0"
+            data-tooltip={BADGE_HINTS.paid}
+            aria-label={BADGE_HINTS.paid}
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M14.7 9.1c-.4-.9-1.4-1.5-2.7-1.5-1.5 0-2.6.8-2.6 1.9 0 1.2 1.1 1.7 2.6 2 1.6.3 2.8.8 2.8 2.1 0 1.3-1.2 2.1-2.8 2.1-1.4 0-2.5-.6-2.9-1.6" />
+              <path d="M12 6.2v11.6" />
+            </svg>
+          </span>
+        )
+      }
+      <span
+        class="language-badge badge-tip"
+        tabindex="0"
+        data-tooltip={langHint}
+        aria-label={langHint}
+      >
+        {langLabel}
+      </span>
     </span>
-  </span>
+  </div>
   <div class="website-actions">
     <button
       type="button"

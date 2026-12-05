@@ -1,4 +1,4 @@
-import { ratingExplanation, ratingScore } from '../src/scripts/rating.ts';
+import { ratingDimensions, ratingScore } from '../src/scripts/rating.ts';
 import { mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { expect, test } from '@playwright/test';
@@ -40,7 +40,7 @@ test.describe('PoE2.page Astro + Decap CMS interactive acceptance', () => {
   }) => {
     await page.goto('/');
     const cards = page.locator('.website-card');
-    const summary = cards.first().locator('.site-rating summary');
+    const summary = cards.first().locator('.site-rating');
     const hint = summary.locator('.rating-hint');
     const site = visibleSites.find((s) => s.id === expectedFirstSiteId)!;
     await expect(hint).toBeHidden();
@@ -57,12 +57,23 @@ test.describe('PoE2.page Astro + Decap CMS interactive acceptance', () => {
       await summary.press('Enter');
     }
     await expect(hint).toBeVisible();
-    await expect(hint).toContainText(ratingExplanation(site.rating));
-    await expect(hint).toContainText('编辑评分，仅供参考。');
-    await expect(cards.first().locator('.site-rating p').first()).toBeVisible();
-    await cards.first().getByRole('button', { name: '评分规则' }).click();
-    await expect(page.locator('#rating-rules')).toBeVisible();
-    await page.getByRole('button', { name: '关闭规则' }).click();
+    for (const { key, shortLabel } of ratingDimensions) {
+      const level = site.rating![key]!;
+      await expect(hint).toContainText(shortLabel + '★'.repeat(level) + '☆'.repeat(5 - level));
+    }
+    expect(page.context().pages()).toHaveLength(1);
+    await page.screenshot({
+      path: path.join(shotDir, isMobile ? 'rating-mobile.png' : 'rating-desktop.png'),
+    });
+    const rules = page.getByRole('button', { name: '评分说明' });
+    await expect(page.locator('#rating-rules')).toBeHidden();
+    await rules.click();
+    await expect(page.locator('#rating-rules')).toContainText('编辑评分，仅供参考。');
+    await expect(page.locator('#rating-rules ol li')).toHaveCount(15);
+    await page.locator('#rating-rules').screenshot({
+      path: path.join(shotDir, isMobile ? 'rules-mobile.png' : 'rules-desktop.png'),
+    });
+    await rules.click();
     await page.getByRole('button', { name: '按评分排序' }).click();
     const ranked = visibleSites
       .slice()
@@ -76,6 +87,53 @@ test.describe('PoE2.page Astro + Decap CMS interactive acceptance', () => {
     await page.locator('#site-search-input').fill('');
     await page.getByRole('button', { name: '编辑顺序' }).click();
     await expect(cards.first()).toHaveAttribute('data-site-id', expectedFirstSiteId);
+  });
+  test('preserves static rating markup and badge alignment across directory views', async ({
+    page,
+    request,
+  }) => {
+    const html = await (await request.get('/')).text();
+    await page.goto('/');
+    const initial = await page.evaluate(
+      (markup) =>
+        Object.fromEntries(
+          Array.from(
+            new DOMParser()
+              .parseFromString(markup, 'text/html')
+              .querySelectorAll<HTMLElement>('.website-card'),
+            (card) => [card.dataset.siteId!, card.querySelector('.site-rating')!.outerHTML],
+          ),
+        ),
+      html,
+    );
+    expect(Object.keys(initial)).toHaveLength(expectedSiteCount);
+    await page.locator('[data-toggle-fav]').first().click();
+    for (const size of ['small', 'large', 'medium']) {
+      await page.locator(`[data-card-size-btn="${size}"]`).click();
+      const invalid = await page.locator('.website-card').evaluateAll(
+        (cards, expected) =>
+          cards
+            .filter((card) => {
+              const rating = card.querySelector('.site-rating')!;
+              const score = rating.getBoundingClientRect();
+              const badges = card.querySelector('.card-badges')!.getBoundingClientRect();
+              const favorite = card.querySelector('.favorite-button')!.getBoundingClientRect();
+              const language = getComputedStyle(card.querySelector('.language-badge')!);
+              return (
+                rating.outerHTML !== expected[(card as HTMLElement).dataset.siteId!] ||
+                score.right > badges.left + 1 ||
+                Math.abs(score.top + score.height / 2 - badges.top - badges.height / 2) > 1 ||
+                favorite.bottom > score.top ||
+                language.borderTopWidth !== '0px' ||
+                language.fontSize !== '13px' ||
+                language.fontWeight !== '400'
+              );
+            })
+            .map((card) => (card as HTMLElement).dataset.siteId),
+        initial,
+      );
+      expect(invalid).toEqual([]);
+    }
   });
   test('renders migrated production catalog, filters by scope/topic/search, and stays responsive', async ({
     page,
