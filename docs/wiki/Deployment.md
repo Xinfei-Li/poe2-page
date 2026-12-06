@@ -9,7 +9,7 @@
 - 项目采用**单正式环境**发布（`preview_urls: false`，不建云端 `preview` 环境），日常开发通过本地 `astro check`、单测、`astro build`、`wrangler deploy --dry-run` 与本地 Worker 烟雾验证，正式上线后配合 Cloudflare Workers 版本回退（`wrangler rollback`）保障恢复能力。
 - 主站 `poe2-page` **仅绑定 `poe2.page`**，禁止重新绑定 `xinfei.li`。`xinfei.li` 四按钮入口已独立拆分为单独项目（`Xinfei-Li/xinfei-portal`、独立 Worker `xinfei-portal`），本站 `src/server/edge-router.ts` 对 `xinfei.li`、未知 Host、`/xinfei/*` 与 `/portal-assets/*` 统一返回 404，不会误渲染入口页。
 - 方案 A 拆仓后的三个工具独立仓库（`poe2-market`、`poe2-atlas`、`poe2-leveling-guide`）各自以独立 Worker Routes 挂载至 `poe2.page` 对应路径；`src/server/edge-router.ts` 对 `/market/*`、`/_market/*`、`/atlas/*` 与 `/poe2_*_(guide|codex).html` 返回 404，避免本地或回落路由冲突。
-- 旧 D1 数据库 `poe2-market`（`78a33a77-81a0-4e68-a861-ff3552dbacf3`）**原样保留在 Cloudflare 账号中，不删除任何表或数据**；主站切换至 Git/Decap CMS 真相源（`src/data/navigation.json`）后，`poe2-page` Worker 不再绑定该 D1。
+- 旧 D1 数据库 `poe2-market`（`78a33a77-81a0-4e68-a861-ff3552dbacf3`）**原样保留在 Cloudflare 账号中，不删除任何表或数据**；主站切换至 Git/Sveltia CMS 真相源（`src/data/navigation.json`）后，`poe2-page` Worker 不再绑定该 D1。
 
 ## 数据迁移与校验（幂等）
 
@@ -30,7 +30,7 @@ node --experimental-strip-types scripts/validate-navigation.mjs
 
 配置缺失时 `/api/cms/*` 与 `/api/contact` 均按 fail-closed 返回 `503`，前台联系表单提交按钮保持禁用，绝不伪造成功：
 
-1. **Decap CMS GitHub OAuth（`/api/cms/auth` + `/api/cms/callback`）**
+1. **Sveltia CMS GitHub OAuth（`/api/cms/auth` + `/api/cms/callback`）**
    - 在 GitHub 创建 OAuth App：
      - Homepage URL：`https://poe2.page`
      - Authorization callback URL（固定）：`https://poe2.page/api/cms/callback`

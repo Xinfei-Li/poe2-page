@@ -237,8 +237,8 @@ test('callback rejects mismatched, tampered, or expired state before calling Git
   assert.equal(fetchCalled, false);
 });
 
-test('public/admin/index.html pins absolute /admin/config.yml so /admin without trailing slash never 404s', () => {
-  const html = readFileSync(new URL('../public/admin/index.html', import.meta.url), 'utf8');
+test('public/admin/editor.html pins absolute /admin/config.yml so /admin without trailing slash never 404s', () => {
+  const html = readFileSync(new URL('../public/admin/editor.html', import.meta.url), 'utf8');
   assert.match(
     html,
     /<link\s+href="\/admin\/config\.yml"\s+type="text\/yaml"\s+rel="cms-config-url"\s*\/>/,
