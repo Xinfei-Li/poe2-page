@@ -1,0 +1,67 @@
+﻿import { test, expect } from '@playwright/test';
+
+for (const size of ['large', 'medium', 'small']) {
+  test(`public cards keep their ${size} dimensions across groups and search`, async ({
+    page,
+    context,
+    isMobile,
+  }) => {
+    await page.goto('/');
+    await page.locator(`[data-card-size-btn="${size}"]`).click();
+    const favorite = page.locator('#websites .favorite-button').first();
+    await favorite.click();
+    const cards = page.locator('.website-card');
+    for (const group of ['favorites', 'daily-picks', 'essentials', 'websites']) {
+      await expect(page.locator(`#${group} .website-card`).first()).toBeVisible();
+    }
+    const boxes = await cards.evaluateAll((items) =>
+      items.map((item) => {
+        const { width, height } = item.getBoundingClientRect();
+        return { width, height };
+      }),
+    );
+    const first = boxes[0];
+    for (const box of boxes) {
+      expect(Math.abs(first.width - box.width)).toBeLessThan(1);
+      expect(Math.abs(first.height - box.height)).toBeLessThan(1);
+    }
+
+    const card = page.locator('#websites .website-card:has(.status-badge)').first();
+    const rating = card.locator('.site-rating');
+    await rating.evaluate((el) => el.scrollIntoView({ block: 'center' }));
+    if (isMobile) await rating.tap();
+    else await rating.hover();
+    const hint = rating.getByRole('tooltip');
+    await expect(hint).toBeVisible();
+    expect(
+      await hint.evaluate((el) => {
+        const box = el.getBoundingClientRect();
+        return [box.left + 2, box.right - 2].every((x) =>
+          [box.top + 2, box.bottom - 2].every((y) => el.contains(document.elementFromPoint(x, y))),
+        );
+      }),
+    ).toBe(true);
+    await page.locator('#site-search-input').focus();
+    const badge = card.locator('.status-badge').first();
+    await badge.scrollIntoViewIfNeeded();
+    await badge.click({ trial: true });
+
+    const title = (await card.locator('h3').innerText()).trim();
+    await page.locator('#site-search-input').fill(title);
+    await expect(cards).toHaveCount(1);
+    const single = await cards.boundingBox();
+    expect(Math.abs(first.width - single!.width)).toBeLessThan(1);
+    expect(single!.height).toBe(first.height);
+    const link = cards.locator('.website-link');
+    const url = await link.getAttribute('href');
+    await context.route(url!, (route) => route.fulfill({ body: 'Local test destination' }));
+    const popupPromise = page.waitForEvent('popup');
+    await link.click();
+    const popup = await popupPromise;
+    await expect(popup).toHaveURL(url!);
+    await popup.close();
+    await page.locator('#site-search-input').fill('');
+    await page.locator('#favorites .favorite-button').click();
+    await expect(page.locator('#favorites .website-card')).toHaveCount(0);
+  });
+}
