@@ -342,29 +342,33 @@ test.describe('PoE2.page Astro + Decap CMS interactive acceptance', () => {
     const toggleFavSite = visibleSites.find((site) => site.id !== seedFavSite.id) ?? seedFavSite;
 
     // Seed legacy poe2.page.navigation.v1 before navigation
-    await page.addInitScript((seedId: string) => {
-      if (!window.localStorage.getItem('poe2.page.navigation.v1')) {
-        window.localStorage.setItem(
-          'poe2.page.navigation.v1',
-          JSON.stringify({
-            version: 1,
-            size: 'large',
-            favorites: [seedId, 'custom:legacy-1'],
-            websites: [
-              {
-                id: 'custom:legacy-1',
-                title: '旧版个人笔记',
-                url: 'https://example.org/poe2-legacy',
-                description: '保留旧版浏览器个人存档',
-                language: 'zh-Hans',
-                serverScope: 'universal',
-                topics: ['builds'],
-              },
-            ],
-          }),
-        );
-      }
-    }, seedFavSite.id);
+    const hiddenIds = rawNav.sites.filter((site) => site.hidden).map((site) => site.id);
+    await page.addInitScript(
+      (seedIds: string[]) => {
+        if (!window.localStorage.getItem('poe2.page.navigation.v1')) {
+          window.localStorage.setItem(
+            'poe2.page.navigation.v1',
+            JSON.stringify({
+              version: 1,
+              size: 'large',
+              favorites: [...seedIds, 'custom:legacy-1'],
+              websites: [
+                {
+                  id: 'custom:legacy-1',
+                  title: '旧版个人笔记',
+                  url: 'https://example.org/poe2-legacy',
+                  description: '保留旧版浏览器个人存档',
+                  language: 'zh-Hans',
+                  serverScope: 'universal',
+                  topics: ['builds'],
+                },
+              ],
+            }),
+          );
+        }
+      },
+      [seedFavSite.id, ...hiddenIds],
+    );
 
     await page.goto('/');
 
