@@ -1,5 +1,6 @@
 ---
 import '../styles/home.css';
+import {topicGroups,topicGroupFor} from '../scripts/topics.ts';
 import rawNav from '../data/navigation.json';
 import rawConfig from '../data/site-config.json';
 import Header from '../components/Header.astro';
@@ -7,7 +8,7 @@ import ContactDialog from '../components/ContactDialog.astro';
 import SiteCard from '../components/SiteCard.astro';
 import Footer from '../components/Footer.astro';
 import {
-  siteTopics,
+
   topicLabels,
   type CatalogSite,
   type NavigationData,
@@ -83,18 +84,25 @@ const config: SitePublicConfig = {
               <span>按用途筛选</span>
               <span>展开 / 收起 ▾</span>
             </button>
-            <div class="filter-options filter-topics" role="group" aria-label="用途筛选">
-              <button type="button" data-topic-filter="all" aria-pressed="true">全部用途</button>
-              {
-                siteTopics.map((topic) => (
-                  <button type="button" data-topic-filter={topic} aria-pressed="false">
-                    {topicLabels[topic]}
-                    <span data-topic-count={topic}>
-                      {publicSites.filter((s) => s.topics?.includes(topic)).length}
-                    </span>
+            <div class="topic-choices">
+              <div class="filter-options filter-topics" role="group" aria-label="用途大类">
+                <button type="button" data-group-filter="all" aria-pressed="true">全部用途</button>
+                {topicGroups.map(group => (
+                  <button type="button" data-group-filter={group.key} aria-pressed="false">
+                    {group.label} <span data-group-count={group.key}>{publicSites.filter(site=>site.topics?.some(topic=>topicGroupFor(topic)===group.key)).length}</span>
                   </button>
-                ))
-              }
+                ))}
+              </div>
+              {topicGroups.map(group=> (
+                <div class="filter-options filter-topics subtopics" role="group" aria-label={group.label+'子类'} data-subtopics={group.key} hidden>
+                  <button type="button" data-topic-filter="all" aria-pressed="true">全部{group.label}</button>
+                  {group.topics.map(topic=> (
+                    <button type="button" data-topic-filter={topic} aria-pressed="false">
+                      {topicLabels[topic]} <span data-topic-count={topic}>0</span>
+                    </button>
+                  ))}
+                </div>
+              ))}
             </div>
           </div>
 

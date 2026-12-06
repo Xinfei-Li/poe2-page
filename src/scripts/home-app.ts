@@ -1,3 +1,4 @@
+import { topicGroups, topicGroupFor, type TopicGroup } from './topics.ts';
 import { renderRating } from './rating-view.ts';
 import { escapeHtml } from './html.ts';
 import {
@@ -112,6 +113,22 @@ export function initHomeApp(): void {
 
   const filters = { ...defaultFilters };
 
+  const initialTopic = new URLSearchParams(location.search).get('topic');
+  if (siteTopics.some((topic) => topic === initialTopic)) {
+    const topic = siteTopics.find((topic) => topic === initialTopic)!;
+    filters.group = topicGroupFor(topic) ?? 'all';
+    filters.topic = topicGroups.some((group) => group.topics.some((child) => child === topic))
+      ? topic
+      : 'all';
+  }
+
+  function syncTopicLink() {
+    const url = new URL(location.href);
+    if (!url.searchParams.has('topic')) return;
+    url.searchParams.delete('topic');
+    history.replaceState(history.state, '', url);
+  }
+
   let sortByRating = false;
   document.querySelectorAll<HTMLButtonElement>('[data-sort]').forEach((button) =>
     button.addEventListener('click', () => {
@@ -162,6 +179,7 @@ export function initHomeApp(): void {
       selectedBadges.length > 0 ||
       filters.language !== 'any' ||
       filters.scope !== 'all' ||
+      filters.group !== 'all' ||
       filters.topic !== 'all' ||
       filters.search.trim().length > 0;
     const sections = buildDirectorySections(catalog, prefs.websites, prefs.favorites, {
@@ -173,14 +191,30 @@ export function initHomeApp(): void {
     if (!panel) return;
 
     const allPublic = sections.flatMap((s) => s.sites);
-    // Update topic counts
-    for (const topic of siteTopics) {
-      const countEl = document.querySelector(`[data-topic-count="${topic}"]`);
-      if (countEl) {
-        const count = allPublic.filter(
-          (s) => matchesWebsite(s, { ...filters, topic }) && s.topics?.includes(topic),
-        ).length;
-        countEl.textContent = String(count);
+    const eligible = allPublic.filter((site) =>
+      matchesWebsite(site, { ...filters, group: 'all', topic: 'all' }),
+    );
+    const activeGroup = topicGroups.find((group) => group.key === filters.group);
+    document.querySelector('#btn-toggle-topics span')!.textContent =
+      filters.topic !== 'all' ? topicLabels[filters.topic] : (activeGroup?.label ?? '按用途筛选');
+    for (const button of document.querySelectorAll<HTMLButtonElement>('[data-group-filter]')) {
+      button.setAttribute('aria-pressed', String(button.dataset.groupFilter === filters.group));
+    }
+    for (const group of topicGroups) {
+      const count = eligible.filter((site) =>
+        site.topics?.some((topic) => topicGroupFor(topic) === group.key),
+      ).length;
+      document.querySelector(`[data-group-count="${group.key}"]`)!.textContent = String(count);
+      const row = document.querySelector<HTMLElement>(`[data-subtopics="${group.key}"]`)!;
+      row.hidden = group.key !== filters.group;
+      if (row.hidden) continue;
+      for (const button of row.querySelectorAll<HTMLButtonElement>('[data-topic-filter]')) {
+        const topic = button.dataset.topicFilter as TopicFilter;
+        button.setAttribute('aria-pressed', String(filters.topic === topic));
+        if (topic === 'all') continue;
+        const childCount = eligible.filter((site) => site.topics?.includes(topic)).length;
+        button.hidden = childCount === 0 && topic !== filters.topic;
+        button.querySelector('span')!.textContent = String(childCount);
       }
     }
 
@@ -273,15 +307,21 @@ export function initHomeApp(): void {
     });
   });
 
-  document.querySelectorAll<HTMLButtonElement>('[data-topic-filter]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      filters.topic = (btn.dataset.topicFilter ?? 'all') as TopicFilter;
-      document.querySelectorAll<HTMLButtonElement>('[data-topic-filter]').forEach((b) => {
-        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
-      });
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-group-filter]')) {
+    button.addEventListener('click', () => {
+      filters.group = button.dataset.groupFilter as TopicGroup | 'all';
+      filters.topic = 'all';
+      syncTopicLink();
       renderDirectory();
     });
-  });
+  }
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-topic-filter]')) {
+    button.addEventListener('click', () => {
+      filters.topic = button.dataset.topicFilter as TopicFilter;
+      syncTopicLink();
+      renderDirectory();
+    });
+  }
 
   const languageSelect = document.querySelector<HTMLSelectElement>('#filter-language')!;
   languageSelect.addEventListener('change', () => {
@@ -298,6 +338,7 @@ export function initHomeApp(): void {
   });
   document.getElementById('btn-reset-filters')?.addEventListener('click', () => {
     Object.assign(filters, defaultFilters);
+    syncTopicLink();
     languageSelect.value = 'any';
     for (const select of badgeSelects) select.value = 'any';
     if (searchInput) searchInput.value = '';
