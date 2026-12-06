@@ -1,5 +1,7 @@
 ---
 import siteConfig from '../data/site-config.json';
+import sites from '../data/sites.json';
+const hiddenCount = sites.filter((site) => site.hidden).length;
 ---
 <!doctype html>
 <html lang="zh-CN">
@@ -78,8 +80,8 @@ import siteConfig from '../data/site-config.json';
       <div>
         <strong>PoE2.page 轻量后台</strong>
         <span class="poe2-admin-note">
-          · 保存内容将提交 GitHub
-          <code>main</code> 并触发构建发布（非即时生效）；链接失效自动巡检规划于二期
+          · 当前构建收录 {sites.length} 站，公开 {sites.length - hiddenCount}，隐藏 {hiddenCount}。
+          远程保存会提交 GitHub <code>main</code> 并触发发布。
         </span>
       </div>
       <nav class="poe2-admin-links" aria-label="监控后台入口">

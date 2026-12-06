@@ -10,7 +10,8 @@ import {
 
 const repoRoot = fileURLToPath(new URL('../', import.meta.url));
 export const DEFAULT_SOURCE_URL = 'https://poe2.page/api/navigation/catalog';
-export const DEFAULT_OUTPUT_PATH = path.join(repoRoot, 'src', 'data', 'navigation.json');
+export const DEFAULT_OUTPUT_PATH = path.join(repoRoot, 'src', 'data', 'sites.json');
+const metadataPath = path.join(repoRoot, 'src', 'data', 'navigation.json');
 
 function parseArgs(argv) {
   const options = {
@@ -73,8 +74,12 @@ async function loadBaseNavigation(seedJsonPath = DEFAULT_OUTPUT_PATH) {
   const raw = await readFile(seedJsonPath, 'utf8');
   const parsed = JSON.parse(raw);
   const sites = Array.isArray(parsed) ? parsed : parsed?.sites;
-  const categories = Array.isArray(parsed?.categories)
-    ? parsed.categories
+  const metadata =
+    path.resolve(seedJsonPath) === DEFAULT_OUTPUT_PATH
+      ? JSON.parse(await readFile(metadataPath, 'utf8'))
+      : parsed;
+  const categories = Array.isArray(metadata?.categories)
+    ? metadata.categories
     : defaultNavigationCategories;
   if (!Array.isArray(sites)) {
     throw new Error(`Base navigation JSON at ${seedJsonPath} must contain a sites array.`);
@@ -172,7 +177,11 @@ export async function runMigrationCli(argv = process.argv.slice(2)) {
     d1OverridesPath: options.d1OverridesPath,
     seedJsonPath: options.seedJsonPath || DEFAULT_OUTPUT_PATH,
   });
-  const serialized = serializeNavigationDocument(document);
+  if (path.resolve(options.outPath) === metadataPath)
+    throw new Error('Navigation metadata is maintained independently of site imports.');
+  const serialized = serializeNavigationDocument(
+    path.resolve(options.outPath) === DEFAULT_OUTPUT_PATH ? document.sites : document,
+  );
 
   if (options.dryRun) {
     console.log(
@@ -195,8 +204,18 @@ export async function runMigrationCli(argv = process.argv.slice(2)) {
   let existing = null;
   try {
     existing = await readFile(options.outPath, 'utf8');
-  } catch {
-    // Output file does not exist yet.
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+  }
+
+  if (existing && path.resolve(options.outPath) === DEFAULT_OUTPUT_PATH) {
+    const importedIds = new Set(document.sites.map((site) => site.id));
+    const missing = JSON.parse(existing).filter((site) => !importedIds.has(site.id));
+    if (missing.length) {
+      throw new Error(
+        `Import would remove ${missing.length} existing sites. Review the snapshot with --out in a temporary directory.`,
+      );
+    }
   }
 
   if (existing === serialized) {

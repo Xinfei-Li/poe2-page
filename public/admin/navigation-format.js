@@ -1,25 +1,31 @@
-﻿const optionalFlags = ['needsProxy', 'requiresDownload', 'hasPaidFeatures'];
+const flags = ['needsProxy', 'requiresDownload', 'hasPaidFeatures'];
 
-// Keep each site's original empty-value representation with it during list edits and reordering.
-CMS.registerCustomFormat('navigation-json', 'json', {
+// The native array collection reads the whole file, then serializes the edited row
+// before merging it back into the latest array. Keep sparse values with their row.
+function readSite(site) {
+  const absent = flags.filter((field) => !(field in site));
+  if (site.homeGroup === null) absent.push('homeGroup');
+  return { ...site, cmsEmptyFields: absent.join(',') };
+}
+
+function writeSite({ cmsEmptyFields, ...site }) {
+  const original = (cmsEmptyFields ?? '').split(',');
+  for (const flag of flags) {
+    if (original.includes(flag) && site[flag] === false) delete site[flag];
+  }
+  if (original.includes('homeGroup') && !site.homeGroup) site.homeGroup = null;
+  return site;
+}
+
+CMS.registerCustomFormat('json', 'json', {
   fromFile(text) {
-    const document = JSON.parse(text);
-    for (const site of document.sites) {
-      const absent = optionalFlags.filter((field) => !(field in site));
-      if (site.homeGroup === null) absent.push('homeGroup');
-      site.cmsEmptyFields = absent.join(',');
-    }
-    return document;
+    const data = JSON.parse(text);
+    if (typeof rememberCatalogInput === 'function') rememberCatalogInput(text, data);
+    return Array.isArray(data) ? data.map(readSite) : data;
   },
-  toFile(document) {
-    const sites = document.sites.map(({ cmsEmptyFields, ...site }) => {
-      const original = (cmsEmptyFields ?? '').split(',');
-      for (const flag of optionalFlags) {
-        if (original.includes(flag) && site[flag] === false) delete site[flag];
-      }
-      if (original.includes('homeGroup') && !site.homeGroup) site.homeGroup = null;
-      return site;
-    });
-    return JSON.stringify({ ...document, sites }, null, 2);
+  toFile(data) {
+    if (Array.isArray(data)) return JSON.stringify(data.map(writeSite), null, 2);
+    // Sveltia also uses this intermediate object to reopen the row without reloading.
+    return JSON.stringify(data, null, 2);
   },
 });

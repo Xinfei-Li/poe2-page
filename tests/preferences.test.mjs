@@ -12,7 +12,7 @@ import {
   readPreferences,
 } from '../src/scripts/preferences.ts';
 import { buildDirectorySections, matchesWebsite } from '../src/scripts/filters.ts';
-import rawNav from '../src/data/navigation.json' with { type: 'json' };
+import rawNav from '../src/data/catalog.ts';
 
 test('preferences stay 100% compatible with poe2.page.navigation.v1 localStorage contract', () => {
   const legacyRaw = JSON.stringify({

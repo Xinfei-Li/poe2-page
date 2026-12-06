@@ -11,6 +11,12 @@ export async function validateNavigationFile(filePath = DEFAULT_NAVIGATION_FILE)
   let parsed;
   try {
     parsed = JSON.parse(raw);
+    if (path.resolve(filePath) === DEFAULT_NAVIGATION_FILE) {
+      if ('sites' in parsed) throw new Error('Site entries belong in sites.json');
+      parsed.sites = JSON.parse(
+        await readFile(path.join(path.dirname(filePath), 'sites.json'), 'utf8'),
+      );
+    }
   } catch (error) {
     return { ok: false, errors: [`Invalid JSON in ${filePath}: ${error.message}`] };
   }

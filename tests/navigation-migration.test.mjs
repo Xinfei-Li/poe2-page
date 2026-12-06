@@ -87,7 +87,7 @@ test('committed src/data/navigation.json validates cleanly and retains real prod
   assert.equal(check.summary.schemaVersion, 1);
   assert.ok(check.summary.sites >= 30);
 
-  const doc = JSON.parse(await readFile(DEFAULT_NAVIGATION_FILE, 'utf8'));
+  const doc = (await import('../src/data/catalog.ts')).default;
   const byId = new Map(doc.sites.map((site) => [site.id, site]));
   assert.equal(byId.get('lakemem0ry-poe2-tools')?.url, 'https://lakemem0ry.github.io/poe_2_tools/');
   assert.ok(byId.has('poe2db') && byId.has('bahamut-poe2'));
