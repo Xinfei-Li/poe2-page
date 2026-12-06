@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import rawNav from '../src/data/navigation.json' with { type: 'json' };
+import rawNav from '../src/data/catalog.ts';
 import rawConfig from '../src/data/site-config.json' with { type: 'json' };
 
 test('src/data/navigation.json matches schemaVersion 1 and preserves all legacy site IDs', () => {

@@ -1,0 +1,164 @@
+import { expect, test, type Page } from '@playwright/test';
+import { readFile } from 'node:fs/promises';
+import sites from '../src/data/sites.json' with { type: 'json' };
+
+async function localData(page: Page, name: string, value?: string) {
+  return page.evaluate(
+    async ({ name, value }) => {
+      let dir = await navigator.storage.getDirectory();
+      for (const sub of ['poe2-page', 'src', 'data']) dir = await dir.getDirectoryHandle(sub);
+      const handle = await dir.getFileHandle(name);
+      if (value !== undefined) {
+        const writer = await handle.createWritable();
+        await writer.write(value);
+        await writer.close();
+      }
+      return (await handle.getFile()).text();
+    },
+    { name, value },
+  );
+}
+
+test('edits and reorders native website entries in an isolated local repository', async ({
+  page,
+  isMobile,
+}, testInfo) => {
+  test.skip(isMobile, 'The CMS displays table columns on desktop.');
+  test.setTimeout(70000);
+  await page.addInitScript(() => {
+    // The headless picker returns an OPFS directory, not an OS picker grant.
+    // Select it again after reload instead of restoring a persisted picker grant.
+    const put = IDBObjectStore.prototype.put;
+    IDBObjectStore.prototype.put = function (value, key) {
+      return put.call(this, value instanceof FileSystemDirectoryHandle ? null : value, key);
+    };
+    window.showDirectoryPicker = async () =>
+      (await navigator.storage.getDirectory()).getDirectoryHandle('poe2-page');
+  });
+  await page.goto('/admin/editor.html');
+  const files = Object.fromEntries(
+    await Promise.all(
+      [
+        'src/data/sites.json',
+        'src/data/navigation.json',
+        'src/data/site-config.json',
+        'public/admin/config.yml',
+      ].map(async (path) => [path, await readFile(path, 'utf8')]),
+    ),
+  );
+  await page.evaluate(async (files) => {
+    const root = await (
+      await navigator.storage.getDirectory()
+    ).getDirectoryHandle('poe2-page', { create: true });
+    await root.getDirectoryHandle('.git', { create: true });
+    for (const [path, text] of Object.entries(files)) {
+      const parts = path.split('/');
+      let dir = root;
+      for (const sub of parts.slice(0, -1))
+        dir = await dir.getDirectoryHandle(sub, { create: true });
+      const writer = await (
+        await dir.getFileHandle(parts.at(-1)!, { create: true })
+      ).createWritable();
+      await writer.write(text);
+      await writer.close();
+    }
+  }, files);
+  await page.getByRole('button', { name: 'Work with Local Repository' }).click();
+  const hidden = sites.filter((s) => s.hidden);
+  const first = hidden[0];
+  // Give the virtualized grid room to render the complete result set.
+  await page.setViewportSize({ width: 1520, height: (sites.length + 5) * 60 });
+  const rows = page
+    .getByRole('grid')
+    .getByRole('row')
+    .filter({ has: page.getByRole('gridcell') });
+  await expect(rows).toHaveCount(hidden.length);
+  expect(
+    await rows.evaluateAll((rs) =>
+      rs.map((r) => r.querySelectorAll('[role="gridcell"]')[1].textContent?.trim()),
+    ),
+  ).toEqual(hidden.map((s) => s.title));
+  await page.setViewportSize({ width: 1520, height: 960 });
+  const filter = page.getByRole('button', { name: 'Filter', exact: true });
+  await filter.click();
+  await expect(page.getByRole('menuitemcheckbox', { name: '只看隐藏' })).toBeChecked();
+  await page.screenshot({ path: testInfo.outputPath('hidden-sites.png') });
+  await page.keyboard.press('Escape');
+  await page.getByRole('row', { name: first.title, exact: true }).click();
+  const title = first.title + '（本地预览）';
+  await page.getByRole('textbox', { name: '网站名称' }).fill(title);
+  await expect(page.frameLocator('iframe').locator('.website-card h3')).toHaveText(title);
+  await page.screenshot({ path: testInfo.outputPath('site-preview.png') });
+
+  const expected = structuredClone(sites);
+  const external = await page.context().newPage();
+  await external.goto('/');
+  const meta = JSON.parse(files['src/data/navigation.json']);
+  meta.dailyPicksLabel = '3/10';
+  const metadata = JSON.stringify(meta);
+  await localData(external, 'navigation.json', metadata);
+
+  const save = page.getByRole('button', { name: 'Save', exact: true });
+  await save.click();
+  const saved = async () => JSON.parse(await localData(page, 'sites.json'));
+  expected.find((s) => s.id === first.id)!.title = title;
+  await expect(filter).toBeVisible();
+  await expect(async () => expect(await saved()).toEqual(expected)).toPass({ timeout: 5000 });
+  await page.getByRole('row', { name: title, exact: true }).click();
+  await page.getByRole('switch', { name: '隐藏此卡片' }).click();
+  await save.click();
+  expected.find((s) => s.id === first.id)!.hidden = false;
+  await expect(filter).toBeVisible();
+  await expect(async () => expect(await saved()).toEqual(expected)).toPass({ timeout: 5000 });
+  await page.reload();
+  const localLogin = page.getByRole('button', { name: 'Work with Local Repository' });
+  await expect(filter.or(localLogin)).toBeVisible();
+  if (await localLogin.isVisible()) await localLogin.click();
+  await expect(filter).toBeVisible();
+  await filter.click();
+  await page.getByRole('menuitemcheckbox', { name: '只看隐藏' }).click();
+  await page.keyboard.press('Escape');
+  await page.setViewportSize({ width: 1520, height: (sites.length + 5) * 60 });
+  await expect(rows).toHaveCount(expected.length);
+  await filter.click();
+  await page.getByRole('menuitemcheckbox', { name: '只看公开' }).click();
+  await page.keyboard.press('Escape');
+  await expect(rows).toHaveCount(expected.filter((s) => !s.hidden).length);
+  await filter.click();
+  await page.getByRole('menuitemcheckbox', { name: '只看公开' }).click();
+  await page.keyboard.press('Escape');
+  await page.setViewportSize({ width: 1520, height: 960 });
+  await page.getByRole('button', { name: 'Reorder Entries' }).click();
+  await page
+    .getByRole('row')
+    .filter({ has: page.getByRole('gridcell', { name: expected[1].title, exact: true }) })
+    .getByRole('button', { name: 'Move Up' })
+    .click();
+  await page.getByRole('button', { name: 'Done Reordering Entries' }).click();
+  [expected[0], expected[1]] = [expected[1], expected[0]];
+  await expect(filter).toBeVisible();
+  await expect(async () => expect(await saved()).toEqual(expected)).toPass({ timeout: 5000 });
+  expect(await localData(page, 'navigation.json')).toBe(metadata);
+  expect(await localData(page, 'site-config.json')).toBe(files['src/data/site-config.json']);
+  await page.getByRole('treeitem', { name: /^设置/ }).click();
+  await page.getByText('导航分类与推荐标注', { exact: true }).click();
+  const progress = page.getByRole('textbox', { name: /站长每日推荐进度标注/ });
+  await expect(progress).toHaveValue(meta.dailyPicksLabel);
+  await progress.fill('4/10');
+  await save.click();
+  await expect(page.getByRole('treeitem', { name: /^网站条目/ })).toBeVisible();
+  expect(JSON.parse(await localData(page, 'navigation.json'))).toEqual({
+    ...meta,
+    dailyPicksLabel: '4/10',
+  });
+  expect(await saved()).toEqual(expected);
+  await page.getByRole('treeitem', { name: /^网站条目/ }).click();
+  await page.getByRole('row', { name: expected[0].title, exact: true }).click();
+  await page.getByRole('textbox', { name: '网站名称' }).fill('并发保护验证');
+  const other = expected.find((s) => s.id !== first.id)!;
+  other.description += '（并发编辑）';
+  await localData(external, 'sites.json', JSON.stringify(expected));
+  await save.click();
+  await expect(page.getByRole('alertdialog')).toContainText('本地目录已被其他编辑修改');
+  expect(await saved()).toEqual(expected);
+});

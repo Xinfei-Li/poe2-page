@@ -4,7 +4,7 @@ import { mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { expect, test } from '@playwright/test';
 import siteConfig from '../src/data/site-config.json' with { type: 'json' };
-import rawNav from '../src/data/navigation.json' with { type: 'json' };
+import rawNav from '../src/data/catalog.ts';
 import {
   languageHints,
   languageLabels,
@@ -224,7 +224,11 @@ test.describe('PoE2.page Astro + Sveltia CMS interactive acceptance', () => {
   }, testInfo) => {
     await page.goto('/');
 
-    // 1. Live catalog rendered accurately from src/data/navigation.json (CMS-edit resilient)
+    // Only public entries may be embedded in the homepage, including its client-side catalog.
+    const embedded = JSON.parse(await page.locator('#poe2-catalog-data').innerText());
+    expect(embedded.map((site: CatalogSite) => site.id)).toEqual(
+      visibleSites.map((site) => site.id),
+    );
     const cards = page.locator('#directory-panel .website-card');
     await expect(cards).toHaveCount(expectedSiteCount);
     await expect(cards.first()).toHaveAttribute('data-site-id', expectedFirstSiteId);
@@ -285,7 +289,7 @@ test.describe('PoE2.page Astro + Sveltia CMS interactive acceptance', () => {
       await expect(page.locator(`[data-site-id="${nonProxySite.id}"] .proxy-badge`)).toHaveCount(0);
     }
 
-    // Language badge hover tooltip & shorthand (derived dynamically from live navigation.json)
+    // Language badge hover tooltip and shorthand from the live catalog.
     const checkedLangs = new Set<string>();
     for (const site of visibleSites) {
       const lang = site.language as SiteLanguage;

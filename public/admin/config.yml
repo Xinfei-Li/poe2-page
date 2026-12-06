@@ -17,15 +17,185 @@ media_folder: public/home
 public_folder: /home
 
 collections:
+  - name: sites
+    label: 网站条目
+    label_singular: 网站
+    file: src/data/sites.json
+    description: 默认只看隐藏候选。使用筛选菜单切换公开站点，或清除筛选查看全部。
+    table_columns:
+      - title
+      - category
+      - topics
+      - language
+      - { field: hidden, label: 隐藏 }
+    sortable_fields: [title, category, language, hidden]
+    view_filters:
+      filters:
+        - { name: hidden, label: 只看隐藏, field: hidden, pattern: true }
+        - { name: public, label: 只看公开, field: hidden, pattern: false }
+      default: hidden
+    fields:
+      - { name: cmsEmptyFields, widget: hidden }
+      - label: 站点唯一 ID（保留旧 ID 以兼容用户星标收藏）
+        name: id
+        widget: string
+        pattern:
+          [
+            '^[a-z0-9][a-z0-9-]{0,63}$|^site:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$',
+            '请使用小写字母/数字/连字符，或保留原 UUID 编号',
+          ]
+      - { label: 网站名称, name: title, widget: string }
+      - { label: 隐藏此卡片, name: hidden, widget: boolean, default: false }
+      - { label: 公开网址（http/https）, name: url, widget: string }
+      - { label: 简短描述, name: description, widget: string, required: false, default: '' }
+      - label: 网站语言（简/繁/英）
+        name: language
+        widget: select
+        default: zh-Hans
+        options:
+          - { label: 简体中文（简）, value: zh-Hans }
+          - { label: 繁体中文（繁）, value: zh-Hant }
+          - { label: 英文（En）, value: en }
+          - { label: 简繁中文（简繁）, value: zh-Hans-Hant }
+          - { label: 繁中 + 英文（繁En）, value: zh-Hant-en }
+          - { label: 简中 + 英文（简En）, value: zh-Hans-en }
+          - { label: 简繁英全支持（多语）, value: all }
+      - { label: 分类标签, name: category, widget: string }
+      - label: 适用区服
+        name: serverScope
+        widget: select
+        required: false
+        default: unknown
+        options:
+          - { label: 通用, value: universal }
+          - { label: 国际服, value: global }
+          - { label: 国服, value: china }
+          - { label: 待核实, value: unknown }
+      - label: 用途主题（多选）
+        name: topics
+        widget: select
+        multiple: true
+        required: false
+        options:
+          - { label: 查价器, value: price-check }
+          - { label: 拾取过滤, value: filters }
+          - { label: 正则搜索, value: regex }
+          - { label: 市集交易, value: market }
+          - { label: 通货汇率, value: exchange }
+          - { label: 价格走势, value: trends }
+          - { label: 商城折扣, value: cosmetics }
+          - { label: BD 配装, value: builds }
+          - { label: 天赋规划, value: passives }
+          - { label: 做装模拟, value: crafting }
+          - { label: 剧情开荒, value: campaign }
+          - { label: 机制攻略, value: mechanics }
+          - { label: 数据库/速查, value: database }
+          - { label: 藏身处, value: hideout }
+          - { label: 玩法规划, value: planning }
+          - { label: 综合工具, value: toolbox }
+          - { label: 官方资讯, value: official }
+          - { label: 玩家社区, value: community }
+          - { label: 交易物价, value: economy }
+          - { label: 攻略文档, value: documents }
+          - { label: 实用工具, value: tools }
+      - label: 编辑初评（三维齐全后自动计算）
+        name: rating
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - { label: 具体依据或待核验原因, name: note, widget: string }
+          - {
+              label: 用途匹配度,
+              name: fit,
+              widget: number,
+              value_type: int,
+              min: 1,
+              max: 5,
+              required: false,
+            }
+          - {
+              label: 可信度,
+              name: reliability,
+              widget: number,
+              value_type: int,
+              min: 1,
+              max: 5,
+              required: false,
+            }
+          - {
+              label: 便利度,
+              name: ease,
+              widget: number,
+              value_type: int,
+              min: 1,
+              max: 5,
+              required: false,
+            }
+      - { label: 卡片徽标（1-4字）, name: mark, widget: string }
+      - { label: 作者/来源说明（可选）, name: authorLabel, widget: string, required: false }
+      - label: 特点摘要（最多 6 条，大卡片显示）
+        name: features
+        widget: list
+        required: false
+        field: { label: 特点, name: item, widget: string }
+      - label: 卡片插画
+        name: artwork
+        widget: select
+        required: false
+        options: [trade, atlas, leveling, regex]
+      - label: 所属区块
+        name: section
+        widget: select
+        default: websites
+        options:
+          - { label: 常用网站, value: websites }
+          - { label: 工具目录, value: tools }
+      - {
+          label: 排序位置（兼容保留，列表顺序以拖拽为准）,
+          name: position,
+          widget: hidden,
+          default: 0,
+        }
+      - label: 首页默认分组（未筛选时展示）
+        name: homeGroup
+        widget: select
+        required: false
+        default: ''
+        options:
+          - { label: 常用网站（默认）, value: '' }
+          - { label: 站长每日推荐, value: daily }
+          - { label: 核心必备, value: essential }
+      - {
+          label: 国内需科学上网（卡片右上角显示小飞机图标）,
+          name: needsProxy,
+          widget: boolean,
+          default: false,
+          required: false,
+        }
+      - {
+          label: 需要下载内容（卡片右上角显示向下箭头图标，提示安全自负）,
+          name: requiresDownload,
+          widget: boolean,
+          default: false,
+          required: false,
+        }
+      - {
+          label: 含付费解锁功能（卡片右上角显示钱币图标）,
+          name: hasPaidFeatures,
+          widget: boolean,
+          default: false,
+          required: false,
+        }
   - name: directory
-    label: 网址导航目录
+    label: 设置
     editor:
       preview: false
     files:
       - name: navigation
-        label: PoE2.page 收录站点与分类
+        label: 导航分类与推荐标注
         file: src/data/navigation.json
-        format: navigation-json
+        format: json
         fields:
           - label: Schema Version
             name: schemaVersion
@@ -55,164 +225,6 @@ collections:
                   default: 0,
                 }
 
-          - label: 网站卡片列表（直接拖拽上下排序即可）
-            name: sites
-            widget: list
-            collapsed: true
-            summary: '{{title}} [{{category}}]'
-            fields:
-              - { name: cmsEmptyFields, widget: hidden }
-              - label: 站点唯一 ID（保留旧 ID 以兼容用户星标收藏）
-                name: id
-                widget: string
-                pattern:
-                  [
-                    '^[a-z0-9][a-z0-9-]{0,63}$|^site:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$',
-                    '请使用小写字母/数字/连字符，或保留原 UUID 编号',
-                  ]
-              - { label: 网站名称, name: title, widget: string }
-              - { label: 公开网址（http/https）, name: url, widget: string }
-              - { label: 简短描述, name: description, widget: string, required: false, default: '' }
-              - label: 网站语言（简/繁/英）
-                name: language
-                widget: select
-                default: zh-Hans
-                options:
-                  - { label: 简体中文（简）, value: zh-Hans }
-                  - { label: 繁体中文（繁）, value: zh-Hant }
-                  - { label: 英文（En）, value: en }
-                  - { label: 简繁中文（简繁）, value: zh-Hans-Hant }
-                  - { label: 繁中 + 英文（繁En）, value: zh-Hant-en }
-                  - { label: 简中 + 英文（简En）, value: zh-Hans-en }
-                  - { label: 简繁英全支持（多语）, value: all }
-              - { label: 分类标签, name: category, widget: string }
-              - label: 适用区服
-                name: serverScope
-                widget: select
-                required: false
-                default: unknown
-                options:
-                  - { label: 通用, value: universal }
-                  - { label: 国际服, value: global }
-                  - { label: 国服, value: china }
-                  - { label: 待核实, value: unknown }
-              - label: 用途主题（多选）
-                name: topics
-                widget: select
-                multiple: true
-                required: false
-                options:
-                  - { label: 查价器, value: price-check }
-                  - { label: 拾取过滤, value: filters }
-                  - { label: 正则搜索, value: regex }
-                  - { label: 市集交易, value: market }
-                  - { label: 通货汇率, value: exchange }
-                  - { label: 价格走势, value: trends }
-                  - { label: 商城折扣, value: cosmetics }
-                  - { label: BD 配装, value: builds }
-                  - { label: 天赋规划, value: passives }
-                  - { label: 做装模拟, value: crafting }
-                  - { label: 剧情开荒, value: campaign }
-                  - { label: 机制攻略, value: mechanics }
-                  - { label: 数据库/速查, value: database }
-                  - { label: 藏身处, value: hideout }
-                  - { label: 玩法规划, value: planning }
-                  - { label: 综合工具, value: toolbox }
-                  - { label: 官方资讯, value: official }
-                  - { label: 玩家社区, value: community }
-                  - { label: 交易物价, value: economy }
-                  - { label: 攻略文档, value: documents }
-                  - { label: 实用工具, value: tools }
-              - label: 编辑初评（三维齐全后自动计算）
-                name: rating
-                widget: object
-                required: false
-                collapsed: true
-                fields:
-                  - { label: 具体依据或待核验原因, name: note, widget: string }
-                  - {
-                      label: 用途匹配度,
-                      name: fit,
-                      widget: number,
-                      value_type: int,
-                      min: 1,
-                      max: 5,
-                      required: false,
-                    }
-                  - {
-                      label: 可信度,
-                      name: reliability,
-                      widget: number,
-                      value_type: int,
-                      min: 1,
-                      max: 5,
-                      required: false,
-                    }
-                  - {
-                      label: 便利度,
-                      name: ease,
-                      widget: number,
-                      value_type: int,
-                      min: 1,
-                      max: 5,
-                      required: false,
-                    }
-              - { label: 卡片徽标（1-4字）, name: mark, widget: string }
-              - { label: 作者/来源说明（可选）, name: authorLabel, widget: string, required: false }
-              - label: 特点摘要（最多 6 条，大卡片显示）
-                name: features
-                widget: list
-                required: false
-                field: { label: 特点, name: item, widget: string }
-              - label: 卡片插画
-                name: artwork
-                widget: select
-                required: false
-                options: [trade, atlas, leveling, regex]
-              - label: 所属区块
-                name: section
-                widget: select
-                default: websites
-                options:
-                  - { label: 常用网站, value: websites }
-                  - { label: 工具目录, value: tools }
-              - {
-                  label: 排序位置（兼容保留，列表顺序以拖拽为准）,
-                  name: position,
-                  widget: hidden,
-                  default: 0,
-                }
-              - { label: 隐藏此卡片, name: hidden, widget: boolean, default: false }
-              - label: 首页默认分组（未筛选时展示）
-                name: homeGroup
-                widget: select
-                required: false
-                default: ''
-                options:
-                  - { label: 常用网站（默认）, value: '' }
-                  - { label: 站长每日推荐, value: daily }
-                  - { label: 核心必备, value: essential }
-              - {
-                  label: 国内需科学上网（卡片右上角显示小飞机图标）,
-                  name: needsProxy,
-                  widget: boolean,
-                  default: false,
-                  required: false,
-                }
-              - {
-                  label: 需要下载内容（卡片右上角显示向下箭头图标，提示安全自负）,
-                  name: requiresDownload,
-                  widget: boolean,
-                  default: false,
-                  required: false,
-                }
-              - {
-                  label: 含付费解锁功能（卡片右上角显示钱币图标）,
-                  name: hasPaidFeatures,
-                  widget: boolean,
-                  default: false,
-                  required: false,
-                }
       - name: settings
         label: 站点全局配置
         file: src/data/site-config.json

@@ -19,9 +19,9 @@
 - **`xinfei.li` 独立剥离**：`xinfei.li` 已交由独立仓 `Xinfei-Li/xinfei-portal` 与独立 Worker `xinfei-portal` 托管；本站已移除 `src/server/portal.ts`、`public/portal-assets/portal.css`、`scripts/smoke-portal.mjs` 及 `wrangler.json` 中 `xinfei.li` 绑定。`src/server/edge-router.ts` 对 `xinfei.li`、未知 Host、`/xinfei/*` 与 `/portal-assets/*` 一律返回 `404`。
 - **Scheme A 工具隔离保留**：`/market/*`、`/_market/*`、`/atlas/*` 与 `/poe2_*_(guide|codex).html` 在 `poe2-page` Worker 内保持 `404`（线上由三个独立工具 Worker Routes 接管）。
 
-## 3. `src/data/navigation.json` 数据映射与兼容性
+## 3. `src/data/sites.json` 数据映射与兼容性
 
-目标文件格式：`{ "schemaVersion": 1, "categories": [...], "sites": [...] }`
+站点文件为顶层数组。`src/data/navigation.json` 保存分类、推荐标注与版本。读取层 `src/data/catalog.ts` 组合出的目录格式：`{ "schemaVersion": 1, "categories": [...], "sites": [...] }`
 
 - **保留全部现有 `CatalogSite` 字段与稳定 ID**：
   - `id`（稳定 ID，与 `localStorage` 收藏完全兼容）

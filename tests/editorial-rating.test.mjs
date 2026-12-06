@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import nav from '../src/data/navigation.json' with { type: 'json' };
+import nav from '../src/data/catalog.ts';
 import { ratingLabel, ratingScore } from '../src/scripts/rating.ts';
 import { buildDirectorySections } from '../src/scripts/filters.ts';
 import { validateNavigationSite } from '../src/server/navigation-schema.ts';
