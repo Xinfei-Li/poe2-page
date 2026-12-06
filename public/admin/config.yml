@@ -28,13 +28,16 @@ collections:
       - topics
       - language
       - { field: hidden, label: 隐藏 }
-    sortable_fields: [title, category, language, hidden]
+      - { field: url, label: 完整网址 }
+      - { field: cmsScore, label: 评分（十分制） }
+    sortable_fields: [title, category, language, hidden, url, cmsScore]
     view_filters:
       filters:
         - { name: hidden, label: 只看隐藏, field: hidden, pattern: true }
         - { name: public, label: 只看公开, field: hidden, pattern: false }
       default: hidden
     fields:
+      - { name: cmsScore, widget: hidden }
       - { name: cmsEmptyFields, widget: hidden }
       - label: 站点唯一 ID（保留旧 ID 以兼容用户星标收藏）
         name: id
@@ -101,10 +104,13 @@ collections:
       - label: 编辑初评（三维齐全后自动计算）
         name: rating
         widget: object
-        required: false
+        required: true
         collapsed: true
         fields:
-          - { label: 具体依据或待核验原因, name: note, widget: string }
+          - label: 评分依据
+            name: note
+            widget: string
+            pattern: ['^(?=.{1,240}$).*\S.*$', '请在 240 字内填写具体依据']
           - {
               label: 用途匹配度,
               name: fit,
@@ -112,7 +118,7 @@ collections:
               value_type: int,
               min: 1,
               max: 5,
-              required: false,
+              required: true,
             }
           - {
               label: 可信度,
@@ -121,7 +127,7 @@ collections:
               value_type: int,
               min: 1,
               max: 5,
-              required: false,
+              required: true,
             }
           - {
               label: 便利度,
@@ -130,7 +136,7 @@ collections:
               value_type: int,
               min: 1,
               max: 5,
-              required: false,
+              required: true,
             }
       - { label: 卡片徽标（1-4字）, name: mark, widget: string }
       - { label: 作者/来源说明（可选）, name: authorLabel, widget: string, required: false }

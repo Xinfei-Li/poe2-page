@@ -5,10 +5,10 @@ const flags = ['needsProxy', 'requiresDownload', 'hasPaidFeatures'];
 function readSite(site) {
   const absent = flags.filter((field) => !(field in site));
   if (site.homeGroup === null) absent.push('homeGroup');
-  return { ...site, cmsEmptyFields: absent.join(',') };
+  return { ...site, cmsScore: siteRatingScore(site.rating), cmsEmptyFields: absent.join(',') };
 }
 
-function writeSite({ cmsEmptyFields, ...site }) {
+function writeSite({ cmsEmptyFields, cmsScore, ...site }) {
   const original = (cmsEmptyFields ?? '').split(',');
   for (const flag of flags) {
     if (original.includes(flag) && site[flag] === false) delete site[flag];
@@ -24,8 +24,16 @@ CMS.registerCustomFormat('json', 'json', {
     return Array.isArray(data) ? data.map(readSite) : data;
   },
   toFile(data) {
-    if (Array.isArray(data)) return JSON.stringify(data.map(writeSite), null, 2);
+    if (Array.isArray(data)) {
+      const sites = data.map(writeSite);
+      if (typeof checkPublication === 'function') checkPublication(sites);
+      return JSON.stringify(sites, null, 2);
+    }
     // Sveltia also uses this intermediate object to reopen the row without reloading.
-    return JSON.stringify(data, null, 2);
+    return JSON.stringify(
+      data.id && data.url ? { ...data, cmsScore: siteRatingScore(data.rating) } : data,
+      null,
+      2,
+    );
   },
 });

@@ -18,12 +18,16 @@ export function renderRating(rating?: EditorialRating): string {
     description = ratingDimensions
       .map(({ key, shortLabel }) => shortLabel + ' ' + rating[key] + ' 星')
       .join('，');
-    hint = ratingDimensions
-      .map(({ key, shortLabel }) => {
-        const level = rating[key]!;
-        return `<span class="rating-row">${shortLabel}<span class="rating-stars">${'★'.repeat(level)}${'☆'.repeat(5 - level)}</span></span>`;
-      })
-      .join('');
+    hint =
+      ratingDimensions
+        .map(({ key, shortLabel }) => {
+          const level = rating[key]!;
+          return `<span class="rating-row">${shortLabel}<span class="rating-stars">${'★'.repeat(level)}${'☆'.repeat(5 - level)}</span></span>`;
+        })
+        .join('') +
+      '<span class="rating-note">' +
+      escapeHtml(rating.note) +
+      '</span>';
   }
   const label = score ?? '待核验';
   return `<button type="button" class="site-rating" aria-label="编辑评分 ${label}" aria-description="${description}">${face}${label}<span class="rating-hint" role="tooltip">${hint}</span></button>`;

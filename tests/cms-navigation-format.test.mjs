@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { runInNewContext } from 'node:vm';
 import sites from '../src/data/sites.json' with { type: 'json' };
+import { ratingScore } from '../src/scripts/rating.ts';
 
 test('CMS navigation formatter retains sparse flags and null groups across edits and reordering', () => {
   let format;
@@ -15,7 +16,7 @@ test('CMS navigation formatter retains sparse flags and null groups across edits
   };
   runInNewContext(
     readFileSync(new URL('../public/admin/navigation-format.js', import.meta.url), 'utf8'),
-    { CMS },
+    { CMS, siteRatingScore: ratingScore },
   );
   const original = structuredClone(sites);
   const sparse = original[0];

@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 import sites from '../src/data/sites.json' with { type: 'json' };
+import { ratingScore } from '../src/scripts/rating.ts';
 
 async function localData(page: Page, name: string, value?: string) {
   return page.evaluate(
@@ -19,12 +20,7 @@ async function localData(page: Page, name: string, value?: string) {
   );
 }
 
-test('edits and reorders native website entries in an isolated local repository', async ({
-  page,
-  isMobile,
-}, testInfo) => {
-  test.skip(isMobile, 'The CMS displays table columns on desktop.');
-  test.setTimeout(70000);
+async function openLocalEditor(page: Page) {
   await page.addInitScript(() => {
     // The headless picker returns an OPFS directory, not an OS picker grant.
     // Select it again after reload instead of restoring a persisted picker grant.
@@ -35,7 +31,7 @@ test('edits and reorders native website entries in an isolated local repository'
     window.showDirectoryPicker = async () =>
       (await navigator.storage.getDirectory()).getDirectoryHandle('poe2-page');
   });
-  await page.goto('/admin/editor.html');
+  await page.goto('/admin/editor.html', { waitUntil: 'domcontentloaded' });
   const files = Object.fromEntries(
     await Promise.all(
       [
@@ -64,6 +60,113 @@ test('edits and reorders native website entries in an isolated local repository'
     }
   }, files);
   await page.getByRole('button', { name: 'Work with Local Repository' }).click();
+  return files;
+}
+
+test('publishes a sorted selection in one local file write', async ({
+  page,
+  isMobile,
+}, testInfo) => {
+  test.setTimeout(75000);
+  test.skip(isMobile, 'Native selection toolbar is desktop-only.');
+  await openLocalEditor(page);
+  const hidden = sites.filter((s) => s.hidden);
+  await page.setViewportSize({ width: 1800, height: (hidden.length + 5) * 70 });
+  const grid = page.getByRole('grid');
+  const rows = grid.getByRole('row').filter({ has: page.getByRole('gridcell') });
+  await expect(rows).toHaveCount(hidden.length);
+  for (const [column, values] of [
+    ['完整网址', hidden.map((s) => s.url)],
+    ['评分（十分制）', hidden.map((s) => ratingScore(s.rating))],
+  ] as const) {
+    const header = grid.getByRole('columnheader', { name: new RegExp(column) });
+    for (let direction = 0; direction < 2; direction++) {
+      await header.click();
+      const ascending = (await header.getAttribute('aria-sort')) === 'ascending';
+      const actual = await rows.evaluateAll((rs) => rs.map((r) => r.getAttribute('aria-label')));
+      const sorted = actual
+        .map((title) => values[hidden.findIndex((s) => s.title === title)])
+        .filter((v) => v != null);
+      expect(sorted).toEqual(
+        [...sorted].sort(
+          (a, b) =>
+            (ascending ? 1 : -1) *
+            (typeof a === 'number' ? a - Number(b) : a.localeCompare(String(b))),
+        ),
+      );
+    }
+  }
+  const original = await localData(page, 'sites.json');
+  expect(JSON.parse(original)).toEqual(sites);
+  const selected = [hidden[0], hidden[2]];
+  await expect(
+    grid
+      .getByRole('row', { name: selected[0].title, exact: true })
+      .locator('[data-key="cmsScore"]'),
+  ).toHaveText(String(ratingScore(selected[0].rating)));
+  for (const site of selected)
+    await grid.getByRole('row', { name: site.title, exact: true }).getByRole('checkbox').click();
+  const publish = page.getByRole('button', { name: '公开所选（2）' });
+  await expect(publish).toBeVisible();
+  await page.setViewportSize({ width: 1800, height: 900 });
+  await page.screenshot({ path: testInfo.outputPath('publish-selection.png') });
+  const filter = page.getByRole('button', { name: 'Filter', exact: true });
+  await filter.click();
+  await page.getByRole('menuitemcheckbox', { name: '只看隐藏' }).click();
+  await page.keyboard.press('Escape');
+  await page.setViewportSize({ width: 1800, height: (sites.length + 6) * 70 });
+  await expect(rows).toHaveCount(sites.length);
+  for (const site of [...selected, sites.find((s) => !s.hidden)!]) {
+    const box = grid.getByRole('row', { name: site.title, exact: true }).getByRole('checkbox');
+    if (!(await box.isChecked())) await box.click();
+  }
+  await expect(publish).toBeVisible();
+  const external = await page.context().newPage();
+  await external.goto('/');
+  const concurrent = JSON.stringify([...sites].reverse());
+  await localData(external, 'sites.json', concurrent);
+  await publish.click();
+  await expect(page.getByText(/保存未确认/)).toBeVisible();
+  expect(await localData(page, 'sites.json')).toBe(concurrent);
+  await localData(external, 'sites.json', original);
+  const writes = await page.evaluateHandle(() => {
+    const state = { count: 0, fail: true };
+    // Chromium stages OPFS writes and atomically renames the temporary file.
+    const proto = FileSystemFileHandle.prototype as FileSystemFileHandle & {
+      move(directory: FileSystemDirectoryHandle, name: string): Promise<void>;
+    };
+    const move = proto.move;
+    proto.move = async function (directory, name) {
+      if (name === 'sites.json' && state.fail) throw new Error('模拟磁盘写入失败');
+      await move.call(this, directory, name);
+      if (name === 'sites.json') state.count++;
+    };
+    return state;
+  });
+  await publish.click();
+  await expect(page.getByText(/模拟磁盘写入失败/)).toBeVisible();
+  expect(await localData(page, 'sites.json')).toBe(original);
+  await writes.evaluate((state) => {
+    state.fail = false;
+  });
+  await publish.evaluate((button: HTMLButtonElement) => {
+    button.click();
+    button.click();
+  });
+  await expect(page.getByText('已公开 2 项')).toBeVisible();
+  expect(await writes.evaluate((state) => state.count)).toBe(1);
+  expect(JSON.parse(await localData(page, 'sites.json'))).toEqual(
+    sites.map((s) => (selected.some((t) => t.id === s.id) ? { ...s, hidden: false } : s)),
+  );
+});
+
+test('edits and reorders native website entries in an isolated local repository', async ({
+  page,
+  isMobile,
+}, testInfo) => {
+  test.skip(isMobile, 'The CMS displays table columns on desktop.');
+  test.setTimeout(70000);
+  const files = await openLocalEditor(page);
   const hidden = sites.filter((s) => s.hidden);
   const first = hidden[0];
   // Give the virtualized grid room to render the complete result set.
@@ -88,6 +191,24 @@ test('edits and reorders native website entries in an isolated local repository'
   const title = first.title + '（本地预览）';
   await page.getByRole('textbox', { name: '网站名称' }).fill(title);
   await expect(page.frameLocator('iframe').locator('.website-card h3')).toHaveText(title);
+  // Nested controls are mounted lazily as they enter the editor's scrollport.
+  await page.setViewportSize({ width: 1520, height: 2200 });
+  await page
+    .getByRole('group', { name: /编辑初评/ })
+    .getByRole('button', { name: 'Expand' })
+    .click();
+  const fit = page.getByLabel('用途匹配度', { exact: true });
+  await fit.fill('');
+  await page.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(fit).toHaveAttribute('aria-invalid', 'true');
+  expect(JSON.parse(await localData(page, 'sites.json'))).toEqual(sites);
+  await fit.fill('4');
+  const updatedRating = { ...first.rating, fit: 4 };
+  await expect(page.frameLocator('iframe').locator('.site-rating')).toHaveAttribute(
+    'aria-label',
+    '编辑评分 ' + ratingScore(updatedRating),
+  );
+  await page.setViewportSize({ width: 1520, height: 960 });
   await page.screenshot({ path: testInfo.outputPath('site-preview.png') });
 
   const expected = structuredClone(sites);
@@ -102,8 +223,12 @@ test('edits and reorders native website entries in an isolated local repository'
   await save.click();
   const saved = async () => JSON.parse(await localData(page, 'sites.json'));
   expected.find((s) => s.id === first.id)!.title = title;
+  expected.find((s) => s.id === first.id)!.rating = updatedRating;
   await expect(filter).toBeVisible();
   await expect(async () => expect(await saved()).toEqual(expected)).toPass({ timeout: 5000 });
+  await expect(
+    page.getByRole('row', { name: title, exact: true }).locator('[data-key="cmsScore"]'),
+  ).toHaveText(String(ratingScore(updatedRating)));
   await page.getByRole('row', { name: title, exact: true }).click();
   await page.getByRole('switch', { name: '隐藏此卡片' }).click();
   await save.click();

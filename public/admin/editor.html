@@ -6,6 +6,25 @@
     <meta name="robots" content="noindex,nofollow" />
     <title>PoE2.page · Sveltia CMS</title>
     <link href="/admin/config.yml" type="text/yaml" rel="cms-config-url" />
+    <style>
+      [role='gridcell'][data-key='url'] .truncated-text {
+        display: block;
+        overflow-wrap: anywhere;
+        line-height: 1.2;
+      }
+      [role='gridcell'][data-key='cmsScore'] bdi:empty::after {
+        content: '待核验';
+      }
+      .publish-selection {
+        border: 0;
+        border-radius: 4px;
+        padding: 6px 12px;
+        background: var(--sui-primary-accent-color, #1768ad);
+        color: white;
+        font: inherit;
+        cursor: pointer;
+      }
+    </style>
     <script>
       const local = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
       if (local) {
@@ -23,6 +42,7 @@
     <script src="/admin/local-catalog-write.js"></script>
     <script src="/admin/navigation-format.js"></script>
     <script src="/admin/vendor/card-preview.js"></script>
+    <script src="/admin/publish-selection.js"></script>
     <script>
       CMS.init(local ? { config: { backend: { base_url: location.origin } } } : undefined);
     </script>
