@@ -1,3 +1,4 @@
+import { topicGroupFor, type TopicGroup } from './topics.ts';
 import { ratingScore } from './rating.ts';
 import {
   serverScopeLabels,
@@ -47,12 +48,14 @@ export interface DirectoryFilters extends Record<BadgeKey, BadgeFilter> {
   language: LanguageFilter;
   search: string;
   scope: ScopeFilter;
+  group: TopicGroup | 'all';
   topic: TopicFilter;
 }
 
 export const defaultFilters: DirectoryFilters = {
   search: '',
   scope: 'all',
+  group: 'all',
   topic: 'all',
   language: 'any',
   requiresDownload: 'any',
@@ -201,6 +204,12 @@ export function matchesWebsite(site: Website, filters: DirectoryFilters): boolea
   ) {
     return false;
   }
+  if (
+    filters.group &&
+    filters.group !== 'all' &&
+    !site.topics?.some((topic) => topicGroupFor(topic) === filters.group)
+  )
+    return false;
   if (
     filters.topic !== 'all' &&
     !(site.custom && !site.topics?.length) &&

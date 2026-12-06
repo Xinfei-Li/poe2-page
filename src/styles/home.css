@@ -1322,3 +1322,12 @@ svg {
   gap: 0.6rem 1rem;
   padding-top: 0.65rem;
 }
+
+.topic-choices {
+  min-width: 0;
+}
+.subtopics {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid #b79a622b;
+}

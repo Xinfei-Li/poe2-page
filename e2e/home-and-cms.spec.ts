@@ -1,3 +1,4 @@
+import { topicGroupFor } from '../src/scripts/topics.ts';
 import { ratingDimensions, ratingScore } from '../src/scripts/rating.ts';
 import { mkdirSync } from 'node:fs';
 import path from 'node:path';
@@ -45,6 +46,23 @@ test.describe('PoE2.page Astro + Decap CMS interactive acceptance', () => {
     ) as CatalogSite[];
     expect(payload.map((site) => site.id)).toEqual(visibleSites.map((site) => site.id));
     if (isMobile) await page.locator('#btn-toggle-topics').click();
+    await page.locator('[data-group-filter="checking"]').click();
+    const checks = visibleSites.filter((site) =>
+      site.topics?.some((topic) => topicGroupFor(topic) === 'checking'),
+    );
+    await expect(cards).toHaveCount(checks.length);
+    await expect(page.locator('[data-group-count="checking"]')).toHaveText(String(checks.length));
+    await page.locator('[data-topic-filter="regex"]').click();
+    await page.locator('[data-group-filter="utilities"]').click();
+    await expect(
+      page.locator('[data-subtopics="utilities"] [data-topic-filter="all"]'),
+    ).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('[data-subtopics="checking"]')).toBeHidden();
+    await page.locator('[data-topic-filter="planning"]').click();
+    await expect(cards).toHaveCount(
+      visibleSites.filter((site) => site.topics?.includes('planning')).length,
+    );
+    await page.locator('[data-group-filter="checking"]').click();
     await page.locator('[data-topic-filter="price-check"]').click();
     const priced = visibleSites.filter((site) => site.topics?.includes('price-check'));
     expect(priced.some((site) => site.id === 'exiled-exchange-2')).toBeTruthy();
@@ -78,6 +96,17 @@ test.describe('PoE2.page Astro + Decap CMS interactive acceptance', () => {
     await page.locator('#btn-reset-filters').click();
     await expect(cards).toHaveCount(expectedSiteCount);
     await expect(page.locator('#badge-summary')).toBeEmpty();
+    await expect(page.locator('[data-subtopics]:visible')).toHaveCount(0);
+    await expect(page.locator('[data-group-filter="all"]')).toHaveAttribute('aria-pressed', 'true');
+    await page.goto('/?topic=economy');
+    await expect(page.locator('[data-group-filter="trade"]')).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    const trading = visibleSites.filter((site) =>
+      site.topics?.some((topic) => topicGroupFor(topic) === 'trade'),
+    );
+    await expect(cards).toHaveCount(trading.length);
     await expect(page.locator('#filter-language')).toHaveValue('any');
   });
   test('opens editorial evidence and rules, ranks filtered cards and restores editor groups', async ({
@@ -361,6 +390,7 @@ test.describe('PoE2.page Astro + Decap CMS interactive acceptance', () => {
       await expect(toggle).toHaveAttribute('aria-expanded', 'true');
     }
     const targetTopic = chinaSite?.topics[0] ?? 'tools';
+    await page.locator(`[data-group-filter="${topicGroupFor(targetTopic)}"]`).click();
     await page.locator(`[data-topic-filter="${targetTopic}"]`).click();
     if (chinaSite) {
       await expect(page.locator(`[data-site-id="${chinaSite.id}"]`)).toBeVisible();

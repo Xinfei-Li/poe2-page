@@ -116,7 +116,8 @@
     {
       "homeGroup": "daily",
       "topics": [
-        "tools",
+        "crafting",
+        "regex",
         "database"
       ],
       "section": "websites",
@@ -146,11 +147,9 @@
     },
     {
       "topics": [
-        "economy",
-        "tools",
+        "price-check",
         "filters",
-        "database",
-        "price-check"
+        "toolbox"
       ],
       "section": "websites",
       "authorLabel": "作者 · 棱镜poe2lens",
@@ -179,7 +178,7 @@
     {
       "topics": [
         "builds",
-        "tools"
+        "passives"
       ],
       "section": "websites",
       "position": 34,
@@ -206,9 +205,9 @@
     },
     {
       "topics": [
+        "regex",
         "database",
-        "builds",
-        "tools"
+        "toolbox"
       ],
       "section": "websites",
       "authorLabel": "作者 · 狮子歌哥烦恼风",
@@ -237,10 +236,9 @@
     {
       "topics": [
         "filters",
-        "database",
-        "economy",
-        "tools",
-        "price-check"
+        "crafting",
+        "price-check",
+        "database"
       ],
       "section": "websites",
       "authorLabel": "个人站",
@@ -269,7 +267,7 @@
     {
       "homeGroup": "daily",
       "topics": [
-        "documents",
+        "mechanics",
         "database"
       ],
       "section": "websites",
@@ -300,7 +298,7 @@
       "homeGroup": "daily",
       "topics": [
         "builds",
-        "tools"
+        "passives"
       ],
       "section": "websites",
       "authorLabel": "开源 · zhnpeng",
@@ -330,7 +328,7 @@
       "homeGroup": "daily",
       "topics": [
         "builds",
-        "tools"
+        "passives"
       ],
       "section": "websites",
       "authorLabel": "开源 · ackness",
@@ -416,8 +414,8 @@
     {
       "homeGroup": "essential",
       "topics": [
-        "economy",
-        "official"
+        "market",
+        "exchange"
       ],
       "section": "websites",
       "position": 9,
@@ -446,7 +444,6 @@
       "homeGroup": "essential",
       "topics": [
         "builds",
-        "economy",
         "database"
       ],
       "section": "websites",
@@ -477,9 +474,7 @@
       "hasPaidFeatures": true,
       "topics": [
         "builds",
-        "campaign",
-        "database",
-        "tools"
+        "campaign"
       ],
       "section": "websites",
       "position": 11,
@@ -506,8 +501,7 @@
     },
     {
       "topics": [
-        "filters",
-        "tools"
+        "filters"
       ],
       "section": "websites",
       "authorLabel": "团队 · NeverSink 等",
@@ -535,8 +529,8 @@
     },
     {
       "topics": [
-        "economy",
-        "tools"
+        "market",
+        "builds"
       ],
       "section": "websites",
       "position": 43,
@@ -625,8 +619,8 @@
     {
       "topics": [
         "campaign",
-        "database",
-        "tools"
+        "mechanics",
+        "database"
       ],
       "section": "websites",
       "authorLabel": "个人站 · domistae",
@@ -655,8 +649,8 @@
     {
       "homeGroup": null,
       "topics": [
-        "database",
-        "tools"
+        "crafting",
+        "database"
       ],
       "section": "websites",
       "position": 15,
@@ -685,7 +679,7 @@
       "homeGroup": null,
       "topics": [
         "builds",
-        "tools"
+        "passives"
       ],
       "section": "websites",
       "position": 16,
@@ -740,8 +734,8 @@
     },
     {
       "topics": [
-        "economy",
-        "tools"
+        "exchange",
+        "trends"
       ],
       "section": "websites",
       "position": 18,
@@ -769,6 +763,7 @@
     {
       "topics": [
         "database",
+        "mechanics",
         "campaign"
       ],
       "section": "websites",
@@ -796,8 +791,6 @@
     },
     {
       "topics": [
-        "economy",
-        "tools",
         "price-check"
       ],
       "section": "websites",
@@ -826,8 +819,8 @@
     },
     {
       "topics": [
-        "builds",
-        "tools"
+        "passives",
+        "builds"
       ],
       "section": "websites",
       "position": 21,
@@ -855,8 +848,7 @@
     {
       "topics": [
         "database",
-        "builds",
-        "tools"
+        "builds"
       ],
       "section": "websites",
       "position": 22,
@@ -883,8 +875,8 @@
     },
     {
       "topics": [
-        "economy",
-        "tools"
+        "exchange",
+        "trends"
       ],
       "section": "websites",
       "position": 32,
@@ -908,8 +900,7 @@
     },
     {
       "topics": [
-        "filters",
-        "tools"
+        "filters"
       ],
       "section": "websites",
       "position": 23,
@@ -965,7 +956,7 @@
       "topics": [
         "builds",
         "campaign",
-        "database"
+        "mechanics"
       ],
       "section": "websites",
       "authorLabel": "作者 · 惡魔貓 DevilCat",
@@ -993,7 +984,6 @@
     },
     {
       "topics": [
-        "documents",
         "campaign",
         "builds"
       ],
@@ -1024,7 +1014,7 @@
     },
     {
       "topics": [
-        "documents",
+        "mechanics",
         "builds",
         "campaign",
         "database"
@@ -1055,7 +1045,7 @@
     },
     {
       "topics": [
-        "tools"
+        "planning"
       ],
       "section": "websites",
       "authorLabel": "个人站 · Sulo",
@@ -1083,8 +1073,8 @@
     },
     {
       "topics": [
-        "documents",
-        "database"
+        "database",
+        "mechanics"
       ],
       "section": "websites",
       "authorLabel": "作者 · 炖了一锅鱼",
@@ -1112,7 +1102,6 @@
     },
     {
       "topics": [
-        "documents",
         "campaign"
       ],
       "section": "websites",
@@ -1141,7 +1130,6 @@
     },
     {
       "topics": [
-        "documents",
         "campaign",
         "builds",
         "database"
@@ -1172,8 +1160,7 @@
     },
     {
       "topics": [
-        "economy",
-        "builds"
+        "market"
       ],
       "section": "websites",
       "authorLabel": "团队 · Spicysushi 等",
@@ -1224,9 +1211,9 @@
     },
     {
       "topics": [
-        "builds",
+        "passives",
         "database",
-        "tools"
+        "regex"
       ],
       "section": "websites",
       "position": 38,
@@ -1253,10 +1240,8 @@
     },
     {
       "topics": [
-        "economy",
-        "tools",
-        "filters",
-        "price-check"
+        "price-check",
+        "filters"
       ],
       "section": "websites",
       "position": 39,
@@ -1284,9 +1269,8 @@
     },
     {
       "topics": [
-        "economy",
-        "tools",
-        "price-check"
+        "price-check",
+        "market"
       ],
       "section": "websites",
       "position": 40,
@@ -1314,8 +1298,8 @@
     },
     {
       "topics": [
-        "economy",
-        "database"
+        "trends",
+        "exchange"
       ],
       "section": "websites",
       "position": 41,
@@ -1365,8 +1349,6 @@
     },
     {
       "topics": [
-        "economy",
-        "tools",
         "price-check"
       ],
       "section": "websites",
@@ -1395,9 +1377,8 @@
     },
     {
       "topics": [
-        "economy",
-        "tools",
-        "price-check"
+        "price-check",
+        "market"
       ],
       "section": "websites",
       "position": 45,
@@ -1425,9 +1406,8 @@
     },
     {
       "topics": [
-        "economy",
-        "tools",
-        "price-check"
+        "price-check",
+        "database"
       ],
       "section": "websites",
       "position": 46,

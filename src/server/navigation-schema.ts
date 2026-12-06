@@ -25,36 +25,8 @@ export const serverScopeLabels: Record<ServerScope, string> = {
   unknown: '待核实',
 };
 
-export const siteTopics = [
-  'campaign',
-  'builds',
-  'database',
-  'documents',
-  'economy',
-  'price-check',
-  'filters',
-  'hideout',
-  'community',
-  'official',
-  'tools',
-  'cosmetics',
-] as const;
-export type SiteTopic = (typeof siteTopics)[number];
-
-export const topicLabels: Record<SiteTopic, string> = {
-  campaign: '剧情攻略',
-  builds: 'BD 配装',
-  database: '资料查询',
-  documents: '攻略文档',
-  economy: '交易物价',
-  'price-check': '查价器',
-  filters: '物品过滤',
-  hideout: '藏身处',
-  community: '论坛社区',
-  official: '官方资讯',
-  tools: '实用工具',
-  cosmetics: '外观折扣',
-};
+import { siteTopics, type SiteTopic } from '../scripts/topics.ts';
+export { siteTopics, topicLabels, type SiteTopic } from '../scripts/topics.ts';
 
 export const navigationArtworks = ['trade', 'atlas', 'leveling', 'regex'] as const;
 export type NavigationArtwork = (typeof navigationArtworks)[number];
