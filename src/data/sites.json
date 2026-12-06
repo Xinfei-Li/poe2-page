@@ -801,7 +801,10 @@
       "trends"
     ],
     "rating": {
-      "note": "页面有 K 线、时间周期和市场切换，尚缺 PoE2 行情的数据来源。"
+      "note": "行情终端可选择游戏、联盟和周期。本站接口返回了 Forbidden Rites 的 DIV-EXALT 等交易对及市场编号，可据此核对图表；历史深度受套餐限制。",
+      "fit": 4,
+      "reliability": 4,
+      "ease": 5
     },
     "mark": "K",
     "features": [
@@ -1113,7 +1116,10 @@
       "database"
     ],
     "rating": {
-      "note": "分享页可确认野兽查询工具名称，尚缺数据来源、版本及可查询字段。"
+      "note": "分享页的《流放2野兽档案》标为 0.5 版，注明取数 PoE2DB；可按精魂、首领与词缀筛选，表中列出伤害、生命和抗性。词缀档位含作者判断。",
+      "fit": 5,
+      "reliability": 4,
+      "ease": 5
     },
     "mark": "兽",
     "features": [
@@ -1251,7 +1257,7 @@
       "builds"
     ],
     "rating": {
-      "note": "已收录的镜像只确认有原站访问提示，尚缺可浏览的角色样本与同步来源。"
+      "note": "原网址与镜像首页均返回访问验证页。第三方插件列出该域名，但尚缺镜像端可读的角色样本、更新日期与同步说明，无法核对与原站是否一致。"
     },
     "mark": "N",
     "features": [
@@ -1392,7 +1398,13 @@
     "mark": "GGG",
     "section": "websites",
     "position": 48,
-    "hidden": true
+    "hidden": true,
+    "rating": {
+      "note": "GGG 公告索引可搜索并按日期查阅社区团队原帖。这个入口同时刊载一代消息，二代专属公告需进入 Early Access 分区。",
+      "fit": 3,
+      "reliability": 5,
+      "ease": 5
+    }
   },
   {
     "id": "ggg-patch-notes",
@@ -1408,7 +1420,13 @@
     "mark": "补丁",
     "section": "websites",
     "position": 49,
-    "hidden": true
+    "hidden": true,
+    "rating": {
+      "note": "官方索引能按版本查补丁，所列 3.30 系列属于一代；二代更新在 Early Access Patch Notes 分区，不能把这里的数值直接套用到二代。",
+      "fit": 2,
+      "reliability": 5,
+      "ease": 5
+    }
   },
   {
     "id": "ggg-forum",
@@ -1424,7 +1442,13 @@
     "mark": "GGG",
     "section": "websites",
     "position": 50,
-    "hidden": true
+    "hidden": true,
+    "rating": {
+      "note": "GGG 论坛总目录提供分区与站内搜索，可找到二代反馈和配装讨论；具体玩家帖还要核对作者与版本。",
+      "fit": 4,
+      "reliability": 4,
+      "ease": 5
+    }
   },
   {
     "id": "ggg-poe2-forum",
@@ -1440,7 +1464,13 @@
     "mark": "论坛",
     "section": "websites",
     "position": 51,
-    "hidden": true
+    "hidden": true,
+    "rating": {
+      "note": "GGG 的二代分区直接列出公告、补丁、配装、反馈与交易板块，以及各板最近发帖时间，适合查官方原帖和定位讨论。",
+      "fit": 5,
+      "reliability": 5,
+      "ease": 5
+    }
   },
   {
     "id": "poe2-standard-ladder",
@@ -1456,7 +1486,13 @@
     "mark": "梯",
     "section": "websites",
     "position": 52,
-    "hidden": true
+    "hidden": true,
+    "rating": {
+      "note": "Standard 是二代官网的联盟榜单入口。官方页面按联盟加载 ladder.entries 并展示榜单，排名来自 GGG；具体名次会随刷新变化。",
+      "fit": 5,
+      "reliability": 5,
+      "ease": 4
+    }
   },
   {
     "id": "reddit-poe2",
@@ -1472,7 +1508,13 @@
     "mark": "R",
     "section": "websites",
     "position": 53,
-    "hidden": true
+    "hidden": true,
+    "rating": {
+      "note": "二代社区首页有问题集中帖、版本讨论和帖子排序，发言可追溯到各作者；帖子结论要结合游戏版本核对。",
+      "fit": 4,
+      "reliability": 3,
+      "ease": 5
+    }
   },
   {
     "id": "reddit-poe2-builds",
@@ -1488,7 +1530,13 @@
     "mark": "R",
     "section": "websites",
     "position": 54,
-    "hidden": true
+    "hidden": true,
+    "rating": {
+      "note": "二代配装专版可按热门或新帖浏览并搜索。构筑由玩家发布，装备预算和赛季适用性需看每帖的说明。",
+      "fit": 4,
+      "reliability": 3,
+      "ease": 5
+    }
   },
   {
     "id": "caimogu-poe2-circle",
@@ -1504,7 +1552,13 @@
     "mark": "菇",
     "section": "websites",
     "position": 55,
-    "hidden": true
+    "hidden": true,
+    "rating": {
+      "note": "「流放之路2：降临」圈子提供精华、近一天与近一周筛选，方便找中文讨论；攻略结论取决于发帖者。",
+      "fit": 4,
+      "reliability": 3,
+      "ease": 5
+    }
   },
   {
     "id": "bahamut-poe1",
@@ -1520,7 +1574,13 @@
     "mark": "巴",
     "section": "websites",
     "position": 56,
-    "hidden": true
+    "hidden": true,
+    "rating": {
+      "note": "哈啦板提供标题、作者与全文检索，二代旧文单列为 P2 舊文；总板混有一代讨论，需核对作品与版本。",
+      "fit": 3,
+      "reliability": 3,
+      "ease": 5
+    }
   },
   {
     "id": "ggg-tracker",
@@ -1536,7 +1596,13 @@
     "mark": "GGG",
     "section": "websites",
     "position": 57,
-    "hidden": true
+    "hidden": true,
+    "rating": {
+      "note": "聚合页按论坛、主题、发帖者和时间排列，并能隐藏帮助版；站点声明独立运营，引用发言宜回到原帖核对语境。",
+      "fit": 3,
+      "reliability": 4,
+      "ease": 4
+    }
   },
   {
     "id": "poe2-ninja-builds",
@@ -1552,7 +1618,13 @@
     "mark": "BD",
     "section": "websites",
     "position": 58,
-    "hidden": true
+    "hidden": true,
+    "rating": {
+      "note": "原网址现跳到 poe.ninja/poe2/builds。站方合并公告及 Builds 更新说明交代了天梯、授权角色与快照来源，比较流派时需区分联盟和样本。",
+      "fit": 5,
+      "reliability": 4,
+      "ease": 5
+    }
   },
   {
     "id": "poe2fun-currency",
@@ -1568,7 +1640,13 @@
     "mark": "汇",
     "section": "websites",
     "position": 59,
-    "hidden": true
+    "hidden": true,
+    "rating": {
+      "note": "原网址转到通货页，站内提供走势与换算两个入口，历史锚点并非独立数据源；站方页面未说明每项报价的采样方法。",
+      "fit": 4,
+      "reliability": 3,
+      "ease": 4
+    }
   },
   {
     "id": "poe2-scout",
@@ -1584,7 +1662,13 @@
     "mark": "SC",
     "section": "websites",
     "position": 60,
-    "hidden": true
+    "hidden": true,
+    "rating": {
+      "note": "市场站在首页直接链接自身 GitHub 仓库与公开 API 文档，报价可沿接口追溯；使用时需核对联盟和物品类别。",
+      "fit": 4,
+      "reliability": 4,
+      "ease": 4
+    }
   },
   {
     "id": "poe-dat-viewer",
@@ -1600,7 +1684,13 @@
     "mark": "DAT",
     "section": "websites",
     "position": 61,
-    "hidden": true
+    "hidden": true,
+    "rating": {
+      "note": "网页查看器引用 poe-tool-dev/dat-schema，并链接 SnosMe 的公开实现；适合按表查询游戏数据，解释字段仍需熟悉版本和数据结构。",
+      "fit": 4,
+      "reliability": 4,
+      "ease": 2
+    }
   },
   {
     "id": "maxroll-poe2",
@@ -1616,7 +1706,13 @@
     "mark": "MR",
     "section": "websites",
     "position": 62,
-    "hidden": true
+    "hidden": true,
+    "rating": {
+      "note": "二代首页按入门、构筑、榜单、资源和规划器分栏；新闻列出作者与日期，选攻略时可区别作者观点和补丁事实。",
+      "fit": 4,
+      "reliability": 3,
+      "ease": 5
+    }
   },
   {
     "id": "d2core-poe2",
@@ -1632,7 +1728,13 @@
     "mark": "核",
     "section": "websites",
     "position": 63,
-    "hidden": true
+    "hidden": true,
+    "rating": {
+      "note": "原 /poe2 与带尾斜杠路径均返回 404。暗黑核首页仍加载二代新闻、BD 与规划器路由；需要从首页另找入口。",
+      "fit": 2,
+      "reliability": 3,
+      "ease": 1
+    }
   },
   {
     "id": "pobzh-poe2",
@@ -1648,7 +1750,13 @@
     "mark": "BD",
     "section": "websites",
     "position": 64,
-    "hidden": true
+    "hidden": true,
+    "rating": {
+      "note": "原路径加载流放者营地，二代路由将当前版本交给 PoB 配装器，并载入物品翻译与国服角色导入模块；使用时需确认所选版本。",
+      "fit": 4,
+      "reliability": 4,
+      "ease": 4
+    }
   },
   {
     "id": "bahamut-poe2-permanent-rewards",
@@ -1664,7 +1772,13 @@
     "mark": "支",
     "section": "websites",
     "position": 65,
-    "hidden": true
+    "hidden": true,
+    "rating": {
+      "note": "作者按章节列出任务地点、天赋点、抗性与精魂，便于查旧任务。帖子标为 P2 舊文，编辑于 2024 年 12 月，现版本奖励需复核。",
+      "fit": 3,
+      "reliability": 3,
+      "ease": 5
+    }
   },
   {
     "id": "poe2-re",
@@ -1680,7 +1794,13 @@
     "mark": "RE",
     "section": "websites",
     "position": 66,
-    "hidden": true
+    "hidden": true,
+    "rating": {
+      "note": "正则工具页面链接 veiset/poe.re 的问题跟踪；项目按商店、引路石等任务生成搜索串，结果可复制到对应游戏搜索框复核。",
+      "fit": 5,
+      "reliability": 4,
+      "ease": 5
+    }
   },
   {
     "id": "poe2re-netlify",
@@ -1696,7 +1816,13 @@
     "mark": "正则",
     "section": "websites",
     "position": 67,
-    "hidden": true
+    "hidden": true,
+    "rating": {
+      "note": "中文版前端分别加载商店、引路石、碑牌及珠宝正则模块。可按用途进入相应表单；实际匹配仍取决于客户端语言和词缀版本。",
+      "fit": 4,
+      "reliability": 4,
+      "ease": 5
+    }
   },
   {
     "id": "poe2-filter",
@@ -1712,7 +1838,13 @@
     "mark": "滤",
     "section": "websites",
     "position": 68,
-    "hidden": true
+    "hidden": true,
+    "rating": {
+      "note": "过滤器网页列出示例和精简物品的规则，说明光柱颜色与地图标记的设计。需按自己的职业和阶段选取规则。",
+      "fit": 4,
+      "reliability": 3,
+      "ease": 4
+    }
   },
   {
     "id": "poe2craft-item-filter",
@@ -1728,7 +1860,13 @@
     "mark": "滤",
     "section": "websites",
     "position": 69,
-    "hidden": true
+    "hidden": true,
+    "rating": {
+      "note": "作者在 2025 年的更新帖给出此过滤器编辑地址；现带或不带尾斜杠均返回 404，官网首页已展示做装助手与资料库，未找到同一过滤器入口。",
+      "fit": 1,
+      "reliability": 3,
+      "ease": 1
+    }
   },
   {
     "id": "chromatic-poe",
@@ -1745,7 +1883,13 @@
     "section": "websites",
     "position": 70,
     "hidden": true,
-    "requiresDownload": true
+    "requiresDownload": true,
+    "rating": {
+      "note": "Chromatic PoE 的仓库说明支持生成过滤器，提供网页与桌面版；作者标明仍是预发行，自动重载等本地功能需用桌面版。",
+      "fit": 4,
+      "reliability": 4,
+      "ease": 3
+    }
   },
   {
     "id": "divine-view",
@@ -1761,7 +1905,13 @@
     "mark": "BD",
     "section": "websites",
     "position": 71,
-    "hidden": true
+    "hidden": true,
+    "rating": {
+      "note": "原域名现在跳到 PoB Redux，首页提供 Windows、macOS、Linux 下载，说明使用 PoB 引擎并能打开原有构筑；当前入口用途已转为桌面配装。",
+      "fit": 3,
+      "reliability": 4,
+      "ease": 3
+    }
   },
   {
     "id": "poe2-price-patch",
@@ -1778,7 +1928,13 @@
     "section": "websites",
     "position": 72,
     "hidden": true,
-    "requiresDownload": true
+    "requiresDownload": true,
+    "rating": {
+      "note": "项目说明列出 1.0.24 版、poe2scout 等报价来源及更新方法。Windows 工具涉及安装和修改游戏文件，作者明确标注实验状态与风险。",
+      "fit": 4,
+      "reliability": 4,
+      "ease": 2
+    }
   },
   {
     "id": "path-of-trade",
@@ -1795,7 +1951,13 @@
     "section": "websites",
     "position": 73,
     "hidden": true,
-    "requiresDownload": true
+    "requiresDownload": true,
+    "rating": {
+      "note": "仓库的 release-v1.0.3 提供下载并提到市集词缀匹配、通货与状态设置；README 仅有项目名，未说明当前赛季兼容范围。",
+      "fit": 3,
+      "reliability": 3,
+      "ease": 2
+    }
   },
   {
     "id": "lailloken-ui",
@@ -1812,7 +1974,13 @@
     "section": "websites",
     "position": 74,
     "hidden": true,
-    "requiresDownload": true
+    "requiresDownload": true,
+    "rating": {
+      "note": "旧仓库已跳至 Exile-UI。作者说明覆盖一代与二代，并给出源码、AutoHotkey 和设置文档；需在游戏外安装和配置。",
+      "fit": 4,
+      "reliability": 4,
+      "ease": 2
+    }
   },
   {
     "id": "poe-lurker",
@@ -1829,7 +1997,13 @@
     "section": "websites",
     "position": 75,
     "hidden": true,
-    "requiresDownload": true
+    "requiresDownload": true,
+    "rating": {
+      "note": "项目说明区分二代规划器同步及配装专属过滤器，并公布源码。工具依赖本地构筑与游戏内配置，不能只靠网页完成。",
+      "fit": 4,
+      "reliability": 4,
+      "ease": 2
+    }
   },
   {
     "id": "ggg-developer-docs",
@@ -1845,7 +2019,13 @@
     "mark": "API",
     "section": "websites",
     "position": 76,
-    "hidden": true
+    "hidden": true,
+    "rating": {
+      "note": "GGG 的开发文档按可用资源、OAuth、权限范围、接口和速率限制编排，能从目录定位官方契约并核对授权条件。",
+      "fit": 5,
+      "reliability": 5,
+      "ease": 5
+    }
   },
   {
     "id": "libggpk3",
@@ -1861,6 +2041,12 @@
     "mark": "GGPK",
     "section": "websites",
     "position": 77,
-    "hidden": true
+    "hidden": true,
+    "rating": {
+      "note": "作者列出处理 Content.ggpk 与 Bundles2 的不同库、示例及兼容性提示；需要开发环境，并要按客户端分发方式选库。",
+      "fit": 4,
+      "reliability": 4,
+      "ease": 2
+    }
   }
 ]
