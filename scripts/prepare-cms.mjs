@@ -28,11 +28,18 @@ if (
 }
 await writeFile(
   vendor,
-  cms.replace(
-    'window.CMS=kxt,',
-    () =>
-      'window.siteSelection={get collection(){return fw.current},get entries(){return AM.current},' +
-      'get readonly(){return j$.current.readonly},get items(){return EM.get("src/data/sites.json")},' +
-      'clear(){AM.current=[]},save:J4t},window.CMS=kxt,',
-  ),
+  cms
+    // createArrayItemEntry is shared by the Git file cache, local reads and saved rows.
+    // Project the score onto the editor entry without modifying the repository item.
+    .replace(
+      'd=u?CM(u,a,o):void 0',
+      'd=u?CM(e.name==="sites"?{...u,cmsScore:window.siteRatingScore(u.rating)??"待核验"}:u,a,o):void 0',
+    )
+    .replace(
+      'window.CMS=kxt,',
+      () =>
+        'window.siteSelection={get collection(){return fw.current},get entries(){return AM.current},' +
+        'get readonly(){return j$.current.readonly},get items(){return EM.get("src/data/sites.json")},' +
+        'clear(){AM.current=[]},save:J4t},window.CMS=kxt,',
+    ),
 );

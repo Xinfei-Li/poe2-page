@@ -5,7 +5,7 @@ const flags = ['needsProxy', 'requiresDownload', 'hasPaidFeatures'];
 function readSite(site) {
   const absent = flags.filter((field) => !(field in site));
   if (site.homeGroup === null) absent.push('homeGroup');
-  return { ...site, cmsScore: siteRatingScore(site.rating), cmsEmptyFields: absent.join(',') };
+  return { ...site, cmsEmptyFields: absent.join(',') };
 }
 
 function writeSite({ cmsEmptyFields, cmsScore, ...site }) {
@@ -30,10 +30,6 @@ CMS.registerCustomFormat('json', 'json', {
       return JSON.stringify(sites, null, 2);
     }
     // Sveltia also uses this intermediate object to reopen the row without reloading.
-    return JSON.stringify(
-      data.id && data.url ? { ...data, cmsScore: siteRatingScore(data.rating) } : data,
-      null,
-      2,
-    );
+    return JSON.stringify(data.id && data.url ? { ...data, cmsScore: undefined } : data, null, 2);
   },
 });
