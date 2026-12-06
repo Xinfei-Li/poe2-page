@@ -412,6 +412,7 @@ svg {
 .website-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 13rem;
   gap: 16px;
 }
 
@@ -542,7 +543,9 @@ svg {
   display: grid;
   grid-template-columns: 34px minmax(0, 1fr);
   gap: 12px;
-  min-height: 118px;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
   padding: 20px 20px 16px;
 }
 
@@ -641,7 +644,7 @@ svg {
   justify-content: space-between;
   gap: 4px;
   flex-wrap: wrap;
-  margin-top: auto;
+  flex: none;
   padding: 0 10px 5px;
 }
 .card-badges {
@@ -806,10 +809,10 @@ svg {
 /* Three card size tiers */
 [data-card-size='large'] .website-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 17rem;
   gap: 18px;
 }
 [data-card-size='large'] .website-link {
-  min-height: 194px;
   padding: 26px 24px 18px;
   gap: 16px;
 }
@@ -833,10 +836,10 @@ svg {
 
 [data-card-size='small'] .website-grid {
   grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 8.5rem;
   gap: 10px;
 }
 [data-card-size='small'] .website-link {
-  min-height: 70px;
   padding: 15px 14px 10px;
   gap: 8px;
 }
@@ -1198,6 +1201,18 @@ svg {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
   }
+  [data-card-size='large'] .website-grid {
+    grid-auto-rows: clamp(17rem, calc(38rem - 65vw), 25rem);
+  }
+  [data-card-size='small'] .website-grid {
+    grid-auto-rows: 11.75rem;
+  }
+  [data-card-size='small'] .website-copy h3 {
+    padding-right: 0;
+  }
+  [data-card-size='small'] .rating-hint {
+    max-width: min(210px, calc(50vw - 52px));
+  }
   [data-card-size='small'] .website-link {
     display: block;
     padding: 14px 13px 12px;
@@ -1206,6 +1221,12 @@ svg {
     align-items: flex-start;
     flex-direction: column;
     gap: 10px;
+  }
+}
+
+@media (max-width: 360px) {
+  .website-grid {
+    grid-auto-rows: 17rem;
   }
 }
 
