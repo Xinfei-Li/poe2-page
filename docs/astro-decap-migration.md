@@ -1,6 +1,6 @@
-# Astro + Decap CMS 后端与数据契约说明
+# Astro + Sveltia CMS 后端与数据契约说明
 
-本文档记录 `poe2-page` 迁移至 Astro + Decap CMS 后的核心数据映射、API 契约、域名边界、版本兼容核实及待补齐配置。
+本文档记录 `poe2-page` 迁移至 Astro + Sveltia CMS 后的核心数据映射、API 契约、域名边界、版本兼容核实及待补齐配置。
 
 ## 1. 官方版本兼容核实
 
@@ -9,7 +9,7 @@
 - `astro`: `^7.4.13`（`engines.node >= 22.23.4`）
 - `@astrojs/cloudflare`: `^14.4.9`（`peerDependencies: astro ^7.4.0, wrangler ^4.125.0`）
 - `wrangler`: `^4.166.0`
-- Decap CMS: `3.18.0`（`public/admin/index.html`）
+- Sveltia CMS: `5.6.2`（`package.json`）
 - 自定义 Worker 入口：Astro 6/7 已移除 `astro.config.*` 中的 `workerEntryPoint`，改为在 `wrangler.json` 指定 `"main": "./src/server/worker.ts"`，并在入口中调用 `@astrojs/cloudflare/handler` 的 `handle(request, env, ctx)`；`assets.run_worker_first: true` 确保域名边界与 Scheme A 隔离路由优先经 Worker 分发。
 - 运行时绑定读取：通过 `src/server/edge-router.ts` 与 `src/server/cloudflare-env.ts` 的 `AsyncLocalStorage` 按请求注入 Cloudflare Worker `env`（规避 Astro v6/v7 `locals.runtime.env` getter 抛错），并在 `src/server/worker.ts` 静态引入 `cloudflare:email` `EmailMessage`。
 
@@ -39,7 +39,7 @@
 
 ## 4. API 路由契约
 
-### Decap CMS GitHub OAuth
+### Sveltia CMS GitHub OAuth
 
 - `GET /api/cms/auth`：与 `public/admin/config.yml` 完全对齐（`base_url: https://poe2.page`、`auth_endpoint: /api/cms/auth`），固定回调 `https://poe2.page/api/cms/callback`，拒绝开放重定向参数与跨域 Referer；签发随机 `state` + PKCE `S256` 并写入 HMAC 签名 `HttpOnly; Secure; SameSite=Lax; Path=/api/cms/callback` Cookie。
 - `GET /api/cms/callback`：单次校验 `state` 与签名 Cookie 并立即清除；附带 `code_verifier` 换取 GitHub token；调用 GitHub Repos API 校验 `permissions.push || permissions.maintain || permissions.admin`（非仓库编辑者返回 403 且绝不回传 token）；成功时以带随机 `nonce` 的严格 CSP 与固定 `targetOrigin` 完成 `postMessage` 握手。

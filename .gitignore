@@ -18,3 +18,4 @@ apps/market/public/atlas/archive-store.js
 coverage/
 playwright-report/
 test-results/
+public/admin/vendor/

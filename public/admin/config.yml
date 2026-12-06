@@ -5,10 +5,12 @@ backend:
   base_url: https://poe2.page
   auth_endpoint: /api/cms/auth
 
-# Prevent local dev from writing directly to remote main (use `npx decap-server` locally)
-local_backend: true
+  auth_methods: [oauth]
+  auth_scope: public_repo
 
-locale: zh_Hans
+output:
+  omit_empty_optional_fields: true
+
 site_url: https://poe2.page
 display_url: https://poe2.page
 media_folder: public/home
@@ -23,7 +25,7 @@ collections:
       - name: navigation
         label: PoE2.page 收录站点与分类
         file: src/data/navigation.json
-        format: json
+        format: navigation-json
         fields:
           - label: Schema Version
             name: schemaVersion
@@ -39,7 +41,8 @@ collections:
           - label: 分类列表（保留原 ID，勿随意重编号）
             name: categories
             widget: list
-            summary: '{{fields.order}} · {{fields.name}} ({{fields.id}})'
+            collapsed: true
+            summary: '{{order}} · {{name}} ({{id}})'
             fields:
               - { label: 分类 ID, name: id, widget: string }
               - { label: 分类名称, name: name, widget: string }
@@ -55,8 +58,10 @@ collections:
           - label: 网站卡片列表（直接拖拽上下排序即可）
             name: sites
             widget: list
-            summary: '{{fields.title}} [{{fields.category}}]'
+            collapsed: true
+            summary: '{{title}} [{{category}}]'
             fields:
+              - { name: cmsEmptyFields, widget: hidden }
               - label: 站点唯一 ID（保留旧 ID 以兼容用户星标收藏）
                 name: id
                 widget: string
@@ -159,6 +164,11 @@ collections:
                 widget: list
                 required: false
                 field: { label: 特点, name: item, widget: string }
+              - label: 卡片插画
+                name: artwork
+                widget: select
+                required: false
+                options: [trade, atlas, leveling, regex]
               - label: 所属区块
                 name: section
                 widget: select
@@ -203,3 +213,21 @@ collections:
                   default: false,
                   required: false,
                 }
+      - name: settings
+        label: 站点全局配置
+        file: src/data/site-config.json
+        format: json
+        fields:
+          - { label: 联系邮箱, name: contactEmail, widget: string }
+          - { label: B 站名称, name: bilibiliLabel, widget: string }
+          - { label: B 站链接, name: bilibiliUrl, widget: string }
+          - { label: 抖音名称, name: douyinLabel, widget: string }
+          - { label: 抖音号, name: douyinId, widget: string }
+          - { label: 抖音链接, name: douyinUrl, widget: string }
+          - { label: GitHub 链接, name: githubUrl, widget: string }
+          - name: monitoring
+            label: 监控入口
+            widget: object
+            fields:
+              - { label: Web Analytics, name: webAnalyticsUrl, widget: string }
+              - { label: Worker Observability, name: workerObservabilityUrl, widget: string }

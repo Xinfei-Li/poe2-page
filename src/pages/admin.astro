@@ -1,17 +1,31 @@
+---
+import siteConfig from '../data/site-config.json';
+---
 <!doctype html>
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex, nofollow" />
-    <title>PoE2.page 内容与监控后台（Decap CMS）</title>
-    <link href="/admin/config.yml" type="text/yaml" rel="cms-config-url" />
-    <style>
+    <title>PoE2.page 内容与监控后台（Sveltia CMS）</title>
+
+    <style is:global>
       body {
         margin: 0;
         font-family: Verdana, 'Microsoft YaHei', sans-serif;
         background: #0e1115;
         color: #e2dac8;
+      }
+      body {
+        height: 100dvh;
+        display: flex;
+        flex-direction: column;
+      }
+      iframe {
+        flex: 1;
+        width: 100%;
+        min-height: 0;
+        border: 0;
       }
       .poe2-admin-bar {
         display: flex;
@@ -70,14 +84,14 @@
       </div>
       <nav class="poe2-admin-links" aria-label="监控后台入口">
         <a
-          href="https://dash.cloudflare.com/?to=/:account/web-analytics"
+          href={siteConfig.monitoring.webAnalyticsUrl}
           target="_blank"
           rel="noopener noreferrer"
         >
           Cloudflare Web Analytics ↗
         </a>
         <a
-          href="https://dash.cloudflare.com/?to=/:account/workers/services/view/poe2-page/production/observability/logs"
+          href={siteConfig.monitoring.workerObservabilityUrl}
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -88,18 +102,15 @@
     </header>
 
     <div id="local-safety-banner" class="poe2-local-warning" hidden>
-      当前位于本地地址（localhost / 127.0.0.1）：Decap CMS 已启用
-      <code>local_backend</code>，需在本地运行
-      <code>npx decap-server</code> 调试；严禁在本地直接向远程 GitHub
-      <code>main</code> 写入未审核数据。
+      本地编辑请选择「Work with Local Repository」，再选择一次性 Git 副本的根目录。
     </div>
 
-    <script>
-      if (['localhost', '127.0.0.1', '::1'].includes(window.location.hostname)) {
+    <script is:inline>
+      if (['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname)) {
         const banner = document.getElementById('local-safety-banner');
         if (banner) banner.hidden = false;
       }
     </script>
-    <script src="https://unpkg.com/decap-cms@3.18.0/dist/decap-cms.js"></script>
+    <iframe title="Sveltia CMS" src="/admin/editor.html"></iframe>
   </body>
 </html>

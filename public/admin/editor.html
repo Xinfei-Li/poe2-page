@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>PoE2.page · Sveltia CMS</title>
+    <link href="/admin/config.yml" type="text/yaml" rel="cms-config-url" />
+    <script>
+      const local = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+      if (local) {
+        const policy = document.createElement('meta');
+        policy.httpEquiv = 'Content-Security-Policy';
+        policy.content =
+          "connect-src 'self' blob: data: https://unpkg.com/@sveltia/cms@5.6.2/locales/";
+        document.head.append(policy);
+      }
+      window.CMS_MANUAL_INIT = true;
+    </script>
+  </head>
+  <body>
+    <script src="/admin/vendor/sveltia-cms.js"></script>
+    <script src="/admin/navigation-format.js"></script>
+    <script>
+      CMS.init(local ? { config: { backend: { base_url: location.origin } } } : undefined);
+    </script>
+  </body>
+</html>

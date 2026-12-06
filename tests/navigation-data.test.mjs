@@ -27,34 +27,34 @@ test('src/data/navigation.json matches schemaVersion 1 and preserves all legacy 
 });
 
 test('site-config.json exposes static contact channels (Email, Bilibili, Douyin, GitHub) without Turnstile', () => {
-  assert.equal(rawConfig.contactEmail, 'mo.k3@outlook.com');
-  assert.equal(rawConfig.bilibiliUrl, 'https://space.bilibili.com/143541859');
-  assert.equal(rawConfig.bilibiliLabel, 'B站:墨客Mok3');
-  assert.equal(rawConfig.douyinLabel, '墨客Mok3');
-  assert.equal(rawConfig.douyinId, '58536181660');
-  assert.equal(
-    rawConfig.douyinUrl,
-    'https://www.douyin.com/user/MS4wLjABAAAAdZrcPtaJw0FbZOipCZBeW-jAsXSe6lOjnYbzJcWCHBg',
-  );
-  assert.equal(rawConfig.githubUrl, 'https://github.com/Xinfei-Li/poe2-page');
+  assert.match(rawConfig.contactEmail, /^[^\s@]+@[^\s@]+\.[^\s@]+$/);
+  for (const field of ['bilibiliLabel', 'douyinLabel', 'douyinId'])
+    assert.ok(rawConfig[field].trim());
+  for (const [value, host] of [
+    [rawConfig.bilibiliUrl, 'space.bilibili.com'],
+    [rawConfig.douyinUrl, 'www.douyin.com'],
+    [rawConfig.githubUrl, 'github.com'],
+    ...Object.values(rawConfig.monitoring).map((value) => [value, 'dash.cloudflare.com']),
+  ])
+    assert.equal(new URL(value).origin, `https://${host}`);
   assert.equal('turnstileSiteKey' in rawConfig, false);
 });
 
-test('Decap CMS admin files match PoE2 统筹 OAuth and monitoring contract', () => {
+test('Sveltia CMS admin files match PoE2 统筹 OAuth and monitoring contract', () => {
   const yml = readFileSync(new URL('../public/admin/config.yml', import.meta.url), 'utf8');
   assert.match(yml, /name:\s*github/);
   assert.match(yml, /repo:\s*Xinfei-Li\/poe2-page/);
   assert.match(yml, /branch:\s*main/);
   assert.match(yml, /base_url:\s*https:\/\/poe2\.page/);
   assert.match(yml, /auth_endpoint:\s*\/api\/cms\/auth/);
-  assert.match(yml, /local_backend:\s*true/);
+  assert.match(yml, /auth_methods:\s*\[oauth\]/);
   assert.match(yml, /file:\s*src\/data\/navigation\.json/);
 
-  const html = readFileSync(new URL('../public/admin/index.html', import.meta.url), 'utf8');
+  const html = readFileSync(new URL('../src/pages/admin.astro', import.meta.url), 'utf8');
   assert.match(html, /noindex,\s*nofollow/);
-  assert.match(html, /decap-cms@3\.18\.0/);
-  assert.match(html, /web-analytics/);
-  assert.match(html, /observability/);
+  assert.match(html, /src="\/admin\/editor.html"/);
+  assert.match(html, /siteConfig.monitoring.webAnalyticsUrl/);
+  assert.match(html, /siteConfig.monitoring.workerObservabilityUrl/);
 });
 
 test('homeGroup, dailyPicksLabel, bilingual languages, needsProxy, requiresDownload, and hasPaidFeatures are accepted by schema and config.yml', async () => {

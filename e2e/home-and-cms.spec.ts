@@ -3,6 +3,7 @@ import { ratingDimensions, ratingScore } from '../src/scripts/rating.ts';
 import { mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { expect, test } from '@playwright/test';
+import siteConfig from '../src/data/site-config.json' with { type: 'json' };
 import rawNav from '../src/data/navigation.json' with { type: 'json' };
 import {
   languageHints,
@@ -34,7 +35,7 @@ const expectedFirstSiteId = (dailySites[0] ?? essentialSites[0] ?? visibleSites[
 const shotDir = path.resolve('.local', 'e2e-shots');
 mkdirSync(shotDir, { recursive: true });
 
-test.describe('PoE2.page Astro + Decap CMS interactive acceptance', () => {
+test.describe('PoE2.page Astro + Sveltia CMS interactive acceptance', () => {
   test('combines price checking, language and badges and clears empty results', async ({
     page,
     isMobile,
@@ -492,25 +493,25 @@ test.describe('PoE2.page Astro + Decap CMS interactive acceptance', () => {
       await expect(card.locator('svg.contact-channel-icon')).toBeVisible();
     }
 
-    await expect(dialog.locator('a[href="mailto:mo.k3@outlook.com"]')).toBeVisible();
+    for (const href of [
+      `mailto:${siteConfig.contactEmail}`,
+      siteConfig.bilibiliUrl,
+      siteConfig.douyinUrl,
+      siteConfig.githubUrl,
+    ]) {
+      await expect(dialog.locator(`a[href=${JSON.stringify(href)}]`)).toBeVisible();
+    }
     await expect(dialog.locator('#btn-copy-email')).toHaveAttribute(
       'data-copy-text',
-      'mo.k3@outlook.com',
+      siteConfig.contactEmail,
     );
-    await expect(dialog).toContainText('B站:墨客Mok3');
-    await expect(dialog.locator('a[href="https://space.bilibili.com/143541859"]')).toBeVisible();
-    await expect(dialog).toContainText('墨客Mok3');
-    await expect(dialog).toContainText('58536181660');
-    await expect(
-      dialog.locator(
-        'a[href="https://www.douyin.com/user/MS4wLjABAAAAdZrcPtaJw0FbZOipCZBeW-jAsXSe6lOjnYbzJcWCHBg"]',
-      ),
-    ).toBeVisible();
     await expect(dialog.locator('#btn-copy-douyin')).toHaveAttribute(
       'data-copy-text',
-      '58536181660',
+      siteConfig.douyinId,
     );
-    await expect(dialog.locator('a[href="https://github.com/Xinfei-Li/poe2-page"]')).toBeVisible();
+    for (const label of [siteConfig.bilibiliLabel, siteConfig.douyinLabel, siteConfig.douyinId]) {
+      await expect(dialog).toContainText(label);
+    }
 
     if (testInfo.project.name === 'desktop') {
       await page.screenshot({ path: path.join(shotDir, 'desktop-contact-static.png') });
@@ -521,27 +522,20 @@ test.describe('PoE2.page Astro + Decap CMS interactive acceptance', () => {
     await expect(dialog).toBeHidden();
   });
 
-  test('Decap CMS /admin/ loads monitoring bar + config.yml and completes real postMessage OAuth handshake fixture', async ({
+  test('Sveltia CMS /admin/ loads monitoring bar + config.yml and completes real postMessage OAuth handshake fixture', async ({
     page,
     context,
     baseURL,
   }, testInfo) => {
     const origin = new URL(baseURL!).origin;
 
-    // Stub unpkg CDN script so local offline/sandboxed E2E is deterministic
-    await page.route('https://unpkg.com/decap-cms@*', async (route) => {
-      await route.fulfill({
-        status: 200,
-        contentType: 'application/javascript',
-        body: 'window.__decapLoaded = true;',
-      });
-    });
-
     await page.goto('/admin');
-    await expect(page.locator('link[rel="cms-config-url"]')).toHaveAttribute(
+    const editor = page.frameLocator('iframe[title="Sveltia CMS"]');
+    await expect(editor.locator('link[rel="cms-config-url"]')).toHaveAttribute(
       'href',
       '/admin/config.yml',
     );
+    await expect(editor.getByRole('button', { name: /GitHub/i }).first()).toBeVisible();
     await expect(page.locator('.poe2-admin-bar')).toBeVisible();
     await expect(page.locator('a[href*="web-analytics"]')).toBeVisible();
     await expect(page.locator('a[href*="observability"]')).toBeVisible();
@@ -674,6 +668,29 @@ test.describe('PoE2.page Astro + Decap CMS interactive acceptance', () => {
         body: deniedHtml,
       });
     });
+    // Verify the actual CMS opens our configured endpoint and accepts the callback handshake.
+    const endpoint = new URL('/api/cms/auth', origin);
+    await context.route(
+      (url) => url.origin === origin && url.pathname === endpoint.pathname,
+      async (route) => {
+        await route.fulfill({ status: 200, contentType: 'text/html', body: deniedHtml });
+      },
+    );
+    const authRequest = context.waitForEvent(
+      'request',
+      (request) => new URL(request.url()).pathname === endpoint.pathname,
+    );
+    const authPopup = page.waitForEvent('popup');
+    await editor
+      .getByRole('button', { name: /GitHub/i })
+      .first()
+      .click();
+    const popup = await authPopup;
+    const popupUrl = new URL((await authRequest).url());
+    expect(popupUrl.origin).toBe(origin);
+    expect(popupUrl.searchParams.get('provider')).toBe('github');
+    await expect.poll(() => popup.isClosed()).toBe(true);
+
     const deniedMessage = await page.evaluate(() => {
       return new Promise<string>((resolve, reject) => {
         const timeout = setTimeout(() => reject(new Error('Denied OAuth handshake timeout')), 5000);

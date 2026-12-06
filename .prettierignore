@@ -9,3 +9,4 @@ apps/market/vendor/
 playwright-report/
 test-results/
 src/data/navigation.json
+public/admin/vendor/
