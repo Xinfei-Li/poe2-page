@@ -58,6 +58,14 @@ test.describe('PoE2.page Astro + Decap CMS interactive acceptance', () => {
       page.locator('[data-subtopics="utilities"] [data-topic-filter="all"]'),
     ).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('[data-subtopics="checking"]')).toBeHidden();
+    await expect(
+      page.locator('[data-subtopics="trade"] [data-topic-filter="cosmetics"]'),
+    ).toHaveCount(0);
+    await page.locator('[data-subtopics="utilities"] [data-topic-filter="cosmetics"]').click();
+    await expect(page.locator('[data-site-id="usagi-deals"]')).toBeVisible();
+    await expect(cards).toHaveCount(
+      visibleSites.filter((site) => site.topics?.includes('cosmetics')).length,
+    );
     await page.locator('[data-topic-filter="planning"]').click();
     await expect(cards).toHaveCount(
       visibleSites.filter((site) => site.topics?.includes('planning')).length,

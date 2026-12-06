@@ -47,10 +47,10 @@ export const topicLabels: Record<SiteTopic, string> = {
 };
 export const topicGroups = [
   { key: 'checking', label: '查价与过滤', topics: ['price-check', 'filters', 'regex'] },
-  { key: 'trade', label: '交易行情', topics: ['market', 'exchange', 'trends', 'cosmetics'] },
+  { key: 'trade', label: '交易行情', topics: ['market', 'exchange', 'trends'] },
   { key: 'character', label: '角色构筑', topics: ['builds', 'passives', 'crafting'] },
   { key: 'guides', label: '攻略资料', topics: ['campaign', 'mechanics', 'database'] },
-  { key: 'utilities', label: '其他工具', topics: ['hideout', 'planning', 'toolbox'] },
+  { key: 'utilities', label: '其他工具', topics: ['hideout', 'planning', 'toolbox', 'cosmetics'] },
   { key: 'news', label: '资讯社区', topics: ['official', 'community'] },
 ] as const satisfies readonly { key: string; label: string; topics: readonly SiteTopic[] }[];
 export type TopicGroup = (typeof topicGroups)[number]['key'];
