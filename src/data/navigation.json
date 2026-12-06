@@ -1474,6 +1474,491 @@
         "ease": 2
       },
       "category": "社区"
+    },
+    {
+      "id": "ggg-news",
+      "title": "国际服新闻",
+      "url": "https://www.pathofexile.com/forum/view-forum/news",
+      "description": "GGG 发布游戏公告、赛季预告和重要通知。",
+      "language": "en",
+      "category": "官方",
+      "serverScope": "global",
+      "topics": [
+        "official"
+      ],
+      "mark": "GGG",
+      "section": "websites",
+      "position": 48,
+      "hidden": true
+    },
+    {
+      "id": "ggg-patch-notes",
+      "title": "国际服更新日志",
+      "url": "https://www.pathofexile.com/forum/view-forum/patch-notes",
+      "description": "国际服通用补丁论坛，是否收录二代补丁待核实。",
+      "language": "en",
+      "category": "官方",
+      "serverScope": "global",
+      "topics": [
+        "official"
+      ],
+      "mark": "补丁",
+      "section": "websites",
+      "position": 49,
+      "hidden": true
+    },
+    {
+      "id": "ggg-forum",
+      "title": "国际服论坛",
+      "url": "https://www.pathofexile.com/forum",
+      "description": "官方论坛、公告、反馈和玩家讨论区。",
+      "language": "en",
+      "category": "社区",
+      "serverScope": "global",
+      "topics": [
+        "community"
+      ],
+      "mark": "GGG",
+      "section": "websites",
+      "position": 50,
+      "hidden": true
+    },
+    {
+      "id": "ggg-poe2-forum",
+      "title": "POE2 官方论坛",
+      "url": "https://www.pathofexile.com/forum/view-category/poe2",
+      "description": "POE2 公告、补丁、Bug 反馈和讨论区。",
+      "language": "en",
+      "category": "社区",
+      "serverScope": "global",
+      "topics": [
+        "community"
+      ],
+      "mark": "论坛",
+      "section": "websites",
+      "position": 51,
+      "hidden": true
+    },
+    {
+      "id": "poe2-standard-ladder",
+      "title": "POE2 官方天梯",
+      "url": "https://pathofexile2.com/ladder/Standard",
+      "description": "国际服 Standard 标准区角色天梯。",
+      "language": "en",
+      "category": "官方",
+      "serverScope": "global",
+      "topics": [
+        "official"
+      ],
+      "mark": "梯",
+      "section": "websites",
+      "position": 52,
+      "hidden": true
+    },
+    {
+      "id": "reddit-poe2",
+      "title": "Reddit Path of Exile 2",
+      "url": "https://www.reddit.com/r/PathOfExile2",
+      "description": "POE2 国际社区新闻和玩家讨论。",
+      "language": "en",
+      "category": "社区",
+      "serverScope": "unknown",
+      "topics": [
+        "community"
+      ],
+      "mark": "R",
+      "section": "websites",
+      "position": 53,
+      "hidden": true
+    },
+    {
+      "id": "reddit-poe2-builds",
+      "title": "Reddit POE2 Builds",
+      "url": "https://www.reddit.com/r/pathofexile2builds",
+      "description": "POE2 构筑讨论和机制研究社区。",
+      "language": "en",
+      "category": "社区",
+      "serverScope": "unknown",
+      "topics": [
+        "builds"
+      ],
+      "mark": "R",
+      "section": "websites",
+      "position": 54,
+      "hidden": true
+    },
+    {
+      "id": "caimogu-poe2-circle",
+      "title": "踩蘑菇 POE2",
+      "url": "https://www.caimogu.cc/circle/449.html",
+      "description": "中文 POE2 攻略、资讯和玩家社区。",
+      "language": "zh-Hans",
+      "category": "社区",
+      "serverScope": "unknown",
+      "topics": [
+        "community"
+      ],
+      "mark": "菇",
+      "section": "websites",
+      "position": 55,
+      "hidden": true
+    },
+    {
+      "id": "bahamut-poe1",
+      "title": "巴哈姆特流亡黯道",
+      "url": "https://forum.gamer.com.tw/B.php?bsn=18966",
+      "description": "巴哈姆特《流亡黯道》一代讨论板。",
+      "language": "zh-Hant",
+      "category": "社区",
+      "serverScope": "unknown",
+      "topics": [
+        "community"
+      ],
+      "mark": "巴",
+      "section": "websites",
+      "position": 56,
+      "hidden": true
+    },
+    {
+      "id": "ggg-tracker",
+      "title": "GGG Tracker",
+      "url": "https://gggtracker.com/",
+      "description": "聚合 GGG 员工在论坛发布的公开回复。",
+      "language": "en",
+      "category": "社区",
+      "serverScope": "unknown",
+      "topics": [
+        "community"
+      ],
+      "mark": "GGG",
+      "section": "websites",
+      "position": 57,
+      "hidden": true
+    },
+    {
+      "id": "poe2-ninja-builds",
+      "title": "poe2.ninja Builds",
+      "url": "https://poe2.ninja/builds",
+      "description": "构筑查询入口返回 403，与 poe.ninja 的关系待核实。",
+      "language": "en",
+      "category": "BD",
+      "serverScope": "unknown",
+      "topics": [
+        "builds"
+      ],
+      "mark": "BD",
+      "section": "websites",
+      "position": 58,
+      "hidden": true
+    },
+    {
+      "id": "poe2fun-currency",
+      "title": "poe2fun",
+      "url": "https://poe2fun.com/currency/#history",
+      "description": "POE2 通货价格和历史走势查询。",
+      "language": "en",
+      "category": "物价",
+      "serverScope": "unknown",
+      "topics": [
+        "economy"
+      ],
+      "mark": "汇",
+      "section": "websites",
+      "position": 59,
+      "hidden": true
+    },
+    {
+      "id": "poe2-scout",
+      "title": "POE2 Scout",
+      "url": "https://poe2scout.com/",
+      "description": "POE2 市场价格、物品和经济数据工具。",
+      "language": "en",
+      "category": "物价",
+      "serverScope": "unknown",
+      "topics": [
+        "economy"
+      ],
+      "mark": "SC",
+      "section": "websites",
+      "position": 60,
+      "hidden": true
+    },
+    {
+      "id": "poe-dat-viewer",
+      "title": "PoE Dat Viewer",
+      "url": "https://snosme.github.io/poe-dat-viewer/",
+      "description": "在线浏览客户端公开数据表。",
+      "language": "en",
+      "category": "数据库",
+      "serverScope": "unknown",
+      "topics": [
+        "database"
+      ],
+      "mark": "DAT",
+      "section": "websites",
+      "position": 61,
+      "hidden": true
+    },
+    {
+      "id": "maxroll-poe2",
+      "title": "Maxroll POE2",
+      "url": "https://maxroll.gg/poe2",
+      "description": "POE2 构筑、开荒和玩法攻略。",
+      "language": "en",
+      "category": "攻略",
+      "serverScope": "unknown",
+      "topics": [
+        "builds"
+      ],
+      "mark": "MR",
+      "section": "websites",
+      "position": 62,
+      "hidden": true
+    },
+    {
+      "id": "d2core-poe2",
+      "title": "暗黑核 POE2",
+      "url": "https://www.d2core.com/poe2",
+      "description": "暗黑核的 POE2 构筑入口返回 404。",
+      "language": "zh-Hans",
+      "category": "BD",
+      "serverScope": "unknown",
+      "topics": [
+        "builds"
+      ],
+      "mark": "核",
+      "section": "websites",
+      "position": 63,
+      "hidden": true
+    },
+    {
+      "id": "pobzh-poe2",
+      "title": "pobzh POE2",
+      "url": "https://pobzh.cn/poe2",
+      "description": "流放者营地的中文 POE2 构筑社区。",
+      "language": "zh-Hans",
+      "category": "BD",
+      "serverScope": "unknown",
+      "topics": [
+        "builds"
+      ],
+      "mark": "BD",
+      "section": "websites",
+      "position": 64,
+      "hidden": true
+    },
+    {
+      "id": "bahamut-poe2-permanent-rewards",
+      "title": "POE2 永久属性支线",
+      "url": "https://forum.gamer.com.tw/C.php?bsn=18966&snA=136657",
+      "description": "旧板收录的二代永久属性支线攻略，适用版本待核实。",
+      "language": "zh-Hant",
+      "category": "攻略",
+      "serverScope": "unknown",
+      "topics": [
+        "campaign"
+      ],
+      "mark": "支",
+      "section": "websites",
+      "position": 65,
+      "hidden": true
+    },
+    {
+      "id": "poe2-re",
+      "title": "poe2.re",
+      "url": "https://poe2.re/",
+      "description": "生成 POE2 商店、地图和远征内容的筛选正则。",
+      "language": "en",
+      "category": "在线工具",
+      "serverScope": "unknown",
+      "topics": [
+        "tools"
+      ],
+      "mark": "RE",
+      "section": "websites",
+      "position": 66,
+      "hidden": true
+    },
+    {
+      "id": "poe2re-netlify",
+      "title": "POE2 正则生成器",
+      "url": "https://poe2re.netlify.app/",
+      "description": "生成词缀与引路石搜索正则。",
+      "language": "zh-Hans",
+      "category": "在线工具",
+      "serverScope": "unknown",
+      "topics": [
+        "tools"
+      ],
+      "mark": "正则",
+      "section": "websites",
+      "position": 67,
+      "hidden": true
+    },
+    {
+      "id": "poe2-filter",
+      "title": "POE2 Filter",
+      "url": "https://poe2filter.com/",
+      "description": "在线生成和调整 POE2 物品过滤器。",
+      "language": "en",
+      "category": "过滤器",
+      "serverScope": "unknown",
+      "topics": [
+        "filters"
+      ],
+      "mark": "滤",
+      "section": "websites",
+      "position": 68,
+      "hidden": true
+    },
+    {
+      "id": "poe2craft-item-filter",
+      "title": "POE2 Craft Filter",
+      "url": "https://poe2craft.com/item-filter",
+      "description": "物品过滤规则页面返回 404。",
+      "language": "en",
+      "category": "过滤器",
+      "serverScope": "unknown",
+      "topics": [
+        "filters"
+      ],
+      "mark": "滤",
+      "section": "websites",
+      "position": 69,
+      "hidden": true
+    },
+    {
+      "id": "chromatic-poe",
+      "title": "Chromatic PoE",
+      "url": "https://github.com/jchantrell/chromatic-poe",
+      "description": "开源 POE2 过滤器编辑器和桌面工具。",
+      "language": "en",
+      "category": "过滤器",
+      "serverScope": "unknown",
+      "topics": [
+        "filters"
+      ],
+      "mark": "滤",
+      "section": "websites",
+      "position": 70,
+      "hidden": true,
+      "requiresDownload": true
+    },
+    {
+      "id": "divine-view",
+      "title": "Divine View",
+      "url": "https://divineview.app/",
+      "description": "原网址现转至 PoB Redux 构筑规划工具。",
+      "language": "en",
+      "category": "BD",
+      "serverScope": "unknown",
+      "topics": [
+        "builds"
+      ],
+      "mark": "BD",
+      "section": "websites",
+      "position": 71,
+      "hidden": true
+    },
+    {
+      "id": "poe2-price-patch",
+      "title": "POE2 通货价格补丁",
+      "url": "https://github.com/weixiao030/poe2_price",
+      "description": "修改游戏内通货价格显示的补丁，兼容性与使用条件待核实。",
+      "language": "zh-Hans",
+      "category": "工具",
+      "serverScope": "unknown",
+      "topics": [
+        "economy"
+      ],
+      "mark": "价",
+      "section": "websites",
+      "position": 72,
+      "hidden": true,
+      "requiresDownload": true
+    },
+    {
+      "id": "path-of-trade",
+      "title": "Path Of Trade",
+      "url": "https://github.com/starsky123/Path_Of_Trade",
+      "description": "POE2 中文游戏内查价工具。",
+      "language": "zh-Hans",
+      "category": "查价",
+      "serverScope": "unknown",
+      "topics": [
+        "economy"
+      ],
+      "mark": "查",
+      "section": "websites",
+      "position": 73,
+      "hidden": true,
+      "requiresDownload": true
+    },
+    {
+      "id": "lailloken-ui",
+      "title": "Lailloken UI",
+      "url": "https://github.com/Lailloken/Lailloken-UI",
+      "description": "原仓库现转至 Exile-UI，提供游戏界面辅助工具。",
+      "language": "en",
+      "category": "工具",
+      "serverScope": "unknown",
+      "topics": [
+        "tools"
+      ],
+      "mark": "UI",
+      "section": "websites",
+      "position": 74,
+      "hidden": true,
+      "requiresDownload": true
+    },
+    {
+      "id": "poe-lurker",
+      "title": "PoE Lurker",
+      "url": "https://github.com/C1rdec/Poe-Lurker",
+      "description": "交易消息辅助工具，对二代的支持待核实。",
+      "language": "en",
+      "category": "工具",
+      "serverScope": "unknown",
+      "topics": [
+        "economy"
+      ],
+      "mark": "贸",
+      "section": "websites",
+      "position": 75,
+      "hidden": true,
+      "requiresDownload": true
+    },
+    {
+      "id": "ggg-developer-docs",
+      "title": "POE 官方开发文档",
+      "url": "https://www.pathofexile.com/developer/docs",
+      "description": "GGG 官方 OAuth 和公开 API 文档。",
+      "language": "en",
+      "category": "官方",
+      "serverScope": "unknown",
+      "topics": [
+        "official"
+      ],
+      "mark": "API",
+      "section": "websites",
+      "position": 76,
+      "hidden": true
+    },
+    {
+      "id": "libggpk3",
+      "title": "LibGGPK3",
+      "url": "https://github.com/aianlinb/LibGGPK3",
+      "description": "读取 Content.ggpk 与 bundle 数据的工具库。",
+      "language": "en",
+      "category": "工具",
+      "serverScope": "unknown",
+      "topics": [
+        "database"
+      ],
+      "mark": "GGPK",
+      "section": "websites",
+      "position": 77,
+      "hidden": true
     }
   ]
 }
