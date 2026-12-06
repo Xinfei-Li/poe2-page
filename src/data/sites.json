@@ -1314,12 +1314,15 @@
       "builds"
     ],
     "rating": {
-      "note": "原网址与镜像首页均返回访问验证页。第三方插件列出该域名，但尚缺镜像端可读的角色样本、更新日期与同步说明，无法核对与原站是否一致。"
+      "note": "无需插件即可按赛季筛选角色，查看装备和主技能。抽查 Forbidden Rites 榜上一名 100 级 Tactician，职业、等级及榜单数值 6,080 均与 poe.ninja 原站一致。全榜同步频率待核实。",
+      "fit": 5,
+      "reliability": 4,
+      "ease": 5
     },
     "mark": "N",
     "features": [
       "第三方镜像",
-      "当前显示原站访问提示"
+      "赛季角色榜与 BD 详情"
     ],
     "section": "websites",
     "position": 42,
