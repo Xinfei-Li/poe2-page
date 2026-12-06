@@ -445,6 +445,7 @@
   {
     "id": "poe-overlay-ii",
     "title": "PoE Overlay II",
+    "hidden": false,
     "url": "https://www.overwolf.com/app/kyusung4698-poe_overlay_ii",
     "description": "在游戏内估价并搜索市集",
     "language": "en",
@@ -468,7 +469,7 @@
     ],
     "section": "websites",
     "position": 45,
-    "hidden": false,
+    "homeGroup": "daily",
     "requiresDownload": true
   },
   {
