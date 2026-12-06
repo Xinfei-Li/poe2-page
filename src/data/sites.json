@@ -443,6 +443,63 @@
     "hidden": false
   },
   {
+    "id": "poe-overlay-ii",
+    "title": "PoE Overlay II",
+    "url": "https://www.overwolf.com/app/kyusung4698-poe_overlay_ii",
+    "description": "在游戏内估价并搜索市集",
+    "language": "en",
+    "category": "查价",
+    "serverScope": "global",
+    "topics": [
+      "price-check",
+      "market"
+    ],
+    "rating": {
+      "note": "作者在 Overwolf 发布估价与市集搜索工具，使用需下载桌面应用。",
+      "fit": 4,
+      "reliability": 3,
+      "ease": 3
+    },
+    "mark": "II",
+    "features": [
+      "作者 Overwolf 发布页",
+      "游戏内估价",
+      "市集搜索"
+    ],
+    "section": "websites",
+    "position": 45,
+    "hidden": false,
+    "requiresDownload": true
+  },
+  {
+    "id": "easy-farm",
+    "title": "易刷 Easy Farm",
+    "url": "https://www.caimogu.cc/post/840315.html",
+    "description": "国服与国际服游戏内查价",
+    "language": "zh-Hans",
+    "category": "查价",
+    "serverScope": "universal",
+    "topics": [
+      "price-check"
+    ],
+    "rating": {
+      "note": "作者发布帖附工具下载，涵盖手柄查价和仓库覆盖层，需要安装后使用。",
+      "fit": 4,
+      "reliability": 3,
+      "ease": 3
+    },
+    "mark": "易",
+    "features": [
+      "作者发布帖与下载附件",
+      "手柄查价",
+      "仓库物价覆盖层"
+    ],
+    "section": "websites",
+    "position": 44,
+    "hidden": false,
+    "requiresDownload": true
+  },
+  {
     "id": "poe-market-tool",
     "title": "poe-market-tool 市集插件",
     "url": "https://poenav.com/",
@@ -1267,63 +1324,6 @@
     "section": "websites",
     "position": 42,
     "hidden": false
-  },
-  {
-    "id": "easy-farm",
-    "title": "易刷 Easy Farm",
-    "url": "https://www.caimogu.cc/post/840315.html",
-    "description": "国服与国际服游戏内查价",
-    "language": "zh-Hans",
-    "category": "查价",
-    "serverScope": "universal",
-    "topics": [
-      "price-check"
-    ],
-    "rating": {
-      "note": "作者发布帖附工具下载，涵盖手柄查价和仓库覆盖层，需要安装后使用。",
-      "fit": 4,
-      "reliability": 3,
-      "ease": 3
-    },
-    "mark": "易",
-    "features": [
-      "作者发布帖与下载附件",
-      "手柄查价",
-      "仓库物价覆盖层"
-    ],
-    "section": "websites",
-    "position": 44,
-    "hidden": false,
-    "requiresDownload": true
-  },
-  {
-    "id": "poe-overlay-ii",
-    "title": "PoE Overlay II",
-    "url": "https://www.overwolf.com/app/kyusung4698-poe_overlay_ii",
-    "description": "在游戏内估价并搜索市集",
-    "language": "en",
-    "category": "查价",
-    "serverScope": "global",
-    "topics": [
-      "price-check",
-      "market"
-    ],
-    "rating": {
-      "note": "作者在 Overwolf 发布估价与市集搜索工具，使用需下载桌面应用。",
-      "fit": 4,
-      "reliability": 3,
-      "ease": 3
-    },
-    "mark": "II",
-    "features": [
-      "作者 Overwolf 发布页",
-      "游戏内估价",
-      "市集搜索"
-    ],
-    "section": "websites",
-    "position": 45,
-    "hidden": false,
-    "requiresDownload": true
   },
   {
     "id": "sidekick",
