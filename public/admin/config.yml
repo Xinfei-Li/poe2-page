@@ -102,6 +102,7 @@ collections:
                   - { label: 资料查询, value: database }
                   - { label: 攻略文档, value: documents }
                   - { label: 交易物价, value: economy }
+                  - { label: 查价器, value: price-check }
                   - { label: 物品过滤, value: filters }
                   - { label: 藏身处, value: hideout }
                   - { label: 论坛社区, value: community }

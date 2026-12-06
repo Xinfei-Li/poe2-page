@@ -22,7 +22,10 @@ import {
   buildDirectorySections,
   matchesWebsite,
   siteDomain,
-  type DirectoryFilters,
+  defaultFilters,
+  badgeFilters,
+  type LanguageFilter,
+  type BadgeFilter,
   type ScopeFilter,
   type TopicFilter,
 } from './filters.ts';
@@ -107,7 +110,7 @@ export function initHomeApp(): void {
     prefs = emptyPreferences();
   }
 
-  const filters: DirectoryFilters = { search: '', scope: 'all', topic: 'all' };
+  const filters = { ...defaultFilters };
 
   let sortByRating = false;
   document.querySelectorAll<HTMLButtonElement>('[data-sort]').forEach((button) =>
@@ -150,8 +153,17 @@ export function initHomeApp(): void {
       }
     }
 
+    const selectedBadges = badgeFilters.flatMap(({ key, yes, no }) =>
+      filters[key] === 'any' ? [] : [filters[key] === 'yes' ? yes : no],
+    );
+    const badgeSummary = document.getElementById('badge-summary');
+    if (badgeSummary) badgeSummary.textContent = selectedBadges.join(' · ');
     const hasActiveFilter =
-      filters.scope !== 'all' || filters.topic !== 'all' || filters.search.trim().length > 0;
+      selectedBadges.length > 0 ||
+      filters.language !== 'any' ||
+      filters.scope !== 'all' ||
+      filters.topic !== 'all' ||
+      filters.search.trim().length > 0;
     const sections = buildDirectorySections(catalog, prefs.websites, prefs.favorites, {
       sortByRating,
       groupDefault: !hasActiveFilter,
@@ -166,9 +178,7 @@ export function initHomeApp(): void {
       const countEl = document.querySelector(`[data-topic-count="${topic}"]`);
       if (countEl) {
         const count = allPublic.filter(
-          (s) =>
-            matchesWebsite(s, { search: filters.search, scope: filters.scope, topic }) &&
-            s.topics?.includes(topic),
+          (s) => matchesWebsite(s, { ...filters, topic }) && s.topics?.includes(topic),
         ).length;
         countEl.textContent = String(count);
       }
@@ -273,10 +283,23 @@ export function initHomeApp(): void {
     });
   });
 
+  const languageSelect = document.querySelector<HTMLSelectElement>('#filter-language')!;
+  languageSelect.addEventListener('change', () => {
+    filters.language = languageSelect.value as LanguageFilter;
+    renderDirectory();
+  });
+  const badgeSelects = badgeFilters.map(({ key }) => {
+    const select = document.querySelector<HTMLSelectElement>(`#filter-${key}`)!;
+    select.addEventListener('change', () => {
+      filters[key] = select.value as BadgeFilter;
+      renderDirectory();
+    });
+    return select;
+  });
   document.getElementById('btn-reset-filters')?.addEventListener('click', () => {
-    filters.search = '';
-    filters.scope = 'all';
-    filters.topic = 'all';
+    Object.assign(filters, defaultFilters);
+    languageSelect.value = 'any';
+    for (const select of badgeSelects) select.value = 'any';
     if (searchInput) searchInput.value = '';
     document.querySelectorAll<HTMLButtonElement>('[data-scope-filter]').forEach((b) => {
       b.setAttribute('aria-pressed', b.dataset.scopeFilter === 'all' ? 'true' : 'false');

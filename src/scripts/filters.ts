@@ -5,6 +5,7 @@ import {
   type CatalogSite,
   type ServerScope,
   type SiteTopic,
+  type SiteLanguage,
   type Website,
 } from './types.ts';
 
@@ -18,11 +19,46 @@ const unlistedToolIds = new Set(['tool-trade', 'tool-atlas', 'tool-leveling']);
 export type ScopeFilter = 'all' | Exclude<ServerScope, 'unknown'>;
 export type TopicFilter = 'all' | SiteTopic;
 
-export interface DirectoryFilters {
+export const languageOptions = {
+  any: '全部语言',
+  hans: '含简体',
+  hant: '含繁体',
+  chinese: '含中文（简或繁）',
+  en: '含英文',
+} as const;
+export type LanguageFilter = keyof typeof languageOptions;
+const supportedLanguages: Record<SiteLanguage, string[]> = {
+  'zh-Hans': ['hans'],
+  'zh-Hant': ['hant'],
+  en: ['en'],
+  'zh-Hans-Hant': ['hans', 'hant'],
+  'zh-Hant-en': ['hant', 'en'],
+  'zh-Hans-en': ['hans', 'en'],
+  all: ['hans', 'hant', 'en'],
+};
+export const badgeFilters = [
+  { key: 'requiresDownload', label: '下载', yes: '需下载', no: '无下载标记' },
+  { key: 'hasPaidFeatures', label: '付费', yes: '含付费功能', no: '无付费标记' },
+  { key: 'needsProxy', label: '大陆访问', yes: '标有直连限制', no: '未标直连限制' },
+] as const;
+export type BadgeKey = (typeof badgeFilters)[number]['key'];
+export type BadgeFilter = 'any' | 'yes' | 'no';
+export interface DirectoryFilters extends Record<BadgeKey, BadgeFilter> {
+  language: LanguageFilter;
   search: string;
   scope: ScopeFilter;
   topic: TopicFilter;
 }
+
+export const defaultFilters: DirectoryFilters = {
+  search: '',
+  scope: 'all',
+  topic: 'all',
+  language: 'any',
+  requiresDownload: 'any',
+  hasPaidFeatures: 'any',
+  needsProxy: 'any',
+};
 
 export interface DirectorySection {
   id: 'favorites' | 'daily-picks' | 'essentials' | 'websites' | 'tools';
@@ -171,6 +207,15 @@ export function matchesWebsite(site: Website, filters: DirectoryFilters): boolea
     !site.topics?.includes(filters.topic)
   ) {
     return false;
+  }
+  if (filters.language && filters.language !== 'any') {
+    const languages = supportedLanguages[site.language] ?? [];
+    const required = filters.language === 'chinese' ? ['hans', 'hant'] : [filters.language];
+    if (!required.some((language) => languages.includes(language))) return false;
+  }
+  for (const { key } of badgeFilters) {
+    if (filters[key] === 'yes' && !site[key]) return false;
+    if (filters[key] === 'no' && site[key]) return false;
   }
   const words = filters.search.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
   if (!words.length) return true;

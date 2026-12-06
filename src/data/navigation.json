@@ -149,7 +149,8 @@
         "economy",
         "tools",
         "filters",
-        "database"
+        "database",
+        "price-check"
       ],
       "section": "websites",
       "authorLabel": "作者 · 棱镜poe2lens",
@@ -238,7 +239,8 @@
         "filters",
         "database",
         "economy",
-        "tools"
+        "tools",
+        "price-check"
       ],
       "section": "websites",
       "authorLabel": "个人站",
@@ -795,7 +797,8 @@
     {
       "topics": [
         "economy",
-        "tools"
+        "tools",
+        "price-check"
       ],
       "section": "websites",
       "position": 20,
@@ -1252,7 +1255,8 @@
       "topics": [
         "economy",
         "tools",
-        "filters"
+        "filters",
+        "price-check"
       ],
       "section": "websites",
       "position": 39,
@@ -1281,7 +1285,8 @@
     {
       "topics": [
         "economy",
-        "tools"
+        "tools",
+        "price-check"
       ],
       "section": "websites",
       "position": 40,
@@ -1361,7 +1366,8 @@
     {
       "topics": [
         "economy",
-        "tools"
+        "tools",
+        "price-check"
       ],
       "section": "websites",
       "position": 44,
@@ -1390,7 +1396,8 @@
     {
       "topics": [
         "economy",
-        "tools"
+        "tools",
+        "price-check"
       ],
       "section": "websites",
       "position": 45,
@@ -1419,7 +1426,8 @@
     {
       "topics": [
         "economy",
-        "tools"
+        "tools",
+        "price-check"
       ],
       "section": "websites",
       "position": 46,

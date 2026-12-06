@@ -34,6 +34,52 @@ const shotDir = path.resolve('.local', 'e2e-shots');
 mkdirSync(shotDir, { recursive: true });
 
 test.describe('PoE2.page Astro + Decap CMS interactive acceptance', () => {
+  test('combines price checking, language and badges and clears empty results', async ({
+    page,
+    isMobile,
+  }) => {
+    await page.goto('/');
+    const cards = page.locator('.website-card');
+    const payload = JSON.parse(
+      await page.locator('#poe2-catalog-data').innerText(),
+    ) as CatalogSite[];
+    expect(payload.map((site) => site.id)).toEqual(visibleSites.map((site) => site.id));
+    if (isMobile) await page.locator('#btn-toggle-topics').click();
+    await page.locator('[data-topic-filter="price-check"]').click();
+    const priced = visibleSites.filter((site) => site.topics?.includes('price-check'));
+    expect(priced.some((site) => site.id === 'exiled-exchange-2')).toBeTruthy();
+    expect(priced.some((site) => site.id === 'poe2-trade')).toBeFalsy();
+    await expect(cards).toHaveCount(priced.length);
+    await page.getByLabel('语言', { exact: true }).selectOption({ label: '含中文（简或繁）' });
+    await expect(cards).toHaveCount(priced.filter((site) => site.language !== 'en').length);
+    await page.locator('#filter-language').selectOption('en');
+    await page.locator('.badge-filters summary').click();
+    await page.getByLabel('大陆访问', { exact: true }).selectOption({ label: '未标直连限制' });
+    await page.getByLabel('下载', { exact: true }).selectOption('yes');
+    await page.locator('.badge-filters summary').click();
+    await expect(page.locator('#badge-summary')).toHaveText('需下载 · 未标直连限制');
+    await page.getByRole('button', { name: '按评分排序' }).click();
+    const expected = priced
+      .filter(
+        (site) =>
+          ['en', 'zh-Hans-en', 'zh-Hant-en', 'all'].includes(site.language) &&
+          !site.needsProxy &&
+          site.requiresDownload,
+      )
+      .sort((a, b) => (ratingScore(b.rating) ?? 0) - (ratingScore(a.rating) ?? 0));
+    expect(
+      await cards.evaluateAll((nodes) => nodes.map((node) => node.getAttribute('data-site-id'))),
+    ).toEqual(expected.map((site) => site.id));
+    await expect(page.locator('[data-topic-count="price-check"]')).toHaveText(
+      String(expected.length),
+    );
+    await page.locator('#site-search-input').fill('no-such-resource-fixture');
+    await expect(cards).toHaveCount(0);
+    await page.locator('#btn-reset-filters').click();
+    await expect(cards).toHaveCount(expectedSiteCount);
+    await expect(page.locator('#badge-summary')).toBeEmpty();
+    await expect(page.locator('#filter-language')).toHaveValue('any');
+  });
   test('opens editorial evidence and rules, ranks filtered cards and restores editor groups', async ({
     page,
     isMobile,

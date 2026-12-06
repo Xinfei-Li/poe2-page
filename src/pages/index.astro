@@ -16,6 +16,8 @@ import {
 import {
   buildDirectorySections,
   isPublicCatalogSite,
+  badgeFilters,
+  languageOptions,
 } from '../scripts/filters.ts';
 
 const navigation = rawNav as NavigationData;
@@ -97,6 +99,22 @@ const config: SitePublicConfig = {
           </div>
 
           <div class="filter-row">
+            <label class="filter-label" for="filter-language">语言</label>
+            <select id="filter-language" class="directory-select">
+              {Object.entries(languageOptions).map(([value, label]) => <option value={value}>{label}</option>)}
+            </select>
+          </div>
+          <details class="badge-filters">
+            <summary>更多条件 <span id="badge-summary"></span></summary>
+            <div class="badge-filter-options">
+              {badgeFilters.map(({key, label, yes, no}) => (
+                <div><label for={`filter-${key}`}>{label}</label> <select id={`filter-${key}`} class="directory-select">
+                  <option value="any">不限</option><option value="yes">{yes}</option><option value="no">{no}</option>
+                </select></div>
+              ))}
+            </div>
+          </details>
+          <div class="filter-row">
             <span class="filter-label">排序</span>
             <div class="filter-options" role="group" aria-label="目录排序">
               <button type="button" data-sort="editor" aria-pressed="true">编辑顺序</button>
@@ -157,7 +175,7 @@ const config: SitePublicConfig = {
       id="poe2-catalog-data"
       type="application/json"
       data-daily-picks-label={navigation.dailyPicksLabel ?? ''}
-      set:html={JSON.stringify(navigation.sites).replaceAll('<', '\\u003c')}
+      set:html={JSON.stringify(publicSites).replaceAll('<', '\\u003c')}
     />
     <script id="poe2-site-config" type="application/json" set:html={JSON.stringify(config)} />
     <script>
