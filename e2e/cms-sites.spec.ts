@@ -287,3 +287,36 @@ test('edits and reorders native website entries in an isolated local repository'
   await expect(page.getByRole('alertdialog')).toContainText('本地目录已被其他编辑修改');
   expect(await saved()).toEqual(expected);
 });
+
+test('a new local draft shows its own score only after saving', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'The CMS table is a desktop view.');
+  await openLocalEditor(page);
+  await page.setViewportSize({ width: 1600, height: 2300 });
+  const source = sites.find((site) => site.hidden && site.rating.fit)!;
+  await page.getByRole('row', { name: source.title, exact: true }).click();
+  await page.getByRole('button', { name: /show editor options/i }).click();
+  await page.getByRole('menuitem', { name: /duplicate/i }).click();
+  await expect(page).toHaveURL(/new/);
+  const title = source.title + ' (local draft)';
+  await page.getByRole('textbox', { name: '网站名称' }).fill(title);
+  await page.getByRole('textbox', { name: /站点唯一 ID/ }).fill('local-score-draft');
+  const group = page.getByRole('group', { name: /编辑初评/ });
+  await group.getByRole('button', { name: 'Expand' }).click();
+  const fit = source.rating.fit === 1 ? 5 : 1;
+  await page.getByLabel('用途匹配度', { exact: true }).fill(String(fit));
+  const score = String(ratingScore({ ...source.rating, fit }));
+  await expect(page.frameLocator('iframe').locator('.site-rating')).toHaveAttribute(
+    'aria-label',
+    '编辑评分 ' + score,
+  );
+  expect(JSON.parse(await localData(page, 'sites.json'))).toEqual(sites);
+  await page.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(
+    page.getByRole('row', { name: title, exact: true }).locator('[data-key="cmsScore"]'),
+  ).toHaveText(score);
+  const saved = JSON.parse(await localData(page, 'sites.json'));
+  expect(saved.filter((s: { id: string }) => s.id !== 'local-score-draft')).toEqual(sites);
+  expect(saved.find((s: { id: string }) => s.id === 'local-score-draft')).not.toHaveProperty(
+    'cmsScore',
+  );
+});
