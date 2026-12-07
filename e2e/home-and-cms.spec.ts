@@ -47,7 +47,7 @@ test.describe('PoE2.page Astro + Sveltia CMS interactive acceptance', () => {
       'https://www.caimogu.cc/user/35425.html',
       'https://www.caimogu.cc/user/63926.html',
       'https://www.caimogu.cc/user/2369615.html',
-      'https://www.poe2ggg.com/modules/filter_share/download.html',
+      'https://www.poe2ggg.com/index.html#filter',
       'https://www.jxpoe.cn/',
       'https://www.bilibili.com/video/BV1yv7z6YEyp/',
     ];
