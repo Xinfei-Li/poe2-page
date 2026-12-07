@@ -1831,6 +1831,7 @@
   {
     "id": "poe2-filter",
     "title": "POE2 Filter",
+    "hidden": false,
     "url": "https://poe2filter.com/",
     "description": "在线生成和调整 POE2 物品过滤器。",
     "language": "en",
@@ -1839,20 +1840,20 @@
     "topics": [
       "filters"
     ],
-    "mark": "滤",
-    "section": "websites",
-    "position": 68,
-    "hidden": true,
     "rating": {
       "note": "过滤器网页列出示例和精简物品的规则，说明光柱颜色与地图标记的设计。需按自己的职业和阶段选取规则。",
       "fit": 4,
       "reliability": 3,
       "ease": 4
-    }
+    },
+    "mark": "滤",
+    "section": "websites",
+    "position": 68
   },
   {
     "id": "poe2craft-item-filter",
     "title": "POE2 Craft Filter",
+    "hidden": false,
     "url": "https://poe2craft.com/item-filter",
     "description": "物品过滤规则页面返回 404。",
     "language": "en",
@@ -1861,20 +1862,20 @@
     "topics": [
       "filters"
     ],
-    "mark": "滤",
-    "section": "websites",
-    "position": 69,
-    "hidden": true,
     "rating": {
       "note": "作者在 2025 年的更新帖给出此过滤器编辑地址；现带或不带尾斜杠均返回 404，官网首页已展示做装助手与资料库，未找到同一过滤器入口。",
       "fit": 1,
       "reliability": 3,
       "ease": 1
-    }
+    },
+    "mark": "滤",
+    "section": "websites",
+    "position": 69
   },
   {
     "id": "chromatic-poe",
     "title": "Chromatic PoE",
+    "hidden": false,
     "url": "https://github.com/jchantrell/chromatic-poe",
     "description": "开源 POE2 过滤器编辑器和桌面工具。",
     "language": "en",
@@ -1883,17 +1884,16 @@
     "topics": [
       "filters"
     ],
-    "mark": "滤",
-    "section": "websites",
-    "position": 70,
-    "hidden": true,
-    "requiresDownload": true,
     "rating": {
       "note": "Chromatic PoE 的仓库说明支持生成过滤器，提供网页与桌面版；作者标明仍是预发行，自动重载等本地功能需用桌面版。",
       "fit": 4,
       "reliability": 4,
       "ease": 3
-    }
+    },
+    "mark": "滤",
+    "section": "websites",
+    "position": 70,
+    "requiresDownload": true
   },
   {
     "id": "divine-view",
