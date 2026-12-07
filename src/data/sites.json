@@ -2052,5 +2052,121 @@
       "reliability": 4,
       "ease": 2
     }
+  },
+  {
+    "id": "poe2-filter-ladder",
+    "title": "PoE2 官方物品过滤器榜单",
+    "url": "https://www.pathofexile.com/item-filter/ladder/follower/type/PoE2",
+    "description": "按关注人数浏览国际服物品过滤器。",
+    "language": "en",
+    "category": "过滤器",
+    "serverScope": "global",
+    "topics": [
+      "filters"
+    ],
+    "mark": "榜",
+    "section": "websites",
+    "position": 78,
+    "hidden": false
+  },
+  {
+    "id": "amsco2-filter",
+    "title": "A大过滤",
+    "url": "https://www.caimogu.cc/user/35425.html",
+    "description": "amsco2 的踩蘑菇作者主页。",
+    "language": "zh-Hans",
+    "category": "过滤器",
+    "serverScope": "unknown",
+    "topics": [
+      "filters"
+    ],
+    "mark": "A",
+    "authorLabel": "作者 · amsco2",
+    "section": "websites",
+    "position": 79,
+    "hidden": false
+  },
+  {
+    "id": "wenzi-filter",
+    "title": "文子过滤",
+    "url": "https://www.caimogu.cc/user/63926.html",
+    "description": "文子的踩蘑菇作者主页。",
+    "language": "zh-Hans",
+    "category": "过滤器",
+    "serverScope": "unknown",
+    "topics": [
+      "filters"
+    ],
+    "mark": "文",
+    "authorLabel": "作者 · 文子",
+    "section": "websites",
+    "position": 80,
+    "hidden": false
+  },
+  {
+    "id": "tianshu-filter",
+    "title": "天枢过滤",
+    "url": "https://www.caimogu.cc/user/2369615.html",
+    "description": "滑铁卢之光的踩蘑菇作者主页。",
+    "language": "zh-Hans",
+    "category": "过滤器",
+    "serverScope": "unknown",
+    "topics": [
+      "filters"
+    ],
+    "mark": "枢",
+    "authorLabel": "作者 · 滑铁卢之光",
+    "section": "websites",
+    "position": 81,
+    "hidden": false
+  },
+  {
+    "id": "baicai-filter-share",
+    "title": "白菜工坊 · 过滤器分享",
+    "url": "https://www.poe2ggg.com/index.html#filter",
+    "description": "浏览白菜工坊分享的 PoE2 过滤器。",
+    "language": "zh-Hans",
+    "category": "过滤器",
+    "serverScope": "unknown",
+    "topics": [
+      "filters"
+    ],
+    "mark": "白",
+    "section": "websites",
+    "position": 82,
+    "hidden": false
+  },
+  {
+    "id": "jianxin-filter",
+    "title": "剑心过滤",
+    "url": "https://www.jxpoe.cn/",
+    "description": "剑心过滤站点入口。",
+    "language": "zh-Hans",
+    "category": "过滤器",
+    "serverScope": "unknown",
+    "topics": [
+      "filters"
+    ],
+    "mark": "剑",
+    "section": "websites",
+    "position": 83,
+    "hidden": false
+  },
+  {
+    "id": "xingxing-filter-video",
+    "title": "星星过滤器 · 远古回响更新（视频）",
+    "url": "https://www.bilibili.com/video/BV1yv7z6YEyp/",
+    "description": "【流放2】星星过滤器远古回响版本更新！",
+    "language": "zh-Hans",
+    "category": "过滤器",
+    "serverScope": "unknown",
+    "topics": [
+      "filters"
+    ],
+    "mark": "星",
+    "authorLabel": "UP主 · 迷失的星星777",
+    "section": "websites",
+    "position": 84,
+    "hidden": false
   }
 ]
