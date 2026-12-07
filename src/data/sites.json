@@ -2052,5 +2052,119 @@
       "reliability": 4,
       "ease": 2
     }
+  },
+  {
+    "id": "poe2htc",
+    "title": "POE2HTC",
+    "url": "https://poe2htc.com/",
+    "description": "按目标词缀求做装路线",
+    "language": "en",
+    "category": "在线工具",
+    "serverScope": "global",
+    "topics": [
+      "crafting",
+      "planning"
+    ],
+    "mark": "算",
+    "authorLabel": "Dboire",
+    "features": [
+      "目标词缀",
+      "路线求解",
+      "期望成本"
+    ],
+    "section": "websites",
+    "position": 78,
+    "hidden": true
+  },
+  {
+    "id": "poe2-site-crafting",
+    "title": "流放2模拟做装",
+    "url": "https://poe2.site/",
+    "description": "中文底材筛选与词缀模拟",
+    "language": "zh-Hans",
+    "category": "在线工具",
+    "serverScope": "universal",
+    "topics": [
+      "crafting",
+      "database"
+    ],
+    "mark": "装",
+    "features": [
+      "底材筛选",
+      "词缀展示",
+      "通货面板"
+    ],
+    "section": "websites",
+    "position": 79,
+    "hidden": true
+  },
+  {
+    "id": "atlas-kit-poe2",
+    "title": "Atlas Kit",
+    "url": "https://poe2atlas.com/",
+    "description": "分步骤规划异界天赋",
+    "language": "en",
+    "category": "在线工具",
+    "serverScope": "global",
+    "topics": [
+      "planning",
+      "passives"
+    ],
+    "mark": "图",
+    "authorLabel": "Atlas Kit",
+    "features": [
+      "分步加点",
+      "碑牌规划",
+      "策略分享"
+    ],
+    "section": "websites",
+    "position": 80,
+    "hidden": true
+  },
+  {
+    "id": "vaal-temple-optimizer",
+    "title": "Vaal Temple Optimizer",
+    "url": "https://akashdeepo.github.io/Temple-Optimizer/",
+    "description": "模拟瓦尔神庙蛇形布局",
+    "language": "en",
+    "category": "在线工具",
+    "serverScope": "universal",
+    "topics": [
+      "planning",
+      "mechanics"
+    ],
+    "mark": "庙",
+    "authorLabel": "akashdeepo",
+    "features": [
+      "蛇形布局",
+      "房间建议",
+      "坍塌模拟"
+    ],
+    "section": "websites",
+    "position": 81,
+    "hidden": true
+  },
+  {
+    "id": "path-of-crafting-poe2",
+    "title": "Path of Crafting",
+    "url": "https://pathofcrafting.com/crafting",
+    "description": "用节点搭建做装流程",
+    "language": "en",
+    "category": "在线工具",
+    "serverScope": "global",
+    "topics": [
+      "crafting",
+      "planning"
+    ],
+    "mark": "链",
+    "authorLabel": "Path of Crafting",
+    "features": [
+      "节点流程",
+      "通货步骤",
+      "条件分支"
+    ],
+    "section": "websites",
+    "position": 82,
+    "hidden": true
   }
 ]
