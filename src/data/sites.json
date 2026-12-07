@@ -1721,6 +1721,7 @@
   {
     "id": "d2core-poe2",
     "title": "暗黑核 POE2",
+    "hidden": false,
     "url": "https://www.d2core.com/poe2",
     "description": "暗黑核的 POE2 构筑入口返回 404。",
     "language": "zh-Hans",
@@ -1729,20 +1730,20 @@
     "topics": [
       "builds"
     ],
-    "mark": "核",
-    "section": "websites",
-    "position": 63,
-    "hidden": true,
     "rating": {
       "note": "原 /poe2 与带尾斜杠路径均返回 404。暗黑核首页仍加载二代新闻、BD 与规划器路由；需要从首页另找入口。",
       "fit": 2,
       "reliability": 3,
       "ease": 1
-    }
+    },
+    "mark": "核",
+    "section": "websites",
+    "position": 63
   },
   {
     "id": "pobzh-poe2",
     "title": "pobzh POE2",
+    "hidden": false,
     "url": "https://pobzh.cn/poe2",
     "description": "流放者营地的中文 POE2 构筑社区。",
     "language": "zh-Hans",
@@ -1751,20 +1752,20 @@
     "topics": [
       "builds"
     ],
-    "mark": "BD",
-    "section": "websites",
-    "position": 64,
-    "hidden": true,
     "rating": {
       "note": "原路径加载流放者营地，二代路由将当前版本交给 PoB 配装器，并载入物品翻译与国服角色导入模块；使用时需确认所选版本。",
       "fit": 4,
       "reliability": 4,
       "ease": 4
-    }
+    },
+    "mark": "BD",
+    "section": "websites",
+    "position": 64
   },
   {
     "id": "bahamut-poe2-permanent-rewards",
     "title": "POE2 永久属性支线",
+    "hidden": false,
     "url": "https://forum.gamer.com.tw/C.php?bsn=18966&snA=136657",
     "description": "旧板收录的二代永久属性支线攻略，适用版本待核实。",
     "language": "zh-Hant",
@@ -1773,20 +1774,20 @@
     "topics": [
       "campaign"
     ],
-    "mark": "支",
-    "section": "websites",
-    "position": 65,
-    "hidden": true,
     "rating": {
       "note": "作者按章节列出任务地点、天赋点、抗性与精魂，便于查旧任务。帖子标为 P2 舊文，编辑于 2024 年 12 月，现版本奖励需复核。",
       "fit": 3,
       "reliability": 3,
       "ease": 5
-    }
+    },
+    "mark": "支",
+    "section": "websites",
+    "position": 65
   },
   {
     "id": "poe2-re",
     "title": "poe2.re",
+    "hidden": false,
     "url": "https://poe2.re/",
     "description": "生成 POE2 商店、地图和远征内容的筛选正则。",
     "language": "en",
@@ -1795,16 +1796,15 @@
     "topics": [
       "tools"
     ],
-    "mark": "RE",
-    "section": "websites",
-    "position": 66,
-    "hidden": true,
     "rating": {
       "note": "正则工具页面链接 veiset/poe.re 的问题跟踪；项目按商店、引路石等任务生成搜索串，结果可复制到对应游戏搜索框复核。",
       "fit": 5,
       "reliability": 4,
       "ease": 5
-    }
+    },
+    "mark": "RE",
+    "section": "websites",
+    "position": 66
   },
   {
     "id": "poe2re-netlify",
@@ -1920,6 +1920,7 @@
   {
     "id": "poe2-price-patch",
     "title": "POE2 通货价格补丁",
+    "hidden": false,
     "url": "https://github.com/weixiao030/poe2_price",
     "description": "修改游戏内通货价格显示的补丁，兼容性与使用条件待核实。",
     "language": "zh-Hans",
@@ -1928,21 +1929,21 @@
     "topics": [
       "economy"
     ],
-    "mark": "价",
-    "section": "websites",
-    "position": 72,
-    "hidden": true,
-    "requiresDownload": true,
     "rating": {
       "note": "项目说明列出 1.0.24 版、poe2scout 等报价来源及更新方法。Windows 工具涉及安装和修改游戏文件，作者明确标注实验状态与风险。",
       "fit": 4,
       "reliability": 4,
       "ease": 2
-    }
+    },
+    "mark": "价",
+    "section": "websites",
+    "position": 72,
+    "requiresDownload": true
   },
   {
     "id": "path-of-trade",
     "title": "Path Of Trade",
+    "hidden": false,
     "url": "https://github.com/starsky123/Path_Of_Trade",
     "description": "POE2 中文游戏内查价工具。",
     "language": "zh-Hans",
@@ -1951,17 +1952,16 @@
     "topics": [
       "economy"
     ],
-    "mark": "查",
-    "section": "websites",
-    "position": 73,
-    "hidden": true,
-    "requiresDownload": true,
     "rating": {
       "note": "仓库的 release-v1.0.3 提供下载并提到市集词缀匹配、通货与状态设置；README 仅有项目名，未说明当前赛季兼容范围。",
       "fit": 3,
       "reliability": 3,
       "ease": 2
-    }
+    },
+    "mark": "查",
+    "section": "websites",
+    "position": 73,
+    "requiresDownload": true
   },
   {
     "id": "lailloken-ui",
