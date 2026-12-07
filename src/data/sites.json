@@ -417,6 +417,7 @@
   {
     "id": "filterblade",
     "title": "FilterBlade",
+    "hidden": false,
     "url": "https://www.filterblade.xyz/?game=Poe2",
     "description": "自定义掉落物品过滤器",
     "language": "en",
@@ -440,7 +441,7 @@
     ],
     "section": "websites",
     "position": 12,
-    "hidden": false
+    "homeGroup": "daily"
   },
   {
     "id": "poe-overlay-ii",
