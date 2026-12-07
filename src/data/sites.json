@@ -590,36 +590,6 @@
     "hidden": false
   },
   {
-    "id": "poe2-codex",
-    "title": "流放 Codex",
-    "url": "https://domistae.github.io/poe2-leveling/index.html",
-    "description": "剧情、终局与做装指南",
-    "language": "en",
-    "category": "攻略",
-    "serverScope": "universal",
-    "topics": [
-      "campaign",
-      "mechanics",
-      "database"
-    ],
-    "rating": {
-      "note": "domistae 的剧情清单按补丁标注章节、奖励和天赋点，可逐项对照流程。",
-      "fit": 5,
-      "reliability": 4,
-      "ease": 5
-    },
-    "mark": "CX",
-    "authorLabel": "个人站 · domistae",
-    "features": [
-      "剧情指引",
-      "终局攻略",
-      "做装指南"
-    ],
-    "section": "websites",
-    "position": 14,
-    "hidden": false
-  },
-  {
     "id": "craft-of-exile",
     "title": "Craft of Exile",
     "url": "https://www.craftofexile.com/?game=poe2",
@@ -791,6 +761,22 @@
     "requiresDownload": true
   },
   {
+    "id": "poe2-filter-ladder",
+    "title": "PoE2 官方物品过滤器榜单",
+    "url": "https://www.pathofexile.com/item-filter/ladder/follower/type/PoE2",
+    "description": "按关注人数浏览国际服物品过滤器。",
+    "language": "en",
+    "category": "过滤器",
+    "serverScope": "global",
+    "topics": [
+      "filters"
+    ],
+    "mark": "榜",
+    "section": "websites",
+    "position": 78,
+    "hidden": false
+  },
+  {
     "id": "poe2-skill-tree",
     "title": "PoE2 天赋规划",
     "url": "https://www.poe2.dev/skill-tree",
@@ -816,6 +802,36 @@
     ],
     "section": "websites",
     "position": 21,
+    "hidden": false
+  },
+  {
+    "id": "poe2-codex",
+    "title": "流放 Codex",
+    "url": "https://domistae.github.io/poe2-leveling/index.html",
+    "description": "剧情、终局与做装指南",
+    "language": "en",
+    "category": "攻略",
+    "serverScope": "universal",
+    "topics": [
+      "campaign",
+      "mechanics",
+      "database"
+    ],
+    "rating": {
+      "note": "domistae 的剧情清单按补丁标注章节、奖励和天赋点，可逐项对照流程。",
+      "fit": 5,
+      "reliability": 4,
+      "ease": 5
+    },
+    "mark": "CX",
+    "authorLabel": "个人站 · domistae",
+    "features": [
+      "剧情指引",
+      "终局攻略",
+      "做装指南"
+    ],
+    "section": "websites",
+    "position": 14,
     "hidden": false
   },
   {
@@ -2052,22 +2068,6 @@
       "reliability": 4,
       "ease": 2
     }
-  },
-  {
-    "id": "poe2-filter-ladder",
-    "title": "PoE2 官方物品过滤器榜单",
-    "url": "https://www.pathofexile.com/item-filter/ladder/follower/type/PoE2",
-    "description": "按关注人数浏览国际服物品过滤器。",
-    "language": "en",
-    "category": "过滤器",
-    "serverScope": "global",
-    "topics": [
-      "filters"
-    ],
-    "mark": "榜",
-    "section": "websites",
-    "position": 78,
-    "hidden": false
   },
   {
     "id": "amsco2-filter",
