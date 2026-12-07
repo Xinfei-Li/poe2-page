@@ -36,6 +36,36 @@ const shotDir = path.resolve('.local', 'e2e-shots');
 mkdirSync(shotDir, { recursive: true });
 
 test.describe('PoE2.page Astro + Sveltia CMS interactive acceptance', () => {
+  test('lists each public filter destination once under pickup filters', async ({
+    page,
+    isMobile,
+  }) => {
+    const urls = [
+      'https://www.pathofexile.com/item-filter/ladder/follower/type/PoE2',
+      'https://www.filterblade.xyz/?game=Poe2',
+      'https://filtereditor.cn/',
+      'https://www.caimogu.cc/user/35425.html',
+      'https://www.caimogu.cc/user/63926.html',
+      'https://www.caimogu.cc/user/2369615.html',
+      'https://www.poe2ggg.com/modules/filter_share/download.html',
+      'https://www.jxpoe.cn/',
+      'https://www.bilibili.com/video/BV1yv7z6YEyp/',
+    ];
+    await page.goto('/');
+    const catalog = JSON.parse(
+      await page.locator('#poe2-catalog-data').innerText(),
+    ) as CatalogSite[];
+    if (isMobile) await page.locator('#btn-toggle-topics').click();
+    await page.locator('[data-group-filter="checking"]').click();
+    await page.locator('[data-topic-filter="filters"]').click();
+    for (const url of urls) {
+      expect(catalog.filter((site) => site.url === url)).toHaveLength(1);
+      const link = page.locator(`.website-card a[href="${url}"], a.website-card[href="${url}"]`);
+      await expect(link).toHaveCount(1);
+      await expect(link).toBeVisible();
+    }
+  });
+
   test('combines price checking, language and badges and clears empty results', async ({
     page,
     isMobile,
