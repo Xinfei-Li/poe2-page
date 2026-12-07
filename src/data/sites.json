@@ -417,6 +417,7 @@
   {
     "id": "filterblade",
     "title": "FilterBlade",
+    "hidden": false,
     "url": "https://www.filterblade.xyz/?game=Poe2",
     "description": "自定义掉落物品过滤器",
     "language": "en",
@@ -440,7 +441,7 @@
     ],
     "section": "websites",
     "position": 12,
-    "hidden": false
+    "homeGroup": "daily"
   },
   {
     "id": "poe-overlay-ii",
@@ -587,36 +588,6 @@
     ],
     "section": "websites",
     "position": 7,
-    "hidden": false
-  },
-  {
-    "id": "poe2-codex",
-    "title": "流放 Codex",
-    "url": "https://domistae.github.io/poe2-leveling/index.html",
-    "description": "剧情、终局与做装指南",
-    "language": "en",
-    "category": "攻略",
-    "serverScope": "universal",
-    "topics": [
-      "campaign",
-      "mechanics",
-      "database"
-    ],
-    "rating": {
-      "note": "domistae 的剧情清单按补丁标注章节、奖励和天赋点，可逐项对照流程。",
-      "fit": 5,
-      "reliability": 4,
-      "ease": 5
-    },
-    "mark": "CX",
-    "authorLabel": "个人站 · domistae",
-    "features": [
-      "剧情指引",
-      "终局攻略",
-      "做装指南"
-    ],
-    "section": "websites",
-    "position": 14,
     "hidden": false
   },
   {
@@ -791,6 +762,22 @@
     "requiresDownload": true
   },
   {
+    "id": "poe2-filter-ladder",
+    "title": "PoE2 官方物品过滤器榜单",
+    "url": "https://www.pathofexile.com/item-filter/ladder/follower/type/PoE2",
+    "description": "按关注人数浏览国际服物品过滤器。",
+    "language": "en",
+    "category": "过滤器",
+    "serverScope": "global",
+    "topics": [
+      "filters"
+    ],
+    "mark": "榜",
+    "section": "websites",
+    "position": 78,
+    "hidden": false
+  },
+  {
     "id": "poe2-skill-tree",
     "title": "PoE2 天赋规划",
     "url": "https://www.poe2.dev/skill-tree",
@@ -816,6 +803,36 @@
     ],
     "section": "websites",
     "position": 21,
+    "hidden": false
+  },
+  {
+    "id": "poe2-codex",
+    "title": "流放 Codex",
+    "url": "https://domistae.github.io/poe2-leveling/index.html",
+    "description": "剧情、终局与做装指南",
+    "language": "en",
+    "category": "攻略",
+    "serverScope": "universal",
+    "topics": [
+      "campaign",
+      "mechanics",
+      "database"
+    ],
+    "rating": {
+      "note": "domistae 的剧情清单按补丁标注章节、奖励和天赋点，可逐项对照流程。",
+      "fit": 5,
+      "reliability": 4,
+      "ease": 5
+    },
+    "mark": "CX",
+    "authorLabel": "个人站 · domistae",
+    "features": [
+      "剧情指引",
+      "终局攻略",
+      "做装指南"
+    ],
+    "section": "websites",
+    "position": 14,
     "hidden": false
   },
   {
@@ -1831,6 +1848,7 @@
   {
     "id": "poe2-filter",
     "title": "POE2 Filter",
+    "hidden": false,
     "url": "https://poe2filter.com/",
     "description": "在线生成和调整 POE2 物品过滤器。",
     "language": "en",
@@ -1839,20 +1857,20 @@
     "topics": [
       "filters"
     ],
-    "mark": "滤",
-    "section": "websites",
-    "position": 68,
-    "hidden": true,
     "rating": {
       "note": "过滤器网页列出示例和精简物品的规则，说明光柱颜色与地图标记的设计。需按自己的职业和阶段选取规则。",
       "fit": 4,
       "reliability": 3,
       "ease": 4
-    }
+    },
+    "mark": "滤",
+    "section": "websites",
+    "position": 68
   },
   {
     "id": "poe2craft-item-filter",
     "title": "POE2 Craft Filter",
+    "hidden": false,
     "url": "https://poe2craft.com/item-filter",
     "description": "物品过滤规则页面返回 404。",
     "language": "en",
@@ -1861,20 +1879,20 @@
     "topics": [
       "filters"
     ],
-    "mark": "滤",
-    "section": "websites",
-    "position": 69,
-    "hidden": true,
     "rating": {
       "note": "作者在 2025 年的更新帖给出此过滤器编辑地址；现带或不带尾斜杠均返回 404，官网首页已展示做装助手与资料库，未找到同一过滤器入口。",
       "fit": 1,
       "reliability": 3,
       "ease": 1
-    }
+    },
+    "mark": "滤",
+    "section": "websites",
+    "position": 69
   },
   {
     "id": "chromatic-poe",
     "title": "Chromatic PoE",
+    "hidden": false,
     "url": "https://github.com/jchantrell/chromatic-poe",
     "description": "开源 POE2 过滤器编辑器和桌面工具。",
     "language": "en",
@@ -1883,17 +1901,16 @@
     "topics": [
       "filters"
     ],
-    "mark": "滤",
-    "section": "websites",
-    "position": 70,
-    "hidden": true,
-    "requiresDownload": true,
     "rating": {
       "note": "Chromatic PoE 的仓库说明支持生成过滤器，提供网页与桌面版；作者标明仍是预发行，自动重载等本地功能需用桌面版。",
       "fit": 4,
       "reliability": 4,
       "ease": 3
-    }
+    },
+    "mark": "滤",
+    "section": "websites",
+    "position": 70,
+    "requiresDownload": true
   },
   {
     "id": "divine-view",
@@ -2054,6 +2071,106 @@
     }
   },
   {
+    "id": "amsco2-filter",
+    "title": "A大过滤",
+    "url": "https://www.caimogu.cc/user/35425.html",
+    "description": "amsco2 的踩蘑菇作者主页。",
+    "language": "zh-Hans",
+    "category": "过滤器",
+    "serverScope": "unknown",
+    "topics": [
+      "filters"
+    ],
+    "mark": "A",
+    "authorLabel": "作者 · amsco2",
+    "section": "websites",
+    "position": 79,
+    "hidden": false
+  },
+  {
+    "id": "wenzi-filter",
+    "title": "文子过滤",
+    "url": "https://www.caimogu.cc/user/63926.html",
+    "description": "文子的踩蘑菇作者主页。",
+    "language": "zh-Hans",
+    "category": "过滤器",
+    "serverScope": "unknown",
+    "topics": [
+      "filters"
+    ],
+    "mark": "文",
+    "authorLabel": "作者 · 文子",
+    "section": "websites",
+    "position": 80,
+    "hidden": false
+  },
+  {
+    "id": "tianshu-filter",
+    "title": "天枢过滤",
+    "url": "https://www.caimogu.cc/user/2369615.html",
+    "description": "滑铁卢之光的踩蘑菇作者主页。",
+    "language": "zh-Hans",
+    "category": "过滤器",
+    "serverScope": "unknown",
+    "topics": [
+      "filters"
+    ],
+    "mark": "枢",
+    "authorLabel": "作者 · 滑铁卢之光",
+    "section": "websites",
+    "position": 81,
+    "hidden": false
+  },
+  {
+    "id": "baicai-filter-share",
+    "title": "白菜工坊 · 过滤器分享",
+    "url": "https://www.poe2ggg.com/index.html#filter",
+    "description": "浏览白菜工坊分享的 PoE2 过滤器。",
+    "language": "zh-Hans",
+    "category": "过滤器",
+    "serverScope": "unknown",
+    "topics": [
+      "filters"
+    ],
+    "mark": "白",
+    "section": "websites",
+    "position": 82,
+    "hidden": false
+  },
+  {
+    "id": "jianxin-filter",
+    "title": "剑心过滤",
+    "url": "https://www.jxpoe.cn/",
+    "description": "剑心过滤站点入口。",
+    "language": "zh-Hans",
+    "category": "过滤器",
+    "serverScope": "unknown",
+    "topics": [
+      "filters"
+    ],
+    "mark": "剑",
+    "section": "websites",
+    "position": 83,
+    "hidden": false
+  },
+  {
+    "id": "xingxing-filter-video",
+    "title": "星星过滤器 · 远古回响更新（视频）",
+    "url": "https://www.bilibili.com/video/BV1yv7z6YEyp/",
+    "description": "【流放2】星星过滤器远古回响版本更新！",
+    "language": "zh-Hans",
+    "category": "过滤器",
+    "serverScope": "unknown",
+    "topics": [
+      "filters"
+    ],
+    "mark": "星",
+    "authorLabel": "UP主 · 迷失的星星777",
+    "section": "websites",
+    "position": 84,
+    "hidden": false
+  },
+  {
     "id": "poe2htc",
     "title": "POE2HTC",
     "url": "https://poe2htc.com/",
@@ -2073,7 +2190,7 @@
       "期望成本"
     ],
     "section": "websites",
-    "position": 78,
+    "position": 85,
     "hidden": true
   },
   {
@@ -2095,7 +2212,7 @@
       "通货面板"
     ],
     "section": "websites",
-    "position": 79,
+    "position": 86,
     "hidden": true
   },
   {
@@ -2118,7 +2235,7 @@
       "策略分享"
     ],
     "section": "websites",
-    "position": 80,
+    "position": 87,
     "hidden": true
   },
   {
@@ -2141,7 +2258,7 @@
       "坍塌模拟"
     ],
     "section": "websites",
-    "position": 81,
+    "position": 88,
     "hidden": true
   },
   {
@@ -2164,7 +2281,7 @@
       "条件分支"
     ],
     "section": "websites",
-    "position": 82,
+    "position": 89,
     "hidden": true
   }
 ]
