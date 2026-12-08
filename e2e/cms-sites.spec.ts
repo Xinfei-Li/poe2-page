@@ -20,7 +20,7 @@ async function localData(page: Page, name: string, value?: string) {
   );
 }
 
-async function openLocalEditor(page: Page) {
+async function openLocalEditor(page: Page, catalog?: typeof sites) {
   await page.addInitScript(() => {
     // The headless picker returns an OPFS directory, not an OS picker grant.
     // Select it again after reload instead of restoring a persisted picker grant.
@@ -42,6 +42,7 @@ async function openLocalEditor(page: Page) {
       ].map(async (path) => [path, await readFile(path, 'utf8')]),
     ),
   );
+  if (catalog) files['src/data/sites.json'] = JSON.stringify(catalog);
   await page.evaluate(async (files) => {
     const root = await (
       await navigator.storage.getDirectory()
@@ -319,4 +320,80 @@ test('a new local draft shows its own score only after saving', async ({ page, i
   expect(saved.find((s: { id: string }) => s.id === 'local-score-draft')).not.toHaveProperty(
     'cmsScore',
   );
+});
+
+test('reorders matching sites in their original slots across searches and filters', async ({
+  page,
+  isMobile,
+}, testInfo) => {
+  test.setTimeout(75000);
+  // Each move crosses at least one nonmatching row until the full-list regression.
+  const expected = ['Hit A', 'Hit B', 'Else C', 'Else D', 'Else E', 'Hit F'].map((title, i) => ({
+    ...sites[0],
+    id: 'fixture-' + i,
+    description: '',
+    category: 'Local',
+    url: 'https://example.test/' + i,
+    title,
+    hidden: i === 0 || i === 3 || i === 5,
+  }));
+  await openLocalEditor(page, expected);
+  const collection = page.getByRole('treeitem', { name: /^网站条目/ });
+  if (isMobile) await collection.click();
+  const query = page.getByLabel('搜索网站条目');
+  const filter = page.getByRole('button', { name: 'Filter', exact: true });
+  const reorder = page.getByRole('button', { name: 'Reorder Entries', exact: true });
+  const done = page.getByRole('button', { name: 'Done Reordering Entries' });
+  const toggleHidden = async () => {
+    await filter.click();
+    await page.getByRole('menuitemcheckbox', { name: '只看隐藏' }).click();
+    await page.keyboard.press('Escape');
+  };
+  const saved = async () => JSON.parse(await localData(page, 'sites.json'));
+  const move = async (slots: number[], term: string) => {
+    await query.fill(term);
+    await reorder.click();
+    const rows = page
+      .getByRole('row')
+      .filter({ has: page.getByRole('button', { name: 'Move Up' }) });
+    await expect(rows).toHaveCount(slots.length);
+    for (const [index, slot] of slots.entries())
+      await expect(rows.nth(index)).toContainText(expected[slot].title);
+    await expect(rows.first().getByRole('button', { name: 'Move Up' })).toBeDisabled();
+    await expect(rows.last().getByRole('button', { name: 'Move Down' })).toBeDisabled();
+    await expect(done).toBeDisabled();
+    await rows.nth(1).getByRole('button', { name: 'Move Up' }).click();
+    await done.click();
+    const [a, b] = slots;
+    [expected[a], expected[b]] = [expected[b], expected[a]];
+    await expect(query).toHaveValue(term);
+    await expect.poll(saved).toEqual(expected);
+  };
+  await move([0, 3, 5], '');
+  await move([3, 5], 'hIT');
+  await page.screenshot({ path: testInfo.outputPath('filtered-site-order.png') });
+  await toggleHidden();
+  await move([1, 3, 5], 'Hit');
+  await query.fill('absent search value');
+  await expect(reorder).toBeDisabled();
+  await query.fill('fixture-2');
+  await expect(reorder).toBeDisabled();
+  await query.fill('');
+  await reorder.click();
+  await page.getByRole('button', { name: 'Move Down' }).first().click();
+  await page.getByRole('button', { name: 'Cancel Reordering Entries' }).click();
+  await expect.poll(saved).toEqual(expected);
+  await move([0, 1, 2, 3, 4, 5], '');
+  await page.reload();
+  const login = page.getByRole('button', { name: 'Work with Local Repository' });
+  await expect(query.or(login)).toBeVisible();
+  if (await login.isVisible()) await login.click();
+  if (isMobile && (await collection.isVisible())) await collection.click();
+  await reorder.click();
+  const cells = page
+    .getByRole('row')
+    .filter({ has: page.getByRole('button', { name: 'Move Up' }) });
+  await expect(cells).toHaveCount(expected.length);
+  for (const [index, site] of expected.entries())
+    await expect(cells.nth(index)).toContainText(site.title);
 });
