@@ -1960,7 +1960,7 @@
   {
     "id": "path-of-trade",
     "title": "Path Of Trade",
-    "hidden": false,
+    "hidden": true,
     "url": "https://github.com/starsky123/Path_Of_Trade",
     "description": "POE2 中文游戏内查价工具。",
     "language": "zh-Hans",
