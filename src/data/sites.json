@@ -128,10 +128,11 @@
   {
     "id": "poe-overlay-ii",
     "title": "PoE Overlay II",
+    "primaryPurpose": "checking",
     "hidden": false,
     "url": "https://www.overwolf.com/app/kyusung4698-poe_overlay_ii",
     "description": "在游戏内估价并搜索市集",
-    "language": "en",
+    "language": "all",
     "category": "查价",
     "serverScope": "global",
     "topics": [
@@ -153,8 +154,7 @@
     "section": "websites",
     "position": 45,
     "homeGroup": "daily",
-    "requiresDownload": true,
-    "primaryPurpose": "checking"
+    "requiresDownload": true
   },
   {
     "id": "lpy-atlas-encyclopedia",
