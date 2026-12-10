@@ -4,11 +4,14 @@ import {topicGroups,topicGroupFor} from '../scripts/topics.ts';
 import rawNav from '../data/catalog.ts';
 import rawConfig from '../data/site-config.json';
 import Header from '../components/Header.astro';
+import ShareMetadata from '../components/ShareMetadata.astro';
 import ContactDialog from '../components/ContactDialog.astro';
 import SiteCard from '../components/SiteCard.astro';
 import PurposeGroups from '../components/PurposeGroups.astro';
 import {primaryPurposeFor} from '../scripts/purposes.ts';
 import Footer from '../components/Footer.astro';
+const pageTitle = 'PoE2.page · 流放之路 2 玩家导航';
+const pageDescription = 'PoE2.page 流放之路 2（Path of Exile 2）非官方玩家常用网站导航。';
 import {
 
   topicLabels,
@@ -40,11 +43,12 @@ const config: SitePublicConfig = {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="PoE2.page 流放之路 2（Path of Exile 2）非官方玩家常用网站导航。" />
+    <meta name="description" content={pageDescription} />
+    <ShareMetadata title={pageTitle} description={pageDescription} />
     <link rel="icon" type="image/svg+xml" href="/home/favicon.svg" />
     <link rel="preload" as="image" href="/home/world.webp" media="(min-width: 801px)" fetchpriority="high" />
     <link rel="preload" as="image" href="/home/world-mobile.webp" media="(max-width: 800px)" fetchpriority="high" />
-    <title>PoE2.page · 流放之路 2 玩家导航</title>
+    <title>{pageTitle}</title>
   </head>
   <body>
     <a class="skip-link" href="#directory-panel">跳到网站目录</a>
