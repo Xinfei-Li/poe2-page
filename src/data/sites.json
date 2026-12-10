@@ -532,66 +532,6 @@
     "requiresDownload": true
   },
   {
-    "id": "caimogu-poe2-cn",
-    "title": "踩蘑菇 · 国服",
-    "url": "https://poe2cn.caimogu.cc/",
-    "description": "国服资料、流派与攻略",
-    "language": "zh-Hans",
-    "category": "社区",
-    "serverScope": "china",
-    "topics": [
-      "community",
-      "database",
-      "builds",
-      "campaign"
-    ],
-    "rating": {
-      "note": "踩蘑菇的国服专区按章节、终局和职业整理社区攻略，可直接进入对应栏目。",
-      "fit": 4,
-      "reliability": 3,
-      "ease": 4
-    },
-    "mark": "蘑",
-    "features": [
-      "国服资料",
-      "流派分享",
-      "玩家讨论"
-    ],
-    "section": "websites",
-    "position": 8,
-    "hidden": false
-  },
-  {
-    "id": "caimogu-poe2",
-    "title": "踩蘑菇 · 国际服",
-    "url": "https://poe2.caimogu.cc/",
-    "description": "国际服资料与玩家攻略",
-    "language": "zh-Hans",
-    "category": "社区",
-    "serverScope": "global",
-    "topics": [
-      "community",
-      "database",
-      "builds",
-      "campaign"
-    ],
-    "rating": {
-      "note": "踩蘑菇国际服专区把百科、BD 和玩家攻略分栏，国际服玩家可直接按任务浏览。",
-      "fit": 4,
-      "reliability": 3,
-      "ease": 4
-    },
-    "mark": "蘑",
-    "features": [
-      "国际服资料",
-      "流派分享",
-      "玩家讨论"
-    ],
-    "section": "websites",
-    "position": 7,
-    "hidden": false
-  },
-  {
     "id": "craft-of-exile",
     "title": "Craft of Exile",
     "url": "https://www.craftofexile.com/?game=poe2",
@@ -1263,6 +1203,66 @@
     "position": 39,
     "hidden": false,
     "requiresDownload": true
+  },
+  {
+    "id": "caimogu-poe2",
+    "title": "踩蘑菇 · 国际服",
+    "url": "https://poe2.caimogu.cc/",
+    "description": "国际服资料与玩家攻略",
+    "language": "zh-Hans",
+    "category": "社区",
+    "serverScope": "global",
+    "topics": [
+      "community",
+      "database",
+      "builds",
+      "campaign"
+    ],
+    "rating": {
+      "note": "踩蘑菇国际服专区把百科、BD 和玩家攻略分栏，国际服玩家可直接按任务浏览。",
+      "fit": 4,
+      "reliability": 3,
+      "ease": 4
+    },
+    "mark": "蘑",
+    "features": [
+      "国际服资料",
+      "流派分享",
+      "玩家讨论"
+    ],
+    "section": "websites",
+    "position": 7,
+    "hidden": false
+  },
+  {
+    "id": "caimogu-poe2-cn",
+    "title": "踩蘑菇 · 国服",
+    "url": "https://poe2cn.caimogu.cc/",
+    "description": "国服资料、流派与攻略",
+    "language": "zh-Hans",
+    "category": "社区",
+    "serverScope": "china",
+    "topics": [
+      "community",
+      "database",
+      "builds",
+      "campaign"
+    ],
+    "rating": {
+      "note": "踩蘑菇的国服专区按章节、终局和职业整理社区攻略，可直接进入对应栏目。",
+      "fit": 4,
+      "reliability": 3,
+      "ease": 4
+    },
+    "mark": "蘑",
+    "features": [
+      "国服资料",
+      "流派分享",
+      "玩家讨论"
+    ],
+    "section": "websites",
+    "position": 8,
+    "hidden": false
   },
   {
     "id": "tutu-trade-lite",
