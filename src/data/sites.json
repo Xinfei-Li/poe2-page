@@ -2,6 +2,7 @@
   {
     "id": "poe2db",
     "title": "PoE2DB 编年史",
+    "hidden": false,
     "url": "https://poe2db.tw/cn/",
     "description": "装备、技能与词缀资料",
     "language": "all",
@@ -25,8 +26,7 @@
     ],
     "section": "websites",
     "position": 1,
-    "hidden": false,
-    "homeGroup": "essential"
+    "homeGroup": "daily"
   },
   {
     "id": "lakemem0ry-poe2-tools",
