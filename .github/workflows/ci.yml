@@ -21,7 +21,21 @@ jobs:
         run: node --experimental-strip-types scripts/validate-navigation.mjs
       - run: npm run format:check
       - run: npm run check
-      - run: npx playwright install --with-deps --only-shell chromium
+      - name: Read Playwright version
+        id: playwright-version
+        run: node -e "const fs = require('node:fs'); fs.appendFileSync(process.env.GITHUB_OUTPUT, 'version=' + require('playwright/package.json').version + '\n')"
+      - name: Cache Playwright browsers
+        id: playwright-cache
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-${{ runner.arch }}-playwright-${{ steps.playwright-version.outputs.version }}-chromium-shell
+      - name: Install Playwright browsers and system dependencies
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        run: npx playwright install --with-deps --only-shell chromium
+      - name: Install Playwright system dependencies
+        if: steps.playwright-cache.outputs.cache-hit == 'true'
+        run: npx playwright install-deps chromium
       - run: npm run test:e2e
       - name: Validate Cloudflare Worker bundle
         run: npx wrangler deploy --dry-run

@@ -1,6 +1,6 @@
 # PoE2.page
 
-PoE2.page 流放之路 2（Path of Exile 2）玩家导航站，采用 Astro 7、Sveltia CMS（GitHub OAuth）、轻量原生客户端脚本与 Cloudflare Workers 构建。原「市集存档」「异界天赋」「开荒指南」与 `xinfei.li` 入口均已独立拆分为单独项目，本站仅托管 `poe2.page`。详细分层见 [架构契约](docs/architecture.md) 与 [迁移契约](docs/astro-decap-migration.md)。
+PoE2.page 流放之路 2（Path of Exile 2）玩家导航站，采用 Astro 7、Sveltia CMS（GitHub OAuth）、轻量原生客户端脚本与 Cloudflare Workers 构建。原「市集存档」「异界天赋」「开荒指南」与 `xinfei.li` 入口均已独立拆分为单独项目，本站仅托管 `poe2.page`。详细分层见 [架构契约](docs/architecture.md) 与 [迁移契约](docs/astro-sveltia-migration.md)。
 
 ## 线上入口
 

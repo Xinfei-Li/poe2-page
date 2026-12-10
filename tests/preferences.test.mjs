@@ -2,11 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   STORAGE_KEY,
-  createNavigationBackup,
   emptyPreferences,
-  mergeNavigationBackup,
   normalizeWebsite,
-  parseNavigationBackup,
   persistPreferences,
   publicWebsiteUrl,
   readPreferences,
@@ -51,11 +48,12 @@ test('persistPreferences backs up unreadable storage before overwriting', () => 
   assert.equal(readPreferences(store.get(STORAGE_KEY) ?? null).size, 'medium');
 });
 
-test('navigation backup export, parse, and merge preserve personal sites and favorites', () => {
-  const prefs = {
+test('legacy localStorage read, persist, and reload preserve personal sites and hidden favorites', () => {
+  assert.equal(STORAGE_KEY, 'poe2.page.navigation.v1');
+  const legacy = {
     version: 1,
     size: 'small',
-    favorites: ['poe2db', 'custom:note1'],
+    favorites: ['poe2db', 'hidden-site', 'missing-site', 'custom:note1'],
     websites: [
       {
         id: 'custom:note1',
@@ -63,18 +61,43 @@ test('navigation backup export, parse, and merge preserve personal sites and fav
         url: 'https://example.org/note',
         description: '测试',
         language: 'zh-Hans',
-        category: '我的网站',
-        mark: '个人',
-        custom: true,
+        serverScope: 'universal',
+        topics: ['builds'],
+        submissionPending: true,
       },
     ],
   };
-  const backup = createNavigationBackup(prefs, '2026-11-30T00:00:00.000Z');
-  const parsed = parseNavigationBackup(JSON.stringify(backup));
-  const merged = mergeNavigationBackup(emptyPreferences(), parsed, rawNav.sites);
-  assert.equal(merged.summary.addedWebsites, 1);
-  assert.equal(merged.summary.addedFavorites, 2);
-  assert.equal(merged.preferences.websites[0].url, 'https://example.org/note');
+  const store = new Map([[STORAGE_KEY, JSON.stringify(legacy)]]);
+  const storage = {
+    getItem: (key) => store.get(key) ?? null,
+    setItem: (key, value) => store.set(key, value),
+  };
+  const prefs = readPreferences(storage.getItem(STORAGE_KEY));
+  assert.equal(prefs.version, 1);
+  assert.equal(prefs.size, 'small');
+  assert.deepEqual(prefs.favorites, legacy.favorites);
+  assert.deepEqual(prefs.websites, [
+    { ...legacy.websites[0], category: '我的网站', mark: '个人', custom: true },
+  ]);
+
+  // An intentional edit must keep old personal data and unavailable favorite IDs.
+  const edited = { ...prefs, size: 'large', favorites: [...prefs.favorites, 'new-favorite'] };
+  persistPreferences(storage, edited);
+  assert.deepEqual([...store.keys()], [STORAGE_KEY]);
+  assert.deepEqual(JSON.parse(storage.getItem(STORAGE_KEY)), edited);
+  const reloaded = readPreferences(storage.getItem(STORAGE_KEY));
+  assert.deepEqual(reloaded, edited);
+
+  // Use an explicit hidden catalog fixture so this never depends on live catalog contents.
+  const publicSite = { ...rawNav.sites.find((site) => site.id === 'poe2db'), hidden: false };
+  const catalog = [publicSite, { ...publicSite, id: 'hidden-site', hidden: true }];
+  const sections = buildDirectorySections(catalog, reloaded.websites, reloaded.favorites);
+  assert.deepEqual(
+    sections.find((section) => section.id === 'favorites').sites.map((site) => site.id),
+    ['poe2db', 'custom:note1'],
+  );
+  assert.ok(sections.every((section) => section.sites.every((site) => !site.hidden)));
+  assert.deepEqual(reloaded.favorites, [...legacy.favorites, 'new-favorite']);
 });
 
 test('publicWebsiteUrl rejects private IPs, localhost, and credentials', () => {
