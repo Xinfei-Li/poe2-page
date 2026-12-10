@@ -1368,17 +1368,35 @@ svg {
   color: var(--gold, #d9c18c);
 }
 .purpose-toggle {
-  display: block;
-  margin: 14px auto 0;
-  padding: 8px 20px;
-  border: 1px solid #b79a6255;
-  border-radius: 4px;
-  color: #e2dac8;
-  background: #1c2224;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  width: 100%;
+  min-height: 44px;
+  margin: 10px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  color: #cdbc96;
+  background: none;
+  box-shadow: none;
+  font:
+    400 12px/1.6 system-ui,
+    sans-serif;
+  letter-spacing: 0.06em;
   cursor: pointer;
 }
-.purpose-toggle:hover,
-.purpose-toggle:focus-visible {
-  border-color: #dfbe7a;
-  color: #fff2d1;
+.purpose-toggle::before,
+.purpose-toggle::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #a9906059 35%, #a990608a);
+}
+.purpose-toggle::after {
+  transform: scaleX(-1);
+}
+.purpose-toggle:hover {
+  color: #f3dfb4;
 }

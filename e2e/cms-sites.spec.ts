@@ -324,10 +324,13 @@ test('reorders matching sites in their original slots across searches and filter
   await expect.poll(saved).toEqual(expected);
   await move([0, 1, 2, 3, 4, 5], '');
   await page.reload();
-  const login = page.getByRole('button', { name: 'Work with Local Repository' });
-  await expect(query.or(login)).toBeVisible();
-  if (await login.isVisible()) await login.click();
-  if (isMobile && (await collection.isVisible())) await collection.click();
+  // The OPFS picker fixture always clears its stored grant on reload. Wait for
+  // login instead of mistaking the transient restored editor for a ready session.
+  await page.getByRole('button', { name: 'Work with Local Repository' }).click();
+  if (isMobile) {
+    await expect(collection.or(reorder)).toBeVisible();
+    if (await collection.isVisible()) await collection.click();
+  }
   await reorder.click();
   const cells = page
     .getByRole('row')

@@ -153,10 +153,12 @@ test('CMS single and batch moves preserve unrelated records; group sorting persi
   expected[1].primaryPurpose = 'news';
   await expect.poll(saved).toEqual(expected);
   await page.reload();
-  const login = page.getByRole('button', { name: 'Work with Local Repository' });
-  await expect(purpose.or(login)).toBeVisible();
-  if (await login.isVisible()) await login.click();
-  if (isMobile && (await collection.isVisible())) await collection.click();
+  // The OPFS picker fixture requires selecting the local repository again.
+  await page.getByRole('button', { name: 'Work with Local Repository' }).click();
+  if (isMobile) {
+    await expect(collection.or(purpose)).toBeVisible();
+    if (await collection.isVisible()) await collection.click();
+  }
   await purpose.selectOption('guides');
   await reorder.click();
   await expect(rows).toHaveCount(2);
