@@ -2,19 +2,19 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-test('wrangler.json binds poe2.page and SaaS test route (never xinfei.li or preview) without contact email/ratelimit bindings', () => {
+test('wrangler.json binds only poe2.page and the SaaS test route without preview or contact email/ratelimit bindings', () => {
   const raw = readFileSync(new URL('../wrangler.json', import.meta.url), 'utf8');
   const config = JSON.parse(raw);
   assert.equal(config.name, 'poe2-page');
   assert.equal(config.main, './src/server/worker.ts');
   assert.equal(config.preview_urls, false);
   assert.equal(config.env?.preview, undefined);
-  // xinfei.li is owned by standalone Worker xinfei-portal and must never be bound back here.
+  // Keep the complete route allowlist explicit so unrelated domains cannot be bound here.
   assert.deepEqual(config.routes, [
     { pattern: 'poe2.page', custom_domain: true },
     { pattern: '*/*', zone_name: 'poe2-page.trade' },
   ]);
-  assert.doesNotMatch(JSON.stringify(config.routes), /xinfei\.li/i);
+  assert.doesNotMatch(JSON.stringify(config.routes), /example\.com/i);
   assert.equal(config.assets?.directory, './dist');
   assert.equal(config.assets?.binding, 'ASSETS');
   assert.equal(config.assets?.run_worker_first, true);

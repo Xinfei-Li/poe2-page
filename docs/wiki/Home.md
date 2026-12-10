@@ -12,7 +12,7 @@ Poe2.page 是流放之路 2（Path of Exile 2）的非官方玩家导航站：�
 - **首页分组**：常用网站按查价与过滤、交易行情、角色构筑、攻略资料、其他工具、资讯社区六种主用途分组，每组默认显示前六个公开网站；另有最爱、每日推荐与核心必备区块。
 - **单正式环境**：只有 `main` → `poe2.page` 一个线上环境，不创建云端预览。日常验证在本地完成。
 
-原「市集存档」「异界天赋」「开荒指南」已拆分为独立项目，各自通过 Worker Routes 接管 `poe2.page` 上的原路径；`xinfei.li` 入口页也已拆为独立项目。本站不再提供留言板、私密联系表单或任何访客写入接口。
+原「市集存档」「异界天赋」「开荒指南」已拆分为独立项目，各自通过 Worker Routes 接管 `poe2.page` 上的原路径。本站不再提供留言板、私密联系表单或任何访客写入接口。
 
 ## 按需查阅
 
@@ -27,8 +27,6 @@ Poe2.page 是流放之路 2（Path of Exile 2）的非官方玩家导航站：�
 | 找到代码入口                   | [架构导览](https://github.com/Xinfei-Li/poe2-page/wiki/Architecture)         |
 | 理解界面与架构选择的依据       | [设计决定](https://github.com/Xinfei-Li/poe2-page/wiki/Design-decisions)     |
 | 确认存储边界与来源许可         | [数据与许可](https://github.com/Xinfei-Li/poe2-page/wiki/Data-and-licenses)  |
-
-侧栏「历史记录」中的网站整体评估、云端预览评审和 xinfei.li 入口页面描述的是已结束的阶段（旧 React/D1 架构、已删除的 `preview` 环境、已拆出的入口），仅供追溯，不代表现行行为。
 
 ## 文档维护方式
 

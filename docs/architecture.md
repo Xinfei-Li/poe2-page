@@ -4,7 +4,7 @@
 
 采用 Astro 7、TypeScript、零客户端框架原生脚本与 Cloudflare Workers（`@astrojs/cloudflare`），通过 Sveltia CMS + GitHub OAuth 维护静态真相源 `src/data/sites.json`。
 
-原「市集存档」「异界天赋」「开荒指南」已独立拆分为 3 个单独项目（`poe2-market`、`poe2-atlas`、`poe2-leveling-guide`），线上采用方案 A 通过 Cloudflare Worker Routes 接管各自原路径；`xinfei.li` 四按钮入口已独立拆分为单独项目 `Xinfei-Li/xinfei-portal`（Worker `xinfei-portal`）。本站 `poe2-page` Worker 仅绑定 `poe2.page`。
+原「市集存档」「异界天赋」「开荒指南」已独立拆分为 3 个单独项目（`poe2-market`、`poe2-atlas`、`poe2-leveling-guide`），线上采用方案 A 通过 Cloudflare Worker Routes 接管各自原路径。本站 `poe2-page` Worker 仅绑定 `poe2.page`。
 
 ## 目录职责
 
@@ -24,9 +24,9 @@
 ## 后端边界与多 Worker 隔离
 
 - `src/server/worker.ts` 作为自定义 Worker 入口，经 `src/server/edge-router.ts` 先执行域名与隔离路由拦截，再通过 `AsyncLocalStorage` 注入 `env` 并交给 `@astrojs/cloudflare/handler`：
-  - 非 `poe2.page`（含 `xinfei.li` 与未知 Host，开发用 `*.workers.dev` 与回环地址除外）返回 `404`；
-  - 已拆出的 `/market/*`、`/_market/*`、`/atlas/*`、`/poe2_*_(guide|codex).html` 以及退役路径 `/xinfei/*`、`/portal-assets/*` 返回 `404`；
-  - 其余路径交给 Astro 处理静态资产与 `/api/cms/*` 服务端路由；退役的 `/api/contact`、`/api/guestbook*` 已无对应路由，同样返回 `404`。
+  - 除 `poe2.page`、开发用 `*.workers.dev`、回环地址及 `EXTRA_ALLOWED_HOSTS` 显式配置的 Host 外，任何 Host 均返回 `404`；
+  - 已拆出的 `/market/*`、`/_market/*`、`/atlas/*`、`/poe2_*_(guide|codex).html` 返回 `404`；
+  - 其余路径交给 Astro 处理静态资产与 `/api/cms/*` 服务端路由；所有未知路径（包括已无对应路由的退役页面、资产与 `/api/contact`、`/api/guestbook*`）由 Astro 返回 `404`。
 - 旧 D1 数据库 `poe2-market` 原样保留在 Cloudflare 账号中，不删除任何数据；`poe2-page` 不再绑定该 D1。
 
 格式由 Prettier 固定，Git 换行使用 LF。依赖由根目录 `package-lock.json` 固定，干净环境使用 `npm ci`。

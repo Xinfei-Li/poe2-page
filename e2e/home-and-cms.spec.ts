@@ -794,7 +794,11 @@ test.describe('PoE2.page Astro + Sveltia CMS interactive acceptance', () => {
     for (const retiredOrSeparated of [
       '/xinfei',
       '/xinfei/',
+      '/xinfei/nested/path',
+      '/portal-assets',
+      '/portal-assets/',
       '/portal-assets/portal.css',
+      '/unknown/path',
       '/market/',
       '/_market/',
       '/atlas/',

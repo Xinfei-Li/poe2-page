@@ -7,7 +7,7 @@
 | 正式 | `main` | `poe2-page` | Astro `^7.4.13` + `@astrojs/cloudflare ^14.4.9` + Node 24 | [poe2.page](https://poe2.page) |
 
 - 项目采用**单正式环境**发布（`preview_urls: false`，不建云端 `preview` 环境），日常开发通过本地 `astro check`、单测、`astro build`、`wrangler deploy --dry-run` 与本地 Worker 烟雾验证，正式上线后配合 Cloudflare Workers 版本回退（`wrangler rollback`）保障恢复能力。
-- 主站 `poe2-page` **仅绑定 `poe2.page`**，禁止重新绑定 `xinfei.li`。`xinfei.li` 四按钮入口已独立拆分为单独项目（`Xinfei-Li/xinfei-portal`、独立 Worker `xinfei-portal`），本站 `src/server/edge-router.ts` 对 `xinfei.li`、未知 Host、`/xinfei/*` 与 `/portal-assets/*` 统一返回 404，不会误渲染入口页。
+- 主站 `poe2-page` **仅绑定 `poe2.page`**，不绑定无关域名。`src/server/edge-router.ts` 仅放行该主域名、开发用 `*.workers.dev`、回环地址及 `EXTRA_ALLOWED_HOSTS` 显式配置的 Host，其余 Host 一律返回 404；未知路径和退役页面、资产由 Astro 返回 404。
 - 方案 A 拆仓后的三个工具独立仓库（`poe2-market`、`poe2-atlas`、`poe2-leveling-guide`）各自以独立 Worker Routes 挂载至 `poe2.page` 对应路径；`src/server/edge-router.ts` 对 `/market/*`、`/_market/*`、`/atlas/*` 与 `/poe2_*_(guide|codex).html` 返回 404，避免本地或回落路由冲突。
 - 旧 D1 数据库 `poe2-market`（`78a33a77-81a0-4e68-a861-ff3552dbacf3`）**原样保留在 Cloudflare 账号中，不删除任何表或数据**；主站切换至 Git/Sveltia CMS 真相源（`src/data/sites.json`）后，`poe2-page` Worker 不再绑定该 D1。
 
