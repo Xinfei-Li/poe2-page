@@ -1,4 +1,6 @@
 import { ratingDimensions, validLevel, type EditorialRating } from '../scripts/rating.ts';
+import { isPrimaryPurpose } from '../scripts/purposes.ts';
+import type { TopicGroup } from '../scripts/topics.ts';
 export const NAVIGATION_SCHEMA_VERSION = 1 as const;
 export const NAVIGATION_STORAGE_KEY = 'poe2.page.navigation.v1' as const;
 export const NAVIGATION_BACKUP_FORMAT = 'poe2.page.navigation' as const;
@@ -58,6 +60,7 @@ export interface NavigationSite {
   artwork?: NavigationArtwork;
   serverScope?: ServerScope;
   topics?: SiteTopic[];
+  primaryPurpose?: TopicGroup;
   section: NavigationSection;
   position: number;
   hidden: boolean;
@@ -120,6 +123,7 @@ const allowedSiteKeys = new Set([
   'artwork',
   'serverScope',
   'topics',
+  'primaryPurpose',
   'section',
   'position',
   'hidden',
@@ -347,6 +351,8 @@ export function validateNavigationSite(value: unknown): NavigationSite | null {
     if (body.topics.length) topics = [...body.topics];
   }
 
+  const primaryPurpose = body.primaryPurpose;
+  if (primaryPurpose !== undefined && !isPrimaryPurpose(primaryPurpose)) return null;
   let homeGroup: HomeGroup | undefined;
   if (body.homeGroup !== undefined && body.homeGroup !== null && body.homeGroup !== '') {
     if (
@@ -390,6 +396,7 @@ export function validateNavigationSite(value: unknown): NavigationSite | null {
     ...(artwork !== undefined ? { artwork } : {}),
     ...(serverScope !== undefined ? { serverScope } : {}),
     ...(topics !== undefined ? { topics } : {}),
+    ...(isPrimaryPurpose(primaryPurpose) ? { primaryPurpose } : {}),
     section: body.section,
     position: position as number,
     hidden,

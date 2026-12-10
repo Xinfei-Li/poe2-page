@@ -31,3 +31,9 @@
 - 旧 D1 数据库 `poe2-market` 原样保留在 Cloudflare 账号中，不删除任何数据；`poe2-page` 不再绑定该 D1。
 
 格式由 Prettier 固定，Git 换行使用 LF。依赖由根目录 `package-lock.json` 固定，干净环境使用 `npm ci`。
+
+## 首页主用途与目录顺序
+
+`src/data/sites.json` 是站点及数组顺序的唯一数据源。可选字段 `primaryPurpose` 使用 `src/scripts/topics.ts` 的六个用途 key；`src/scripts/purposes.ts` 统一提供兼容预填、分组和默认六项规则，供静态首屏、客户端和构建后的 CMS 适配器使用。`topics` 保留多用途筛选，`homeGroup` 保留每日推荐及核心必备，旧 `position` 不参与数组重排。
+
+缺少主用途时取原 `topics` 中第一个可识别用途，无匹配暂归 `utilities`。不按评分或历史排序草案迁移，保留原数组顺序。Schema 拒绝非法主用途；CMS 格式器对未操作旧条目保留字段缺省状态。CMS 组内搜索排序使用原生数组位置事务，批量移组只更新选中条目的主用途，并在完整目录序列化时校验预期结果。

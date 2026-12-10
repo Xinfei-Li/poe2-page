@@ -26,7 +26,8 @@
     ],
     "section": "websites",
     "position": 1,
-    "homeGroup": "daily"
+    "homeGroup": "daily",
+    "primaryPurpose": "guides"
   },
   {
     "id": "lakemem0ry-poe2-tools",
@@ -58,7 +59,8 @@
     "position": 0,
     "hidden": false,
     "homeGroup": "daily",
-    "needsProxy": true
+    "needsProxy": true,
+    "primaryPurpose": "character"
   },
   {
     "id": "poe2lens",
@@ -88,7 +90,8 @@
     ],
     "section": "websites",
     "position": 6,
-    "hidden": false
+    "hidden": false,
+    "primaryPurpose": "checking"
   },
   {
     "id": "pob-cool-poe2",
@@ -116,7 +119,8 @@
     ],
     "section": "websites",
     "position": 34,
-    "hidden": false
+    "hidden": false,
+    "primaryPurpose": "character"
   },
   {
     "id": "baicai-workshop",
@@ -147,7 +151,8 @@
     ],
     "section": "websites",
     "position": 4,
-    "hidden": false
+    "hidden": false,
+    "primaryPurpose": "checking"
   },
   {
     "id": "lpy-atlas-encyclopedia",
@@ -177,7 +182,8 @@
     "section": "websites",
     "position": 25,
     "hidden": false,
-    "homeGroup": "daily"
+    "homeGroup": "daily",
+    "primaryPurpose": "guides"
   },
   {
     "id": "webpob",
@@ -207,7 +213,8 @@
     "section": "websites",
     "position": 31,
     "hidden": false,
-    "homeGroup": "daily"
+    "homeGroup": "daily",
+    "primaryPurpose": "character"
   },
   {
     "id": "pobr",
@@ -237,7 +244,8 @@
     "section": "websites",
     "position": 37,
     "hidden": false,
-    "homeGroup": "daily"
+    "homeGroup": "daily",
+    "primaryPurpose": "character"
   },
   {
     "id": "usagi-deals",
@@ -266,7 +274,8 @@
     "section": "websites",
     "position": 3,
     "hidden": false,
-    "homeGroup": "daily"
+    "homeGroup": "daily",
+    "primaryPurpose": "utilities"
   },
   {
     "id": "poe2-official",
@@ -294,7 +303,8 @@
     "section": "websites",
     "position": 5,
     "hidden": false,
-    "homeGroup": "essential"
+    "homeGroup": "essential",
+    "primaryPurpose": "news"
   },
   {
     "id": "poe2-trade",
@@ -323,7 +333,8 @@
     "section": "websites",
     "position": 9,
     "hidden": false,
-    "homeGroup": "essential"
+    "homeGroup": "essential",
+    "primaryPurpose": "trade"
   },
   {
     "id": "poe-ninja",
@@ -353,7 +364,8 @@
     "section": "websites",
     "position": 10,
     "hidden": false,
-    "homeGroup": "essential"
+    "homeGroup": "essential",
+    "primaryPurpose": "character"
   },
   {
     "id": "mobalytics",
@@ -382,7 +394,8 @@
     "section": "websites",
     "position": 11,
     "hidden": false,
-    "hasPaidFeatures": true
+    "hasPaidFeatures": true,
+    "primaryPurpose": "character"
   },
   {
     "id": "filterblade",
@@ -411,7 +424,8 @@
     ],
     "section": "websites",
     "position": 12,
-    "homeGroup": "daily"
+    "homeGroup": "daily",
+    "primaryPurpose": "checking"
   },
   {
     "id": "poe-overlay-ii",
@@ -441,7 +455,8 @@
     "section": "websites",
     "position": 45,
     "homeGroup": "daily",
-    "requiresDownload": true
+    "requiresDownload": true,
+    "primaryPurpose": "checking"
   },
   {
     "id": "cnpoe",
@@ -472,7 +487,8 @@
     ],
     "section": "websites",
     "position": 2,
-    "homeGroup": "daily"
+    "homeGroup": "daily",
+    "primaryPurpose": "checking"
   },
   {
     "id": "easy-farm",
@@ -500,7 +516,8 @@
     "section": "websites",
     "position": 44,
     "hidden": false,
-    "requiresDownload": true
+    "requiresDownload": true,
+    "primaryPurpose": "checking"
   },
   {
     "id": "poe-market-tool",
@@ -529,7 +546,8 @@
     "section": "websites",
     "position": 43,
     "hidden": false,
-    "requiresDownload": true
+    "requiresDownload": true,
+    "primaryPurpose": "trade"
   },
   {
     "id": "craft-of-exile",
@@ -558,7 +576,8 @@
     "section": "websites",
     "position": 15,
     "hidden": false,
-    "homeGroup": null
+    "homeGroup": null,
+    "primaryPurpose": "character"
   },
   {
     "id": "pob2",
@@ -588,7 +607,8 @@
     "position": 16,
     "hidden": false,
     "requiresDownload": true,
-    "homeGroup": null
+    "homeGroup": null,
+    "primaryPurpose": "character"
   },
   {
     "id": "hideoutshowcase-poe2",
@@ -615,7 +635,8 @@
     ],
     "section": "websites",
     "position": 17,
-    "hidden": false
+    "hidden": false,
+    "primaryPurpose": "utilities"
   },
   {
     "id": "poecurrency-cn",
@@ -643,7 +664,8 @@
     ],
     "section": "websites",
     "position": 18,
-    "hidden": false
+    "hidden": false,
+    "primaryPurpose": "trade"
   },
   {
     "id": "poe2-wiki",
@@ -672,7 +694,8 @@
     ],
     "section": "websites",
     "position": 19,
-    "hidden": false
+    "hidden": false,
+    "primaryPurpose": "guides"
   },
   {
     "id": "exiled-exchange-2",
@@ -700,7 +723,8 @@
     "section": "websites",
     "position": 20,
     "hidden": false,
-    "requiresDownload": true
+    "requiresDownload": true,
+    "primaryPurpose": "checking"
   },
   {
     "id": "poe2-filter-ladder",
@@ -716,7 +740,8 @@
     "mark": "榜",
     "section": "websites",
     "position": 78,
-    "hidden": false
+    "hidden": false,
+    "primaryPurpose": "checking"
   },
   {
     "id": "poe2-skill-tree",
@@ -744,7 +769,8 @@
     ],
     "section": "websites",
     "position": 21,
-    "hidden": false
+    "hidden": false,
+    "primaryPurpose": "character"
   },
   {
     "id": "poe2-codex",
@@ -774,7 +800,8 @@
     ],
     "section": "websites",
     "position": 14,
-    "hidden": false
+    "hidden": false,
+    "primaryPurpose": "guides"
   },
   {
     "id": "poe2-skills",
@@ -802,7 +829,8 @@
     ],
     "section": "websites",
     "position": 22,
-    "hidden": false
+    "hidden": false,
+    "primaryPurpose": "guides"
   },
   {
     "id": "lootcharts-poe2",
@@ -830,7 +858,8 @@
     ],
     "section": "websites",
     "position": 32,
-    "hidden": false
+    "hidden": false,
+    "primaryPurpose": "trade"
   },
   {
     "id": "yile-filter",
@@ -857,7 +886,8 @@
     ],
     "section": "websites",
     "position": 23,
-    "hidden": false
+    "hidden": false,
+    "primaryPurpose": "checking"
   },
   {
     "id": "poe2-cn-official",
@@ -884,7 +914,8 @@
     ],
     "section": "websites",
     "position": 24,
-    "hidden": false
+    "hidden": false,
+    "primaryPurpose": "news"
   },
   {
     "id": "devilcat-poe2",
@@ -914,7 +945,8 @@
     ],
     "section": "websites",
     "position": 33,
-    "hidden": false
+    "hidden": false,
+    "primaryPurpose": "character"
   },
   {
     "id": "demoncat-poe2-portal",
@@ -944,7 +976,8 @@
     "section": "websites",
     "position": 26,
     "hidden": false,
-    "needsProxy": true
+    "needsProxy": true,
+    "primaryPurpose": "guides"
   },
   {
     "id": "guigui-poe2-guide",
@@ -975,7 +1008,8 @@
     ],
     "section": "websites",
     "position": 27,
-    "hidden": false
+    "hidden": false,
+    "primaryPurpose": "guides"
   },
   {
     "id": "sulo-temple-planner",
@@ -1003,7 +1037,8 @@
     ],
     "section": "websites",
     "position": 28,
-    "hidden": false
+    "hidden": false,
+    "primaryPurpose": "utilities"
   },
   {
     "id": "yiguoyu-poe2-docs",
@@ -1032,7 +1067,8 @@
     ],
     "section": "websites",
     "position": 29,
-    "hidden": false
+    "hidden": false,
+    "primaryPurpose": "guides"
   },
   {
     "id": "aming-campaign-doc",
@@ -1060,7 +1096,8 @@
     ],
     "section": "websites",
     "position": 30,
-    "hidden": false
+    "hidden": false,
+    "primaryPurpose": "guides"
   },
   {
     "id": "poe-magic-academy-doc",
@@ -1090,7 +1127,8 @@
     ],
     "section": "websites",
     "position": 35,
-    "hidden": false
+    "hidden": false,
+    "primaryPurpose": "guides"
   },
   {
     "id": "thesettle-shop-poe2",
@@ -1118,7 +1156,8 @@
     ],
     "section": "websites",
     "position": 36,
-    "hidden": false
+    "hidden": false,
+    "primaryPurpose": "trade"
   },
   {
     "id": "workbuddy-beasts",
@@ -1144,7 +1183,8 @@
     ],
     "section": "websites",
     "position": 37,
-    "hidden": false
+    "hidden": false,
+    "primaryPurpose": "guides"
   },
   {
     "id": "exiledb",
@@ -1173,7 +1213,8 @@
     ],
     "section": "websites",
     "position": 38,
-    "hidden": false
+    "hidden": false,
+    "primaryPurpose": "character"
   },
   {
     "id": "shiji-luopan",
@@ -1202,7 +1243,8 @@
     "section": "websites",
     "position": 39,
     "hidden": false,
-    "requiresDownload": true
+    "requiresDownload": true,
+    "primaryPurpose": "checking"
   },
   {
     "id": "caimogu-poe2",
@@ -1232,7 +1274,8 @@
     ],
     "section": "websites",
     "position": 7,
-    "hidden": false
+    "hidden": false,
+    "primaryPurpose": "news"
   },
   {
     "id": "caimogu-poe2-cn",
@@ -1262,7 +1305,8 @@
     ],
     "section": "websites",
     "position": 8,
-    "hidden": false
+    "hidden": false,
+    "primaryPurpose": "news"
   },
   {
     "id": "tutu-trade-lite",
@@ -1291,7 +1335,8 @@
     "section": "websites",
     "position": 40,
     "hidden": false,
-    "requiresDownload": true
+    "requiresDownload": true,
+    "primaryPurpose": "checking"
   },
   {
     "id": "poe2-market-radar",
@@ -1319,7 +1364,8 @@
     ],
     "section": "websites",
     "position": 41,
-    "hidden": false
+    "hidden": false,
+    "primaryPurpose": "trade"
   },
   {
     "id": "poe-ninja-mirror",
@@ -1345,7 +1391,8 @@
     ],
     "section": "websites",
     "position": 42,
-    "hidden": false
+    "hidden": false,
+    "primaryPurpose": "character"
   },
   {
     "id": "sidekick",
@@ -1374,7 +1421,8 @@
     "section": "websites",
     "position": 46,
     "hidden": false,
-    "requiresDownload": true
+    "requiresDownload": true,
+    "primaryPurpose": "checking"
   },
   {
     "id": "bahamut-poe2",
@@ -1404,7 +1452,8 @@
     "section": "websites",
     "position": 13,
     "hidden": false,
-    "needsProxy": true
+    "needsProxy": true,
+    "primaryPurpose": "news"
   },
   {
     "id": "ggg-news",
@@ -1426,7 +1475,8 @@
       "fit": 3,
       "reliability": 5,
       "ease": 5
-    }
+    },
+    "primaryPurpose": "news"
   },
   {
     "id": "ggg-patch-notes",
@@ -1448,7 +1498,8 @@
       "fit": 2,
       "reliability": 5,
       "ease": 5
-    }
+    },
+    "primaryPurpose": "news"
   },
   {
     "id": "ggg-forum",
@@ -1470,7 +1521,8 @@
       "fit": 4,
       "reliability": 4,
       "ease": 5
-    }
+    },
+    "primaryPurpose": "news"
   },
   {
     "id": "ggg-poe2-forum",
@@ -1492,7 +1544,8 @@
       "fit": 5,
       "reliability": 5,
       "ease": 5
-    }
+    },
+    "primaryPurpose": "news"
   },
   {
     "id": "poe2-standard-ladder",
@@ -1514,7 +1567,8 @@
       "fit": 5,
       "reliability": 5,
       "ease": 4
-    }
+    },
+    "primaryPurpose": "news"
   },
   {
     "id": "reddit-poe2",
@@ -1536,7 +1590,8 @@
       "fit": 4,
       "reliability": 3,
       "ease": 5
-    }
+    },
+    "primaryPurpose": "news"
   },
   {
     "id": "reddit-poe2-builds",
@@ -1558,7 +1613,8 @@
       "fit": 4,
       "reliability": 3,
       "ease": 5
-    }
+    },
+    "primaryPurpose": "character"
   },
   {
     "id": "caimogu-poe2-circle",
@@ -1580,7 +1636,8 @@
       "fit": 4,
       "reliability": 3,
       "ease": 5
-    }
+    },
+    "primaryPurpose": "news"
   },
   {
     "id": "bahamut-poe1",
@@ -1602,7 +1659,8 @@
       "fit": 3,
       "reliability": 3,
       "ease": 5
-    }
+    },
+    "primaryPurpose": "news"
   },
   {
     "id": "ggg-tracker",
@@ -1624,7 +1682,8 @@
       "fit": 3,
       "reliability": 4,
       "ease": 4
-    }
+    },
+    "primaryPurpose": "news"
   },
   {
     "id": "poe2-ninja-builds",
@@ -1646,7 +1705,8 @@
       "fit": 5,
       "reliability": 4,
       "ease": 5
-    }
+    },
+    "primaryPurpose": "character"
   },
   {
     "id": "poe2fun-currency",
@@ -1668,7 +1728,8 @@
       "fit": 4,
       "reliability": 3,
       "ease": 4
-    }
+    },
+    "primaryPurpose": "trade"
   },
   {
     "id": "poe2-scout",
@@ -1690,7 +1751,8 @@
       "fit": 4,
       "reliability": 4,
       "ease": 4
-    }
+    },
+    "primaryPurpose": "trade"
   },
   {
     "id": "poe-dat-viewer",
@@ -1712,7 +1774,8 @@
       "fit": 4,
       "reliability": 4,
       "ease": 2
-    }
+    },
+    "primaryPurpose": "guides"
   },
   {
     "id": "maxroll-poe2",
@@ -1734,7 +1797,8 @@
       "fit": 4,
       "reliability": 3,
       "ease": 5
-    }
+    },
+    "primaryPurpose": "character"
   },
   {
     "id": "d2core-poe2",
@@ -1756,7 +1820,8 @@
     },
     "mark": "核",
     "section": "websites",
-    "position": 63
+    "position": 63,
+    "primaryPurpose": "character"
   },
   {
     "id": "pobzh-poe2",
@@ -1778,7 +1843,8 @@
     },
     "mark": "BD",
     "section": "websites",
-    "position": 64
+    "position": 64,
+    "primaryPurpose": "character"
   },
   {
     "id": "bahamut-poe2-permanent-rewards",
@@ -1800,7 +1866,8 @@
     },
     "mark": "支",
     "section": "websites",
-    "position": 65
+    "position": 65,
+    "primaryPurpose": "guides"
   },
   {
     "id": "poe2-re",
@@ -1822,7 +1889,8 @@
     },
     "mark": "RE",
     "section": "websites",
-    "position": 66
+    "position": 66,
+    "primaryPurpose": "utilities"
   },
   {
     "id": "poe2re-netlify",
@@ -1844,7 +1912,8 @@
       "fit": 4,
       "reliability": 4,
       "ease": 5
-    }
+    },
+    "primaryPurpose": "utilities"
   },
   {
     "id": "poe2-filter",
@@ -1866,7 +1935,8 @@
     },
     "mark": "滤",
     "section": "websites",
-    "position": 68
+    "position": 68,
+    "primaryPurpose": "checking"
   },
   {
     "id": "poe2craft-item-filter",
@@ -1888,7 +1958,8 @@
     },
     "mark": "滤",
     "section": "websites",
-    "position": 69
+    "position": 69,
+    "primaryPurpose": "checking"
   },
   {
     "id": "chromatic-poe",
@@ -1911,7 +1982,8 @@
     "mark": "滤",
     "section": "websites",
     "position": 70,
-    "requiresDownload": true
+    "requiresDownload": true,
+    "primaryPurpose": "checking"
   },
   {
     "id": "divine-view",
@@ -1933,7 +2005,8 @@
       "fit": 3,
       "reliability": 4,
       "ease": 3
-    }
+    },
+    "primaryPurpose": "character"
   },
   {
     "id": "poe2-price-patch",
@@ -1956,7 +2029,8 @@
     "mark": "价",
     "section": "websites",
     "position": 72,
-    "requiresDownload": true
+    "requiresDownload": true,
+    "primaryPurpose": "trade"
   },
   {
     "id": "path-of-trade",
@@ -1979,7 +2053,8 @@
     "mark": "查",
     "section": "websites",
     "position": 73,
-    "requiresDownload": true
+    "requiresDownload": true,
+    "primaryPurpose": "trade"
   },
   {
     "id": "lailloken-ui",
@@ -2002,7 +2077,8 @@
       "fit": 4,
       "reliability": 4,
       "ease": 2
-    }
+    },
+    "primaryPurpose": "utilities"
   },
   {
     "id": "poe-lurker",
@@ -2025,7 +2101,8 @@
       "fit": 4,
       "reliability": 4,
       "ease": 2
-    }
+    },
+    "primaryPurpose": "trade"
   },
   {
     "id": "ggg-developer-docs",
@@ -2047,7 +2124,8 @@
       "fit": 5,
       "reliability": 5,
       "ease": 5
-    }
+    },
+    "primaryPurpose": "news"
   },
   {
     "id": "libggpk3",
@@ -2069,7 +2147,8 @@
       "fit": 4,
       "reliability": 4,
       "ease": 2
-    }
+    },
+    "primaryPurpose": "guides"
   },
   {
     "id": "amsco2-filter",
@@ -2086,7 +2165,8 @@
     "authorLabel": "作者 · amsco2",
     "section": "websites",
     "position": 79,
-    "hidden": false
+    "hidden": false,
+    "primaryPurpose": "checking"
   },
   {
     "id": "wenzi-filter",
@@ -2103,7 +2183,8 @@
     "authorLabel": "作者 · 文子",
     "section": "websites",
     "position": 80,
-    "hidden": false
+    "hidden": false,
+    "primaryPurpose": "checking"
   },
   {
     "id": "tianshu-filter",
@@ -2120,7 +2201,8 @@
     "authorLabel": "作者 · 滑铁卢之光",
     "section": "websites",
     "position": 81,
-    "hidden": false
+    "hidden": false,
+    "primaryPurpose": "checking"
   },
   {
     "id": "baicai-filter-share",
@@ -2136,7 +2218,8 @@
     "mark": "白",
     "section": "websites",
     "position": 82,
-    "hidden": false
+    "hidden": false,
+    "primaryPurpose": "checking"
   },
   {
     "id": "jianxin-filter",
@@ -2152,7 +2235,8 @@
     "mark": "剑",
     "section": "websites",
     "position": 83,
-    "hidden": false
+    "hidden": false,
+    "primaryPurpose": "checking"
   },
   {
     "id": "xingxing-filter-video",
@@ -2169,6 +2253,7 @@
     "authorLabel": "UP主 · 迷失的星星777",
     "section": "websites",
     "position": 84,
-    "hidden": false
+    "hidden": false,
+    "primaryPurpose": "checking"
   }
 ]

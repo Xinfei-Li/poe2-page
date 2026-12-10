@@ -1,4 +1,8 @@
-function searchSiteEntries(entries, locale, query) {
+function searchSiteEntries(entries, locale, query, purpose = 'all') {
+  if (purpose !== 'all')
+    entries = entries.filter(
+      (entry) => primaryPurposeFor(entry.locales[locale].content) === purpose,
+    );
   const term = query?.trim().toLowerCase();
   if (!term) return entries;
 

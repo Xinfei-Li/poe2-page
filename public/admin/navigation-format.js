@@ -5,7 +5,9 @@ const flags = ['needsProxy', 'requiresDownload', 'hasPaidFeatures'];
 function readSite(site) {
   const absent = flags.filter((field) => !(field in site));
   if (site.homeGroup === null) absent.push('homeGroup');
-  return { ...site, cmsEmptyFields: absent.join(',') };
+  const primaryPurpose = window.primaryPurposeFor(site);
+  if (!site.primaryPurpose) absent.push('primaryPurpose:' + primaryPurpose);
+  return { ...site, primaryPurpose, cmsEmptyFields: absent.join(',') };
 }
 
 function writeSite({ cmsEmptyFields, cmsScore, ...site }) {
@@ -14,6 +16,7 @@ function writeSite({ cmsEmptyFields, cmsScore, ...site }) {
     if (original.includes(flag) && site[flag] === false) delete site[flag];
   }
   if (original.includes('homeGroup') && !site.homeGroup) site.homeGroup = null;
+  if (original.includes('primaryPurpose:' + site.primaryPurpose)) delete site.primaryPurpose;
   return site;
 }
 

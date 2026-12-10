@@ -46,7 +46,7 @@ export const serverScopeLabels: Record<ServerScope, string> = {
   unknown: '待核实',
 };
 
-import type { SiteTopic } from './topics.ts';
+import type { SiteTopic, TopicGroup } from './topics.ts';
 export { siteTopics, topicLabels, type SiteTopic } from './topics.ts';
 
 export type CardSize = 'large' | 'medium' | 'small';
@@ -74,6 +74,7 @@ export interface CatalogSite {
   artwork?: 'trade' | 'atlas' | 'leveling' | 'regex';
   serverScope?: ServerScope;
   topics?: SiteTopic[];
+  primaryPurpose?: TopicGroup;
   section: 'websites' | 'tools';
   position: number;
   hidden: boolean;
@@ -103,6 +104,7 @@ export interface Website {
   features?: string[];
   serverScope?: ServerScope;
   topics?: SiteTopic[];
+  primaryPurpose?: TopicGroup;
   homeGroup?: HomeGroup;
   needsProxy?: boolean;
   requiresDownload?: boolean;
