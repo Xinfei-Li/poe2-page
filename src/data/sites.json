@@ -119,37 +119,6 @@
     "hidden": false
   },
   {
-    "id": "cnpoe",
-    "title": "流放工坊",
-    "hidden": false,
-    "url": "https://cnpoe.com/poe2",
-    "description": "正则、汉化与工具导航",
-    "language": "zh-Hans",
-    "category": "工具",
-    "serverScope": "universal",
-    "topics": [
-      "regex",
-      "database",
-      "toolbox"
-    ],
-    "rating": {
-      "note": "狮子歌哥烦恼风的 PoE2 专区集中提供正则、汉化与工具入口，网页直达。",
-      "fit": 4,
-      "reliability": 3,
-      "ease": 4
-    },
-    "mark": "工",
-    "authorLabel": "作者 · 狮子歌哥烦恼风",
-    "features": [
-      "正则工坊",
-      "汉化资源",
-      "社区工具"
-    ],
-    "section": "websites",
-    "position": 2,
-    "homeGroup": "daily"
-  },
-  {
     "id": "baicai-workshop",
     "title": "白菜工坊",
     "url": "https://www.poe2ggg.com/",
@@ -473,6 +442,37 @@
     "position": 45,
     "homeGroup": "daily",
     "requiresDownload": true
+  },
+  {
+    "id": "cnpoe",
+    "title": "流放工坊",
+    "hidden": false,
+    "url": "https://cnpoe.com/poe2",
+    "description": "正则、汉化与工具导航",
+    "language": "zh-Hans",
+    "category": "工具",
+    "serverScope": "universal",
+    "topics": [
+      "regex",
+      "database",
+      "toolbox"
+    ],
+    "rating": {
+      "note": "狮子歌哥烦恼风的 PoE2 专区集中提供正则、汉化与工具入口，网页直达。",
+      "fit": 4,
+      "reliability": 3,
+      "ease": 4
+    },
+    "mark": "工",
+    "authorLabel": "作者 · 狮子歌哥烦恼风",
+    "features": [
+      "正则工坊",
+      "汉化资源",
+      "社区工具"
+    ],
+    "section": "websites",
+    "position": 2,
+    "homeGroup": "daily"
   },
   {
     "id": "easy-farm",
