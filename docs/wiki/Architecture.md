@@ -1,18 +1,28 @@
 # 架构导览
 
-本页面向维护者说明 `poe2-page` 目录分层与修改入口，完整契约见 [docs/architecture.md](https://github.com/Xinfei-Li/poe2-page/blob/main/docs/architecture.md)。
+本页面向维护者说明 `poe2-page` 的目录分工与修改入口，完整契约见 [docs/architecture.md](https://github.com/Xinfei-Li/poe2-page/blob/main/docs/architecture.md)。
 
-项目采用 React 19 + Vite + TypeScript、React Router Data Mode、shadcn/Radix 共享组件（`packages/ui`）与 Cloudflare Workers/D1。原「市集存档」「异界天赋」「开荒指南」已独立拆分至 `poe2-market`、`poe2-atlas`、`poe2-leveling-guide` 三个独立项目，线上通过 Cloudflare Worker Routes 接管各自原路径。
+项目采用 Astro 7 + TypeScript、零框架的原生客户端脚本、Sveltia CMS（GitHub OAuth）与 Cloudflare Workers（`@astrojs/cloudflare`）。公共目录保存在 Git 中，没有数据库；原「市集存档」「异界天赋」「开荒指南」已拆分至 `poe2-market`、`poe2-atlas`、`poe2-leveling-guide` 独立项目，线上通过 Cloudflare Worker Routes 接管各自原路径。
 
 ## 模块与入口
 
-| 模块                 | 位置                                                       |
-| -------------------- | ---------------------------------------------------------- |
-| 首页与后台前端       | `apps/home/src`（`app` / `pages` / `features` / `styles`） |
-| 首页数据与共用校验   | `apps/home/data`、`apps/home/shared`                       |
-| 首页 API、登录与鉴权 | `apps/home/server`（`/api/*`、`/login`、`/logout`）        |
-| 共享基础 UI 组件     | `packages/ui`                                              |
-| `xinfei.li` 入口页   | `apps/portal`                                              |
-| 根路由与部署配置     | `worker.ts`、`wrangler.json`                               |
+| 模块                       | 位置                                                                              |
+| -------------------------- | --------------------------------------------------------------------------------- |
+| 目录数据                   | `src/data/sites.json`（站点与顺序）、`src/data/navigation.json`（分类与推荐标注） |
+| 站点公开配置               | `src/data/site-config.json`（联系方式、监控入口）                                 |
+| 首页                       | `src/pages/index.astro` 与 `src/components/*.astro`                               |
+| 客户端脚本与共用规则       | `src/scripts/`（筛选、用途分组、评分、本地偏好 `poe2.page.navigation.v1`）        |
+| 样式                       | `src/styles/home.css`                                                             |
+| CMS OAuth 路由             | `src/pages/api/cms/auth.ts`、`src/pages/api/cms/callback.ts`                      |
+| Worker 入口、域名边界      | `src/server/worker.ts`、`src/server/edge-router.ts`                               |
+| 目录 Schema 与校验         | `src/server/navigation-schema.ts`、`scripts/validate-navigation.mjs`              |
+| Sveltia CMS 编辑器与适配器 | `public/admin/`；构建前由 `scripts/prepare-cms.mjs` 复制并修补供应商包            |
+| 部署配置                   | 根目录 `wrangler.json`（唯一生产 Worker 配置）                                    |
 
-依赖方向固定为 `app -> pages -> features -> 通用层 -> packages/ui`，由 `npm run check:architecture` 自动守卫。
+`src/server/worker.ts` 先经 `edge-router.ts` 拦截非 `poe2.page` 的 Host、已拆出工具的路径和退役路由（均返回 404），再交给 Astro 处理静态资产与 `/api/cms/*`。
+
+## 修改提示
+
+- 首页用途分组、默认六项和兼容预填统一在 `src/scripts/purposes.ts`，首页、客户端与 CMS 适配器共用，不要各自复制规则。
+- `scripts/prepare-cms.mjs` 用 SHA-256 锁定 Sveltia CMS 5.6.2 的供应商包，再做少量字符串补丁。升级 CMS 时哈希校验会失败，需要逐项核对补丁仍然成立。
+- 不直接编辑 `dist` 或 `public/admin/vendor`，两者都是构建产物。

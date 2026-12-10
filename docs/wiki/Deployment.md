@@ -28,7 +28,7 @@ node --experimental-strip-types scripts/validate-navigation.mjs
 
 ## 必需的线上配置（本机执行，请勿在聊天中发送任何密钥）
 
-配置缺失时 `/api/cms/*` 与 `/api/contact` 均按 fail-closed 返回 `503`，前台联系表单提交按钮保持禁用，绝不伪造成功：
+配置缺失时 `/api/cms/*` 按 fail-closed 返回 `503`，后台无法远程登录，但首页不受影响：
 
 1. **Sveltia CMS GitHub OAuth（`/api/cms/auth` + `/api/cms/callback`）**
    - 在 GitHub 创建 OAuth App：
@@ -42,22 +42,7 @@ node --experimental-strip-types scripts/validate-navigation.mjs
      # 可选独立签名密钥（未设时由 GITHUB_OAUTH_CLIENT_SECRET 经域隔离派生）
      npx wrangler secret put CMS_OAUTH_COOKIE_SECRET
      ```
-2. **私密联系表单人机验证（Cloudflare Turnstile）**
-   - 在 Cloudflare Turnstile 为域名 `poe2.page` 创建站点密钥对：
-     - 前台公开 Site Key：在构建环境设置 `PUBLIC_TURNSTILE_SITE_KEY`（或写入 `src/data/site-config.json` 的 `turnstileSiteKey`）。
-     - 后端 Secret Key 在本机终端设置：
-       ```sh
-       npx wrangler secret put TURNSTILE_SECRET_KEY
-       ```
-3. **私密联系表单发信（优先 Cloudflare Email 已验证收件地址）**
-   - 在 Cloudflare Email Service / Email Routing 为发信域名完成 SPF/DKIM/DMARC 校验，并验证收件人邮箱。
-   - 在根目录 `wrangler.json` 的 `send_email[0]` 补齐 `"destination_address": "<已验证收件邮箱>"`，在平台层锁定固定收件人防中继。
-   - 在本机终端设置固定收件人与发件人 Secret（公开展示邮箱按需配置 `PUBLIC_CONTACT_EMAIL` 或 `src/data/site-config.json`）：
-     ```sh
-     npx wrangler secret put CONTACT_TO_EMAIL
-     npx wrangler secret put CONTACT_FROM_EMAIL
-     ```
-4. **轻量监控（不新建仪表盘或监控 D1）**
+2. **轻量监控（不新建仪表盘或监控 D1）**
    - 服务端请求与错误日志：已通过 `wrangler.json` 开启 `"observability": { "enabled": true }`，直接在 Cloudflare Dashboard → Workers & Pages → `poe2-page` → **Observability** 查看。
    - 前端访问统计：直接在 Cloudflare Dashboard 为 `poe2.page` 启用 **Web Analytics**。
 
@@ -72,7 +57,7 @@ npx wrangler deploy --dry-run
 node scripts/smoke.mjs https://poe2.page
 ```
 
-线上只读检查仅发送 `GET`，不执行页面脚本、不登录、不发送真实邮件。
+线上只读检查仅发送 `GET`，不执行页面脚本、不登录。本站没有访客写入接口（原留言板与私密联系表单已退役，联系方式改为静态展示）。
 
 ## 回退
 

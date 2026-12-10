@@ -11,7 +11,7 @@
 - `wrangler`: `^4.166.0`
 - Sveltia CMS: `5.6.2`（`package.json`）
 - 自定义 Worker 入口：Astro 6/7 已移除 `astro.config.*` 中的 `workerEntryPoint`，改为在 `wrangler.json` 指定 `"main": "./src/server/worker.ts"`，并在入口中调用 `@astrojs/cloudflare/handler` 的 `handle(request, env, ctx)`；`assets.run_worker_first: true` 确保域名边界与 Scheme A 隔离路由优先经 Worker 分发。
-- 运行时绑定读取：通过 `src/server/edge-router.ts` 与 `src/server/cloudflare-env.ts` 的 `AsyncLocalStorage` 按请求注入 Cloudflare Worker `env`（规避 Astro v6/v7 `locals.runtime.env` getter 抛错），并在 `src/server/worker.ts` 静态引入 `cloudflare:email` `EmailMessage`。
+- 运行时绑定读取：通过 `src/server/edge-router.ts` 与 `src/server/cloudflare-env.ts` 的 `AsyncLocalStorage` 按请求注入 Cloudflare Worker `env`（规避 Astro v6/v7 `locals.runtime.env` getter 抛错）。
 
 ## 2. 域名与路由边界
 
@@ -44,18 +44,13 @@
 - `GET /api/cms/auth`：与 `public/admin/config.yml` 完全对齐（`base_url: https://poe2.page`、`auth_endpoint: /api/cms/auth`），固定回调 `https://poe2.page/api/cms/callback`，拒绝开放重定向参数与跨域 Referer；签发随机 `state` + PKCE `S256` 并写入 HMAC 签名 `HttpOnly; Secure; SameSite=Lax; Path=/api/cms/callback` Cookie。
 - `GET /api/cms/callback`：单次校验 `state` 与签名 Cookie 并立即清除；附带 `code_verifier` 换取 GitHub token；调用 GitHub Repos API 校验 `permissions.push || permissions.maintain || permissions.admin`（非仓库编辑者返回 403 且绝不回传 token）；成功时以带随机 `nonce` 的严格 CSP 与固定 `targetOrigin` 完成 `postMessage` 握手。
 
-### 私密联系作者表单
+### 私密联系作者表单（2026-12-02 已退役）
 
-- `POST /api/contact`（`Content-Type: application/json`，最大 16 KB，校验同源 `Origin` / `Sec-Fetch-Site`）
-- 请求体：`{ category, message, websiteUrl?, websiteName?, replyEmail?, turnstileToken, honeypot? }`
-  - `category`: `'bug' | 'share-site' | 'broken-link' | 'suggestion' | 'other'`
-  - `message`: 10..4000 字；`share-site` 必填 `websiteName` 与公开 `http(s)` `websiteUrl`；`replyEmail` 可选（防邮件头注入）
-- 响应：仅邮件发送接口确认后返回 `200 { "ok": true }`，失败返回 `{ "ok": false, "code", "message" }`，限流返回 `429`（`Retry-After: 60`），缺配置返回 `503`；不保存正文/邮箱/token 日志。
+原 `POST /api/contact`（Turnstile + 限流 + Cloudflare Email）已由静态联系弹窗取代（PR #26），对应路由、Secret 与测试均已删除；`/api/contact` 现返回 `404`，由 `scripts/smoke.mjs` 与 `tests/smoke.test.mjs` 守卫不得重新出现。
 
 ## 5. 测试替换说明
 
 - 公开留言板、旧 D1 后台与原内嵌 `xinfei.li` 入口均已移除或拆仓，对应测试由以下新测试替代并证明新职责：
-  - `tests/contact-api.test.mjs` + `tests/contact.test.mjs`：5 分类私密表单、Turnstile、429 限流、固定收件人防中继、邮件头注入防护及 mock 发信；
   - `tests/cms-oauth.test.mjs`：PKCE `S256`、HMAC state Cookie、仓库编辑者鉴权、严格 `postMessage` 握手及缺失配置 fail-closed 503；
   - `tests/navigation-migration.test.mjs` + `tests/navigation-data.test.mjs` + `tests/preferences.test.mjs`：线上覆盖保留、幂等迁移、隐私边界及 `poe2.page.navigation.v1` 存档兼容；
   - `tests/edge-router.test.mjs` + `tests/wrangler.test.mjs` + `tests/smoke.test.mjs`：`poe2.page` 独占域名边界（禁止重绑 `xinfei.li`、未知 host 与退役 `/xinfei/` `/portal-assets/*` `/api/guestbook*` 返回 404）、Scheme A 404 隔离与无 preview 配置。

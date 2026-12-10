@@ -1,37 +1,37 @@
 # Poe2.page 项目手册
 
-Poe2.page 是流放之路 2 的非官方玩家导航，包含网站收藏、剧情攻略、市集档案、异界天赋和留言板。
+Poe2.page 是流放之路 2（Path of Exile 2）的非官方玩家导航站：把常用第三方网站按六大用途分组展示，访客可在当前浏览器收藏网站、切换卡片尺寸，并按区服、用途、语言和标记筛选。
 
-[正式网站](https://poe2.page) · [预览网站](https://preview.poe2.page) · [源码仓库](https://github.com/Xinfei-Li/poe2-page)
+[正式网站](https://poe2.page) · [源码仓库](https://github.com/Xinfei-Li/poe2-page)
 
-**2026-11-28 发布范围：用户已批准检查通过后，将架构升级与入口调整一并发布正式站。** 三个自建工具从公共导航移除，原网址与存档保留；xinfei.li 改为四按钮入口。[查看入口预览](https://preview.poe2.page/xinfei/)，使用与域名约定见 [独立入口](https://github.com/Xinfei-Li/poe2-page/wiki/Portal)。最终部署状态、提交 SHA 和验收结果以本轮 [评审与发布记录](https://github.com/Xinfei-Li/poe2-page/wiki/Preview-review) 及关联 PR 为准。
+## 现行架构一览
 
-架构升级包括 React Router 按需加载、首页 feature 分层、共享 shadcn/Radix 控件及后端模块边界。该升级于 2026-11-23 进入预览，已纳入上述正式发布范围；选择依据见 [设计决定](https://github.com/Xinfei-Li/poe2-page/wiki/Design-decisions)。
+- **静态主站**：Astro 7 预渲染首页，客户端只用轻量原生脚本处理筛选、收藏和卡片尺寸，部署在 Cloudflare Workers（`poe2-page`，仅绑定 `poe2.page`）。
+- **目录数据**：公共目录的唯一数据源是仓库中的 `src/data/sites.json`（站点数组及顺序）与 `src/data/navigation.json`（分类与推荐标注）。没有数据库。
+- **站长后台**：`/admin/` 使用 Sveltia CMS，通过 GitHub OAuth 把修改提交到 `main`；构建部署完成后才在首页生效。
+- **首页分组**：常用网站按查价与过滤、交易行情、角色构筑、攻略资料、其他工具、资讯社区六种主用途分组，每组默认显示前六个公开网站；另有最爱、每日推荐与核心必备区块。
+- **单正式环境**：只有 `main` → `poe2.page` 一个线上环境，不创建云端预览。日常验证在本地完成。
 
-**历史发布说明（2026-10-10）：用户已审查并批准「攻略文档」用途、六个外部资源及页脚调整正式发布，同时追加棱镜poe2lens 的 PoE2 Lens 工具箱。默认目录共 30 个外部网站和 3 个本站工具，B 站名称为「B站:墨客Mok3」。** 实际检查、部署与只读验收结果见 [正式发布 PR](https://github.com/Xinfei-Li/poe2-page/pulls?q=is%3Apr+base%3Amain+head%3Apreview)，范围与历史记录见 [评审及发布记录](https://github.com/Xinfei-Li/poe2-page/wiki/Preview-review)，来源见 [六项资源核对记录](https://github.com/Xinfei-Li/poe2-page/blob/main/docs/navigation-research-20261007.md) 与 [PoE2 Lens 核对记录](https://github.com/Xinfei-Li/poe2-page/blob/main/docs/navigation-research-poe2lens-20261010.md)。
+原「市集存档」「异界天赋」「开荒指南」已拆分为独立项目，各自通过 Worker Routes 接管 `poe2.page` 上的原路径；`xinfei.li` 入口页也已拆为独立项目。本站不再提供留言板、私密联系表单或任何访客写入接口。
 
-| 你想做什么                   | 从这里开始                                                                   |
-| ---------------------------- | ---------------------------------------------------------------------------- |
-| 找网站、筛选资源、保存收藏   | [网站使用](https://github.com/Xinfei-Li/poe2-page/wiki/Navigation)           |
-| 在本地运行、检查项目         | [开发运行](https://github.com/Xinfei-Li/poe2-page/wiki/Getting-started)      |
-| 修改代码、准备提交和 PR      | [开发规范](https://github.com/Xinfei-Li/poe2-page/wiki/Development)          |
-| 预览、上线、备份或回退       | [发布流程](https://github.com/Xinfei-Li/poe2-page/wiki/Deployment)           |
-| 自动检查桌面和手机交互       | [浏览器验收](https://github.com/Xinfei-Li/poe2-page/wiki/Browser-acceptance) |
-| 管理卡片、推荐、留言和统计   | [站长管理](https://github.com/Xinfei-Li/poe2-page/wiki/Administration)       |
-| 找到代码入口、重构剧情攻略   | [架构导览](https://github.com/Xinfei-Li/poe2-page/wiki/Architecture)         |
-| 理解界面选择的依据           | [设计决定](https://github.com/Xinfei-Li/poe2-page/wiki/Design-decisions)     |
-| 确认存储边界与来源许可       | [数据与许可](https://github.com/Xinfei-Li/poe2-page/wiki/Data-and-licenses)  |
-| 查看全站评估与后续优先级     | [网站整体评估](https://github.com/Xinfei-Li/poe2-page/wiki/Site-review)      |
-| 核对导航改进、评审与发布记录 | [云端预览评审](https://github.com/Xinfei-Li/poe2-page/wiki/Preview-review)   |
+## 按需查阅
+
+| 你想做什么                     | 从这里开始                                                                   |
+| ------------------------------ | ---------------------------------------------------------------------------- |
+| 找网站、筛选资源、保存收藏     | [网站使用](https://github.com/Xinfei-Li/poe2-page/wiki/Navigation)           |
+| 在本地运行、检查项目           | [开发运行](https://github.com/Xinfei-Li/poe2-page/wiki/Getting-started)      |
+| 修改代码、准备提交和 PR        | [开发规范](https://github.com/Xinfei-Li/poe2-page/wiki/Development)          |
+| 上线、配置密钥或回退           | [发布流程](https://github.com/Xinfei-Li/poe2-page/wiki/Deployment)           |
+| 自动检查桌面和手机交互         | [浏览器验收](https://github.com/Xinfei-Li/poe2-page/wiki/Browser-acceptance) |
+| 在后台编辑、排序、公开网站条目 | [站长管理](https://github.com/Xinfei-Li/poe2-page/wiki/Administration)       |
+| 找到代码入口                   | [架构导览](https://github.com/Xinfei-Li/poe2-page/wiki/Architecture)         |
+| 理解界面与架构选择的依据       | [设计决定](https://github.com/Xinfei-Li/poe2-page/wiki/Design-decisions)     |
+| 确认存储边界与来源许可         | [数据与许可](https://github.com/Xinfei-Li/poe2-page/wiki/Data-and-licenses)  |
+
+侧栏「历史记录」中的网站整体评估、云端预览评审和 xinfei.li 入口页面描述的是已结束的阶段（旧 React/D1 架构、已删除的 `preview` 环境、已拆出的入口），仅供追溯，不代表现行行为。
 
 ## 文档维护方式
 
-本 Wiki 的编辑源为主仓库的 [docs/wiki](https://github.com/Xinfei-Li/poe2-page/tree/main/docs/wiki)。修改源文件，通过与代码相同的检查和 PR 审查，合并后再发布 Wiki；不要在 GitHub 网页编辑器中另写一套正文。Wiki 页面间使用完整页面地址；指向代码的链接使用主仓库地址。
+本 Wiki 的编辑源为主仓库的 [docs/wiki](https://github.com/Xinfei-Li/poe2-page/tree/main/docs/wiki)。修改源文件，通过与代码相同的 PR 审查，合并到 `main` 后再按 [开发规范](https://github.com/Xinfei-Li/poe2-page/wiki/Development) 的「文档维护」小节同步到 Wiki 仓库；不要在 GitHub 网页编辑器中另写一套正文。Wiki 页面之间使用完整页面地址，指向代码的链接使用主仓库地址。
 
-用户授权云端预览时，已经合并到 `preview` 的评审与功能文档也可发布 Wiki，来源为 [预览分支文档](https://github.com/Xinfei-Li/poe2-page/tree/preview/docs/wiki)。这类内容必须明确标注适用预览，不能将其描述为正式站已经上线。本轮架构文档在 `preview` 合并和检查通过后同步；不发布功能分支上的未合并内容。
-
-2026-10-07 导航改进与实心收藏星标的历史评审记录保留在 [评审及发布记录](https://github.com/Xinfei-Li/poe2-page/wiki/Preview-review)。2026-10-10 六项资源、分类及页脚的预览部署与只读验收已通过，见 [PR #7 验收记录](https://github.com/Xinfei-Li/poe2-page/pull/7#issuecomment-6094577959)；该结果不代替追加 PoE2 Lens 后的检查。
-
-README 保留简介和最短上手。架构、API、存档兼容与迁移契约继续随代码放在 [docs](https://github.com/Xinfei-Li/poe2-page/tree/main/docs)，本手册只提供必要导览。
-
-文档中的流程和验收范围不代表某次发布已通过。实际检查、部署版本和回退点以对应提交、PR、GitHub Actions 与 Cloudflare 部署记录为准。
+README 保留简介和最短上手；架构与数据契约随代码放在 [docs](https://github.com/Xinfei-Li/poe2-page/tree/main/docs)，本手册只提供必要导览。文档中的流程和验收范围不代表某次发布已通过，实际检查、部署版本和回退点以对应提交、PR、GitHub Actions 与 Cloudflare 部署记录为准。

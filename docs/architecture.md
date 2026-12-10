@@ -11,14 +11,13 @@
 | 路径                        | 职责                                                                                                         |
 | --------------------------- | ------------------------------------------------------------------------------------------------------------ |
 | `src/data/sites.json`       | 站点数组唯一真相源，导航元数据在 `src/data/navigation.json`（`schemaVersion: 1`，由 Sveltia CMS / Git 维护） |
-| `src/data/site-config.json` | 站点公开联系方式、Turnstile Site Key 与轻量监控入口配置                                                      |
+| `src/data/site-config.json` | 站点公开联系方式与轻量监控入口配置                                                                           |
 | `src/pages/index.astro`     | 静态预渲染首页，组合导航卡片、筛选与弹窗                                                                     |
 | `src/components/`           | 顶栏、页脚、个人导航弹窗、联系作者弹窗组件                                                                   |
-| `src/scripts/`              | 轻量原生脚本（筛选、收藏/个人网站/备份 `poe2.page.navigation.v1`、联系表单）                                 |
+| `src/scripts/`              | 轻量原生脚本（筛选、用途分组、评分、收藏与卡片尺寸 `poe2.page.navigation.v1`、联系弹窗复制）                 |
 | `src/pages/api/cms/*`       | Sveltia CMS GitHub OAuth 入口与回调路由                                                                      |
-| `src/pages/api/contact.ts`  | 私密联系作者提交接口（Turnstile + 限流 + Cloudflare Email）                                                  |
-| `src/server/`               | 自定义 Worker 入口、域名/Scheme A 隔离路由、OAuth/联系表单/Schema 逻辑                                       |
-| `public/admin/`             | Sveltia CMS 编辑器与 `config.yml`                                                                            |
+| `src/server/`               | 自定义 Worker 入口、域名/Scheme A 隔离路由、OAuth 与目录 Schema 逻辑                                         |
+| `public/admin/`             | Sveltia CMS 编辑器、`config.yml` 与目录适配脚本（供应商包由 `scripts/prepare-cms.mjs` 构建前生成）           |
 | `scripts/`                  | 导航目录幂等迁移、Schema 校验与只读烟雾脚本                                                                  |
 | `wrangler.json`             | 唯一生产 Worker 配置（仅绑定 `poe2.page`，`preview_urls: false`）                                            |
 
@@ -27,7 +26,7 @@
 - `src/server/worker.ts` 作为自定义 Worker 入口，经 `src/server/edge-router.ts` 先执行域名与隔离路由拦截，再通过 `AsyncLocalStorage` 注入 `env` 并交给 `@astrojs/cloudflare/handler`：
   - 非 `poe2.page`（含 `xinfei.li` 与未知 Host，开发用 `*.workers.dev` 与回环地址除外）返回 `404`；
   - 已拆出的 `/market/*`、`/_market/*`、`/atlas/*`、`/poe2_*_(guide|codex).html` 以及退役路径 `/xinfei/*`、`/portal-assets/*` 返回 `404`；
-  - 其余路径交给 Astro 处理静态资产与 `/api/cms/*`、`/api/contact` 服务端路由。
+  - 其余路径交给 Astro 处理静态资产与 `/api/cms/*` 服务端路由；退役的 `/api/contact`、`/api/guestbook*` 已无对应路由，同样返回 `404`。
 - 旧 D1 数据库 `poe2-market` 原样保留在 Cloudflare 账号中，不删除任何数据；`poe2-page` 不再绑定该 D1。
 
 格式由 Prettier 固定，Git 换行使用 LF。依赖由根目录 `package-lock.json` 固定，干净环境使用 `npm ci`。
