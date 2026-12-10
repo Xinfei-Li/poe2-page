@@ -4,7 +4,7 @@
 
 采用 Astro 7、TypeScript、零客户端框架原生脚本与 Cloudflare Workers（`@astrojs/cloudflare`），通过 Sveltia CMS + GitHub OAuth 维护静态真相源 `src/data/sites.json`。
 
-原「市集存档」「异界天赋」「开荒指南」已独立拆分为 3 个单独项目（`poe2-market`、`poe2-atlas`、`poe2-leveling-guide`），线上采用方案 A 通过 Cloudflare Worker Routes 接管各自原路径。本站 `poe2-page` Worker 仅绑定 `poe2.page`。
+原「市集存档」「异界天赋」「开荒指南」三个独立项目（`poe2-market`、`poe2-atlas`、`poe2-leveling-guide`）已归档并与 `poe2.page` 解绑，不再有其他 Worker 接管 `poe2.page` 的任何路径。本站 `poe2-page` Worker 对这些旧路径统一返回 `404`。
 
 ## 目录职责
 
@@ -16,16 +16,16 @@
 | `src/components/`           | 顶栏、页脚、个人导航弹窗、联系作者弹窗组件                                                                   |
 | `src/scripts/`              | 轻量原生脚本（筛选、用途分组、评分、收藏与卡片尺寸 `poe2.page.navigation.v1`、联系弹窗复制）                 |
 | `src/pages/api/cms/*`       | Sveltia CMS GitHub OAuth 入口与回调路由                                                                      |
-| `src/server/`               | 自定义 Worker 入口、域名/Scheme A 隔离路由、OAuth 与目录 Schema 逻辑                                         |
+| `src/server/`               | 自定义 Worker 入口、域名与归档路径隔离路由、OAuth 与目录 Schema 逻辑                                         |
 | `public/admin/`             | Sveltia CMS 编辑器、`config.yml` 与目录适配脚本（供应商包由 `scripts/prepare-cms.mjs` 构建前生成）           |
 | `scripts/`                  | 导航目录幂等迁移、Schema 校验与只读烟雾脚本                                                                  |
 | `wrangler.json`             | 唯一生产 Worker 配置（仅绑定 `poe2.page`，`preview_urls: false`）                                            |
 
-## 后端边界与多 Worker 隔离
+## 后端边界与归档路径隔离
 
 - `src/server/worker.ts` 作为自定义 Worker 入口，经 `src/server/edge-router.ts` 先执行域名与隔离路由拦截，再通过 `AsyncLocalStorage` 注入 `env` 并交给 `@astrojs/cloudflare/handler`：
   - 除 `poe2.page`、开发用 `*.workers.dev`、回环地址及 `EXTRA_ALLOWED_HOSTS` 显式配置的 Host 外，任何 Host 均返回 `404`；
-  - 已拆出的 `/market/*`、`/_market/*`、`/atlas/*`、`/poe2_*_(guide|codex).html` 返回 `404`；
+  - 归档子站的 `/market/*`、`/_market/*`、`/atlas/*`、`/poe2_*_(guide|codex).html` 在线上和本地均返回 `404`；
   - 其余路径交给 Astro 处理静态资产与 `/api/cms/*` 服务端路由；所有未知路径（包括已无对应路由的退役页面、资产与 `/api/contact`、`/api/guestbook*`）由 Astro 返回 `404`。
 - 旧 D1 数据库 `poe2-market` 原样保留在 Cloudflare 账号中，不删除任何数据；`poe2-page` 不再绑定该 D1。
 

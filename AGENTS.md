@@ -4,7 +4,7 @@
 
 以本文件开工，只读改动模块的必要小节，不全量通读：
 
-- 模块边界与修改入口：`docs/architecture.md` 的「目录职责／后端边界与多 Worker 隔离／首页主用途与目录顺序」。
+- 模块边界与修改入口：`docs/architecture.md` 的「目录职责／后端边界与归档路径隔离／首页主用途与目录顺序」。
 - 数据映射与路由契约：`docs/astro-sveltia-migration.md` 对应小节。
 - 检查、提交、文档维护：`docs/wiki/Development.md` 对应步骤；发布、迁移、回退再查 `docs/wiki/Deployment.md`。
 
@@ -14,7 +14,7 @@
 - 页面在 `src/pages` 只做组合；组件／客户端脚本与纯逻辑／固定数据／样式分别放 `src/components`／`src/scripts`／`src/data`／`src/styles`。首页、客户端与 CMS 适配器共用 `src/scripts` 中的规则，不各自复制。
 - 服务端逻辑放 `src/server`（Worker 入口、域名边界、OAuth、目录 Schema），Astro API 路由仅在 `src/pages/api/cms`；任何写入必须服务端校验身份和来源。公共目录以 `src/data/sites.json` 为唯一数据源，经 Sveltia CMS 写入 Git。
 - 保持既有外观、业务规则、稳定 ID、存储键与存档格式。
-- 原「市集存档」「异界天赋」「开荒指南」已独立拆分为单独项目（采用方案 A 同域名 Cloudflare Worker Routes 隔离路由）；本站不承载 `/market/*`、`/atlas/*` 与攻略页面，服务端接口只有 `/api/cms/*`。
+- 原「市集存档」「异界天赋」「开荒指南」已归档并与 `poe2.page` 解绑，不再有其他 Worker 接管主站的任何路径；主站对 `/market/*`、`/_market/*`、`/atlas/*` 与旧攻略页面统一返回 `404`，服务端接口只有 `/api/cms/*`。
 - 不直接改 `dist` 或 `public/admin/vendor`；改源文件后重建。
 - 密钥仅放 Cloudflare Secrets 或未跟踪的 `.dev.vars`，备份放未跟踪的 `.local`；不得提交密钥、本地库、备份或临时预览。
 - 不删除或放宽测试以消除失败；补充实际行为回归用例。

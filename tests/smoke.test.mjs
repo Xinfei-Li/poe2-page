@@ -23,8 +23,19 @@ async function runSmoke(t, overrides = {}) {
       response.end(isJson ? JSON.stringify(value) : value);
     };
 
-    if (['/market/', '/atlas/', '/poe2_leveling_guide.html'].includes(path)) {
-      return send(404, 'Not found');
+    if (
+      [
+        '/market/',
+        '/_market/',
+        '/atlas/',
+        '/poe2_leveling_guide.html',
+        '/poe2_crafting_codex.html',
+      ].includes(path)
+    ) {
+      return send(overrides.archivedStatus ?? 404, overrides.archivedBody ?? 'Not found');
+    }
+    if (['/marketplace', '/atlas-extra', '/assets/base.css.map'].includes(path)) {
+      return send(overrides.invalidStatus ?? 404, 'Not found');
     }
     if (path === '/xinfei/' || path === '/portal-assets/portal.css') {
       return send(overrides.portalStatus ?? 404, 'Not found');
@@ -72,10 +83,12 @@ async function runSmoke(t, overrides = {}) {
     );
   });
 
-  server.listen(0, '127.0.0.1');
+  // A different loopback address exercises the production branch without contacting live data.
+  const host = overrides.production ? '127.0.0.2' : '127.0.0.1';
+  server.listen(0, host);
   await once(server, 'listening');
   t.after(() => new Promise((resolve) => server.close(resolve)));
-  const base = `http://127.0.0.1:${server.address().port}`;
+  const base = `http://${host}:${server.address().port}`;
   try {
     const result = await execute(process.execPath, [script, base], { timeout: 15_000 });
     return { ...result, code: 0, requests };
@@ -122,4 +135,37 @@ test('smoke fails if retired /api/contact reappears or a JS chunk is missing', a
   const missingJs = await runSmoke(t, { missingChunk: '/assets/chunk.js' });
   assert.equal(missingJs.code, 1);
   assert.match(missingJs.stderr, /chunk\.js/);
+});
+
+test('production smoke requires archived routes to return the main-site 404 response', async (t) => {
+  const result = await runSmoke(t, { production: true });
+  assert.equal(result.code, 0, result.stderr);
+  assert.deepEqual(new Set(result.requests.map((req) => req.method)), new Set(['GET']));
+  assert.ok(result.requests.every((req) => req.cookie === undefined));
+  for (const path of [
+    '/market/',
+    '/_market/',
+    '/atlas/',
+    '/poe2_leveling_guide.html',
+    '/poe2_crafting_codex.html',
+    '/marketplace',
+    '/atlas-extra',
+    '/assets/base.css.map',
+  ]) {
+    assert.ok(
+      result.requests.some((request) => request.path === path),
+      path,
+    );
+  }
+  const oldWorker = await runSmoke(t, { production: true, archivedStatus: 200 });
+  assert.equal(oldWorker.code, 1);
+  assert.match(oldWorker.stderr, /archived route must return 404/);
+  for (const archivedBody of ['<!doctype html><title>PoE2.page</title>', 'Archived Worker page']) {
+    const wrongContent = await runSmoke(t, { production: true, archivedBody });
+    assert.equal(wrongContent.code, 1);
+    assert.match(wrongContent.stderr, /archived route must return the main-site 404 body/);
+  }
+  const invalidRoute = await runSmoke(t, { production: true, invalidStatus: 200 });
+  assert.equal(invalidRoute.code, 1);
+  assert.match(invalidRoute.stderr, /non-allowlisted route must be 404/);
 });

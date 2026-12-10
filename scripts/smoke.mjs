@@ -81,23 +81,24 @@ if (cmsAuth.status === 302) {
   assert.equal(payload.code, 'CMS_OAUTH_NOT_CONFIGURED');
 }
 
+// Archived sites are unbound: production and local requests must hit the main site's 404 guard.
+for (const archived of [
+  '/market/',
+  '/_market/',
+  '/atlas/',
+  '/poe2_leveling_guide.html',
+  '/poe2_crafting_codex.html',
+]) {
+  const response = await get(archived, { redirect: 'manual' });
+  assert.equal(response.status, 404, `archived route must return 404: ${archived}`);
+  assert.equal(
+    await response.text(),
+    'Not found',
+    `archived route must return the main-site 404 body, not a page or another Worker's content: ${archived}`,
+  );
+}
 const isLocalOrigin = ['127.0.0.1', 'localhost', '::1'].includes(base.hostname);
-if (isLocalOrigin) {
-  for (const removed of ['/market/', '/atlas/', '/poe2_leveling_guide.html']) {
-    assert.equal(
-      (await get(removed)).status,
-      404,
-      `separated route must be 404 locally: ${removed}`,
-    );
-  }
-} else {
-  for (const mounted of ['/market/', '/atlas/', '/poe2_leveling_guide.html']) {
-    assert.equal(
-      (await get(mounted)).status,
-      200,
-      `Scheme A mounted worker route must be 200: ${mounted}`,
-    );
-  }
+if (!isLocalOrigin) {
   for (const invalid of ['/marketplace', '/atlas-extra', '/assets/base.css.map']) {
     assert.equal((await get(invalid)).status, 404, `non-allowlisted route must be 404: ${invalid}`);
   }
