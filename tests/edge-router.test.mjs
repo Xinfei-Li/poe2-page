@@ -62,7 +62,7 @@ test('unknown paths delegate to Astro and preserve its 404 response', async () =
   assert.deepEqual(delegated, paths);
 });
 
-test('Scheme A separated worker routes return 404 while poe2.page Astro and API routes delegate with bound env', async () => {
+test('archived-site routes return 404 while poe2.page Astro and API routes delegate with bound env', async () => {
   const nextHandler = async (request) => {
     const env = await resolveCloudflareEnv();
     return new Response(

@@ -2,7 +2,7 @@
 
 本页面向维护者说明 `poe2-page` 的目录分工与修改入口，完整契约见 [docs/architecture.md](https://github.com/Xinfei-Li/poe2-page/blob/main/docs/architecture.md)。
 
-项目采用 Astro 7 + TypeScript、零框架的原生客户端脚本、Sveltia CMS（GitHub OAuth）与 Cloudflare Workers（`@astrojs/cloudflare`）。公共目录保存在 Git 中，没有数据库；原「市集存档」「异界天赋」「开荒指南」已拆分至 `poe2-market`、`poe2-atlas`、`poe2-leveling-guide` 独立项目，线上通过 Cloudflare Worker Routes 接管各自原路径。
+项目采用 Astro 7 + TypeScript、零框架的原生客户端脚本、Sveltia CMS（GitHub OAuth）与 Cloudflare Workers（`@astrojs/cloudflare`）。公共目录保存在 Git 中，没有数据库；原「市集存档」「异界天赋」「开荒指南」（`poe2-market`、`poe2-atlas`、`poe2-leveling-guide`）已归档并与 `poe2.page` 解绑，主站对这些旧路径统一返回 404，不再有其他 Worker 接管 `poe2.page` 的任何路径。
 
 ## 模块与入口
 

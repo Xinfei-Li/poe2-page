@@ -10,14 +10,14 @@
 - `@astrojs/cloudflare`: `^14.4.9`（`peerDependencies: astro ^7.4.0, wrangler ^4.125.0`）
 - `wrangler`: `^4.166.0`
 - Sveltia CMS: `5.6.2`（`package.json`）
-- 自定义 Worker 入口：Astro 6/7 已移除 `astro.config.*` 中的 `workerEntryPoint`，改为在 `wrangler.json` 指定 `"main": "./src/server/worker.ts"`，并在入口中调用 `@astrojs/cloudflare/handler` 的 `handle(request, env, ctx)`；`assets.run_worker_first: true` 确保域名边界与 Scheme A 隔离路由优先经 Worker 分发。
+- 自定义 Worker 入口：Astro 6/7 已移除 `astro.config.*` 中的 `workerEntryPoint`，改为在 `wrangler.json` 指定 `"main": "./src/server/worker.ts"`，并在入口中调用 `@astrojs/cloudflare/handler` 的 `handle(request, env, ctx)`；`assets.run_worker_first: true` 确保域名边界与 归档路径隔离路由优先经 Worker 分发。
 - 运行时绑定读取：通过 `src/server/edge-router.ts` 与 `src/server/cloudflare-env.ts` 的 `AsyncLocalStorage` 按请求注入 Cloudflare Worker `env`（规避 Astro v6/v7 `locals.runtime.env` getter 抛错）。
 
 ## 2. 域名与路由边界
 
 - **主站仅绑定 `poe2.page`**：`wrangler.json` 仅声明 `poe2.page` 自定义域，`preview_urls: false`，无 preview 环境。
 - **Host 白名单**：`src/server/edge-router.ts` 仅放行 `poe2.page`、开发用 `*.workers.dev`、回环地址与 `EXTRA_ALLOWED_HOSTS` 显式配置的 Host；其余 Host 一律返回 `404`。未知路径由 Astro 返回 `404`，不为退役页面或资产保留专用路由。
-- **Scheme A 工具隔离保留**：`/market/*`、`/_market/*`、`/atlas/*` 与 `/poe2_*_(guide|codex).html` 在 `poe2-page` Worker 内保持 `404`（线上由三个独立工具 Worker Routes 接管）。
+- **归档子站路径隔离保留**：三个归档子站已与 `poe2.page` 解绑，不再有其他 Worker 接管主站的任何路径；`/market/*`、`/_market/*`、`/atlas/*` 与 `/poe2_*_(guide|codex).html` 在线上和本地均由 `poe2-page` 返回 `404`。
 
 ## 3. `src/data/sites.json` 数据映射与兼容性
 
@@ -54,4 +54,4 @@
 - 公开留言板、旧 D1 后台与退役页面均已移除，对应测试由以下新测试替代并证明新职责：
   - `tests/cms-oauth.test.mjs`：PKCE `S256`、HMAC state Cookie、仓库编辑者鉴权、严格 `postMessage` 握手及缺失配置 fail-closed 503；
   - `tests/navigation-migration.test.mjs` + `tests/navigation-data.test.mjs` + `tests/preferences.test.mjs`：线上覆盖保留、幂等迁移、隐私边界及 `poe2.page.navigation.v1` 存档兼容；
-  - `tests/edge-router.test.mjs` + `tests/wrangler.test.mjs` + `tests/smoke.test.mjs`：Host 白名单边界（禁止绑定无关域名、未配置 Host 返回 404）、Scheme A 404 隔离与无 preview 配置；`e2e/home-and-cms.spec.ts` 验证本地 Worker 对未知路径和退役页面、资产及 API 返回 404。
+  - `tests/edge-router.test.mjs` + `tests/wrangler.test.mjs` + `tests/smoke.test.mjs`：Host 白名单边界（禁止绑定无关域名、未配置 Host 返回 404）、归档子站路径 404 隔离与无 preview 配置；`e2e/home-and-cms.spec.ts` 验证本地 Worker 对未知路径和退役页面、资产及 API 返回 404。

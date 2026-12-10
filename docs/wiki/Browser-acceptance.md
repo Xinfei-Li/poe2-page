@@ -46,4 +46,6 @@ GitHub Actions 的 `Validate website` 在推送到 `main`、Pull Request 和手�
 
 ## 只读线上冒烟检查
 
-`node scripts/smoke.mjs https://poe2.page` 只发送 GET，不启动浏览器或执行页面脚本：检查 `/` 与 `/admin/` 及其同源静态和动态导入资源、页面与 `/admin/config.yml` 不含 `client_secret`、退役路由（`/api/contact`、`/api/guestbook*`、`/xinfei/`、`/portal-assets/*`）返回 404、`/api/cms/auth` 返回 302 到 GitHub 或缺少配置时 fail-closed 503，并确认线上 `/market/`、`/atlas/` 与攻略页由独立 Worker 接管（本地则为 404）。它的本地回归 `tests/smoke.test.mjs` 使用随机端口的模拟服务。
+`node scripts/smoke.mjs https://poe2.page` 只发送 GET，不启动浏览器或执行页面脚本：检查 `/` 与 `/admin/` 及其同源静态和动态导入资源、页面与 `/admin/config.yml` 不含 `client_secret`、退役路由（`/api/contact`、`/api/guestbook*`、`/xinfei/`、`/portal-assets/*`）返回 404、`/api/cms/auth` 返回 302 到 GitHub 或缺少配置时 fail-closed 503。三个归档子站已与 `poe2.page` 解绑，不再有其他 Worker 接管主站的任何路径；脚本要求线上与本地的 `/market/`、`/_market/`、`/atlas/`、`/poe2_leveling_guide.html`、`/poe2_crafting_codex.html` 均返回 404，且响应体精确为主站隔离逻辑的 `Not found`，拒绝重定向、首页回退或其他 Worker 页面内容。
+
+本地回归 `tests/smoke.test.mjs` 使用随机端口的模拟服务，并以另一回环地址覆盖线上分支；验证正确 404 可通过、旧路径返回 200 或错误响应体会失败，以及线上非允许路径的 404 检查保持有效，不访问正式站。

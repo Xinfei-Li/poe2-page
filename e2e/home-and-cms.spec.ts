@@ -788,7 +788,7 @@ test.describe('PoE2.page Astro + Sveltia CMS interactive acceptance', () => {
     expect(deniedMessage).not.toContain('gho_never_leak_this');
   });
 
-  test('enforces poe2.page domain boundary, Scheme A 404 isolation, and fail-closed 503 APIs on local wrangler dev', async ({
+  test('enforces poe2.page domain boundary, archived-site 404 isolation, and fail-closed 503 APIs on local wrangler dev', async ({
     request,
   }) => {
     for (const retiredOrSeparated of [

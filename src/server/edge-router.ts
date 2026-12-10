@@ -12,13 +12,13 @@ export type EdgeNextHandler<Env = EdgeRouterEnv, Ctx = unknown> = (
 ) => Promise<Response> | Response;
 
 /**
- * Scheme A separated tool routes mounted by independent Cloudflare Workers on poe2.page:
+ * Archived tool paths detached from poe2.page:
  * - poe2-market: /market/*, /_market/*
  * - poe2-atlas: /atlas/*
  * - poe2-leveling-guide: /poe2_*_guide.html, /poe2_*_codex.html
  *
- * In production Cloudflare Worker Routes intercept these paths before poe2-page.
- * Returning 404 here keeps local dev and fallback behavior strictly isolated.
+ * No other Worker handles any poe2.page path after the archived sites were unbound.
+ * The main site returns 404 for these paths in both production and local development.
  */
 export function isSeparatedRoute(pathname: string): boolean {
   if (pathname === '/_market' || pathname.startsWith('/_market/')) return true;

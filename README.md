@@ -1,6 +1,6 @@
 # PoE2.page
 
-PoE2.page 流放之路 2（Path of Exile 2）玩家导航站，采用 Astro 7、Sveltia CMS（GitHub OAuth）、轻量原生客户端脚本与 Cloudflare Workers 构建。原「市集存档」「异界天赋」「开荒指南」均已独立拆分为单独项目，本站仅托管 `poe2.page`。详细分层见 [架构契约](docs/architecture.md) 与 [迁移契约](docs/astro-sveltia-migration.md)。
+PoE2.page 流放之路 2（Path of Exile 2）玩家导航站，采用 Astro 7、Sveltia CMS（GitHub OAuth）、轻量原生客户端脚本与 Cloudflare Workers 构建。原「市集存档」「异界天赋」「开荒指南」均已归档并与 `poe2.page` 解绑；主站对这些旧路径统一返回 404，不再有其他 Worker 接管 `poe2.page` 的任何路径。详细分层见 [架构契约](docs/architecture.md) 与 [迁移契约](docs/astro-sveltia-migration.md)。
 
 ## 线上入口
 
@@ -29,5 +29,5 @@ npx wrangler deploy --dry-run
 ## 部署与运维
 
 - 仅维护单正式环境（`main` → `poe2-page` Worker → `poe2.page`），不启用云端 preview。
-- 主站分享图为 `public/og-image.png`（1200×630）；安装 Playwright Chromium 与微软雅黑后运行 `node scripts/generate-og-image.mjs` 重出（其他中文字体可用 `OG_FONT_FAMILY` 指定），上线需移除旧开荒指南 Worker 的 `poe2.page/og-image.png*` 路由，才能由主站提供该资源。
+- 主站分享图为 `public/og-image.png`（1200×630）；安装 Playwright Chromium 与微软雅黑后运行 `node scripts/generate-og-image.mjs` 重出（其他中文字体可用 `OG_FONT_FAMILY` 指定），该资源已由主站提供。
 - 必需的 GitHub OAuth 配置与只读验收步骤见 [正式发布说明](docs/wiki/Deployment.md)。
