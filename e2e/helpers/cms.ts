@@ -12,7 +12,17 @@ export async function localData(page: Page, name: string, value?: string) {
         await writer.write(value);
         await writer.close();
       }
-      return (await handle.getFile()).text();
+      // A File is a snapshot: when the CMS replaces the file between getFile()
+      // and text(), Chromium rejects the read with NotReadableError. Read the
+      // new file instead of failing a poll that is waiting for that very write.
+      for (let attempt = 0; ; attempt++) {
+        try {
+          return await (await handle.getFile()).text();
+        } catch (error) {
+          if ((error as DOMException).name !== 'NotReadableError' || attempt >= 20) throw error;
+          await new Promise((resolve) => setTimeout(resolve, 50));
+        }
+      }
     },
     { name, value },
   );
