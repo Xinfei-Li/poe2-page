@@ -84,7 +84,7 @@ async function runSmoke(t, overrides = {}) {
   }
 }
 
-test('live smoke verifies Astro pages, Decap config, retired contact/guestbook/portal 404, and OAuth status', async (t) => {
+test('live smoke verifies Astro pages, CMS config, retired contact/guestbook/portal 404, and OAuth status', async (t) => {
   const result = await runSmoke(t);
   assert.equal(result.code, 0, result.stderr);
   assert.deepEqual(new Set(result.requests.map((req) => req.method)), new Set(['GET']));
@@ -108,7 +108,7 @@ test('smoke fails if retired public guestbook or extracted portal route reappear
   assert.match(portalLeak.stderr, /retired route must return 404/);
 });
 
-test('smoke fails if Decap config leaks client_secret', async (t) => {
+test('smoke fails if CMS config leaks client_secret', async (t) => {
   const result = await runSmoke(t, { cmsConfig: 'client_secret: leaked' });
   assert.equal(result.code, 1);
   assert.match(result.stderr, /must never embed client_secret/);

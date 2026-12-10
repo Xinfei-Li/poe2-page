@@ -39,7 +39,7 @@ export type NavigationSection = (typeof navigationSections)[number];
 export const homeGroups = ['daily', 'essential'] as const;
 export type HomeGroup = (typeof homeGroups)[number];
 
-/** Matches Decap CMS config (`public/admin/config.yml`) and UI (`src/scripts/types.ts`). */
+/** Matches Sveltia CMS config (`public/admin/config.yml`) and UI (`src/scripts/types.ts`). */
 export interface NavigationCategory {
   id: string;
   name: string;

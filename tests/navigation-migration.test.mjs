@@ -233,7 +233,7 @@ test('migration and validator strictly reject private feedback, guestbook, or DB
   assert.ok(validation.errors.some((err) => /guestbook/i.test(err)));
 });
 
-test('validator accepts Decap CMS drag-reordered arrays and optional null fields while rejecting duplicate URLs', async (t) => {
+test('validator accepts CMS drag-reordered arrays and optional null fields while rejecting duplicate URLs', async (t) => {
   const tmpDir = await mkdtemp(path.join(os.tmpdir(), 'poe2-validate-'));
   t.after(() => rm(tmpDir, { recursive: true, force: true }));
 

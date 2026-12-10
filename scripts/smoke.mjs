@@ -46,11 +46,11 @@ for (const asset of assets) {
   }
 }
 
-// Decap CMS static config must be reachable and never contain secrets.
+// Sveltia CMS static config must be reachable and never contain secrets.
 const cmsConfig = await get('/admin/config.yml');
 assert.equal(cmsConfig.status, 200, '/admin/config.yml');
 const cmsConfigText = await cmsConfig.text();
-assert.doesNotMatch(cmsConfigText, /client_secret/i, 'Decap config must never embed client_secret');
+assert.doesNotMatch(cmsConfigText, /client_secret/i, 'CMS config must never embed client_secret');
 
 // Retired public guestbook, contact API, and extracted portal routes must stay 404 on poe2.page.
 for (const retired of [
@@ -64,7 +64,7 @@ for (const retired of [
   assert.equal(res.status, 404, `retired route must return 404: ${retired}`);
 }
 
-// Decap OAuth auth endpoint either redirects cleanly to GitHub (302) or blocks fail-closed (503).
+// CMS OAuth auth endpoint either redirects cleanly to GitHub (302) or blocks fail-closed (503).
 const cmsAuth = await get('/api/cms/auth', { redirect: 'manual' });
 assert.ok(
   cmsAuth.status === 302 || cmsAuth.status === 503,

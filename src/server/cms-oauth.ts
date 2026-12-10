@@ -198,7 +198,7 @@ function renderHandshakeHtml(
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Decap CMS 认证</title>
+  <title>Sveltia CMS 认证</title>
 </head>
 <body>
   <p>${statusText}</p>
@@ -345,7 +345,7 @@ async function verifyRepositoryEditorAccess(
     headers: {
       Authorization: `Bearer ${accessToken}`,
       Accept: 'application/vnd.github+json',
-      'User-Agent': 'poe2-page-decap-cms',
+      'User-Agent': 'poe2-page-cms',
       'X-GitHub-Api-Version': '2022-11-28',
     },
     redirect: 'manual',
@@ -430,7 +430,7 @@ export async function handleCmsCallback(
       headers: {
         Accept: 'application/json',
         'Content-Type': 'application/json',
-        'User-Agent': 'poe2-page-decap-cms',
+        'User-Agent': 'poe2-page-cms',
       },
       body: JSON.stringify({
         client_id: config.clientId,
