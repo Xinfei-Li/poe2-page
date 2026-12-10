@@ -16,11 +16,16 @@ if (!existsSync(builtWrangler)) {
   if (build.status !== 0) process.exit(build.status ?? 1);
 }
 
-const child = spawn('npx', ['wrangler', 'dev', '--port', port, '--ip', '127.0.0.1'], {
-  cwd: repoRoot,
-  stdio: 'inherit',
-  shell: process.platform === 'win32',
-});
+// Preserve the incoming local Host instead of inferring poe2.page from production routes.
+const child = spawn(
+  'npx',
+  ['wrangler', 'dev', '--port', port, '--ip', '127.0.0.1', '--infer-origin-from-routes', 'false'],
+  {
+    cwd: repoRoot,
+    stdio: 'inherit',
+    shell: process.platform === 'win32',
+  },
+);
 
 function cleanup() {
   if (process.platform === 'win32' && child.pid) {

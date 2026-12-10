@@ -7,9 +7,11 @@
 | 正式 | `main` | `poe2-page` | Astro `^7.4.13` + `@astrojs/cloudflare ^14.4.9` + Node 24 | [poe2.page](https://poe2.page) |
 
 - 项目采用**单正式环境**发布（`preview_urls: false`，不建云端 `preview` 环境），日常开发通过本地 `astro check`、单测、`astro build`、`wrangler deploy --dry-run` 与本地 Worker 烟雾验证，正式上线后配合 Cloudflare Workers 版本回退（`wrangler rollback`）保障恢复能力。
-- 主站 `poe2-page` **仅绑定 `poe2.page`**，不绑定无关域名。`src/server/edge-router.ts` 仅放行该主域名、开发用 `*.workers.dev`、回环地址及 `EXTRA_ALLOWED_HOSTS` 显式配置的 Host，其余 Host 一律返回 404；未知路径和退役页面、资产由 Astro 返回 404。
+- 主站 `poe2-page` **仅绑定 `poe2.page`**，不绑定无关域名。`src/server/edge-router.ts` 仅放行该主域名及本地开发的 `localhost`、`127.0.0.1`、IPv6 回环地址，其余 Host 一律返回 404；未知路径和退役页面、资产由 Astro 返回 404。
 - 2026-12-10 已移除指向三个归档子站（`poe2-market`、`poe2-atlas`、`poe2-leveling-guide`）的全部 25 条 Cloudflare Worker 路由，子站与 `poe2.page` 解绑，不再有其他 Worker 接管主站的任何路径；`src/server/edge-router.ts` 保留对 `/market/*`、`/_market/*`、`/atlas/*` 与 `/poe2_*_(guide|codex).html` 的 404 隔离，线上与本地行为一致。`/og-image.png` 已由主站静态资源提供。
 - 旧 D1 数据库 `poe2-market`（`78a33a77-81a0-4e68-a861-ff3552dbacf3`）**原样保留在 Cloudflare 账号中，不删除任何表或数据**；主站切换至 Git/Sveltia CMS 真相源（`src/data/sites.json`）后，`poe2-page` Worker 不再绑定该 D1。
+
+国内提速实验已结束并拆除：仓库不再配置测试域 Route 或额外 Host 放行，`workers_dev: false` 关闭未使用的 Worker 开发子域入口；CI、E2E 和本地 smoke 继续使用回环地址。线上遗留路由与自定义主机名的清理另行执行，本仓库不通过脚本修改这些资源。
 
 ## 数据迁移与校验（幂等）
 

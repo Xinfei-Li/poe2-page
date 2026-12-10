@@ -16,7 +16,7 @@
 ## 2. 域名与路由边界
 
 - **主站仅绑定 `poe2.page`**：`wrangler.json` 仅声明 `poe2.page` 自定义域，`preview_urls: false`，无 preview 环境。
-- **Host 白名单**：`src/server/edge-router.ts` 仅放行 `poe2.page`、开发用 `*.workers.dev`、回环地址与 `EXTRA_ALLOWED_HOSTS` 显式配置的 Host；其余 Host 一律返回 `404`。未知路径由 Astro 返回 `404`，不为退役页面或资产保留专用路由。
+- **Host 白名单**：`src/server/edge-router.ts` 仅放行 `poe2.page` 及本地开发使用的 `localhost`、`127.0.0.1`、IPv6 回环地址；其余 Host 一律返回 `404`。国内提速实验已结束并拆除，不再提供额外测试域放行。未知路径由 Astro 返回 `404`，不为退役页面或资产保留专用路由。
 - **归档子站路径隔离保留**：三个归档子站已与 `poe2.page` 解绑，不再有其他 Worker 接管主站的任何路径；`/market/*`、`/_market/*`、`/atlas/*` 与 `/poe2_*_(guide|codex).html` 在线上和本地均由 `poe2-page` 返回 `404`。
 
 ## 3. `src/data/sites.json` 数据映射与兼容性
