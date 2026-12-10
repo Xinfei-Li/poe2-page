@@ -24,7 +24,7 @@
 ## 后端边界与归档路径隔离
 
 - `src/server/worker.ts` 作为自定义 Worker 入口，经 `src/server/edge-router.ts` 先执行域名与隔离路由拦截，再通过 `AsyncLocalStorage` 注入 `env` 并交给 `@astrojs/cloudflare/handler`：
-  - 除 `poe2.page`、开发用 `*.workers.dev`、回环地址及 `EXTRA_ALLOWED_HOSTS` 显式配置的 Host 外，任何 Host 均返回 `404`；
+  - 仅放行 `poe2.page` 及本地开发使用的 `localhost`、`127.0.0.1`、IPv6 回环地址；其他 Host 一律返回 `404`，国内提速实验已结束并拆除；
   - 归档子站的 `/market/*`、`/_market/*`、`/atlas/*`、`/poe2_*_(guide|codex).html` 在线上和本地均返回 `404`；
   - 其余路径交给 Astro 处理静态资产与 `/api/cms/*` 服务端路由；所有未知路径（包括已无对应路由的退役页面、资产与 `/api/contact`、`/api/guestbook*`）由 Astro 返回 `404`。
 - 旧 D1 数据库 `poe2-market` 原样保留在 Cloudflare 账号中，不删除任何数据；`poe2-page` 不再绑定该 D1。

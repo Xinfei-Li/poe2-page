@@ -11,7 +11,7 @@ npm run check
 npm run test:e2e
 ```
 
-`scripts/e2e-server.mjs` 在缺少 `dist/server/wrangler.json` 时先构建，再用 `wrangler dev` 在 `http://127.0.0.1:8798` 启动本地 Worker（可用 `E2E_PORT` 改端口）。端口被占用时直接失败，不复用未知服务。修改源码后先重新 `npm run build`，否则验收读取的是旧产物。
+`scripts/e2e-server.mjs` 在缺少 `dist/server/wrangler.json` 时先构建，再用 `wrangler dev` 在 `http://127.0.0.1:8798` 启动本地 Worker（可用 `E2E_PORT` 改端口）；设置 `--infer-origin-from-routes false` 保留请求 Host，避免测试请求被改写为生产路由域名。端口被占用时直接失败，不复用未知服务。修改源码后先重新 `npm run build`，否则验收读取的是旧产物。
 
 单个文件可重复运行以检查稳定性，例如：
 
@@ -32,6 +32,7 @@ npx playwright test e2e/cms-sites.spec.ts --repeat-each=10
 
 - `home-and-cms.spec.ts`：首页目录、区服/用途/语言/标记组合筛选与清除、编辑评分及排序、旧 `poe2.page.navigation.v1` 本地存档读取与收藏、卡片尺寸、联系作者弹窗（静态渠道，无表单）、`/admin/` 加载与 OAuth 握手夹具、`poe2.page` 域名边界与退役路由 404。
 - `card-dimensions.spec.ts`：大、中、小三档卡片在不同分组和搜索下保持尺寸。
+- `host-boundary.spec.ts`：请求只发往本地 Worker，通过变化 HTTP Host 验证主域名与回环访问正常，已退役测试域、子域及其他未知域名对页面、静态图和 CMS API 均返回 404 与 `Not found`。
 - `site-purposes.spec.ts`：六大主用途分组、默认六项与独立展开、隐藏项不占名额、分隔线，以及 CMS 中的移组与组内排序。
 - `cms-sites.spec.ts`：本地仓库中编辑、校验、公开所选、并发修改保护、新草稿评分、跨搜索与筛选的原位排序，以及欢迎页过渡回调晚到时编辑器仍能显示。
 - `cms-github-scores.spec.ts`：GitHub 后端冷启动与旧客户端缓存升级后，评分列逐项显示并可排序。

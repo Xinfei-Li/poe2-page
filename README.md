@@ -28,6 +28,8 @@ npx wrangler deploy --dry-run
 
 ## 部署与运维
 
+国内提速实验已结束并拆除。主站仅服务 `poe2.page`，本地开发保留明确的回环地址例外。
+
 - 仅维护单正式环境（`main` → `poe2-page` Worker → `poe2.page`），不启用云端 preview。
 - 主站分享图为 `public/og-image.png`（1200×630）；安装 Playwright Chromium 与微软雅黑后运行 `node scripts/generate-og-image.mjs` 重出（其他中文字体可用 `OG_FONT_FAMILY` 指定），该资源已由主站提供。
 - 必需的 GitHub OAuth 配置与只读验收步骤见 [正式发布说明](docs/wiki/Deployment.md)。
