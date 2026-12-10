@@ -168,7 +168,7 @@ export function initHomeApp(): void {
           <section class="purpose-group" data-purpose-group="${group.key}" aria-labelledby="purpose-title-${group.key}">
             <div class="purpose-heading"><h3 id="purpose-title-${group.key}">${escapeHtml(group.label)}</h3><span class="section-count">${group.total}</span></div>
             <div class="website-grid" id="purpose-cards-${group.key}">${group.sites.map((site) => renderCardHtml(site, prefs.favorites.includes(site.id))).join('')}</div>
-            ${group.collapsible ? `<button type="button" class="purpose-toggle" data-expand-purpose="${group.key}" aria-expanded="${group.expanded}" aria-controls="purpose-cards-${group.key}">${group.expanded ? '收起' : `展开其余 ${group.remaining} 个`}</button>` : ''}
+            ${group.collapsible ? `<button type="button" class="purpose-toggle" data-expand-purpose="${group.key}" aria-expanded="${group.expanded}" aria-controls="purpose-cards-${group.key}">${group.expanded ? '收起' : `展开其余 ${group.remaining} 个`}</button>` : '<div class="purpose-divider" aria-hidden="true"></div>'}
           </section>`,
               )
               .join('') +

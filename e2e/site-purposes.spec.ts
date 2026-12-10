@@ -1,7 +1,46 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Locator } from '@playwright/test';
 import sites from '../src/data/sites.json' with { type: 'json' };
 import { primaryPurposeFor, topicGroups } from '../src/scripts/purposes.ts';
 import { localData, openLocalEditor } from './helpers/cms';
+
+async function expectPurposeFooter(section: Locator, total: number) {
+  const divider = section.locator('.purpose-divider');
+  await expect(section.locator('[data-expand-purpose]')).toHaveCount(total > 6 ? 1 : 0);
+  await expect(divider).toHaveCount(total <= 6 ? 1 : 0);
+  if (total > 6) return;
+  await expect(divider).toHaveAttribute('aria-hidden', 'true');
+  await expect(divider).toHaveText('');
+  await expect(divider).toHaveCSS('pointer-events', 'none');
+  await expect(divider).toHaveCSS('min-height', '44px');
+  await expect(divider).toHaveCSS('margin-top', '10px');
+  expect(
+    await divider.evaluate((element) => {
+      const line = element as HTMLElement;
+      const grid = line.previousElementSibling!;
+      const before = getComputedStyle(line, '::before');
+      const after = getComputedStyle(line, '::after');
+      const focused = document.activeElement;
+      line.focus();
+      return {
+        decorative: !line.matches('button, a, [tabindex], [role]') && !line.children.length,
+        unfocused: document.activeElement === focused && document.activeElement !== line,
+        followsGrid: grid.classList.contains('website-grid'),
+        fullWidth: line.getBoundingClientRect().width === grid.getBoundingClientRect().width,
+        thin: before.height === '1px' && after.height === '1px',
+        gradient: before.backgroundImage.includes('linear-gradient'),
+        continuous: getComputedStyle(line).columnGap === 'normal',
+      };
+    }),
+  ).toEqual({
+    decorative: true,
+    unfocused: true,
+    followsGrid: true,
+    fullWidth: true,
+    thin: true,
+    gradient: true,
+    continuous: true,
+  });
+}
 
 test('SSR and hydrated homepage agree on six-purpose default counts', async ({
   page,
@@ -15,7 +54,7 @@ test('SSR and hydrated homepage agree on six-purpose default counts', async ({
   const staticPage = await context.newPage();
   await staticPage.goto(baseURL!);
   await page.goto('/');
-  await expect(page.locator('#favorites')).toBeAttached();
+  await page.locator('[data-sort="editor"]').click();
   for (const group of topicGroups) {
     const members = sites.filter(
       (site) =>
@@ -27,10 +66,12 @@ test('SSR and hydrated homepage agree on six-purpose default counts', async ({
     for (const target of [staticPage, page]) {
       const section = target.locator(`[data-purpose-group="${group.key}"]`);
       await expect(section.locator('.website-card')).toHaveCount(Math.min(6, members.length));
-      await expect(section.locator('[data-expand-purpose]')).toHaveCount(
-        members.length > 6 ? 1 : 0,
-      );
+      await expectPurposeFooter(section, members.length);
     }
+    if ([3, 4, 6].includes(members.length) || group.key === 'checking')
+      await page.locator(`[data-purpose-group="${group.key}"]`).screenshot({
+        path: testInfo.outputPath(`purpose-${group.key}-${members.length}.png`),
+      });
   }
   await expect(page.locator('[data-purpose-group] h3[id]')).toHaveText(
     topicGroups.map((group) => group.label),
@@ -69,14 +110,21 @@ test('independent expansion, hidden slots, six/seven, secondary topics and full 
   const character = page.locator('[data-purpose-group="character"]');
   await expect(checking.locator('.website-card')).toHaveCount(6);
   await expect(trade.locator('.website-card')).toHaveCount(6);
-  await expect(trade.locator('[data-expand-purpose]')).toHaveCount(0);
+  await expectPurposeFooter(trade, 6);
   await expect(page.locator('[data-purpose-group="guides"]')).toHaveCount(0);
-  await checking.getByRole('button', { name: '展开其余 1 个' }).click();
+  const checkingToggle = checking.locator('[data-expand-purpose]');
+  await checkingToggle.focus();
+  await page.keyboard.press('Enter');
   await expect(checking.locator('.website-card')).toHaveCount(7);
+  await expect(checkingToggle).toBeFocused();
+  await expect(checkingToggle).toHaveAttribute('aria-expanded', 'true');
   await expect(character.locator('.website-card')).toHaveCount(6);
   await character.getByRole('button', { name: '展开其余 1 个' }).click();
-  await checking.getByRole('button', { name: '收起' }).click();
+  await checkingToggle.focus();
+  await page.keyboard.press('Space');
   await expect(checking.locator('.website-card')).toHaveCount(6);
+  await expect(checkingToggle).toBeFocused();
+  await expect(checkingToggle).toHaveAttribute('aria-expanded', 'false');
   await expect(character.locator('.website-card')).toHaveCount(7);
   const ids = await page
     .locator('.website-card')
@@ -93,9 +141,53 @@ test('independent expansion, hidden slots, six/seven, secondary topics and full 
   await page.locator('[data-group-filter="all"]').click();
   await page.locator('input[type="search"]').fill('Purpose Fixture');
   await expect(page.locator('#directory-panel .website-card')).toHaveCount(20);
+  await expect(page.locator('.purpose-divider, [data-expand-purpose]')).toHaveCount(0);
   await page.locator('input[type="search"]').fill('absent-site');
   await expect(page.locator('#directory-panel .website-card')).toHaveCount(0);
   await expect(page.locator('#filter-summary')).toContainText('0');
+  await page.locator('#btn-reset-filters').click();
+  await expectPurposeFooter(trade, 6);
+  await expect(checking.locator('.website-card')).toHaveCount(6);
+  await expect(character.locator('.website-card')).toHaveCount(7);
+  await expect(page.locator('[data-purpose-group="guides"]')).toHaveCount(0);
+});
+
+test('generated groups with one through six public sites retain decorative dividers after filtering', async ({
+  page,
+}) => {
+  const fixture = topicGroups.flatMap((group, index) =>
+    Array.from({ length: index + 2 }, (_, i) => ({
+      ...sites[0],
+      id: `${group.key}-${i}`,
+      title: `${group.label} Fixture ${i}`,
+      homeGroup: undefined,
+      section: 'websites',
+      primaryPurpose: group.key,
+      hidden: i === 0,
+    })),
+  );
+  await page.route('/', async (route) => {
+    const response = await route.fetch();
+    const html = (await response.text()).replace(
+      /(<script[^>]*id="poe2-catalog-data"[^>]*>)[\s\S]*?(<\/script>)/,
+      (_, a, b) => a + JSON.stringify(fixture) + b,
+    );
+    await route.fulfill({ response, body: html });
+  });
+  await page.goto('/');
+  for (const repaint of [false, true]) {
+    if (repaint) {
+      await page.locator('input[type="search"]').fill('Fixture');
+      await expect(page.locator('#directory-panel .website-card')).toHaveCount(21);
+      await expect(page.locator('.purpose-divider, [data-expand-purpose]')).toHaveCount(0);
+      await page.locator('#btn-reset-filters').click();
+    }
+    for (const [index, group] of topicGroups.entries()) {
+      const section = page.locator(`[data-purpose-group="${group.key}"]`);
+      await expect(section.locator('.website-card')).toHaveCount(index + 1);
+      await expectPurposeFooter(section, index + 1);
+    }
+  }
 });
 
 test('CMS single and batch moves preserve unrelated records; group sorting persists and cancels', async ({
@@ -150,6 +242,8 @@ test('CMS single and batch moves preserve unrelated records; group sorting persi
   await primary.click();
   await page.getByRole('option', { name: '资讯社区', exact: true }).click();
   await page.getByRole('button', { name: 'Save', exact: true }).click();
+  // Wait for the save and return to the collection before reading OPFS or reloading.
+  await expect(purpose).toBeVisible();
   expected[1].primaryPurpose = 'news';
   await expect.poll(saved).toEqual(expected);
   await page.reload();

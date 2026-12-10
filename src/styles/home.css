@@ -1367,14 +1367,20 @@ svg {
   font-size: 16px;
   color: var(--gold, #d9c18c);
 }
-.purpose-toggle {
+.purpose-toggle,
+.purpose-divider {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 13px;
   width: 100%;
   min-height: 44px;
   margin: 10px 0 0;
+}
+.purpose-divider {
+  pointer-events: none;
+}
+.purpose-toggle {
+  justify-content: center;
+  gap: 13px;
   padding: 0;
   border: 0;
   border-radius: 0;
@@ -1388,13 +1394,16 @@ svg {
   cursor: pointer;
 }
 .purpose-toggle::before,
-.purpose-toggle::after {
+.purpose-toggle::after,
+.purpose-divider::before,
+.purpose-divider::after {
   content: '';
   flex: 1;
   height: 1px;
   background: linear-gradient(90deg, transparent, #a9906059 35%, #a990608a);
 }
-.purpose-toggle::after {
+.purpose-toggle::after,
+.purpose-divider::after {
   transform: scaleX(-1);
 }
 .purpose-toggle:hover {
