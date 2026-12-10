@@ -14,7 +14,8 @@ const { sites } = Astro.props;
     <div class="website-grid" id={`purpose-cards-${group.key}`}>
       {group.sites.map(site => <SiteCard site={site} />)}
     </div>
-    {group.collapsible && <button type="button" class="purpose-toggle" data-expand-purpose={group.key}
-      aria-expanded="false" aria-controls={`purpose-cards-${group.key}`}>展开其余 {group.remaining} 个</button>}
+    {group.collapsible ? <button type="button" class="purpose-toggle" data-expand-purpose={group.key}
+      aria-expanded="false" aria-controls={`purpose-cards-${group.key}`}>展开其余 {group.remaining} 个</button>
+      : <div class="purpose-divider" aria-hidden="true"></div>}
   </section>
 ))}
