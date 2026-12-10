@@ -83,6 +83,15 @@ await writeFile(
       () =>
         'J(`reorder_entries`)),r=k(()=>fw.current?.name==="sites"?z2t.current.length<2:!O$.current.length)',
     )
+    // The app shell toggles its entrance page through view transitions. A
+    // transition's update callback can run after a newer state was applied
+    // directly (cached site data loads before the first frame), so a stale
+    // "backwards" callback would hide the loaded editor forever. Apply the
+    // current state whenever any queued callback runs.
+    .replace(
+      'I(()=>{NE.current&&BP.account?YU(`forwards`,()=>{j(n,!0)}):YU(`backwards`,()=>{j(n,!1)})})',
+      'I(()=>{let s=()=>{j(n,!!(NE.current&&BP.account))};NE.current&&BP.account?YU(`forwards`,s):YU(`backwards`,s)})',
+    )
     .replace(
       'window.CMS=kxt,',
       () =>

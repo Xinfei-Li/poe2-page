@@ -176,9 +176,9 @@ test('edits and reorders native website entries in an isolated local repository'
   await expect(filter).toBeVisible();
   await expect(async () => expect(await saved()).toEqual(expected)).toPass({ timeout: 5000 });
   await page.reload();
-  const localLogin = page.getByRole('button', { name: 'Work with Local Repository' });
-  await expect(filter.or(localLogin)).toBeVisible();
-  if (await localLogin.isVisible()) await localLogin.click();
+  // The OPFS picker fixture always clears its stored grant on reload, so the
+  // automatic sign-in fails and the local repository must be selected again.
+  await page.getByRole('button', { name: 'Work with Local Repository' }).click();
   await expect(filter).toBeVisible();
   await filter.click();
   await page.getByRole('menuitemcheckbox', { name: '只看隐藏' }).click();
@@ -338,4 +338,42 @@ test('reorders matching sites in their original slots across searches and filter
   await expect(cells).toHaveCount(expected.length);
   for (const [index, site] of expected.entries())
     await expect(cells.nth(index)).toContainText(site.title);
+});
+
+test('shows the loaded editor when a queued entrance transition finishes late', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, 'The CMS table is a desktop view.');
+  // Browsers run a view transition's update callback on a later frame. Hold
+  // the entrance page's first "backwards" update until the site data is ready,
+  // which is the order CI produced when cached data loaded before that frame.
+  await page.addInitScript(() => {
+    const start = document.startViewTransition.bind(document);
+    let held = false;
+    document.startViewTransition = ((options: StartViewTransitionOptions) => {
+      if (held || options?.types?.[0] !== 'backwards') return start(options);
+      held = true;
+      const finished = new Promise<void>((resolve) => {
+        (window as unknown as { releaseEntrance: () => void }).releaseEntrance = resolve;
+      }).then(() => options.update?.());
+      return {
+        ready: finished,
+        finished,
+        updateCallbackDone: finished,
+        skipTransition() {},
+      } as unknown as ViewTransition;
+    }) as typeof document.startViewTransition;
+  });
+  const ready = page.waitForEvent('console', (message) =>
+    message.text().includes('The site data is ready'),
+  );
+  await openLocalEditor(page);
+  await ready;
+  await page.evaluate(() =>
+    (window as unknown as { releaseEntrance: () => void }).releaseEntrance(),
+  );
+  await expect(page.getByRole('button', { name: 'Filter', exact: true })).toBeVisible();
+  const first = sites.find((s) => s.hidden)!;
+  await expect(page.getByRole('row', { name: first.title, exact: true })).toBeVisible();
 });
