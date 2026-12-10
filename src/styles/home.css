@@ -1352,3 +1352,33 @@ svg {
   padding-top: 8px;
   border-top: 1px solid #b79a622b;
 }
+/* Use the existing card grid and palette for the six common-site purposes. */
+.purpose-group + .purpose-group {
+  margin-top: 28px;
+}
+.purpose-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.purpose-heading h3 {
+  margin: 0;
+  font-size: 16px;
+  color: var(--gold, #d9c18c);
+}
+.purpose-toggle {
+  display: block;
+  margin: 14px auto 0;
+  padding: 8px 20px;
+  border: 1px solid #b79a6255;
+  border-radius: 4px;
+  color: #e2dac8;
+  background: #1c2224;
+  cursor: pointer;
+}
+.purpose-toggle:hover,
+.purpose-toggle:focus-visible {
+  border-color: #dfbe7a;
+  color: #fff2d1;
+}

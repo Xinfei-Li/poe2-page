@@ -1,8 +1,9 @@
-﻿import assert from 'node:assert/strict';
+import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { runInNewContext } from 'node:vm';
 import sites from '../src/data/sites.json' with { type: 'json' };
+import { primaryPurposeFor } from '../src/scripts/purposes.ts';
 import { ratingScore } from '../src/scripts/rating.ts';
 
 test('CMS navigation formatter retains sparse flags and null groups across edits and reordering', () => {
@@ -16,13 +17,14 @@ test('CMS navigation formatter retains sparse flags and null groups across edits
   };
   runInNewContext(
     readFileSync(new URL('../public/admin/navigation-format.js', import.meta.url), 'utf8'),
-    { CMS, siteRatingScore: ratingScore },
+    { CMS, siteRatingScore: ratingScore, window: { primaryPurposeFor } },
   );
   const original = structuredClone(sites);
   const sparse = original[0];
   delete sparse.needsProxy;
   sparse.hasPaidFeatures = false;
   sparse.homeGroup = null;
+  delete sparse.primaryPurpose;
   const draft = format.fromFile(JSON.stringify(original));
   for (const site of draft) {
     for (const flag of ['needsProxy', 'requiresDownload', 'hasPaidFeatures']) site[flag] ??= false;

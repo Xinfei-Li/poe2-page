@@ -1,4 +1,15 @@
+import type { Page } from '@playwright/test';
+async function expandAllPurposes(page: Page) {
+  await expect(page.locator('#favorites')).toBeAttached();
+  const groups = await page
+    .locator('[data-expand-purpose][aria-expanded="false"]')
+    .evaluateAll((buttons) =>
+      buttons.map((button) => (button as HTMLElement).dataset.expandPurpose),
+    );
+  for (const key of groups) await page.locator(`[data-expand-purpose="${key}"]`).click();
+}
 import { topicGroupFor } from '../src/scripts/topics.ts';
+import { primaryPurposeFor, topicGroups } from '../src/scripts/purposes.ts';
 import { ratingDimensions, ratingScore } from '../src/scripts/rating.ts';
 import { mkdirSync } from 'node:fs';
 import path from 'node:path';
@@ -52,6 +63,7 @@ test.describe('PoE2.page Astro + Sveltia CMS interactive acceptance', () => {
       'https://www.bilibili.com/video/BV1yv7z6YEyp/',
     ];
     await page.goto('/');
+    await expandAllPurposes(page);
     const catalog = JSON.parse(
       await page.locator('#poe2-catalog-data').innerText(),
     ) as CatalogSite[];
@@ -71,6 +83,7 @@ test.describe('PoE2.page Astro + Sveltia CMS interactive acceptance', () => {
     isMobile,
   }) => {
     await page.goto('/');
+    await expandAllPurposes(page);
     const cards = page.locator('.website-card');
     const payload = JSON.parse(
       await page.locator('#poe2-catalog-data').innerText(),
@@ -153,6 +166,7 @@ test.describe('PoE2.page Astro + Sveltia CMS interactive acceptance', () => {
     isMobile,
   }) => {
     await page.goto('/');
+    await expandAllPurposes(page);
     const cards = page.locator('.website-card');
     const summary = cards.first().locator('.site-rating');
     const hint = summary.locator('.rating-hint');
@@ -208,6 +222,7 @@ test.describe('PoE2.page Astro + Sveltia CMS interactive acceptance', () => {
   }) => {
     const html = await (await request.get('/')).text();
     await page.goto('/');
+    await expandAllPurposes(page);
     const initial = await page.evaluate(
       (markup) =>
         Object.fromEntries(
@@ -220,7 +235,28 @@ test.describe('PoE2.page Astro + Sveltia CMS interactive acceptance', () => {
         ),
       html,
     );
-    expect(Object.keys(initial)).toHaveLength(expectedSiteCount);
+    const common = visibleSites.filter((site) => site.section === 'websites' && !site.homeGroup);
+    const defaultCommonCount = topicGroups.reduce(
+      (sum, group) =>
+        sum + Math.min(6, common.filter((site) => primaryPurposeFor(site) === group.key).length),
+      0,
+    );
+    expect(Object.keys(initial)).toHaveLength(
+      expectedSiteCount - common.length + defaultCommonCount,
+    );
+    const hydrated = await page
+      .locator('.website-card')
+      .evaluateAll((cards) =>
+        Object.fromEntries(
+          cards.map((card) => [
+            (card as HTMLElement).dataset.siteId!,
+            card.querySelector('.site-rating')!.outerHTML,
+          ]),
+        ),
+      );
+    expect(Object.keys(hydrated)).toHaveLength(expectedSiteCount);
+    for (const [id, markup] of Object.entries(initial)) expect(hydrated[id]).toBe(markup);
+    const expectedRatings = { ...hydrated, ...initial };
     await page.locator('[data-toggle-fav]').first().click();
     for (const size of ['small', 'large', 'medium']) {
       await page.locator(`[data-card-size-btn="${size}"]`).click();
@@ -244,7 +280,7 @@ test.describe('PoE2.page Astro + Sveltia CMS interactive acceptance', () => {
               );
             })
             .map((card) => (card as HTMLElement).dataset.siteId),
-        initial,
+        expectedRatings,
       );
       expect(invalid).toEqual([]);
     }
@@ -253,6 +289,7 @@ test.describe('PoE2.page Astro + Sveltia CMS interactive acceptance', () => {
     page,
   }, testInfo) => {
     await page.goto('/');
+    await expandAllPurposes(page);
 
     // Only public entries may be embedded in the homepage, including its client-side catalog.
     const embedded = JSON.parse(await page.locator('#poe2-catalog-data').innerText());
@@ -490,6 +527,7 @@ test.describe('PoE2.page Astro + Sveltia CMS interactive acceptance', () => {
     );
 
     await page.goto('/');
+    await expandAllPurposes(page);
 
     // Legacy size + favorites + custom site restored cleanly
     await expect(page.locator('#poe2-app-root')).toHaveAttribute('data-card-size', 'large');
@@ -514,6 +552,7 @@ test.describe('PoE2.page Astro + Sveltia CMS interactive acceptance', () => {
     page,
   }, testInfo) => {
     await page.goto('/');
+    await expandAllPurposes(page);
     await page.locator('[data-open-contact]').first().click();
 
     const dialog = page.locator('#dialog-contact');

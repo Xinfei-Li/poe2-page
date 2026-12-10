@@ -11,6 +11,11 @@ for (const upgrade of [false, true])
     async ({ page, context, baseURL, isMobile }, info) => {
       test.skip(isMobile, 'The CMS table is a desktop view.');
       test.setTimeout(90000);
+      const scriptErrors: string[] = [];
+      page.on('pageerror', (error) => {
+        scriptErrors.push(error.message);
+        console.log('CMS script error:', error.message);
+      });
       // Replay a client that used the built-in JSON reader and cached the raw parsed
       // array before the score column existed. Retain its real IndexedDB on reload.
       let legacy = upgrade;
@@ -23,8 +28,10 @@ for (const upgrade of [false, true])
               })
             : route.continue(),
         );
-        await context.route(/\/admin\/(?:navigation-format|publish-selection)\.js/, (route) =>
-          legacy ? route.fulfill({ contentType: 'text/javascript', body: '' }) : route.continue(),
+        await context.route(
+          /\/admin\/(?:navigation-format|publish-selection|purpose-selection)\.js/,
+          (route) =>
+            legacy ? route.fulfill({ contentType: 'text/javascript', body: '' }) : route.continue(),
         );
       }
       const files = await Promise.all(
@@ -154,5 +161,6 @@ for (const upgrade of [false, true])
       await page.reload();
       await verify(sites);
       expect(blobReads).toBe(before);
+      expect(scriptErrors).toEqual([]);
     },
   );

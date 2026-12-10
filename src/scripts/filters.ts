@@ -1,4 +1,5 @@
 import { topicGroupFor, type TopicGroup } from './topics.ts';
+import { primaryPurposeFor } from './purposes.ts';
 import { ratingScore } from './rating.ts';
 import {
   serverScopeLabels,
@@ -207,6 +208,7 @@ export function matchesWebsite(site: Website, filters: DirectoryFilters): boolea
   if (
     filters.group &&
     filters.group !== 'all' &&
+    (site.custom || primaryPurposeFor(site) !== filters.group) &&
     !site.topics?.some((topic) => topicGroupFor(topic) === filters.group)
   )
     return false;

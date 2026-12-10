@@ -21,9 +21,12 @@ collections:
     label: 网站条目
     label_singular: 网站
     file: src/data/sites.json
-    description: 默认只看隐藏候选。使用筛选菜单切换公开站点，或清除筛选查看全部。
+    description: 默认只看隐藏候选。选择主用途后可组内排序，前六个公开的常用网站用于首页。筛选菜单可切换公开或全部，Group by 可按主用途分组查看。
+    view_groups:
+      - { name: purpose, label: 首页主用途, field: primaryPurpose }
     table_columns:
       - title
+      - primaryPurpose
       - category
       - topics
       - language
@@ -48,6 +51,18 @@ collections:
             '请使用小写字母/数字/连字符，或保留原 UUID 编号',
           ]
       - { label: 网站名称, name: title, widget: string }
+      - label: 首页主用途
+        name: primaryPurpose
+        widget: select
+        hint: 每站只选一个主用途；其他用途继续保留在多选标签中。旧条目按原标签顺序预填，没有匹配时暂归其他工具。
+        default: utilities
+        options:
+          - { label: 查价与过滤, value: checking }
+          - { label: 交易行情, value: trade }
+          - { label: 角色构筑, value: character }
+          - { label: 攻略资料, value: guides }
+          - { label: 其他工具, value: utilities }
+          - { label: 资讯社区, value: news }
       - { label: 隐藏此卡片, name: hidden, widget: boolean, default: false }
       - { label: 公开网址（http/https）, name: url, widget: string }
       - { label: 简短描述, name: description, widget: string, required: false, default: '' }
