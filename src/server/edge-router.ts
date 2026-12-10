@@ -28,26 +28,12 @@ export function isSeparatedRoute(pathname: string): boolean {
   return false;
 }
 
-/**
- * Retired portal paths previously hosted on poe2-page before xinfei.li was extracted
- * into the standalone Xinfei-Li/xinfei-portal project and Worker.
- */
-export function isRetiredPortalPath(pathname: string): boolean {
-  return (
-    pathname === '/xinfei' ||
-    pathname === '/xinfei/' ||
-    pathname === '/portal-assets' ||
-    pathname.startsWith('/portal-assets/')
-  );
-}
-
 export function parseExtraAllowedHosts(raw: unknown): Set<string> {
   const hosts = new Set<string>();
   if (typeof raw !== 'string') return hosts;
   for (const token of raw.split(/[\s,]+/)) {
     const host = token.trim().toLowerCase().replace(/\.+$/, '');
     if (!host || host.includes('/') || host.includes(':')) continue;
-    if (host === 'xinfei.li' || host.endsWith('.xinfei.li')) continue;
     hosts.add(host);
   }
   return hosts;
@@ -56,11 +42,10 @@ export function parseExtraAllowedHosts(raw: unknown): Set<string> {
 /**
  * Main site serves poe2.page only (plus workers.dev, local loopback for dev/testing,
  * and explicitly configured EXTRA_ALLOWED_HOSTS such as Cloudflare for SaaS test hosts).
- * Independent hosts such as xinfei.li and unknown hosts must never render a portal or main app here.
+ * Every host outside this allowlist returns 404 before reaching the app.
  */
 export function isAllowedMainHost(hostname: string, extraAllowedHosts?: unknown): boolean {
   const host = hostname.toLowerCase().replace(/\.+$/, '');
-  if (host === 'xinfei.li' || host.endsWith('.xinfei.li')) return false;
   if (host === 'poe2.page') return true;
   if (host === '127.0.0.1' || host === 'localhost' || host === '::1' || host === '[::1]') {
     return true;
@@ -101,7 +86,7 @@ export async function routeEdgeRequest<Env extends EdgeRouterEnv, Ctx = unknown>
     return new Response('Not found', { status: 404 });
   }
 
-  if (isRetiredPortalPath(url.pathname) || isSeparatedRoute(url.pathname)) {
+  if (isSeparatedRoute(url.pathname)) {
     return new Response('Not found', { status: 404 });
   }
 

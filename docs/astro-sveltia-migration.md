@@ -16,7 +16,7 @@
 ## 2. 域名与路由边界
 
 - **主站仅绑定 `poe2.page`**：`wrangler.json` 仅声明 `poe2.page` 自定义域，`preview_urls: false`，无 preview 环境。
-- **`xinfei.li` 独立剥离**：`xinfei.li` 已交由独立仓 `Xinfei-Li/xinfei-portal` 与独立 Worker `xinfei-portal` 托管；本站已移除 `src/server/portal.ts`、`public/portal-assets/portal.css`、`scripts/smoke-portal.mjs` 及 `wrangler.json` 中 `xinfei.li` 绑定。`src/server/edge-router.ts` 对 `xinfei.li`、未知 Host、`/xinfei/*` 与 `/portal-assets/*` 一律返回 `404`。
+- **Host 白名单**：`src/server/edge-router.ts` 仅放行 `poe2.page`、开发用 `*.workers.dev`、回环地址与 `EXTRA_ALLOWED_HOSTS` 显式配置的 Host；其余 Host 一律返回 `404`。未知路径由 Astro 返回 `404`，不为退役页面或资产保留专用路由。
 - **Scheme A 工具隔离保留**：`/market/*`、`/_market/*`、`/atlas/*` 与 `/poe2_*_(guide|codex).html` 在 `poe2-page` Worker 内保持 `404`（线上由三个独立工具 Worker Routes 接管）。
 
 ## 3. `src/data/sites.json` 数据映射与兼容性
@@ -51,7 +51,7 @@
 
 ## 5. 测试替换说明
 
-- 公开留言板、旧 D1 后台与原内嵌 `xinfei.li` 入口均已移除或拆仓，对应测试由以下新测试替代并证明新职责：
+- 公开留言板、旧 D1 后台与退役页面均已移除，对应测试由以下新测试替代并证明新职责：
   - `tests/cms-oauth.test.mjs`：PKCE `S256`、HMAC state Cookie、仓库编辑者鉴权、严格 `postMessage` 握手及缺失配置 fail-closed 503；
   - `tests/navigation-migration.test.mjs` + `tests/navigation-data.test.mjs` + `tests/preferences.test.mjs`：线上覆盖保留、幂等迁移、隐私边界及 `poe2.page.navigation.v1` 存档兼容；
-  - `tests/edge-router.test.mjs` + `tests/wrangler.test.mjs` + `tests/smoke.test.mjs`：`poe2.page` 独占域名边界（禁止重绑 `xinfei.li`、未知 host 与退役 `/xinfei/` `/portal-assets/*` `/api/guestbook*` 返回 404）、Scheme A 404 隔离与无 preview 配置。
+  - `tests/edge-router.test.mjs` + `tests/wrangler.test.mjs` + `tests/smoke.test.mjs`：Host 白名单边界（禁止绑定无关域名、未配置 Host 返回 404）、Scheme A 404 隔离与无 preview 配置；`e2e/home-and-cms.spec.ts` 验证本地 Worker 对未知路径和退役页面、资产及 API 返回 404。

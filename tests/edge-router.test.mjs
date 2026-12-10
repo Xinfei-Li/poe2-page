@@ -2,14 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   isAllowedMainHost,
-  isRetiredPortalPath,
   isSeparatedRoute,
   parseExtraAllowedHosts,
   routeEdgeRequest,
 } from '../src/server/edge-router.ts';
 import { resolveCloudflareEnv } from '../src/server/cloudflare-env.ts';
 
-test('xinfei.li and unknown hosts return 404 and never render an independent portal on poe2-page', async () => {
+test('unknown hosts and their subdomains return 404 without reaching the app', async () => {
   let delegated = false;
   const nextHandler = async () => {
     delegated = true;
@@ -17,11 +16,11 @@ test('xinfei.li and unknown hosts return 404 and never render an independent por
   };
 
   for (const url of [
-    'https://xinfei.li/',
-    'https://xinfei.li/index.html',
-    'https://xinfei.li/portal-assets/portal.css',
-    'https://xinfei.li/market/',
-    'https://sub.xinfei.li/',
+    'https://example.com/',
+    'https://example.com/index.html',
+    'https://example.com/assets/site.css',
+    'https://example.com/market/',
+    'https://sub.example.com/',
     'https://unknown.example/',
     'https://evil.example/api/contact',
   ]) {
@@ -29,23 +28,38 @@ test('xinfei.li and unknown hosts return 404 and never render an independent por
     assert.equal(isAllowedMainHost(parsed.hostname), false, url);
     const res = await routeEdgeRequest(new Request(url), {}, null, nextHandler);
     assert.equal(res.status, 404, url);
-    assert.doesNotMatch(await res.text(), /<title>xinfei\.li<\/title>/i);
+    assert.equal(await res.text(), 'Not found');
   }
   assert.equal(delegated, false);
 });
 
-test('retired portal paths on poe2.page return 404 after extraction to xinfei-portal', async () => {
-  const nextHandler = async () => new Response('unexpected', { status: 200 });
-  for (const path of ['/xinfei', '/xinfei/', '/portal-assets', '/portal-assets/portal.css']) {
-    assert.equal(isRetiredPortalPath(path), true, path);
+test('unknown paths delegate to Astro and preserve its 404 response', async () => {
+  const delegated = [];
+  const nextHandler = async (request) => {
+    delegated.push(new URL(request.url).pathname);
+    return new Response('Not found', { status: 404 });
+  };
+  const paths = [
+    '/xinfei',
+    '/xinfei/',
+    '/xinfei/nested/path',
+    '/portal-assets',
+    '/portal-assets/',
+    '/portal-assets/portal.css',
+    '/unknown/path',
+  ];
+  for (const path of paths) {
+    assert.equal(isSeparatedRoute(path), false, path);
     const res = await routeEdgeRequest(
       new Request('https://poe2.page' + path),
-      { LOCAL_PORTAL: '1' },
+      {},
       null,
       nextHandler,
     );
     assert.equal(res.status, 404, path);
+    assert.equal(await res.text(), 'Not found');
   }
+  assert.deepEqual(delegated, paths);
 });
 
 test('Scheme A separated worker routes return 404 while poe2.page Astro and API routes delegate with bound env', async () => {
@@ -106,25 +120,36 @@ test('Scheme A separated worker routes return 404 while poe2.page Astro and API 
   }
 });
 
-test('EXTRA_ALLOWED_HOSTS permits configured SaaS test hosts with noindex while still rejecting xinfei.li and separated routes', async () => {
-  const nextHandler = async (request) =>
-    new Response(
+test('EXTRA_ALLOWED_HOSTS permits only configured test hosts with noindex and still rejects separated routes', async () => {
+  const delegated = [];
+  const nextHandler = async (request) => {
+    delegated.push(new URL(request.url).hostname);
+    return new Response(
       JSON.stringify({ host: new URL(request.url).hostname, path: new URL(request.url).pathname }),
       {
         status: 200,
         headers: { 'Content-Type': 'application/json' },
       },
     );
+  };
 
   const env = {
-    EXTRA_ALLOWED_HOSTS: ' test.poe2.page, xinfei.li, sub.xinfei.li, https://bad.example/path ',
+    EXTRA_ALLOWED_HOSTS: ' test.poe2.page, https://bad.example/path ',
   };
   const parsed = parseExtraAllowedHosts(env.EXTRA_ALLOWED_HOSTS);
   assert.deepEqual([...parsed], ['test.poe2.page']);
   assert.equal(isAllowedMainHost('test.poe2.page'), false);
   assert.equal(isAllowedMainHost('test.poe2.page', env.EXTRA_ALLOWED_HOSTS), true);
-  assert.equal(isAllowedMainHost('xinfei.li', env.EXTRA_ALLOWED_HOSTS), false);
-  assert.equal(isAllowedMainHost('sub.xinfei.li', env.EXTRA_ALLOWED_HOSTS), false);
+  for (const host of [
+    'example.com',
+    'sub.example.com',
+    'other.poe2.page',
+    'sub.test.poe2.page',
+    'bad.example',
+  ]) {
+    assert.equal(isAllowedMainHost(host, env.EXTRA_ALLOWED_HOSTS), false, host);
+    assert.equal(isAllowedMainHost(host, parsed), false, host);
+  }
 
   const okRes = await routeEdgeRequest(
     new Request('https://test.poe2.page/'),
@@ -144,19 +169,16 @@ test('EXTRA_ALLOWED_HOSTS permits configured SaaS test hosts with noindex while 
   );
   assert.equal(separatedRes.status, 404);
 
-  const xinfeiRes = await routeEdgeRequest(
-    new Request('https://xinfei.li/'),
-    env,
-    null,
-    nextHandler,
-  );
-  assert.equal(xinfeiRes.status, 404);
-
-  const otherRes = await routeEdgeRequest(
-    new Request('https://other.poe2.page/'),
-    env,
-    null,
-    nextHandler,
-  );
-  assert.equal(otherRes.status, 404);
+  for (const host of [
+    'example.com',
+    'sub.example.com',
+    'other.poe2.page',
+    'sub.test.poe2.page',
+    'bad.example',
+  ]) {
+    const res = await routeEdgeRequest(new Request(`https://${host}/`), env, null, nextHandler);
+    assert.equal(res.status, 404, host);
+    assert.equal(await res.text(), 'Not found');
+  }
+  assert.deepEqual(delegated, ['test.poe2.page']);
 });
