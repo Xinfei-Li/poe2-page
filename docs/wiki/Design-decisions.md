@@ -2,7 +2,11 @@
 
 记录影响后续维护的已选方案。检查是否通过、代码是否上线，仍以对应 PR、提交和部署记录为准。
 
-## 2026-11-23：采用成熟组件与模块架构
+## 2026-11-30：主站迁移至 Astro 静态站 + Sveltia CMS
+
+市集、天赋与攻略拆分为独立项目后，主站只剩导航目录，不再需要 React 路由、共享组件包或 D1。主站改为 Astro 预渲染页面配原生客户端脚本，公共目录以 `src/data/sites.json` 为唯一数据源，由 Sveltia CMS 通过 GitHub OAuth 提交到仓库；只保留 `main` → `poe2.page` 单正式环境。原背景、A 版深色渐变、毛玻璃、三档卡片、语言标字重、实心收藏星标与 `poe2.page.navigation.v1` 本地存档保持兼容。数据映射与路由边界见 [迁移契约](https://github.com/Xinfei-Li/poe2-page/blob/main/docs/astro-decap-migration.md)。2026-12-02 起私密联系表单改为静态联系渠道，站点不再提供访客写入接口。
+
+## 2026-11-23：采用成熟组件与模块架构（已被 2026-11-30 的迁移取代）
 
 用户澄清需要的是成熟前端架构，而非 Bento、Sun-Panel 等小型导航模板。评估后保留 React + Vite + TypeScript 与 Cloudflare Workers/D1，采用 React Router Data Mode、共享 shadcn/Radix 控件，以及参考 Bulletproof React 的 feature 分层。Next.js、Nuxt、Astro 各有适用场景，但当前网站没有必须增加 SSR 或迁移整个数据层的需求，因此不引入平行框架。
 

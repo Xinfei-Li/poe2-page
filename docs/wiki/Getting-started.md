@@ -2,51 +2,43 @@
 
 ## 环境准备
 
-推荐 Node.js 24，项目最低版本为 22.13。使用 npm，并从仓库根目录执行命令。版本与依赖以根目录 `package.json`、`package-lock.json` 为准，干净环境使用 `npm ci`。
+推荐 Node.js 24（见 `.node-version`），项目最低要求 22.13。使用 npm，从仓库根目录执行命令；干净环境使用 `npm ci`，依赖版本以根目录 `package-lock.json` 为准。
 
 ```sh
 npm ci
-npx wrangler d1 execute poe2-market --local --file apps/home/server/schema.sql
 npm run dev
 ```
 
-`npm run dev` 先构建完整站点，再启动本地 Worker；地址以 Wrangler 输出为准，通常为 `http://localhost:8787`。`--local` 初始化的是本机 D1，不修改线上数据库。日常开发无需部署。
+`npm run dev` 先运行 `scripts/prepare-cms.mjs` 准备 CMS 供应商文件，再启动 Astro 开发服务器，地址为 `http://localhost:8816`。本项目没有数据库，也不需要初始化本地 D1。
 
-该命令不持续构建前端。修改源码后另运行 `npm run build`，让本地 Worker 读取新产物；也可以停止后重新运行 `npm run dev`。不要直接编辑 `dist`。
+## 本地编辑目录
 
-## 本地站长登录
-
-在根目录自行创建被 Git 忽略的 `.dev.vars`，设置 `ADMIN_PASSWORD` 为仅供本地使用的密码，然后重启本地 Worker。访问本地 `/admin` 完成登录。不要复制真实线上密码到源码、截图、测试或文档。
-
-自动浏览器测试自行生成一次性配置和随机密码，不需要 `.dev.vars`。测试环境与手工开发数据分开。
+公共目录直接保存在 `src/data/sites.json` 与 `src/data/navigation.json`。可以在一次性 Git 副本中用 Chromium 打开本机 `/admin/`，选择 **Work with Local Repository** 并授权副本根目录，保存后用 `git diff` 核对 JSON。远程 GitHub 登录需要 OAuth 配置，本地开发通常不需要；不要把真实密钥写进源码、截图、测试或文档，需要时放在未跟踪的 `.dev.vars`。
 
 ## 常用命令
 
-| 命令                           | 用途                             |
-| ------------------------------ | -------------------------------- |
-| `npm run format`               | 格式化源码与文档，会修改文件     |
-| `npm run format:check`         | 只检查格式                       |
-| `npm run typecheck`            | 严格 TypeScript 检查             |
-| `npm test`                     | 功能、路由与兼容测试             |
-| `npm run build`                | 组装全部页面到根目录 `dist`      |
-| `npm run check`                | 格式、类型、测试和构建           |
-| `npm run test:e2e`             | 使用已构建产物运行自动浏览器验收 |
-| `npm run check:all`            | 完整检查加自动浏览器验收         |
-| `npm run deploy:check`         | 正式环境部署干跑，不上传         |
-| `npm run deploy:preview:check` | 预览环境部署干跑，不上传         |
-| `npm run dev:preview`          | 构建并用预览配置启动本地 Worker  |
+| 命令                                                              | 用途                                                    |
+| ----------------------------------------------------------------- | ------------------------------------------------------- |
+| `npm run format` / `npm run format:check`                         | 格式化或只检查格式                                      |
+| `npm run typecheck`                                               | `astro check` 严格类型检查                              |
+| `npm test`                                                        | 单元、路由与数据契约测试                                |
+| `npm run build`                                                   | 构建到根目录 `dist`                                     |
+| `npm run check`                                                   | 类型检查、单元测试和构建                                |
+| `npm run test:e2e`                                                | 使用已构建产物启动本地 Worker 并运行 Playwright 验收    |
+| `node --experimental-strip-types scripts/validate-navigation.mjs` | 校验目录 JSON 的结构、唯一性与隐私边界                  |
+| `npx wrangler deploy --dry-run`                                   | 生产 Worker 打包干跑，不上传                            |
+| `node scripts/smoke.mjs <网址>`                                   | 对指定站点做只读 GET 冒烟检查（正式站发布后的只读验收） |
 
 首次运行浏览器验收前安装 Chromium：
 
 ```sh
 npx playwright install --with-deps --only-shell chromium
-npm run check:all
+npm run check
+npm run test:e2e
 ```
 
-自动验收独占本机 `8795` 端口；如果手工预览正在使用该端口，先停止对应预览服务。测试不会复用端口上的未知服务。详情见 [浏览器验收](https://github.com/Xinfei-Li/poe2-page/wiki/Browser-acceptance)。
+浏览器验收默认占用本机 `8798` 端口（可用 `E2E_PORT` 改），不会复用端口上已有的服务。详情见 [浏览器验收](https://github.com/Xinfei-Li/poe2-page/wiki/Browser-acceptance)。
 
 ## 可以提交哪些文件
 
-提交本次相关的源码、必要测试、文档和有意变更的根目录锁文件。不提交 `node_modules`、`dist`、生成的 `archive-store.js`、本地数据库、日志、密码或临时预览。`.local` 用于未跟踪的备份和临时文件，不能替代正式文档。
-
-上线使用 [发布流程](https://github.com/Xinfei-Li/poe2-page/wiki/Deployment)，不要把本地初始化命令改成 `--remote` 后直接用于已有数据库。
+提交本次相关的源码、必要测试、文档和有意变更的根目录锁文件。不提交 `node_modules`、`dist`、`public/admin/vendor`、`.wrangler`、`test-results`、日志、密钥或临时预览；`.local` 用于未跟踪的备份和临时文件。上线使用 [发布流程](https://github.com/Xinfei-Li/poe2-page/wiki/Deployment)。

@@ -4,7 +4,7 @@ PoE2.page 流放之路 2（Path of Exile 2）玩家导航站，采用 Astro 7、
 
 ## 线上入口
 
-- [PoE2.page](https://poe2.page)：玩家常用网站导航、本机个人收藏/备份（`poe2.page.navigation.v1`）与私密联系作者入口。
+- [PoE2.page](https://poe2.page)：玩家常用网站导航、按六大用途分组的目录、本机收藏与卡片尺寸（`poe2.page.navigation.v1`）以及静态联系作者弹窗；站长通过 `/admin/`（Sveltia CMS）维护 `src/data/sites.json`。
 - [xinfei.li](https://xinfei.li)：独立项目 `Xinfei-Li/xinfei-portal` 托管的四按钮静态入口页。
 - [GitHub Wiki](https://github.com/Xinfei-Li/poe2-page/wiki)：使用、开发、内容维护与发布说明。
 
@@ -23,10 +23,11 @@ npm run dev
 node --experimental-strip-types scripts/validate-navigation.mjs
 npm run format:check
 npm run check
+npm run test:e2e   # 先执行 npx playwright install --with-deps --only-shell chromium
 npx wrangler deploy --dry-run
 ```
 
 ## 部署与运维
 
 - 仅维护单正式环境（`main` → `poe2-page` Worker → `poe2.page`），不启用云端 preview。
-- 必需的 OAuth / Turnstile / Email 配置与只读验收步骤见 [正式发布说明](docs/wiki/Deployment.md)。
+- 必需的 GitHub OAuth 配置与只读验收步骤见 [正式发布说明](docs/wiki/Deployment.md)。
