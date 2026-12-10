@@ -6,6 +6,8 @@ import rawConfig from '../data/site-config.json';
 import Header from '../components/Header.astro';
 import ContactDialog from '../components/ContactDialog.astro';
 import SiteCard from '../components/SiteCard.astro';
+import PurposeGroups from '../components/PurposeGroups.astro';
+import {primaryPurposeFor} from '../scripts/purposes.ts';
 import Footer from '../components/Footer.astro';
 import {
 
@@ -25,7 +27,7 @@ const navigation = rawNav as NavigationData;
 const publicSites: CatalogSite[] = navigation.sites.filter(isPublicCatalogSite);
 const sections = buildDirectorySections(navigation.sites, [], [], {
   dailyPicksLabel: navigation.dailyPicksLabel,
-}).filter((section) => section.id !== 'favorites');
+}).filter((section) => section.id !== 'favorites' && (section.id !== 'websites' || section.sites.length));
 
 const config: SitePublicConfig = {
   ...rawConfig,
@@ -89,7 +91,7 @@ const config: SitePublicConfig = {
                 <button type="button" data-group-filter="all" aria-pressed="true">全部用途</button>
                 {topicGroups.map(group => (
                   <button type="button" data-group-filter={group.key} aria-pressed="false">
-                    {group.label} <span data-group-count={group.key}>{publicSites.filter(site=>site.topics?.some(topic=>topicGroupFor(topic)===group.key)).length}</span>
+                    {group.label} <span data-group-count={group.key}>{publicSites.filter(site=>primaryPurposeFor(site)===group.key || site.topics?.some(topic=>topicGroupFor(topic)===group.key)).length}</span>
                   </button>
                 ))}
               </div>
@@ -162,11 +164,11 @@ const config: SitePublicConfig = {
                     </div>
                     {section.hint && <p class="section-hint">{section.hint}</p>}
                   </div>
-                  <div class="website-grid">
+                  {section.id === 'websites' ? <PurposeGroups sites={section.sites} /> : <div class="website-grid">
                     {section.sites.map((site) => (
                       <SiteCard site={site} />
                     ))}
-                  </div>
+                  </div>}
                 </section>
               );
             })

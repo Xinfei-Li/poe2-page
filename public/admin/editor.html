@@ -21,6 +21,24 @@
         font: inherit;
         cursor: pointer;
       }
+      .purpose-actions {
+        display: flex;
+        flex-shrink: 0;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px;
+        font-size: 12px;
+        padding: 8px 18px;
+      }
+      .purpose-actions select,
+      .purpose-actions button {
+        font: inherit;
+        padding: 6px;
+        max-width: 180px;
+      }
+      .purpose-actions [hidden] {
+        display: none;
+      }
     </style>
     <script>
       const local = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
@@ -35,11 +53,14 @@
     </script>
   </head>
   <body>
-    <script src="/admin/vendor/sveltia-cms.js?catalog=2"></script>
+    <script src="/admin/vendor/purposes.js?catalog=1"></script>
+    <script src="/admin/site-search.js?catalog=2"></script>
+    <script src="/admin/vendor/sveltia-cms.js?catalog=4"></script>
     <script src="/admin/local-catalog-write.js"></script>
-    <script src="/admin/navigation-format.js?catalog=2"></script>
+    <script src="/admin/navigation-format.js?catalog=3"></script>
     <script src="/admin/vendor/card-preview.js?catalog=2"></script>
     <script src="/admin/publish-selection.js"></script>
+    <script src="/admin/purpose-selection.js?catalog=1"></script>
     <script>
       CMS.init(local ? { config: { backend: { base_url: location.origin } } } : undefined);
     </script>

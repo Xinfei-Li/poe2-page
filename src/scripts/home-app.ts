@@ -1,5 +1,6 @@
 import { topicGroups, topicGroupFor, type TopicGroup } from './topics.ts';
 import { renderCardHtml } from './card-view.ts';
+import { primaryPurposeFor, purposeSections } from './purposes.ts';
 import { escapeHtml } from './html.ts';
 import { siteTopics, topicLabels, type CardSize, type CatalogSite } from './types.ts';
 import {
@@ -38,6 +39,7 @@ export function initHomeApp(): void {
   }
 
   const filters = { ...defaultFilters };
+  const expandedPurposes = new Set<string>();
 
   const initialTopic = new URLSearchParams(location.search).get('topic');
   if (siteTopics.some((topic) => topic === initialTopic)) {
@@ -127,8 +129,10 @@ export function initHomeApp(): void {
       button.setAttribute('aria-pressed', String(button.dataset.groupFilter === filters.group));
     }
     for (const group of topicGroups) {
-      const count = eligible.filter((site) =>
-        site.topics?.some((topic) => topicGroupFor(topic) === group.key),
+      const count = eligible.filter(
+        (site) =>
+          (!site.custom && primaryPurposeFor(site) === group.key) ||
+          site.topics?.some((topic) => topicGroupFor(topic) === group.key),
       ).length;
       document.querySelector(`[data-group-count="${group.key}"]`)!.textContent = String(count);
       const row = document.querySelector<HTMLElement>(`[data-subtopics="${group.key}"]`)!;
@@ -150,13 +154,37 @@ export function initHomeApp(): void {
       .map((sec) => {
         const matched = sec.sites.filter((s) => matchesWebsite(s, filters));
         totalMatched += matched.length;
-        const bodyHtml = matched.length
-          ? `<div class="website-grid">${matched
-              .map((site) => renderCardHtml(site, prefs.favorites.includes(site.id)))
-              .join('')}</div>`
-          : sec.id === 'favorites' && !hasActiveFilter
-            ? `<p class="empty-favorites-hint">${escapeHtml(sec.empty)}</p>`
-            : `<div class="empty-directory"><p>${hasActiveFilter ? '当前筛选条件下暂无匹配网站。' : escapeHtml(sec.empty)}</p></div>`;
+        if (sec.id === 'websites' && !matched.length) return '';
+        const grouped =
+          sec.id === 'websites' &&
+          !sortByRating &&
+          filters.group === 'all' &&
+          filters.topic === 'all' &&
+          !filters.search.trim();
+        const bodyHtml = grouped
+          ? purposeSections(matched, true, expandedPurposes)
+              .map(
+                (group) => `
+          <section class="purpose-group" data-purpose-group="${group.key}" aria-labelledby="purpose-title-${group.key}">
+            <div class="purpose-heading"><h3 id="purpose-title-${group.key}">${escapeHtml(group.label)}</h3><span class="section-count">${group.total}</span></div>
+            <div class="website-grid" id="purpose-cards-${group.key}">${group.sites.map((site) => renderCardHtml(site, prefs.favorites.includes(site.id))).join('')}</div>
+            ${group.collapsible ? `<button type="button" class="purpose-toggle" data-expand-purpose="${group.key}" aria-expanded="${group.expanded}" aria-controls="purpose-cards-${group.key}">${group.expanded ? '收起' : `展开其余 ${group.remaining} 个`}</button>` : ''}
+          </section>`,
+              )
+              .join('') +
+            (matched.some((site) => site.custom)
+              ? `<div class="website-grid">${matched
+                  .filter((site) => site.custom)
+                  .map((site) => renderCardHtml(site, prefs.favorites.includes(site.id)))
+                  .join('')}</div>`
+              : '')
+          : matched.length
+            ? `<div class="website-grid">${matched
+                .map((site) => renderCardHtml(site, prefs.favorites.includes(site.id)))
+                .join('')}</div>`
+            : sec.id === 'favorites' && !hasActiveFilter
+              ? `<p class="empty-favorites-hint">${escapeHtml(sec.empty)}</p>`
+              : `<div class="empty-directory"><p>${hasActiveFilter ? '当前筛选条件下暂无匹配网站。' : escapeHtml(sec.empty)}</p></div>`;
         const countText = sec.countLabel !== undefined ? sec.countLabel : String(matched.length);
 
         return `<section class="directory-section${sec.id === 'favorites' && !matched.length ? ' directory-section--empty-favorites' : ''}" id="${sec.id}">
@@ -184,6 +212,17 @@ export function initHomeApp(): void {
   // Event delegation for favorites & custom site deletion
   document.getElementById('directory-panel')?.addEventListener('click', (e) => {
     const target = e.target as HTMLElement;
+    const expand = target.closest<HTMLButtonElement>('[data-expand-purpose]');
+    if (expand) {
+      const key = expand.dataset.expandPurpose!;
+      if (expandedPurposes.has(key)) expandedPurposes.delete(key);
+      else expandedPurposes.add(key);
+      renderDirectory();
+      document
+        .querySelector<HTMLButtonElement>(`[data-expand-purpose="${key}"]`)
+        ?.focus({ preventScroll: true });
+      return;
+    }
     const ratingButton = target.closest<HTMLButtonElement>('.site-rating');
     if (ratingButton) {
       ratingButton.focus({ preventScroll: true });
