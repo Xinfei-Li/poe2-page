@@ -49,7 +49,7 @@
 
 作者或社区整理的在线攻略、表格和知识库可在「攻略资料」中查找，在线神庙规划则可在「其他工具 → 玩法规划」中查找。一个网站可有多个用途标签，但默认分组只采用它的首页主用途。
 
-筛选不改变收藏和保存的顺序，清除条件即可恢复完整目录。既有分类与版本依据见 [2026-10-06 网站核对记录](https://github.com/Xinfei-Li/poe2-page/blob/main/docs/navigation-research-20261006.md)，后续收录依据见 [攻略文档与神庙规划核对记录](https://github.com/Xinfei-Li/poe2-page/blob/main/docs/navigation-research-20261007.md) 和 [PoE2 Lens 核对记录](https://github.com/Xinfei-Li/poe2-page/blob/main/docs/navigation-research-poe2lens-20261010.md)。
+筛选不改变收藏和保存的顺序，清除条件即可恢复完整目录。
 
 在 600px 及以下屏幕中，用途筛选默认收起，点击后可以选择全部用途；区服按钮仍直接显示。没有最爱且没有筛选条件时，最爱区使用简短的星标提示，让常用网站更早出现在首屏。
 

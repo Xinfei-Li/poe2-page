@@ -5,10 +5,8 @@
 以本文件开工，只读改动模块的必要小节，不全量通读：
 
 - 模块边界与修改入口：`docs/architecture.md` 的「目录职责／后端边界与多 Worker 隔离／首页主用途与目录顺序」。
-- 数据映射与路由契约：`docs/astro-decap-migration.md` 对应小节。
+- 数据映射与路由契约：`docs/astro-sveltia-migration.md` 对应小节。
 - 检查、提交、文档维护：`docs/wiki/Development.md` 对应步骤；发布、迁移、回退再查 `docs/wiki/Deployment.md`。
-
-默认检索排除 `docs/navigation-research-*.md`、`docs/navigation-home.md`（旧 React/D1 架构记录）及 `docs/wiki/` 下的 `Preview-review.md`、`Site-review.md`、`Portal.md`；历史任务再定向读取。
 
 ## 不变约束
 

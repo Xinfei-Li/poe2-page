@@ -11,10 +11,4 @@
 - [设计决定](https://github.com/Xinfei-Li/poe2-page/wiki/Design-decisions)
 - [数据与许可](https://github.com/Xinfei-Li/poe2-page/wiki/Data-and-licenses)
 
-**历史记录**（不代表现行行为）
-
-- [网站整体评估（2026-10）](https://github.com/Xinfei-Li/poe2-page/wiki/Site-review)
-- [云端预览评审（已退役）](https://github.com/Xinfei-Li/poe2-page/wiki/Preview-review)
-- [xinfei.li 入口（已拆出）](https://github.com/Xinfei-Li/poe2-page/wiki/Portal)
-
 [访问网站](https://poe2.page) · [源码仓库](https://github.com/Xinfei-Li/poe2-page)

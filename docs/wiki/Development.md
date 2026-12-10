@@ -6,10 +6,10 @@
 
 先查相关代码和兼容契约，复用已有校验及组件，不把整页状态、数据、样式与服务端操作堆进一个组件。动态位置或进度可用脚本计算，静态外观放 CSS。格式用 Prettier，换行用 LF。
 
-默认检索示例（历史任务才去掉对应排除项）：
+按改动范围检索现行源码和文档：
 
 ```sh
-rg -n '关键词' -g '!docs/navigation-research-*.md' -g '!docs/wiki/Preview-review.md'
+rg -n '关键词' src tests scripts docs
 ```
 
 完成本地预览；界面改动检查桌面与手机。开发期间只跑目标单测、相关类型检查等；模块边界变更额外核对依赖方向及相关测试；当前没有 `check:architecture` 脚本，不将不存在的命令记为通过。

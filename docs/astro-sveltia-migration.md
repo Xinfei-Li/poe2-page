@@ -30,9 +30,10 @@
   - 排布与可见性：`section`（`'websites' | 'tools'`）、`position`（非负整数排序键）、`hidden`（布尔值）
 - **`categories` 映射（16 项，与 `public/admin/config.yml` 及 `src/scripts/types.ts` 完全对齐）**：
   - 每项结构：`{ "id": string, "name": string, "order": number }`
-- **个人导航 `localStorage` 与备份契约保持不变**：
+- **个人导航 `localStorage` 契约保持不变**：
   - 存储键：`poe2.page.navigation.v1`
-  - 个人备份格式：`format: 'poe2.page.navigation'`, `version: 1`
+  - 存档版本：`version: 1`，保留卡片尺寸、收藏 ID 与旧版个人网站的读取和持久化；隐藏公共站点的收藏 ID 仍保留在存档中，但不显示在目录。
+  - 旧版 JSON 备份导入／导出界面及其未使用的辅助函数已退役。
 - **已落盘的线上 D1 覆盖迁移（非默认 seed）**：
   - 线上 `https://poe2.page/api/navigation/catalog` 与只读核查 D1 `navigation_site_overrides` 一致：共 30 个公开有效站点（0 个隐藏公开站点），其中 29 项存在后台排序调整（`poe2db` 位于第 0 位），且 `usagi-deals`（`authorLabel: "作者 · 海绵宝宝爪巴儿"`）、`baicai-workshop`（`serverScope: "universal"`）、`filterblade`（`category: "工具"`）、`craft-of-exile`（`url: "https://www.craftofexile.com/?game=poe2"` + `features`）、`pob2`（`category: "工具"` + `features`）、`guigui-poe2-guide`（`serverScope: "universal"`）均完整保留。
   - 3 个已拆出工具（`tool-trade`、`tool-atlas`、`tool-leveling`）及墓碑记录（`tool-regex`）均已排除；无任何私人反馈、留言、会话或库备份入仓；旧 D1 `poe2-market` 原样留存不删。
