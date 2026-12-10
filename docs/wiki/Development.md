@@ -46,3 +46,5 @@ rg -n '关键词' -g '!docs/navigation-research-*.md' -g '!docs/wiki/Preview-rev
 README 仅留简介、主要入口、最短上手与导航；使用及运维正文放 `docs/wiki`，代码契约放 `docs`。文档与代码同 PR 审查，链接指向唯一正文，不维护重复副本。
 
 Wiki 只发布已合并并适合公开的产品文档；未合并草稿与私人工作记录保留在相应开发资料中。
+
+GitHub Wiki 使用独立仓库 `https://github.com/Xinfei-Li/poe2-page.wiki.git`，主仓库的 CI 不会自动同步。文档 PR 合入 `main` 后，从该提交的 `docs/wiki` 复制本次涉及的页面到 Wiki 仓库，保留未涉及页面，检查格式及链接后单独提交、推送。同步提交注明主仓库来源 SHA；发布后核验实际 Wiki 页面内容，并记录 Wiki 提交 SHA。主仓库合并成功不等于 Wiki 已更新。
