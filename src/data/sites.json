@@ -121,6 +121,7 @@
   {
     "id": "cnpoe",
     "title": "流放工坊",
+    "hidden": false,
     "url": "https://cnpoe.com/poe2",
     "description": "正则、汉化与工具导航",
     "language": "zh-Hans",
@@ -146,7 +147,7 @@
     ],
     "section": "websites",
     "position": 2,
-    "hidden": false
+    "homeGroup": "daily"
   },
   {
     "id": "baicai-workshop",
