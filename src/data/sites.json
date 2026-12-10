@@ -2374,5 +2374,57 @@
     "position": 89,
     "hidden": true,
     "primaryPurpose": "character"
+  },
+  {
+    "id": "mirror-kalandraeye",
+    "title": "魔镜 Mirror 查价器",
+    "url": "https://mirror.kalandraeye.com/",
+    "description": "游戏内快捷查价与物品截图识别",
+    "language": "all",
+    "category": "查价",
+    "serverScope": "universal",
+    "topics": [
+      "price-check",
+      "filters",
+      "regex"
+    ],
+    "mark": "镜",
+    "authorLabel": "开发 · 独立玩家团队",
+    "features": [
+      "国际服、国服与台服",
+      "Windows 查价悬浮窗",
+      "过滤器与仓库正则"
+    ],
+    "section": "websites",
+    "position": 90,
+    "hidden": false,
+    "requiresDownload": true,
+    "hasPaidFeatures": true,
+    "primaryPurpose": "checking"
+  },
+  {
+    "id": "solved-exile-poe2",
+    "title": "Solved Exile 在线构筑",
+    "url": "https://app.solvedexile.com/poe2",
+    "description": "浏览器内规划、计算与分享 PoE2 BD",
+    "language": "all",
+    "category": "BD",
+    "serverScope": "universal",
+    "topics": [
+      "builds",
+      "passives"
+    ],
+    "mark": "SE",
+    "authorLabel": "作者 · subtractem / LocalIdentity",
+    "features": [
+      "装备、技能与天赋规划",
+      "伤害与防御计算",
+      "PoB 社区分支开发者参与"
+    ],
+    "section": "websites",
+    "position": 91,
+    "hidden": false,
+    "hasPaidFeatures": true,
+    "primaryPurpose": "character"
   }
 ]
