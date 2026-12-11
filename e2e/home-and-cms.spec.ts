@@ -69,7 +69,6 @@ test.describe('PoE2.page Astro + Sveltia CMS interactive acceptance', () => {
     const catalog = JSON.parse(
       await page.locator('#poe2-catalog-data').innerText(),
     ) as CatalogSite[];
-    if (isMobile) await page.locator('#btn-toggle-topics').click();
     await page.locator('[data-group-filter="filters"]').click();
     // The filter group splits into ready-made rules and online editors.
     await expect(page.locator('[data-subtopics="filters"]')).toBeVisible();
@@ -114,7 +113,6 @@ test.describe('PoE2.page Astro + Sveltia CMS interactive acceptance', () => {
       await page.locator('#poe2-catalog-data').innerText(),
     ) as CatalogSite[];
     expect(payload.map((site) => site.id)).toEqual(visibleSites.map((site) => site.id));
-    if (isMobile) await page.locator('#btn-toggle-topics').click();
     await page.locator('[data-group-filter="trade"]').click();
     const checks = visibleSites.filter((site) =>
       site.topics?.some((topic) => topicGroupFor(topic) === 'trade'),
@@ -149,14 +147,27 @@ test.describe('PoE2.page Astro + Sveltia CMS interactive acceptance', () => {
     expect(priced.some((site) => site.id === 'exiled-exchange-2')).toBeTruthy();
     expect(priced.some((site) => site.id === 'poe2-trade')).toBeFalsy();
     await expect(cards).toHaveCount(priced.length);
-    await page.getByLabel('语言', { exact: true }).selectOption({ label: '含中文（简或繁）' });
+    await page.locator('#btn-more-filters').click();
+    await page
+      .getByRole('group', { name: '语言', exact: true })
+      .getByRole('button', { name: '含中文（简或繁）', exact: true })
+      .click();
     await expect(cards).toHaveCount(priced.filter((site) => site.language !== 'en').length);
-    await page.locator('#filter-language').selectOption('en');
-    await page.locator('.badge-filters summary').click();
-    await page.getByLabel('大陆访问', { exact: true }).selectOption({ label: '未标直连限制' });
-    await page.getByLabel('下载', { exact: true }).selectOption('yes');
-    await page.locator('.badge-filters summary').click();
-    await expect(page.locator('#badge-summary')).toHaveText('需下载 · 未标直连限制');
+    await page.locator('[data-language-filter="en"]').click();
+    await page
+      .getByRole('group', { name: '大陆访问', exact: true })
+      .getByRole('button', { name: '未标直连限制', exact: true })
+      .click();
+    await page
+      .getByRole('group', { name: '下载', exact: true })
+      .getByRole('button', { name: '需下载', exact: true })
+      .click();
+    await page.locator('#btn-more-filters').click();
+    await expect(page.locator('#more-filters')).toBeHidden();
+    await expect(page.getByRole('button', { name: '移除需下载', exact: true })).toBeVisible();
+    await expect(page.getByRole('button', { name: '移除未标直连限制', exact: true })).toBeVisible();
+    await expect(page.locator('#more-filter-count')).toHaveText('3');
+    await page.locator('#btn-more-filters').click();
     const editorOrder = priced.filter(
       (site) =>
         ['en', 'zh-Hans-en', 'zh-Hant-en', 'all'].includes(site.language) &&
@@ -182,7 +193,8 @@ test.describe('PoE2.page Astro + Sveltia CMS interactive acceptance', () => {
     await expect(cards).toHaveCount(0);
     await page.locator('#btn-reset-filters').click();
     await expect(cards).toHaveCount(expectedSiteCount);
-    await expect(page.locator('#badge-summary')).toBeEmpty();
+    await expect(page.locator('#more-filter-count')).toBeHidden();
+    await expect(page.locator('#active-filters')).toBeEmpty();
     await expect(page.locator('[data-subtopics]:visible')).toHaveCount(0);
     await expect(page.locator('[data-group-filter="all"]')).toHaveAttribute('aria-pressed', 'true');
     await page.goto('/?topic=economy');
@@ -194,7 +206,10 @@ test.describe('PoE2.page Astro + Sveltia CMS interactive acceptance', () => {
       site.topics?.some((topic) => topicGroupFor(topic) === 'trade'),
     );
     await expect(cards).toHaveCount(trading.length);
-    await expect(page.locator('#filter-language')).toHaveValue('any');
+    await expect(page.locator('[data-language-filter="any"]')).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
     // A retired narrow id selects its successor child topic.
     await page.goto('/?topic=exchange');
     await expect(
@@ -275,6 +290,7 @@ test.describe('PoE2.page Astro + Sveltia CMS interactive acceptance', () => {
     const ids = () => cards.evaluateAll((els) => els.map((el) => el.getAttribute('data-site-id')));
     await page.locator('#site-search-input').fill('PoE2');
     const filtered = await ids();
+    await page.locator('#btn-more-filters').click();
     expect(filtered.length).toBeLessThan(ranked.length);
     expect(filtered).toEqual(ranked.filter((s) => filtered.includes(s.id)).map((s) => s.id));
     await page.getByRole('button', { name: '编辑顺序' }).click();
@@ -541,20 +557,19 @@ test.describe('PoE2.page Astro + Sveltia CMS interactive acceptance', () => {
       await expect(page.locator(`[data-site-id="${globalOnlySite.id}"]`)).toHaveCount(0);
     }
 
-    // 3. Topic filter (expand on mobile first)
-    if (testInfo.project.name === 'mobile') {
-      const toggle = page.locator('#btn-toggle-topics');
-      await expect(toggle).toBeVisible();
-      await toggle.click();
-      await expect(toggle).toHaveAttribute('aria-expanded', 'true');
-    }
+    // 3. Purpose groups are directly available at both viewport sizes.
+    for (const group of topicGroups)
+      await expect(page.locator(`[data-group-filter="${group.key}"]`)).toBeVisible();
     const targetTopic = chinaSite?.topics[0] ?? 'tools';
     await page.locator(`[data-group-filter="${topicGroupFor(targetTopic)}"]`).click();
     await page.locator(`[data-topic-filter="${targetTopic}"]`).click();
     if (chinaSite) {
       await expect(page.locator(`[data-site-id="${chinaSite.id}"]`)).toBeVisible();
     }
-    await expect(page.locator('#filter-summary')).toContainText('当前匹配');
+    await expect(page.locator('#filter-summary')).toHaveAttribute(
+      'aria-label',
+      /当前匹配 \d+ 个网站/,
+    );
 
     // 4. Search filter + reset — default groups restore on reset
     await page.locator('#btn-reset-filters').click();

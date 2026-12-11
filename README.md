@@ -4,7 +4,7 @@ PoE2.page 流放之路 2（Path of Exile 2）玩家导航站，采用 Astro 7、
 
 ## 线上入口
 
-- [PoE2.page](https://poe2.page)：玩家常用网站导航、按六大用途分组并按四档推荐（站长推荐／首选／好用／备选）排序的目录、本机收藏与卡片尺寸（`poe2.page.navigation.v1`）以及静态联系作者弹窗；站长通过 `/admin/`（Sveltia CMS）维护 `src/data/sites.json`。
+- [PoE2.page](https://poe2.page)：玩家常用网站导航、按六大用途分组并按四档推荐（站长推荐／首选／好用／备选）排序的目录、区服／站长推荐／用途快捷筛选与统一「更多」面板、本机收藏与卡片尺寸（`poe2.page.navigation.v1`）以及静态联系作者弹窗；站长通过 `/admin/`（Sveltia CMS）维护 `src/data/sites.json`。
 - [GitHub Wiki](https://github.com/Xinfei-Li/poe2-page/wiki)：使用、开发、内容维护与发布说明。
 - 数据：目录与站点配置存放在 `src/data/*.json`。每次构建前都会完整校验，坏数据不会上线。每周的[死链周报](https://github.com/Xinfei-Li/poe2-page/issues?q=is%3Aissue+in%3Atitle+%E6%AD%BB%E9%93%BE%E5%91%A8%E6%8A%A5)列出失效链接，详见[站长管理](https://github.com/Xinfei-Li/poe2-page/wiki/Administration)。
 

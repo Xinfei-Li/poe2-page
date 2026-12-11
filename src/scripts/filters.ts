@@ -1,6 +1,6 @@
-import { topicGroupFor, type TopicGroup } from './topics.ts';
+import { topicGroups, topicGroupFor, type TopicGroup } from './topics.ts';
 import { primaryPurposeFor } from './purposes.ts';
-import { sortByTier, type DirectoryOrder } from './tiers.ts';
+import { sortByTier, tierFor, type DirectoryOrder } from './tiers.ts';
 import {
   serverScopeLabels,
   topicLabels,
@@ -18,6 +18,7 @@ const unlistedToolIds = new Set(['tool-trade', 'tool-atlas', 'tool-leveling']);
 
 export type ScopeFilter = 'all' | Exclude<ServerScope, 'unknown'>;
 export type TopicFilter = 'all' | SiteTopic;
+export type TierFilter = 'all' | 'editor';
 
 export const languageOptions = {
   any: '全部语言',
@@ -49,6 +50,7 @@ export interface DirectoryFilters extends Record<BadgeKey, BadgeFilter> {
   scope: ScopeFilter;
   group: TopicGroup | 'all';
   topic: TopicFilter;
+  tier: TierFilter;
 }
 
 export const defaultFilters: DirectoryFilters = {
@@ -56,11 +58,42 @@ export const defaultFilters: DirectoryFilters = {
   scope: 'all',
   group: 'all',
   topic: 'all',
+  tier: 'all',
   language: 'any',
   requiresDownload: 'any',
   hasPaidFeatures: 'any',
   needsProxy: 'any',
 };
+
+export interface ActiveFilter {
+  key: keyof DirectoryFilters;
+  label: string;
+}
+
+/** Shared by the result state and its individually removable controls. */
+export function activeFilters(filters: DirectoryFilters): ActiveFilter[] {
+  const selected: ActiveFilter[] = [];
+  if (filters.search.trim())
+    selected.push({ key: 'search', label: `搜索：${filters.search.trim()}` });
+  if (filters.scope !== 'all')
+    selected.push({ key: 'scope', label: serverScopeLabels[filters.scope] });
+  if (filters.tier === 'editor') selected.push({ key: 'tier', label: '站长推荐' });
+  const group = topicGroups.find((group) => group.key === filters.group);
+  if (group) selected.push({ key: 'group', label: group.label });
+  if (filters.topic !== 'all') selected.push({ key: 'topic', label: topicLabels[filters.topic] });
+  if (filters.language !== 'any')
+    selected.push({ key: 'language', label: languageOptions[filters.language] });
+  for (const { key, yes, no } of badgeFilters) {
+    if (filters[key] !== 'any') selected.push({ key, label: filters[key] === 'yes' ? yes : no });
+  }
+  return selected;
+}
+
+export function clearFilter(filters: DirectoryFilters, key: keyof DirectoryFilters): void {
+  Object.assign(filters, { [key]: defaultFilters[key] });
+  // A subtopic always belongs to the selected group.
+  if (key === 'group') filters.topic = 'all';
+}
 
 export interface DirectorySection {
   id: 'favorites' | 'essentials' | 'websites' | 'tools';
@@ -158,6 +191,8 @@ export function buildDirectorySections(
 }
 
 export function matchesWebsite(site: Website, filters: DirectoryFilters): boolean {
+  // Personal links have no editorial recommendation. Older filter objects omit tier.
+  if (filters.tier === 'editor' && (site.custom || tierFor(site) !== 'editor')) return false;
   const scope = site.serverScope ?? 'unknown';
   if (
     filters.scope !== 'all' &&

@@ -1,10 +1,11 @@
-import { topicGroups, topicGroupFor, topicLinkTarget, type TopicGroup } from './topics.ts';
+import { topicLinkTarget } from './topics.ts';
+import { initFilterControls } from './filter-controls.ts';
 import { renderCardHtml } from './card-view.ts';
-import { primaryPurposeFor, purposeSections } from './purposes.ts';
+import { purposeSections } from './purposes.ts';
 import { escapeHtml } from './html.ts';
 import type { DirectoryOrder } from './tiers.ts';
 import { fitCards, watchCardFit } from './card-fit.ts';
-import { topicLabels, type CardSize, type CatalogSite } from './types.ts';
+import { type CardSize, type CatalogSite } from './types.ts';
 import {
   STORAGE_KEY,
   emptyPreferences,
@@ -16,11 +17,7 @@ import {
   buildDirectorySections,
   matchesWebsite,
   defaultFilters,
-  badgeFilters,
-  type LanguageFilter,
-  type BadgeFilter,
-  type ScopeFilter,
-  type TopicFilter,
+  activeFilters,
 } from './filters.ts';
 
 export function initHomeApp(): void {
@@ -57,15 +54,10 @@ export function initHomeApp(): void {
   }
 
   let order: DirectoryOrder = 'tier';
-  document.querySelectorAll<HTMLButtonElement>('[data-sort]').forEach((button) =>
-    button.addEventListener('click', () => {
-      order = button.dataset.sort === 'editor' ? 'editor' : 'tier';
-      document
-        .querySelectorAll<HTMLButtonElement>('[data-sort]')
-        .forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
-      renderDirectory();
-    }),
-  );
+  const syncFilterControls = initFilterControls(filters, renderDirectory, syncTopicLink, (next) => {
+    order = next;
+    renderDirectory();
+  });
 
   function savePrefs(next: NavigationPreferences): void {
     prefs = next;
@@ -97,18 +89,7 @@ export function initHomeApp(): void {
       }
     }
 
-    const selectedBadges = badgeFilters.flatMap(({ key, yes, no }) =>
-      filters[key] === 'any' ? [] : [filters[key] === 'yes' ? yes : no],
-    );
-    const badgeSummary = document.getElementById('badge-summary');
-    if (badgeSummary) badgeSummary.textContent = selectedBadges.join(' · ');
-    const hasActiveFilter =
-      selectedBadges.length > 0 ||
-      filters.language !== 'any' ||
-      filters.scope !== 'all' ||
-      filters.group !== 'all' ||
-      filters.topic !== 'all' ||
-      filters.search.trim().length > 0;
+    const hasActiveFilter = activeFilters(filters).length > 0;
     const sections = buildDirectorySections(catalog, prefs.websites, prefs.favorites, {
       order,
       groupDefault: !hasActiveFilter,
@@ -120,32 +101,6 @@ export function initHomeApp(): void {
     const eligible = allPublic.filter((site) =>
       matchesWebsite(site, { ...filters, group: 'all', topic: 'all' }),
     );
-    const activeGroup = topicGroups.find((group) => group.key === filters.group);
-    document.querySelector('#btn-toggle-topics span')!.textContent =
-      filters.topic !== 'all' ? topicLabels[filters.topic] : (activeGroup?.label ?? '按用途筛选');
-    for (const button of document.querySelectorAll<HTMLButtonElement>('[data-group-filter]')) {
-      button.setAttribute('aria-pressed', String(button.dataset.groupFilter === filters.group));
-    }
-    for (const group of topicGroups) {
-      const count = eligible.filter(
-        (site) =>
-          (!site.custom && primaryPurposeFor(site) === group.key) ||
-          site.topics?.some((topic) => topicGroupFor(topic) === group.key),
-      ).length;
-      document.querySelector(`[data-group-count="${group.key}"]`)!.textContent = String(count);
-      const row = document.querySelector<HTMLElement>(`[data-subtopics="${group.key}"]`)!;
-      row.hidden = group.key !== filters.group;
-      if (row.hidden) continue;
-      for (const button of row.querySelectorAll<HTMLButtonElement>('[data-topic-filter]')) {
-        const topic = button.dataset.topicFilter as TopicFilter;
-        button.setAttribute('aria-pressed', String(filters.topic === topic));
-        if (topic === 'all') continue;
-        const childCount = eligible.filter((site) => site.topics?.includes(topic)).length;
-        button.hidden = childCount === 0 && topic !== filters.topic;
-        button.querySelector('span')!.textContent = String(childCount);
-      }
-    }
-
     let totalMatched = 0;
 
     panel.innerHTML = sections
@@ -198,12 +153,7 @@ export function initHomeApp(): void {
       })
       .join('');
 
-    const feedbackEl = document.getElementById('filter-feedback');
-    const summaryEl = document.getElementById('filter-summary');
-    if (feedbackEl && summaryEl) {
-      feedbackEl.hidden = !hasActiveFilter;
-      summaryEl.textContent = `当前匹配 ${totalMatched} 个网站`;
-    }
+    syncFilterControls(eligible, totalMatched, order);
     fitCards(panel);
   }
 
@@ -246,79 +196,6 @@ export function initHomeApp(): void {
       const size = btn.dataset.cardSizeBtn as CardSize;
       savePrefs({ ...prefs, size });
     });
-  });
-
-  // Search & filter controls
-  const searchInput = document.getElementById('site-search-input') as HTMLInputElement | null;
-  searchInput?.addEventListener('input', () => {
-    filters.search = searchInput.value;
-    renderDirectory();
-  });
-
-  document.querySelectorAll<HTMLButtonElement>('[data-scope-filter]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      filters.scope = (btn.dataset.scopeFilter ?? 'all') as ScopeFilter;
-      document.querySelectorAll<HTMLButtonElement>('[data-scope-filter]').forEach((b) => {
-        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
-      });
-      renderDirectory();
-    });
-  });
-
-  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-group-filter]')) {
-    button.addEventListener('click', () => {
-      filters.group = button.dataset.groupFilter as TopicGroup | 'all';
-      filters.topic = 'all';
-      syncTopicLink();
-      renderDirectory();
-    });
-  }
-  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-topic-filter]')) {
-    button.addEventListener('click', () => {
-      filters.topic = button.dataset.topicFilter as TopicFilter;
-      syncTopicLink();
-      renderDirectory();
-    });
-  }
-
-  const languageSelect = document.querySelector<HTMLSelectElement>('#filter-language')!;
-  languageSelect.addEventListener('change', () => {
-    filters.language = languageSelect.value as LanguageFilter;
-    renderDirectory();
-  });
-  const badgeSelects = badgeFilters.map(({ key }) => {
-    const select = document.querySelector<HTMLSelectElement>(`#filter-${key}`)!;
-    select.addEventListener('change', () => {
-      filters[key] = select.value as BadgeFilter;
-      renderDirectory();
-    });
-    return select;
-  });
-  document.getElementById('btn-reset-filters')?.addEventListener('click', () => {
-    Object.assign(filters, defaultFilters);
-    syncTopicLink();
-    languageSelect.value = 'any';
-    for (const select of badgeSelects) select.value = 'any';
-    if (searchInput) searchInput.value = '';
-    document.querySelectorAll<HTMLButtonElement>('[data-scope-filter]').forEach((b) => {
-      b.setAttribute('aria-pressed', b.dataset.scopeFilter === 'all' ? 'true' : 'false');
-    });
-    document.querySelectorAll<HTMLButtonElement>('[data-topic-filter]').forEach((b) => {
-      b.setAttribute('aria-pressed', b.dataset.topicFilter === 'all' ? 'true' : 'false');
-    });
-    renderDirectory();
-  });
-
-  // Mobile topic filter toggle
-  const topicRow = document.getElementById('filter-topic-row');
-  document.getElementById('btn-toggle-topics')?.addEventListener('click', (e) => {
-    if (!topicRow) return;
-    const expanded = topicRow.dataset.expanded === 'true';
-    topicRow.dataset.expanded = expanded ? 'false' : 'true';
-    (e.currentTarget as HTMLButtonElement).setAttribute(
-      'aria-expanded',
-      expanded ? 'false' : 'true',
-    );
   });
 
   // Dialog open/close helpers

@@ -1,6 +1,5 @@
 ---
 import '../styles/home.css';
-import {topicGroups,topicGroupFor} from '../scripts/topics.ts';
 import rawNav from '../data/catalog.ts';
 import rawConfig from '../data/site-config.json';
 import Header from '../components/Header.astro';
@@ -8,13 +7,12 @@ import ShareMetadata from '../components/ShareMetadata.astro';
 import ContactDialog from '../components/ContactDialog.astro';
 import SiteCard from '../components/SiteCard.astro';
 import PurposeGroups from '../components/PurposeGroups.astro';
-import {primaryPurposeFor} from '../scripts/purposes.ts';
+import NavigationFilters from '../components/NavigationFilters.astro';
 import Footer from '../components/Footer.astro';
 const pageTitle = 'PoE2.page · 流放之路 2 玩家导航';
 const pageDescription = 'PoE2.page 流放之路 2（Path of Exile 2）非官方玩家常用网站导航。';
 import {
 
-  topicLabels,
   type CatalogSite,
   type NavigationData,
   type SitePublicConfig,
@@ -22,8 +20,6 @@ import {
 import {
   buildDirectorySections,
   isPublicCatalogSite,
-  badgeFilters,
-  languageOptions,
 } from '../scripts/filters.ts';
 
 const navigation = rawNav as NavigationData;
@@ -71,74 +67,7 @@ const config: SitePublicConfig = {
 
         <div id="storage-notice" class="navigation-notice" role="status" hidden></div>
 
-        <section class="navigation-filters" aria-label="目录筛选">
-          <div class="filter-row">
-            <span class="filter-label">区服</span>
-            <div class="filter-options" role="group" aria-label="区服筛选">
-              <button type="button" data-scope-filter="all" aria-pressed="true">全部</button>
-              <button type="button" data-scope-filter="global" aria-pressed="false">国际服</button>
-              <button type="button" data-scope-filter="china" aria-pressed="false">国服</button>
-              <button type="button" data-scope-filter="universal" aria-pressed="false">通用</button>
-            </div>
-          </div>
-
-          <div class="filter-row filter-topic-row" id="filter-topic-row" data-expanded="false">
-            <span class="filter-label">用途</span>
-            <button type="button" class="filter-disclosure" id="btn-toggle-topics" aria-expanded="false">
-              <span>按用途筛选</span>
-              <span>展开 / 收起 ▾</span>
-            </button>
-            <div class="topic-choices">
-              <div class="filter-options filter-topics" role="group" aria-label="用途大类">
-                <button type="button" data-group-filter="all" aria-pressed="true">全部用途</button>
-                {topicGroups.map(group => (
-                  <button type="button" data-group-filter={group.key} aria-pressed="false">
-                    {group.label} <span data-group-count={group.key}>{publicSites.filter(site=>primaryPurposeFor(site)===group.key || site.topics?.some(topic=>topicGroupFor(topic)===group.key)).length}</span>
-                  </button>
-                ))}
-              </div>
-              {topicGroups.map(group=> (
-                <div class="filter-options filter-topics subtopics" role="group" aria-label={group.label+'子类'} data-subtopics={group.key} hidden>
-                  <button type="button" data-topic-filter="all" aria-pressed="true">全部{group.label}</button>
-                  {/* A single-topic group would only repeat its own "all" button. */}
-                  {group.topics.length > 1 && group.topics.map(topic=> (
-                    <button type="button" data-topic-filter={topic} aria-pressed="false">
-                      {topicLabels[topic]} <span data-topic-count={topic}>0</span>
-                    </button>
-                  ))}
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div class="filter-row">
-            <label class="filter-label" for="filter-language">语言</label>
-            <select id="filter-language" class="directory-select">
-              {Object.entries(languageOptions).map(([value, label]) => <option value={value}>{label}</option>)}
-            </select>
-          </div>
-          <details class="badge-filters">
-            <summary>更多条件 <span id="badge-summary"></span></summary>
-            <div class="badge-filter-options">
-              {badgeFilters.map(({key, label, yes, no}) => (
-                <div><label for={`filter-${key}`}>{label}</label> <select id={`filter-${key}`} class="directory-select">
-                  <option value="any">不限</option><option value="yes">{yes}</option><option value="no">{no}</option>
-                </select></div>
-              ))}
-            </div>
-          </details>
-          <div class="filter-row">
-            <span class="filter-label">排序</span>
-            <div class="filter-options" role="group" aria-label="目录排序">
-              <button type="button" data-sort="tier" aria-pressed="true">按推荐档位</button>
-              <button type="button" data-sort="editor" aria-pressed="false">编辑顺序</button>
-            </div>
-          </div>
-          <div class="filter-feedback" id="filter-feedback" hidden>
-            <span id="filter-summary"></span>
-            <button type="button" id="btn-reset-filters">清除全部筛选</button>
-          </div>
-        </section>
+        <NavigationFilters sites={publicSites} />
 
         <div class="directory-panel" id="directory-panel">
           <section class="directory-section directory-section--empty-favorites" id="favorites">

@@ -31,6 +31,7 @@ npx playwright test e2e/cms-sites.spec.ts --repeat-each=10
 ## 覆盖范围
 
 - `home-and-cms.spec.ts`：首页目录、区服/用途/语言/标记组合筛选与清除、推荐档位悬停说明、档位排序与编辑顺序切换、无每日推荐区块、旧 `poe2.page.navigation.v1` 本地存档读取与收藏、卡片尺寸、联系作者弹窗（静态渠道，无表单）、`/admin/` 加载与 OAuth 握手夹具、`poe2.page` 域名边界与退役路由 404。
+- `directory-filters.spec.ts`：区服／站长推荐／语言组合筛选、逐项移除与清除、旧用途 URL 与本地存档兼容、更多面板键盘操作、390px 默认两行与 320–1440px 无溢出，以及 1440px／390px 默认和展开面板截图。外站点击先由 `expectSiteNavigation` 拦截。
 - `card-dimensions.spec.ts`：大、中、小三档卡片在不同分组和搜索下保持尺寸。
 - `card-footer.spec.ts`：静态首屏与客户端卡片的档位、语言标、状态图标及底栏空白均打开正确站点，外站响应由本地夹具拦截；同时检查键盘顺序、档位悬停说明（档位名、点评、客观标签）与收藏独立行为。
 - `host-boundary.spec.ts`：请求只发往本地 Worker，通过变化 HTTP Host 验证主域名与回环访问正常，已退役测试域、子域及其他未知域名对页面、静态图和 CMS API 均返回 404 与 `Not found`。
