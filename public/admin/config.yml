@@ -53,14 +53,14 @@ collections:
       - label: 首页主用途
         name: primaryPurpose
         widget: select
-        hint: 每站只选一个主用途；其他用途继续保留在多选标签中。旧条目按原标签顺序预填，没有匹配时暂归其他工具。
-        default: utilities
+        hint: 每站只选一个主用途；其他用途继续保留在多选标签中。旧条目按原标签顺序预填，没有匹配时暂归做装与工具。
+        default: crafting
         options:
-          - { label: 查价与过滤, value: checking }
-          - { label: 交易行情, value: trade }
+          - { label: 交易与查价, value: trade }
           - { label: 角色构筑, value: character }
+          - { label: 过滤器, value: filters }
+          - { label: 做装与工具, value: crafting }
           - { label: 攻略资料, value: guides }
-          - { label: 其他工具, value: utilities }
           - { label: 资讯社区, value: news }
       - { label: 隐藏此卡片, name: hidden, widget: boolean, default: false }
       - { label: 公开网址（http/https）, name: url, widget: string }

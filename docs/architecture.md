@@ -37,4 +37,4 @@
 
 字段 `tier` 取 `editor`／`first`／`good`／`backup`（站长推荐／首选／好用／备选，缺省按 `good`），由 `src/scripts/tiers.ts` 统一提供标签、表情和稳定排序 `sortByTier`。`buildDirectorySections` 默认按档位稳定排序公开条目，同档保持数组顺序；`order: 'editor'` 保留原数组顺序。`rating.note` 作为悬停点评；旧 `fit`／`reliability`／`ease` 仅在数据中保留并由 Schema 校验取值，不参与显示或排序。
 
-缺少主用途时取原 `topics` 中第一个可识别用途，无匹配暂归 `utilities`。不按档位或历史排序草案迁移，保留原数组顺序。Schema 拒绝非法主用途；CMS 格式器对未操作旧条目保留字段缺省状态。CMS 组内搜索排序使用原生数组位置事务，批量移组只更新选中条目的主用途，并在完整目录序列化时校验预期结果。
+六个 key 依次为 `trade`（交易与查价）、`character`（角色构筑）、`filters`（过滤器）、`crafting`（做装与工具）、`guides`（攻略资料）、`news`（资讯社区）。缺少主用途时取原 `topics` 中第一个可识别用途，无匹配暂归 `crafting`。旧 key 在读取和 Schema 校验时换算而不报错：`utilities` → `crafting`；`checking` → 该站 `topics` 中第一个落在 `trade`／`filters`／`crafting` 的用途，否则 `trade`；旧标签 `tools` → `crafting`。`poe2.page.navigation.v1` 与 `?topic=` 链接不保存主用途 key，无需迁移；指向单小分类大类的 `?topic=` 选中整个大类。不按档位或历史排序草案迁移，保留原数组顺序。Schema 拒绝其他非法主用途；CMS 格式器对未操作旧条目保留字段缺省状态。CMS 组内搜索排序使用原生数组位置事务，批量移组只更新选中条目的主用途，并在完整目录序列化时校验预期结果。

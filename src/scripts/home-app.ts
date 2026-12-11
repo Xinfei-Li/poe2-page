@@ -46,7 +46,10 @@ export function initHomeApp(): void {
   if (siteTopics.some((topic) => topic === initialTopic)) {
     const topic = siteTopics.find((topic) => topic === initialTopic)!;
     filters.group = topicGroupFor(topic) ?? 'all';
-    filters.topic = topicGroups.some((group) => group.topics.some((child) => child === topic))
+    // Single-topic groups render no child buttons, so the link selects the whole group.
+    filters.topic = topicGroups.some(
+      (group) => group.topics.length > 1 && group.topics.some((child) => child === topic),
+    )
       ? topic
       : 'all';
   }

@@ -46,11 +46,15 @@ export const topicLabels: Record<SiteTopic, string> = {
   tools: '实用工具',
 };
 export const topicGroups = [
-  { key: 'checking', label: '查价与过滤', topics: ['price-check', 'filters', 'regex'] },
-  { key: 'trade', label: '交易行情', topics: ['market', 'exchange', 'trends'] },
-  { key: 'character', label: '角色构筑', topics: ['builds', 'passives', 'crafting'] },
+  { key: 'trade', label: '交易与查价', topics: ['market', 'price-check', 'exchange', 'trends'] },
+  { key: 'character', label: '角色构筑', topics: ['builds', 'passives'] },
+  { key: 'filters', label: '过滤器', topics: ['filters'] },
+  {
+    key: 'crafting',
+    label: '做装与工具',
+    topics: ['crafting', 'regex', 'toolbox', 'hideout', 'planning', 'cosmetics'],
+  },
   { key: 'guides', label: '攻略资料', topics: ['campaign', 'mechanics', 'database'] },
-  { key: 'utilities', label: '其他工具', topics: ['hideout', 'planning', 'toolbox', 'cosmetics'] },
   { key: 'news', label: '资讯社区', topics: ['official', 'community'] },
 ] as const satisfies readonly { key: string; label: string; topics: readonly SiteTopic[] }[];
 export type TopicGroup = (typeof topicGroups)[number]['key'];
@@ -58,7 +62,7 @@ export type TopicGroup = (typeof topicGroups)[number]['key'];
 const legacyGroups: Partial<Record<SiteTopic, TopicGroup>> = {
   economy: 'trade',
   documents: 'guides',
-  tools: 'utilities',
+  tools: 'crafting',
 };
 export function topicGroupFor(topic: SiteTopic): TopicGroup | undefined {
   return (

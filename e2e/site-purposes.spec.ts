@@ -68,7 +68,7 @@ test('SSR and hydrated homepage agree on six-purpose default counts', async ({
       await expect(section.locator('.website-card')).toHaveCount(Math.min(6, members.length));
       await expectPurposeFooter(section, members.length);
     }
-    if ([3, 4, 6].includes(members.length) || group.key === 'checking')
+    if ([3, 4, 6].includes(members.length) || group.key === 'filters')
       await page.locator(`[data-purpose-group="${group.key}"]`).screenshot({
         path: testInfo.outputPath(`purpose-${group.key}-${members.length}.png`),
       });
@@ -92,7 +92,7 @@ test('independent expansion, hidden slots, six/seven, secondary topics and full 
     homeGroup: undefined,
     section: 'websites',
     hidden: i === 0 || i === 8,
-    primaryPurpose: i < 8 ? 'checking' : i < 15 ? 'trade' : 'character',
+    primaryPurpose: i < 8 ? 'filters' : i < 15 ? 'trade' : 'character',
     topics: i < 8 ? ['price-check', 'builds'] : i < 15 ? ['market'] : ['builds'],
   }));
   await page.route('/', async (route) => {
@@ -105,7 +105,7 @@ test('independent expansion, hidden slots, six/seven, secondary topics and full 
   });
   await page.goto('/');
   await expect(page.locator('#favorites')).toBeAttached();
-  const checking = page.locator('[data-purpose-group="checking"]');
+  const checking = page.locator('[data-purpose-group="filters"]');
   const trade = page.locator('[data-purpose-group="trade"]');
   const character = page.locator('[data-purpose-group="character"]');
   await expect(checking.locator('.website-card')).toHaveCount(6);
@@ -200,7 +200,7 @@ test('CMS single and batch moves preserve unrelated records; group sorting persi
     id: 'cms-purpose-' + i,
     title: 'Group Site ' + i,
     url: 'https://example.org/' + i,
-    primaryPurpose: i % 2 ? 'trade' : 'checking',
+    primaryPurpose: i % 2 ? 'trade' : 'filters',
     hidden: true,
     topics: ['price-check', 'market'],
   }));
@@ -208,7 +208,7 @@ test('CMS single and batch moves preserve unrelated records; group sorting persi
   const collection = page.getByRole('treeitem', { name: /^网站条目/ });
   if (isMobile) await collection.click();
   const purpose = page.getByLabel('整理主用途');
-  await purpose.selectOption('checking');
+  await purpose.selectOption('filters');
   const saved = async () => JSON.parse(await localData(page, 'sites.json'));
   const reorder = page.getByRole('button', { name: 'Reorder Entries', exact: true });
   await reorder.click();
@@ -226,7 +226,7 @@ test('CMS single and batch moves preserve unrelated records; group sorting persi
   await page.getByRole('button', { name: 'Group', exact: true }).click();
   await page.getByRole('menuitemradio', { name: '首页主用途', exact: true }).click();
   await page.keyboard.press('Escape');
-  await expect(page.getByRole('button', { name: /查价与过滤/ }).first()).toBeVisible();
+  await expect(page.getByRole('button', { name: /过滤器/ }).first()).toBeVisible();
   expect(await saved()).toEqual(expected);
   // Native selection works with both desktop and mobile collection lists.
   for (const site of [expected[0], expected[3]]) {

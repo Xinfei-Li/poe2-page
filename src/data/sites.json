@@ -61,7 +61,7 @@
     "position": 0,
     "hidden": false,
     "needsProxy": true,
-    "primaryPurpose": "character"
+    "primaryPurpose": "crafting"
   },
   {
     "id": "cnpoe",
@@ -93,7 +93,7 @@
     ],
     "section": "websites",
     "position": 2,
-    "primaryPurpose": "checking"
+    "primaryPurpose": "crafting"
   },
   {
     "id": "solved-exile-poe2",
@@ -124,7 +124,7 @@
   {
     "id": "poe-overlay-ii",
     "title": "PoE Overlay II",
-    "primaryPurpose": "checking",
+    "primaryPurpose": "trade",
     "hidden": false,
     "url": "https://www.overwolf.com/app/kyusung4698-poe_overlay_ii",
     "description": "在游戏内估价并搜索市集",
@@ -274,7 +274,7 @@
     "section": "websites",
     "position": 3,
     "hidden": false,
-    "primaryPurpose": "utilities"
+    "primaryPurpose": "crafting"
   },
   {
     "id": "poe2-official",
@@ -413,7 +413,7 @@
     "section": "websites",
     "position": 78,
     "hidden": false,
-    "primaryPurpose": "checking",
+    "primaryPurpose": "filters",
     "tier": "good"
   },
   {
@@ -444,7 +444,7 @@
     ],
     "section": "websites",
     "position": 12,
-    "primaryPurpose": "checking"
+    "primaryPurpose": "filters"
   },
   {
     "id": "poe2lens",
@@ -476,7 +476,7 @@
     "section": "websites",
     "position": 6,
     "hidden": false,
-    "primaryPurpose": "checking"
+    "primaryPurpose": "crafting"
   },
   {
     "id": "easy-farm",
@@ -506,7 +506,7 @@
     "position": 44,
     "hidden": false,
     "requiresDownload": true,
-    "primaryPurpose": "checking"
+    "primaryPurpose": "trade"
   },
   {
     "id": "poe-market-tool",
@@ -629,7 +629,7 @@
     "section": "websites",
     "position": 17,
     "hidden": false,
-    "primaryPurpose": "utilities"
+    "primaryPurpose": "crafting"
   },
   {
     "id": "poecurrency-cn",
@@ -723,7 +723,7 @@
     "section": "websites",
     "position": 4,
     "hidden": false,
-    "primaryPurpose": "checking"
+    "primaryPurpose": "crafting"
   },
   {
     "id": "exiled-exchange-2",
@@ -753,7 +753,7 @@
     "position": 20,
     "hidden": false,
     "requiresDownload": true,
-    "primaryPurpose": "checking"
+    "primaryPurpose": "trade"
   },
   {
     "id": "poe-ninja-mirror",
@@ -904,7 +904,7 @@
     "position": 46,
     "hidden": false,
     "requiresDownload": true,
-    "primaryPurpose": "checking"
+    "primaryPurpose": "trade"
   },
   {
     "id": "poe2-cn-official",
@@ -964,7 +964,7 @@
     "position": 15,
     "hidden": false,
     "homeGroup": null,
-    "primaryPurpose": "character"
+    "primaryPurpose": "crafting"
   },
   {
     "id": "demoncat-poe2-portal",
@@ -1059,7 +1059,7 @@
     "section": "websites",
     "position": 28,
     "hidden": false,
-    "primaryPurpose": "utilities"
+    "primaryPurpose": "crafting"
   },
   {
     "id": "yiguoyu-poe2-docs",
@@ -1271,7 +1271,7 @@
     "section": "websites",
     "position": 23,
     "hidden": false,
-    "primaryPurpose": "checking"
+    "primaryPurpose": "filters"
   },
   {
     "id": "caimogu-poe2",
@@ -1366,7 +1366,7 @@
     "position": 39,
     "hidden": false,
     "requiresDownload": true,
-    "primaryPurpose": "checking"
+    "primaryPurpose": "trade"
   },
   {
     "id": "poe2-market-radar",
@@ -1457,7 +1457,7 @@
     "position": 40,
     "hidden": false,
     "requiresDownload": true,
-    "primaryPurpose": "checking"
+    "primaryPurpose": "trade"
   },
   {
     "id": "bahamut-poe2",
@@ -1609,7 +1609,7 @@
       "ease": 4
     },
     "tier": "first",
-    "primaryPurpose": "news"
+    "primaryPurpose": "character"
   },
   {
     "id": "reddit-poe2",
@@ -1952,7 +1952,7 @@
     "mark": "RE",
     "section": "websites",
     "position": 66,
-    "primaryPurpose": "utilities"
+    "primaryPurpose": "crafting"
   },
   {
     "id": "poe2re-netlify",
@@ -1976,7 +1976,7 @@
       "ease": 5
     },
     "tier": "good",
-    "primaryPurpose": "utilities"
+    "primaryPurpose": "crafting"
   },
   {
     "id": "poe2-filter",
@@ -2000,7 +2000,7 @@
     "mark": "滤",
     "section": "websites",
     "position": 68,
-    "primaryPurpose": "checking"
+    "primaryPurpose": "filters"
   },
   {
     "id": "poe2craft-item-filter",
@@ -2024,7 +2024,7 @@
     "mark": "滤",
     "section": "websites",
     "position": 69,
-    "primaryPurpose": "checking"
+    "primaryPurpose": "filters"
   },
   {
     "id": "chromatic-poe",
@@ -2049,7 +2049,7 @@
     "section": "websites",
     "position": 70,
     "requiresDownload": true,
-    "primaryPurpose": "checking"
+    "primaryPurpose": "filters"
   },
   {
     "id": "divine-view",
@@ -2148,7 +2148,7 @@
       "ease": 2
     },
     "tier": "good",
-    "primaryPurpose": "utilities"
+    "primaryPurpose": "crafting"
   },
   {
     "id": "poe-lurker",
@@ -2197,7 +2197,7 @@
       "ease": 5
     },
     "tier": "backup",
-    "primaryPurpose": "news"
+    "primaryPurpose": "guides"
   },
   {
     "id": "libggpk3",
@@ -2239,7 +2239,7 @@
     "section": "websites",
     "position": 79,
     "hidden": false,
-    "primaryPurpose": "checking",
+    "primaryPurpose": "filters",
     "tier": "first"
   },
   {
@@ -2258,7 +2258,7 @@
     "section": "websites",
     "position": 80,
     "hidden": false,
-    "primaryPurpose": "checking",
+    "primaryPurpose": "filters",
     "tier": "good"
   },
   {
@@ -2277,7 +2277,7 @@
     "section": "websites",
     "position": 81,
     "hidden": false,
-    "primaryPurpose": "checking",
+    "primaryPurpose": "filters",
     "tier": "good"
   },
   {
@@ -2295,7 +2295,7 @@
     "section": "websites",
     "position": 82,
     "hidden": false,
-    "primaryPurpose": "checking",
+    "primaryPurpose": "filters",
     "tier": "good"
   },
   {
@@ -2313,7 +2313,7 @@
     "section": "websites",
     "position": 83,
     "hidden": false,
-    "primaryPurpose": "checking",
+    "primaryPurpose": "filters",
     "tier": "backup"
   },
   {
@@ -2332,7 +2332,7 @@
     "section": "websites",
     "position": 84,
     "hidden": false,
-    "primaryPurpose": "checking",
+    "primaryPurpose": "filters",
     "tier": "backup"
   },
   {
@@ -2357,7 +2357,7 @@
     "section": "websites",
     "position": 85,
     "hidden": true,
-    "primaryPurpose": "character",
+    "primaryPurpose": "crafting",
     "tier": "good"
   },
   {
@@ -2381,7 +2381,7 @@
     "section": "websites",
     "position": 86,
     "hidden": true,
-    "primaryPurpose": "character",
+    "primaryPurpose": "crafting",
     "tier": "good"
   },
   {
@@ -2406,7 +2406,7 @@
     "section": "websites",
     "position": 87,
     "hidden": true,
-    "primaryPurpose": "utilities",
+    "primaryPurpose": "crafting",
     "tier": "good"
   },
   {
@@ -2431,7 +2431,7 @@
     "section": "websites",
     "position": 88,
     "hidden": true,
-    "primaryPurpose": "utilities",
+    "primaryPurpose": "crafting",
     "tier": "backup"
   },
   {
@@ -2456,7 +2456,7 @@
     "section": "websites",
     "position": 89,
     "hidden": true,
-    "primaryPurpose": "character",
+    "primaryPurpose": "crafting",
     "tier": "good"
   },
   {
@@ -2484,7 +2484,7 @@
     "hidden": false,
     "requiresDownload": true,
     "hasPaidFeatures": true,
-    "primaryPurpose": "checking",
+    "primaryPurpose": "trade",
     "tier": "good"
   },
   {
