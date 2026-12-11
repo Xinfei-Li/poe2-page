@@ -158,15 +158,23 @@ test('cards expose their tier and personal links carry none', () => {
   assert.doesNotMatch(custom, /site-tier|tier-hint/);
 });
 
-test('schema keeps legacy rating levels valid but no longer requires them', () => {
+test('schema drops the retired rating levels and keeps only the note', () => {
   const base = nav.sites[0];
-  assert.equal(validateNavigationSite({ ...base, rating: { note: '依据', ease: 6 } }), null);
+  // Old CMS drafts may still carry the retired levels; they load and are dropped.
+  const old = { note: '依据', fit: 5, reliability: 4, ease: 6 };
+  assert.deepEqual(validateNavigationSite({ ...base, rating: old }).rating, { note: '依据' });
+  assert.equal(validateNavigationSite({ ...base, rating: { note: '依据', other: 1 } }), null);
   assert.equal(validateNavigationSite({ ...base, rating: { note: ' ' } }), null);
   assert.deepEqual(validateNavigationSite({ ...base, rating: { note: '依据' } }).rating, {
     note: '依据',
   });
-  assert.deepEqual(validateNavigationSite(base).rating, base.rating, 'legacy levels preserved');
   assert.ok(validateNavigationSite({ ...base, rating: undefined }));
+  for (const site of nav.sites) {
+    if (site.rating) assert.deepEqual(Object.keys(site.rating), ['note'], site.id);
+    assert.ok(!('artwork' in site), site.id);
+  }
+  // Old D1 exports and drafts with the retired artwork field still load; it is dropped.
+  assert.ok(!('artwork' in validateNavigationSite({ ...base, artwork: 'trade' })));
 });
 
 test('CMS edits the tier as a select and no longer shows or edits the ten-point score', () => {
@@ -186,8 +194,8 @@ test('CMS edits the tier as a select and no longer shows or edits the ten-point 
   );
   assert.match(yml, /\{ field: tier, label: 推荐档位 \}/);
   assert.doesNotMatch(yml, /cmsScore|十分制|用途匹配度|可信度|便利度/);
-  for (const key of ['fit', 'reliability', 'ease']) {
-    assert.match(yml, new RegExp(`\\{ name: ${key}, widget: hidden, required: false \\}`));
+  for (const key of ['fit', 'reliability', 'ease', 'artwork']) {
+    assert.doesNotMatch(yml, new RegExp(`name: ${key}\\b`));
   }
   const prepare = readFileSync(new URL('../scripts/prepare-cms.mjs', import.meta.url), 'utf8');
   assert.doesNotMatch(prepare, /cmsScore|siteRatingScore/);

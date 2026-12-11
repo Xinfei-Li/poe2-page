@@ -1,4 +1,4 @@
-import { legacyRatingKeys, validLevel, type EditorialRating } from '../scripts/rating.ts';
+import { retiredRatingKeys, type EditorialRating } from '../scripts/rating.ts';
 import {
   isLegacyPrimaryPurpose,
   isPrimaryPurpose,
@@ -35,9 +35,6 @@ import { isSiteTopic, migrateTopics, type SiteTopic } from '../scripts/topics.ts
 import { isSiteTier, type SiteTier } from '../scripts/tiers.ts';
 export { siteTopics, topicLabels, type SiteTopic } from '../scripts/topics.ts';
 
-export const navigationArtworks = ['trade', 'atlas', 'leveling', 'regex'] as const;
-export type NavigationArtwork = (typeof navigationArtworks)[number];
-
 export const navigationSections = ['websites', 'tools'] as const;
 export type NavigationSection = (typeof navigationSections)[number];
 
@@ -64,7 +61,6 @@ export interface NavigationSite {
   tier?: SiteTier;
   authorLabel?: string;
   features?: string[];
-  artwork?: NavigationArtwork;
   serverScope?: ServerScope;
   topics?: SiteTopic[];
   primaryPurpose?: TopicGroup;
@@ -128,7 +124,6 @@ const allowedSiteKeys = new Set([
   'tier',
   'authorLabel',
   'features',
-  'artwork',
   'serverScope',
   'topics',
   'primaryPurpose',
@@ -140,6 +135,8 @@ const allowedSiteKeys = new Set([
   'requiresDownload',
   'hasPaidFeatures',
   'checkedAt',
+  // Retired in 2026-12: still accepted from old D1 exports and CMS drafts, then dropped.
+  'artwork',
 ]);
 
 export const forbiddenPrivateKeys = new Set([
@@ -311,18 +308,14 @@ export function validateNavigationSite(value: unknown): NavigationSite | null {
     const raw = body.rating as Record<string, unknown>;
     if (
       Object.keys(raw).some(
-        (k) => k !== 'note' && !(legacyRatingKeys as readonly string[]).includes(k),
+        (k) => k !== 'note' && !(retiredRatingKeys as readonly string[]).includes(k),
       )
     )
       return null;
     const note = cleanText(raw.note, 240);
     if (!note) return null;
+    // Retired levels from old drafts are accepted and dropped.
     rating = { note };
-    for (const key of legacyRatingKeys) {
-      if (raw[key] == null || raw[key] === '') continue;
-      if (!validLevel(raw[key])) return null;
-      rating[key] = raw[key];
-    }
   }
   let tier: SiteTier | undefined;
   if (body.tier !== undefined && body.tier !== null && body.tier !== '') {
@@ -342,17 +335,6 @@ export function validateNavigationSite(value: unknown): NavigationSite | null {
     const cleaned = body.features.map((item) => cleanText(item, 50));
     if (cleaned.some((item) => item === null)) return null;
     if (cleaned.length) features = cleaned as string[];
-  }
-
-  let artwork: NavigationArtwork | undefined;
-  if (body.artwork !== undefined && body.artwork !== null && body.artwork !== '') {
-    if (
-      typeof body.artwork !== 'string' ||
-      !(navigationArtworks as readonly string[]).includes(body.artwork)
-    ) {
-      return null;
-    }
-    artwork = body.artwork as NavigationArtwork;
   }
 
   let serverScope: ServerScope | undefined;
@@ -432,7 +414,6 @@ export function validateNavigationSite(value: unknown): NavigationSite | null {
     ...(tier ? { tier } : {}),
     ...(authorLabel !== undefined ? { authorLabel } : {}),
     ...(features !== undefined ? { features } : {}),
-    ...(artwork !== undefined ? { artwork } : {}),
     ...(serverScope !== undefined ? { serverScope } : {}),
     ...(topics !== undefined ? { topics } : {}),
     ...(primaryPurpose ? { primaryPurpose } : {}),
@@ -469,13 +450,12 @@ export function invalidSiteFields(value: unknown): string[] {
   const body = value as Record<string, unknown>;
   const unknown = Object.keys(body).filter((key) => !allowedSiteKeys.has(key));
   if (unknown.length) return unknown.map((key) => `unknown field ${key}`);
-  const fields: string[] = [];
-  for (const key of allowedSiteKeys) {
-    const candidate: Record<string, unknown> = { ...body };
-    if (key in requiredSitePlaceholders) candidate[key] = requiredSitePlaceholders[key];
-    else delete candidate[key];
-    if (validateNavigationSite(candidate)) fields.push(key in body ? key : `missing ${key}`);
-  }
+  // Check each field on its own against a valid baseline, so several bad fields are all named.
+  const fields = Object.keys(body).filter(
+    (key) => !validateNavigationSite({ ...requiredSitePlaceholders, [key]: body[key] }),
+  );
+  for (const key of Object.keys(requiredSitePlaceholders))
+    if (body[key] === undefined || body[key] === null) fields.push(`missing ${key}`);
   return fields;
 }
 

@@ -37,7 +37,7 @@
 
 `scripts/validate-navigation.mjs` 用 `src/server/navigation-schema.ts` 与 `src/server/site-config-schema.ts` 校验 `sites.json`、`navigation.json`、`site-config.json`。`npm run build` 的 `prebuild` 与 `astro.config.mjs` 的 `astro:build:start` 钩子都会执行它，校验失败即构建失败，Cloudflare Workers Builds 不会发布该提交。
 
-字段 `tier` 取 `editor`／`first`／`good`／`backup`（站长推荐／首选／好用／备选，缺省按 `good`），由 `src/scripts/tiers.ts` 统一提供标签、表情和稳定排序 `sortByTier`。`buildDirectorySections` 默认按档位稳定排序公开条目，同档保持数组顺序；`order: 'editor'` 保留原数组顺序。`rating.note` 作为悬停点评；旧 `fit`／`reliability`／`ease` 仅在数据中保留并由 Schema 校验取值，不参与显示或排序。
+字段 `tier` 取 `editor`／`first`／`good`／`backup`（站长推荐／首选／好用／备选，缺省按 `good`），由 `src/scripts/tiers.ts` 统一提供标签、表情和稳定排序 `sortByTier`。`buildDirectorySections` 默认按档位稳定排序公开条目，同档保持数组顺序；`order: 'editor'` 保留原数组顺序。`rating` 只保留 `note`，用作悬停点评。旧的 `fit`、`reliability`、`ease` 和无人读取的 `artwork` 已于 2026-12 从数据、Schema 和 CMS 中删除。旧草稿、旧 D1 导出或本地存档里残留的这些字段仍可读取，Schema 会直接丢弃它们。
 
 `topics` 的 18 个小主题按大类分组定义在 `src/scripts/topics.ts`（每类 2–5 个），数据要求每站 1–3 个且首个属于自身主用途。2026-12 主题重做停用的旧 id 经 `legacyTopicAliases` 换算：`builds` → `build-ref`，`filters` → `filter-preset`，`exchange`／`trends`／`economy` → `currency`，`hideout` → `cosmetics`，`documents` → `mechanics`，`tools` → `toolbox`；本地存档自定义站、CMS 草稿与 D1 覆盖在读取或 Schema 校验时换算并去重，未知 id 仍拒绝。`?topic=` 中的窄义旧 id 选中继任小主题，`builds`／`filters`／`economy`／`documents`／`tools` 选中整个大类。
 
