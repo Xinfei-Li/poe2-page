@@ -1810,7 +1810,7 @@
   {
     "id": "poe2craft-item-filter",
     "title": "POE2 Craft Filter",
-    "hidden": false,
+    "hidden": true,
     "url": "https://poe2craft.com/item-filter",
     "description": "物品过滤规则页面返回 404。",
     "language": "en",
