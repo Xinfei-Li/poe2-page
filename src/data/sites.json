@@ -529,6 +529,38 @@
     "primaryPurpose": "trade"
   },
   {
+    "id": "devilcat-poe2",
+    "title": "惡魔貓 · 流亡者典籍",
+    "primaryPurpose": "character",
+    "hidden": false,
+    "url": "https://devilcatpoe.com/",
+    "description": "PoE2 流派、开荒路线与做装攻略",
+    "language": "zh-Hant",
+    "category": "攻略",
+    "serverScope": "universal",
+    "topics": [
+      "builds",
+      "campaign",
+      "mechanics"
+    ],
+    "rating": {
+      "note": "惡魔貓的攻略站按流派、拓荒和制作分栏，列出作者并注明审稿中的文章。",
+      "fit": 5,
+      "reliability": 3,
+      "ease": 4
+    },
+    "mark": "猫",
+    "authorLabel": "作者 · 惡魔貓 DevilCat",
+    "features": [
+      "流派 PoB 与攻略",
+      "开荒章节路线",
+      "装备制作与机制"
+    ],
+    "section": "websites",
+    "position": 33,
+    "homeGroup": "daily"
+  },
+  {
     "id": "webpob",
     "title": "WebPoB 网页版 PoB",
     "url": "https://webpob.pages.dev/",
@@ -557,33 +589,6 @@
     "position": 31,
     "hidden": false,
     "homeGroup": "daily",
-    "primaryPurpose": "character"
-  },
-  {
-    "id": "poe-ninja-mirror",
-    "title": "poe.ninja BD 镜像",
-    "url": "https://ninja.710421059.xyz/poe2/builds",
-    "description": "国际服 BD 的第三方镜像入口",
-    "language": "en",
-    "category": "BD",
-    "serverScope": "global",
-    "topics": [
-      "builds"
-    ],
-    "rating": {
-      "note": "无需插件即可按赛季筛选角色，查看装备和主技能。抽查 Forbidden Rites 榜上一名 100 级 Tactician，职业、等级及榜单数值 6,080 均与 poe.ninja 原站一致。全榜同步频率待核实。",
-      "fit": 5,
-      "reliability": 4,
-      "ease": 5
-    },
-    "mark": "N",
-    "features": [
-      "第三方镜像",
-      "赛季角色榜与 BD 详情"
-    ],
-    "section": "websites",
-    "position": 42,
-    "hidden": false,
     "primaryPurpose": "character"
   },
   {
@@ -735,33 +740,30 @@
     "primaryPurpose": "checking"
   },
   {
-    "id": "craft-of-exile",
-    "title": "Craft of Exile",
-    "url": "https://www.craftofexile.com/?game=poe2",
-    "description": "装备制作模拟与计算",
+    "id": "poe-ninja-mirror",
+    "title": "poe.ninja BD 镜像",
+    "url": "https://ninja.710421059.xyz/poe2/builds",
+    "description": "国际服 BD 的第三方镜像入口",
     "language": "en",
-    "category": "工具",
-    "serverScope": "universal",
+    "category": "BD",
+    "serverScope": "global",
     "topics": [
-      "crafting",
-      "database"
+      "builds"
     ],
     "rating": {
-      "note": "PoE2 入口同时列出词缀权重说明、计算器和模拟器，可从网页比较制作方案。",
+      "note": "无需插件即可按赛季筛选角色，查看装备和主技能。抽查 Forbidden Rites 榜上一名 100 级 Tactician，职业、等级及榜单数值 6,080 均与 poe.ninja 原站一致。全榜同步频率待核实。",
       "fit": 5,
       "reliability": 4,
-      "ease": 4
+      "ease": 5
     },
-    "mark": "C",
+    "mark": "N",
     "features": [
-      "制作模拟",
-      "词缀组合",
-      "概率计算"
+      "第三方镜像",
+      "赛季角色榜与 BD 详情"
     ],
     "section": "websites",
-    "position": 15,
+    "position": 42,
     "hidden": false,
-    "homeGroup": null,
     "primaryPurpose": "character"
   },
   {
@@ -912,33 +914,32 @@
     "primaryPurpose": "news"
   },
   {
-    "id": "pob2",
-    "title": "Path of Building 2",
-    "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2",
-    "description": "离线配装与伤害计算",
+    "id": "craft-of-exile",
+    "title": "Craft of Exile",
+    "url": "https://www.craftofexile.com/?game=poe2",
+    "description": "装备制作模拟与计算",
     "language": "en",
     "category": "工具",
     "serverScope": "universal",
     "topics": [
-      "builds",
-      "passives"
+      "crafting",
+      "database"
     ],
     "rating": {
-      "note": "社区仓库公开配装计算源码，离线客户端覆盖装备、天赋和伤害，需要安装。",
+      "note": "PoE2 入口同时列出词缀权重说明、计算器和模拟器，可从网页比较制作方案。",
       "fit": 5,
       "reliability": 4,
-      "ease": 3
+      "ease": 4
     },
-    "mark": "PB",
+    "mark": "C",
     "features": [
-      "离线配装",
-      "天赋规划",
-      "伤害计算"
+      "制作模拟",
+      "词缀组合",
+      "概率计算"
     ],
     "section": "websites",
-    "position": 16,
+    "position": 15,
     "hidden": false,
-    "requiresDownload": true,
     "homeGroup": null,
     "primaryPurpose": "character"
   },
@@ -1181,32 +1182,34 @@
     "primaryPurpose": "guides"
   },
   {
-    "id": "poe2-skill-tree",
-    "title": "PoE2 天赋规划",
-    "url": "https://www.poe2.dev/skill-tree",
-    "description": "在线规划角色天赋与升华",
+    "id": "pob2",
+    "title": "Path of Building 2",
+    "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2",
+    "description": "离线配装与伤害计算",
     "language": "en",
-    "category": "BD",
+    "category": "工具",
     "serverScope": "universal",
     "topics": [
-      "passives",
-      "builds"
+      "builds",
+      "passives"
     ],
     "rating": {
-      "note": "站点注明数据适用 0.5.x，网页版天赋规划器提供升华与节点筛选。",
-      "fit": 4,
+      "note": "社区仓库公开配装计算源码，离线客户端覆盖装备、天赋和伤害，需要安装。",
+      "fit": 5,
       "reliability": 4,
-      "ease": 5
+      "ease": 3
     },
-    "mark": "树",
+    "mark": "PB",
     "features": [
-      "角色天赋加点",
-      "升华与节点搜索",
-      "测试版，核对游戏版本"
+      "离线配装",
+      "天赋规划",
+      "伤害计算"
     ],
     "section": "websites",
-    "position": 21,
+    "position": 16,
     "hidden": false,
+    "requiresDownload": true,
+    "homeGroup": null,
     "primaryPurpose": "character"
   },
   {
@@ -1359,36 +1362,33 @@
     "primaryPurpose": "trade"
   },
   {
-    "id": "devilcat-poe2",
-    "title": "惡魔貓 · 流亡者典籍",
-    "primaryPurpose": "character",
-    "hidden": false,
-    "url": "https://devilcatpoe.com/",
-    "description": "PoE2 流派、开荒路线与做装攻略",
-    "language": "zh-Hant",
-    "category": "攻略",
+    "id": "poe2-skill-tree",
+    "title": "PoE2 天赋规划",
+    "url": "https://www.poe2.dev/skill-tree",
+    "description": "在线规划角色天赋与升华",
+    "language": "en",
+    "category": "BD",
     "serverScope": "universal",
     "topics": [
-      "builds",
-      "campaign",
-      "mechanics"
+      "passives",
+      "builds"
     ],
     "rating": {
-      "note": "惡魔貓的攻略站按流派、拓荒和制作分栏，列出作者并注明审稿中的文章。",
-      "fit": 5,
-      "reliability": 3,
-      "ease": 4
+      "note": "站点注明数据适用 0.5.x，网页版天赋规划器提供升华与节点筛选。",
+      "fit": 4,
+      "reliability": 4,
+      "ease": 5
     },
-    "mark": "猫",
-    "authorLabel": "作者 · 惡魔貓 DevilCat",
+    "mark": "树",
     "features": [
-      "流派 PoB 与攻略",
-      "开荒章节路线",
-      "装备制作与机制"
+      "角色天赋加点",
+      "升华与节点搜索",
+      "测试版，核对游戏版本"
     ],
     "section": "websites",
-    "position": 33,
-    "homeGroup": "daily"
+    "position": 21,
+    "hidden": false,
+    "primaryPurpose": "character"
   },
   {
     "id": "tutu-trade-lite",
