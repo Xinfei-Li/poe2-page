@@ -1,10 +1,10 @@
-import { topicGroups, topicGroupFor, type TopicGroup } from './topics.ts';
+import { topicGroups, topicGroupFor, topicLinkTarget, type TopicGroup } from './topics.ts';
 import { renderCardHtml } from './card-view.ts';
 import { primaryPurposeFor, purposeSections } from './purposes.ts';
 import { escapeHtml } from './html.ts';
 import type { DirectoryOrder } from './tiers.ts';
 import { fitCards, watchCardFit } from './card-fit.ts';
-import { siteTopics, topicLabels, type CardSize, type CatalogSite } from './types.ts';
+import { topicLabels, type CardSize, type CatalogSite } from './types.ts';
 import {
   STORAGE_KEY,
   emptyPreferences,
@@ -42,16 +42,11 @@ export function initHomeApp(): void {
   const filters = { ...defaultFilters };
   const expandedPurposes = new Set<string>();
 
-  const initialTopic = new URLSearchParams(location.search).get('topic');
-  if (siteTopics.some((topic) => topic === initialTopic)) {
-    const topic = siteTopics.find((topic) => topic === initialTopic)!;
-    filters.group = topicGroupFor(topic) ?? 'all';
-    // Single-topic groups render no child buttons, so the link selects the whole group.
-    filters.topic = topicGroups.some(
-      (group) => group.topics.length > 1 && group.topics.some((child) => child === topic),
-    )
-      ? topic
-      : 'all';
+  // Retired topic ids from old links resolve to their successor (or whole group).
+  const initialTopic = topicLinkTarget(new URLSearchParams(location.search).get('topic'));
+  if (initialTopic) {
+    filters.group = initialTopic.group;
+    filters.topic = initialTopic.topic;
   }
 
   function syncTopicLink() {

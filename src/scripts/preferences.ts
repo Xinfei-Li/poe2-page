@@ -1,13 +1,15 @@
 import {
   languageLabels,
   serverScopes,
-  siteTopics,
   type CardSize,
   type ServerScope,
   type SiteLanguage,
   type SiteTopic,
   type Website,
 } from './types.ts';
+import { isSiteTopic, migrateTopics, siteTopics } from './topics.ts';
+
+export { isSiteTopic };
 
 export const STORAGE_KEY = 'poe2.page.navigation.v1';
 export const navigationLimits = { websites: 200, favorites: 300 } as const;
@@ -37,10 +39,6 @@ export const emptyPreferences = (): NavigationPreferences => ({
 
 export function isServerScope(value: unknown): value is ServerScope {
   return serverScopes.some((s) => s === value);
-}
-
-export function isSiteTopic(value: unknown): value is SiteTopic {
-  return siteTopics.some((t) => t === value);
 }
 
 /** Validate public http/https URLs without credentials or private/loopback targets. */
@@ -154,7 +152,10 @@ export function readPreferences(raw: string | null): NavigationPreferences {
           description: String(item.description ?? ''),
           language: item.language as SiteLanguage,
           serverScope: item.serverScope as ServerScope | undefined,
-          topics: item.topics as SiteTopic[] | undefined,
+          // Archives saved before the topic redo keep retired ids; map them to current ones.
+          topics: (Array.isArray(item.topics)
+            ? (migrateTopics(item.topics) ?? item.topics)
+            : item.topics) as SiteTopic[] | undefined,
         });
         if (websites.some((site) => site.id === item.id || site.url === input.url)) continue;
         websites.push({

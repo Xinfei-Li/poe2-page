@@ -31,7 +31,7 @@ export const serverScopeLabels: Record<ServerScope, string> = {
   unknown: '待核实',
 };
 
-import { siteTopics, type SiteTopic } from '../scripts/topics.ts';
+import { isSiteTopic, migrateTopics, type SiteTopic } from '../scripts/topics.ts';
 import { isSiteTier, type SiteTier } from '../scripts/tiers.ts';
 export { siteTopics, topicLabels, type SiteTopic } from '../scripts/topics.ts';
 
@@ -161,9 +161,7 @@ export function isServerScope(value: unknown): value is ServerScope {
   return typeof value === 'string' && (serverScopes as readonly string[]).includes(value);
 }
 
-export function isSiteTopic(value: unknown): value is SiteTopic {
-  return typeof value === 'string' && (siteTopics as readonly string[]).includes(value);
-}
+export { isSiteTopic };
 
 export function isNavigationLanguage(value: unknown): value is NavigationLanguage {
   return typeof value === 'string' && (navigationLanguages as readonly string[]).includes(value);
@@ -358,12 +356,15 @@ export function validateNavigationSite(value: unknown): NavigationSite | null {
     if (
       !Array.isArray(body.topics) ||
       body.topics.length > 6 ||
-      !body.topics.every(isSiteTopic) ||
       new Set(body.topics).size !== body.topics.length
     ) {
       return null;
     }
-    if (body.topics.length) topics = [...body.topics];
+    // Drafts and D1 overrides saved before the topic redo carry retired ids; they map
+    // to their successors (merged ids collapse) instead of failing validation.
+    const migrated = migrateTopics(body.topics);
+    if (!migrated) return null;
+    if (migrated.length) topics = migrated;
   }
 
   // Old purpose ids from drafts opened before the six-group split migrate instead of failing.

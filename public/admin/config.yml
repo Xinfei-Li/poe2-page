@@ -93,28 +93,27 @@ collections:
         widget: select
         multiple: true
         required: false
+        max: 3
+        hint: 选 1–3 个，第一个须属于上方首页主用途大类；跨大类的主题只在网站确实提供该功能时添加。
         options:
-          - { label: 查价器, value: price-check }
-          - { label: 拾取过滤, value: filters }
-          - { label: 正则搜索, value: regex }
-          - { label: 市集交易, value: market }
-          - { label: 通货汇率, value: exchange }
-          - { label: 价格走势, value: trends }
-          - { label: 商城折扣, value: cosmetics }
-          - { label: BD 配装, value: builds }
-          - { label: 天赋规划, value: passives }
-          - { label: 做装模拟, value: crafting }
-          - { label: 剧情开荒, value: campaign }
-          - { label: 机制攻略, value: mechanics }
-          - { label: 数据库/速查, value: database }
-          - { label: 藏身处, value: hideout }
-          - { label: 玩法规划, value: planning }
-          - { label: 综合工具, value: toolbox }
-          - { label: 官方资讯, value: official }
-          - { label: 玩家社区, value: community }
-          - { label: 交易物价, value: economy }
-          - { label: 攻略文档, value: documents }
-          - { label: 实用工具, value: tools }
+          - { label: 交易与查价 · 查价器, value: price-check }
+          - { label: 交易与查价 · 市集交易, value: market }
+          - { label: 交易与查价 · 通货行情, value: currency }
+          - { label: 角色构筑 · PoB 模拟, value: pob }
+          - { label: 角色构筑 · BD 参考, value: build-ref }
+          - { label: 角色构筑 · 天赋规划, value: passives }
+          - { label: 过滤器 · 现成规则, value: filter-preset }
+          - { label: 过滤器 · 在线定制, value: filter-editor }
+          - { label: 做装与工具 · 做装模拟, value: crafting }
+          - { label: 做装与工具 · 正则搜索, value: regex }
+          - { label: 做装与工具 · 综合工具, value: toolbox }
+          - { label: 做装与工具 · 玩法规划, value: planning }
+          - { label: 做装与工具 · 外观与折扣, value: cosmetics }
+          - { label: 攻略资料 · 剧情开荒, value: campaign }
+          - { label: 攻略资料 · 机制攻略, value: mechanics }
+          - { label: 攻略资料 · 数据库速查, value: database }
+          - { label: 资讯社区 · 官方资讯, value: official }
+          - { label: 资讯社区 · 玩家社区, value: community }
       - label: 推荐档位（卡片左下角显示）
         name: tier
         widget: select

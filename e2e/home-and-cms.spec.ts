@@ -71,9 +71,13 @@ test.describe('PoE2.page Astro + Sveltia CMS interactive acceptance', () => {
     ) as CatalogSite[];
     if (isMobile) await page.locator('#btn-toggle-topics').click();
     await page.locator('[data-group-filter="filters"]').click();
-    // The filter group has one topic, so only its own "all" button is shown.
+    // The filter group splits into ready-made rules and online editors.
     await expect(page.locator('[data-subtopics="filters"]')).toBeVisible();
-    await expect(page.locator('[data-subtopics="filters"] [data-topic-filter]')).toHaveCount(1);
+    await expect(page.locator('[data-subtopics="filters"] [data-topic-filter]')).toHaveText([
+      /^全部过滤器/,
+      /^现成规则 \d+/,
+      /^在线定制 \d+/,
+    ]);
     await expect(
       page.locator('[data-subtopics="filters"] [data-topic-filter="all"]'),
     ).toHaveAttribute('aria-pressed', 'true');
@@ -87,6 +91,16 @@ test.describe('PoE2.page Astro + Sveltia CMS interactive acceptance', () => {
       await expect(card.locator('.website-link')).toBeVisible();
       await expect(card.locator('.card-footer')).toHaveAttribute('href', url);
     }
+    for (const topic of ['filter-preset', 'filter-editor'] as const) {
+      await page.locator(`[data-topic-filter="${topic}"]`).click();
+      const members = visibleSites.filter((site) => site.topics?.includes(topic));
+      await expect(page.locator('.website-card')).toHaveCount(members.length);
+      await expect(page.locator(`[data-topic-count="${topic}"]`)).toHaveText(
+        String(members.length),
+      );
+    }
+    await expect(page.locator('[data-site-id="filterblade"]')).toBeVisible();
+    await expect(page.locator('[data-site-id="poe2-filter-ladder"]')).toHaveCount(0);
   });
 
   test('combines price checking, language and badges and clears empty results', async ({
@@ -107,7 +121,11 @@ test.describe('PoE2.page Astro + Sveltia CMS interactive acceptance', () => {
     );
     await expect(cards).toHaveCount(checks.length);
     await expect(page.locator('[data-group-count="trade"]')).toHaveText(String(checks.length));
-    await page.locator('[data-topic-filter="exchange"]').click();
+    await page.locator('[data-topic-filter="currency"]').click();
+    await expect(page.locator('[data-site-id="lootcharts-poe2"]')).toBeVisible();
+    await expect(cards).toHaveCount(
+      visibleSites.filter((site) => site.topics?.includes('currency')).length,
+    );
     await page.locator('[data-group-filter="crafting"]').click();
     await expect(
       page.locator('[data-subtopics="crafting"] [data-topic-filter="all"]'),
@@ -177,7 +195,19 @@ test.describe('PoE2.page Astro + Sveltia CMS interactive acceptance', () => {
     );
     await expect(cards).toHaveCount(trading.length);
     await expect(page.locator('#filter-language')).toHaveValue('any');
-    // A link to the only topic of a single-topic group selects the whole group.
+    // A retired narrow id selects its successor child topic.
+    await page.goto('/?topic=exchange');
+    await expect(
+      page.locator('[data-subtopics="trade"] [data-topic-filter="currency"]'),
+    ).toHaveAttribute('aria-pressed', 'true');
+    await expect(cards).toHaveCount(
+      visibleSites.filter((site) => site.topics?.includes('currency')).length,
+    );
+    await page.goto('/?topic=filter-editor');
+    await expect(
+      page.locator('[data-subtopics="filters"] [data-topic-filter="filter-editor"]'),
+    ).toHaveAttribute('aria-pressed', 'true');
+    // The retired broad 'filters' id stood for the whole group, so it selects the group.
     await page.goto('/?topic=filters');
     await expect(page.locator('[data-group-filter="filters"]')).toHaveAttribute(
       'aria-pressed',
@@ -582,6 +612,10 @@ test.describe('PoE2.page Astro + Sveltia CMS interactive acceptance', () => {
     await expect(page.locator('#favorites .website-card')).toHaveCount(2);
     await expect(page.locator(`#favorites [data-site-id="${seedFavSite.id}"]`)).toBeVisible();
     await expect(page.locator('#favorites [data-site-id="custom:legacy-1"]')).toBeVisible();
+    // The retired 'builds' topic reads back as its successor tag.
+    await expect(page.locator('#favorites [data-site-id="custom:legacy-1"]')).toContainText(
+      'BD 参考',
+    );
 
     // Switch card size to small and verify persistence
     await page.locator('[data-card-size-btn="small"]').click();
@@ -590,6 +624,7 @@ test.describe('PoE2.page Astro + Sveltia CMS interactive acceptance', () => {
       JSON.parse(window.localStorage.getItem('poe2.page.navigation.v1') || '{}'),
     );
     expect(storedAfterSize.size).toBe('small');
+    expect(storedAfterSize.websites[0].topics).toEqual(['build-ref']);
 
     // Toggle favorite on a second visible site
     await page.locator(`[data-toggle-fav="${toggleFavSite.id}"]`).click();

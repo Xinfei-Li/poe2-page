@@ -9,8 +9,7 @@
     "category": "数据库",
     "serverScope": "universal",
     "topics": [
-      "database",
-      "builds"
+      "database"
     ],
     "rating": {
       "note": "编年史按版本列出宝石、物品与具体条目，分类索引可直接定位装备和词缀。",
@@ -40,8 +39,7 @@
     "serverScope": "universal",
     "topics": [
       "crafting",
-      "regex",
-      "database"
+      "regex"
     ],
     "rating": {
       "note": "项目列出按赛季整理的 PoE2DB 数据、模拟器及正则生成入口；国内访问可能需要代理。",
@@ -74,7 +72,6 @@
     "serverScope": "universal",
     "topics": [
       "regex",
-      "database",
       "toolbox"
     ],
     "rating": {
@@ -104,7 +101,7 @@
     "category": "BD",
     "serverScope": "universal",
     "topics": [
-      "builds",
+      "pob",
       "passives"
     ],
     "mark": "SE",
@@ -161,8 +158,7 @@
     "category": "攻略文档",
     "serverScope": "universal",
     "topics": [
-      "mechanics",
-      "database"
+      "mechanics"
     ],
     "rating": {
       "note": "LPY仙人整理异界攻略，腾讯文档直达；用作玩家攻略时需核对版本。",
@@ -192,7 +188,7 @@
     "category": "BD",
     "serverScope": "universal",
     "topics": [
-      "builds",
+      "pob",
       "passives"
     ],
     "rating": {
@@ -223,8 +219,8 @@
     "category": "BD",
     "serverScope": "global",
     "topics": [
-      "builds",
-      "database"
+      "build-ref",
+      "currency"
     ],
     "rating": {
       "note": "Rasmus 的角色资料目录按流派浏览角色装备与天赋，适合查搭配样本。",
@@ -316,7 +312,7 @@
     "serverScope": "global",
     "topics": [
       "market",
-      "exchange"
+      "currency"
     ],
     "rating": {
       "note": "官方交易页支持按装备条件筛选并联系卖家，查询对象是官方市集挂单。",
@@ -346,7 +342,7 @@
     "category": "BD",
     "serverScope": "universal",
     "topics": [
-      "builds",
+      "pob",
       "passives"
     ],
     "rating": {
@@ -376,7 +372,7 @@
     "category": "BD",
     "serverScope": "universal",
     "topics": [
-      "builds",
+      "build-ref",
       "campaign"
     ],
     "rating": {
@@ -407,7 +403,7 @@
     "category": "过滤器",
     "serverScope": "global",
     "topics": [
-      "filters"
+      "filter-preset"
     ],
     "mark": "榜",
     "section": "websites",
@@ -426,7 +422,7 @@
     "category": "工具",
     "serverScope": "global",
     "topics": [
-      "filters"
+      "filter-editor"
     ],
     "rating": {
       "note": "NeverSink 团队的 PoE2 网页编辑器覆盖自定义掉落规则及过滤器导出。",
@@ -455,9 +451,9 @@
     "category": "工具",
     "serverScope": "unknown",
     "topics": [
+      "toolbox",
       "price-check",
-      "filters",
-      "toolbox"
+      "filter-editor"
     ],
     "rating": {
       "note": "棱镜的工具箱列出物价、倒货和宝石收益模块，须先选游戏，价格用作参考。",
@@ -518,7 +514,7 @@
     "serverScope": "universal",
     "topics": [
       "market",
-      "builds"
+      "pob"
     ],
     "rating": {
       "note": "项目入口提供插件安装说明，跨服搜索与 PoB 试穿需要配置浏览器扩展。",
@@ -550,7 +546,7 @@
     "category": "攻略",
     "serverScope": "universal",
     "topics": [
-      "builds",
+      "build-ref",
       "campaign",
       "mechanics"
     ],
@@ -580,7 +576,7 @@
     "category": "BD",
     "serverScope": "universal",
     "topics": [
-      "builds",
+      "pob",
       "passives"
     ],
     "rating": {
@@ -611,7 +607,7 @@
     "category": "藏身处",
     "serverScope": "universal",
     "topics": [
-      "hideout"
+      "cosmetics"
     ],
     "rating": {
       "note": "社区布局库预设 PoE2 筛选，支持按藏身处与商城装饰条件选图，导入前需核对版本。",
@@ -640,8 +636,7 @@
     "category": "物价",
     "serverScope": "china",
     "topics": [
-      "exchange",
-      "trends"
+      "currency"
     ],
     "rating": {
       "note": "国服站说明每小时记录一笔 OCR 行情并提示识别误差，查看时需切换 POE2。",
@@ -701,10 +696,9 @@
     "category": "工具",
     "serverScope": "universal",
     "topics": [
-      "filters",
       "crafting",
-      "price-check",
-      "database"
+      "filter-editor",
+      "currency"
     ],
     "rating": {
       "note": "白菜工坊首页列出模拟做装、过滤器和物价排行，站主注明由个人维护。",
@@ -764,7 +758,7 @@
     "category": "BD",
     "serverScope": "global",
     "topics": [
-      "builds"
+      "build-ref"
     ],
     "rating": {
       "note": "无需插件即可按赛季筛选角色，查看装备和主技能。抽查 Forbidden Rites 榜上一名 100 级 Tactician，职业、等级及榜单数值 6,080 均与 poe.ninja 原站一致。全榜同步频率待核实。",
@@ -793,8 +787,7 @@
     "serverScope": "universal",
     "topics": [
       "campaign",
-      "mechanics",
-      "database"
+      "mechanics"
     ],
     "rating": {
       "note": "domistae 的剧情清单按补丁标注章节、奖励和天赋点，可逐项对照流程。",
@@ -824,8 +817,7 @@
     "category": "技能",
     "serverScope": "universal",
     "topics": [
-      "database",
-      "builds"
+      "database"
     ],
     "rating": {
       "note": "站点更新说明注明从游戏客户端提取宝石数据，可按标签查询等级数值和辅助兼容。",
@@ -854,8 +846,7 @@
     "category": "物价",
     "serverScope": "global",
     "topics": [
-      "exchange",
-      "trends"
+      "currency"
     ],
     "rating": {
       "note": "行情终端可选择游戏、联盟和周期。本站接口返回了 Forbidden Rites 的 DIV-EXALT 等交易对及市场编号，可据此核对图表；历史深度受套餐限制。",
@@ -884,8 +875,7 @@
     "category": "查价",
     "serverScope": "global",
     "topics": [
-      "price-check",
-      "database"
+      "price-check"
     ],
     "rating": {
       "note": "项目官网提供安装入口，客户端支持物品查价和危险地图词缀提示。",
@@ -976,7 +966,8 @@
     "serverScope": "unknown",
     "topics": [
       "campaign",
-      "builds"
+      "build-ref",
+      "mechanics"
     ],
     "rating": {
       "note": "惡魔貓與幾吉點點的资源表汇总攻略入口，访问依赖 Google 表格。",
@@ -1008,9 +999,8 @@
     "serverScope": "universal",
     "topics": [
       "mechanics",
-      "builds",
       "campaign",
-      "database"
+      "build-ref"
     ],
     "rating": {
       "note": "流放小龟的语雀知识库直接提供作者整理的玩家攻略，适用版本需逐篇核对。",
@@ -1070,8 +1060,8 @@
     "category": "攻略文档",
     "serverScope": "unknown",
     "topics": [
-      "database",
-      "mechanics"
+      "mechanics",
+      "campaign"
     ],
     "rating": {
       "note": "炖了一锅鱼的腾讯文档总集涵盖通货与装备资料，进入后需再选 PoE2。",
@@ -1132,8 +1122,7 @@
     "serverScope": "unknown",
     "topics": [
       "campaign",
-      "builds",
-      "database"
+      "build-ref"
     ],
     "rating": {
       "note": "POE魔法学院在腾讯文档发布攻略思维导图，入口直达作者整理的主题结构。",
@@ -1221,7 +1210,7 @@
     "category": "工具",
     "serverScope": "universal",
     "topics": [
-      "builds",
+      "pob",
       "passives"
     ],
     "rating": {
@@ -1253,7 +1242,8 @@
     "category": "过滤器",
     "serverScope": "china",
     "topics": [
-      "filters"
+      "filter-editor",
+      "filter-preset"
     ],
     "rating": {
       "note": "国服站分别标注两代过滤器版本，有编辑器、语法教程和下载入口，需选择 PoE2。",
@@ -1283,8 +1273,7 @@
     "serverScope": "global",
     "topics": [
       "community",
-      "database",
-      "builds",
+      "build-ref",
       "campaign"
     ],
     "rating": {
@@ -1315,8 +1304,7 @@
     "serverScope": "china",
     "topics": [
       "community",
-      "database",
-      "builds",
+      "build-ref",
       "campaign"
     ],
     "rating": {
@@ -1347,7 +1335,7 @@
     "serverScope": "china",
     "topics": [
       "price-check",
-      "filters"
+      "filter-editor"
     ],
     "rating": {
       "note": "Windows 查价器以同条件市集结果比较装备，官网展示对照样例；需下载客户端。",
@@ -1377,8 +1365,7 @@
     "category": "物价",
     "serverScope": "global",
     "topics": [
-      "trends",
-      "exchange"
+      "currency"
     ],
     "rating": {
       "note": "雷达注明价格来自 poe.ninja 公开接口，可按赛季、时段与流动性筛选涨跌榜。",
@@ -1407,8 +1394,7 @@
     "category": "BD",
     "serverScope": "universal",
     "topics": [
-      "passives",
-      "builds"
+      "passives"
     ],
     "rating": {
       "note": "站点注明数据适用 0.5.x，网页版天赋规划器提供升华与节点筛选。",
@@ -1437,8 +1423,8 @@
     "category": "交易",
     "serverScope": "universal",
     "topics": [
-      "price-check",
-      "market"
+      "market",
+      "price-check"
     ],
     "rating": {
       "note": "涂涂游戏的 Chrome／Edge 扩展支持批量查价及 PoB 转搜索，需安装并配置扩展。",
@@ -1469,7 +1455,7 @@
     "serverScope": "universal",
     "topics": [
       "community",
-      "builds",
+      "build-ref",
       "campaign"
     ],
     "rating": {
@@ -1596,7 +1582,7 @@
     "category": "官方",
     "serverScope": "global",
     "topics": [
-      "official"
+      "build-ref"
     ],
     "mark": "梯",
     "section": "websites",
@@ -1644,7 +1630,8 @@
     "category": "社区",
     "serverScope": "unknown",
     "topics": [
-      "builds"
+      "build-ref",
+      "community"
     ],
     "mark": "R",
     "section": "websites",
@@ -1716,7 +1703,8 @@
     "category": "社区",
     "serverScope": "unknown",
     "topics": [
-      "community"
+      "community",
+      "official"
     ],
     "mark": "GGG",
     "section": "websites",
@@ -1740,7 +1728,7 @@
     "category": "BD",
     "serverScope": "unknown",
     "topics": [
-      "builds"
+      "build-ref"
     ],
     "mark": "BD",
     "section": "websites",
@@ -1764,7 +1752,7 @@
     "category": "物价",
     "serverScope": "unknown",
     "topics": [
-      "economy"
+      "currency"
     ],
     "mark": "汇",
     "section": "websites",
@@ -1788,7 +1776,7 @@
     "category": "物价",
     "serverScope": "unknown",
     "topics": [
-      "economy"
+      "currency"
     ],
     "mark": "SC",
     "section": "websites",
@@ -1836,7 +1824,9 @@
     "category": "攻略",
     "serverScope": "unknown",
     "topics": [
-      "builds"
+      "build-ref",
+      "campaign",
+      "mechanics"
     ],
     "mark": "MR",
     "section": "websites",
@@ -1861,8 +1851,8 @@
     "serverScope": "universal",
     "topics": [
       "passives",
-      "database",
-      "regex"
+      "regex",
+      "database"
     ],
     "rating": {
       "note": "ExileDB 标注补丁版本并说明选职业、分配节点、选升华及分享构筑的网页流程。",
@@ -1892,7 +1882,7 @@
     "category": "BD",
     "serverScope": "unknown",
     "topics": [
-      "builds"
+      "build-ref"
     ],
     "rating": {
       "note": "原 /poe2 与带尾斜杠路径均返回 404。暗黑核首页仍加载二代新闻、BD 与规划器路由；需要从首页另找入口。",
@@ -1940,7 +1930,7 @@
     "category": "在线工具",
     "serverScope": "unknown",
     "topics": [
-      "tools"
+      "regex"
     ],
     "rating": {
       "note": "正则工具页面链接 veiset/poe.re 的问题跟踪；项目按商店、引路石等任务生成搜索串，结果可复制到对应游戏搜索框复核。",
@@ -1963,7 +1953,7 @@
     "category": "在线工具",
     "serverScope": "unknown",
     "topics": [
-      "tools"
+      "regex"
     ],
     "mark": "正则",
     "section": "websites",
@@ -1988,7 +1978,7 @@
     "category": "过滤器",
     "serverScope": "unknown",
     "topics": [
-      "filters"
+      "filter-editor"
     ],
     "rating": {
       "note": "过滤器网页列出示例和精简物品的规则，说明光柱颜色与地图标记的设计。需按自己的职业和阶段选取规则。",
@@ -2012,7 +2002,7 @@
     "category": "过滤器",
     "serverScope": "unknown",
     "topics": [
-      "filters"
+      "filter-editor"
     ],
     "rating": {
       "note": "作者在 2025 年的更新帖给出此过滤器编辑地址；现带或不带尾斜杠均返回 404，官网首页已展示做装助手与资料库，未找到同一过滤器入口。",
@@ -2036,7 +2026,7 @@
     "category": "过滤器",
     "serverScope": "unknown",
     "topics": [
-      "filters"
+      "filter-editor"
     ],
     "rating": {
       "note": "Chromatic PoE 的仓库说明支持生成过滤器，提供网页与桌面版；作者标明仍是预发行，自动重载等本地功能需用桌面版。",
@@ -2060,7 +2050,7 @@
     "category": "BD",
     "serverScope": "unknown",
     "topics": [
-      "builds"
+      "pob"
     ],
     "mark": "BD",
     "section": "websites",
@@ -2085,7 +2075,7 @@
     "category": "工具",
     "serverScope": "unknown",
     "topics": [
-      "economy"
+      "currency"
     ],
     "rating": {
       "note": "项目说明列出 1.0.24 版、poe2scout 等报价来源及更新方法。Windows 工具涉及安装和修改游戏文件，作者明确标注实验状态与风险。",
@@ -2110,7 +2100,7 @@
     "category": "查价",
     "serverScope": "unknown",
     "topics": [
-      "economy"
+      "price-check"
     ],
     "rating": {
       "note": "仓库的 release-v1.0.3 提供下载并提到市集词缀匹配、通货与状态设置；README 仅有项目名，未说明当前赛季兼容范围。",
@@ -2134,7 +2124,7 @@
     "category": "工具",
     "serverScope": "unknown",
     "topics": [
-      "tools"
+      "toolbox"
     ],
     "mark": "UI",
     "section": "websites",
@@ -2159,7 +2149,7 @@
     "category": "工具",
     "serverScope": "unknown",
     "topics": [
-      "economy"
+      "market"
     ],
     "mark": "贸",
     "section": "websites",
@@ -2184,6 +2174,7 @@
     "category": "官方",
     "serverScope": "unknown",
     "topics": [
+      "database",
       "official"
     ],
     "mark": "API",
@@ -2232,7 +2223,7 @@
     "category": "过滤器",
     "serverScope": "unknown",
     "topics": [
-      "filters"
+      "filter-preset"
     ],
     "mark": "A",
     "authorLabel": "作者 · amsco2",
@@ -2251,7 +2242,7 @@
     "category": "过滤器",
     "serverScope": "unknown",
     "topics": [
-      "filters"
+      "filter-preset"
     ],
     "mark": "文",
     "authorLabel": "作者 · 文子",
@@ -2270,7 +2261,7 @@
     "category": "过滤器",
     "serverScope": "unknown",
     "topics": [
-      "filters"
+      "filter-preset"
     ],
     "mark": "枢",
     "authorLabel": "作者 · 滑铁卢之光",
@@ -2289,7 +2280,7 @@
     "category": "过滤器",
     "serverScope": "unknown",
     "topics": [
-      "filters"
+      "filter-preset"
     ],
     "mark": "白",
     "section": "websites",
@@ -2307,7 +2298,7 @@
     "category": "过滤器",
     "serverScope": "unknown",
     "topics": [
-      "filters"
+      "filter-preset"
     ],
     "mark": "剑",
     "section": "websites",
@@ -2325,7 +2316,7 @@
     "category": "过滤器",
     "serverScope": "unknown",
     "topics": [
-      "filters"
+      "filter-preset"
     ],
     "mark": "星",
     "authorLabel": "UP主 · 迷失的星星777",
@@ -2344,8 +2335,7 @@
     "category": "在线工具",
     "serverScope": "global",
     "topics": [
-      "crafting",
-      "planning"
+      "crafting"
     ],
     "mark": "算",
     "authorLabel": "Dboire",
@@ -2393,8 +2383,7 @@
     "category": "在线工具",
     "serverScope": "global",
     "topics": [
-      "planning",
-      "passives"
+      "planning"
     ],
     "mark": "图",
     "authorLabel": "Atlas Kit",
@@ -2418,8 +2407,7 @@
     "category": "在线工具",
     "serverScope": "universal",
     "topics": [
-      "planning",
-      "mechanics"
+      "planning"
     ],
     "mark": "庙",
     "authorLabel": "akashdeepo",
@@ -2443,8 +2431,7 @@
     "category": "在线工具",
     "serverScope": "global",
     "topics": [
-      "crafting",
-      "planning"
+      "crafting"
     ],
     "mark": "链",
     "authorLabel": "Path of Crafting",
@@ -2469,8 +2456,8 @@
     "serverScope": "universal",
     "topics": [
       "price-check",
-      "filters",
-      "regex"
+      "regex",
+      "filter-preset"
     ],
     "mark": "镜",
     "authorLabel": "开发 · 独立玩家团队",
@@ -2497,7 +2484,8 @@
     "category": "BD",
     "serverScope": "unknown",
     "topics": [
-      "builds"
+      "pob",
+      "build-ref"
     ],
     "rating": {
       "note": "原路径加载流放者营地，二代路由将当前版本交给 PoB 配装器，并载入物品翻译与国服角色导入模块；使用时需确认所选版本。",

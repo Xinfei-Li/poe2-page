@@ -77,7 +77,14 @@ test('legacy localStorage read, persist, and reload preserve personal sites and 
   assert.equal(prefs.size, 'small');
   assert.deepEqual(prefs.favorites, legacy.favorites);
   assert.deepEqual(prefs.websites, [
-    { ...legacy.websites[0], category: '我的网站', mark: '个人', custom: true },
+    // The retired 'builds' topic is read back as its successor 'build-ref'.
+    {
+      ...legacy.websites[0],
+      topics: ['build-ref'],
+      category: '我的网站',
+      mark: '个人',
+      custom: true,
+    },
   ]);
 
   // An intentional edit must keep old personal data and unavailable favorite IDs.
@@ -120,7 +127,7 @@ test('directory sections and filters separate favorites and filter by scope/topi
   assert.equal(byId['daily-picks'], undefined);
 
   const chinaDb = byId.websites.sites.filter((s) =>
-    matchesWebsite(s, { search: '', scope: 'china', topic: 'filters' }),
+    matchesWebsite(s, { search: '', scope: 'china', topic: 'filter-editor' }),
   );
   assert.ok(chinaDb.some((s) => s.id === 'yile-filter'));
 });
@@ -233,4 +240,50 @@ test('an archive saved while daily picks existed still loads after their removal
   );
   assert.equal(storage.size, 1, 'readable archive is not moved to recovery');
   assert.deepEqual(readPreferences(storage.get(STORAGE_KEY)), prefs);
+});
+
+test('archived personal sites with retired topic ids map to current ids instead of being dropped', () => {
+  const raw = JSON.stringify({
+    version: 1,
+    size: 'medium',
+    favorites: [],
+    websites: [
+      {
+        id: 'custom:old-topics',
+        title: '旧主题',
+        url: 'https://example.org/old',
+        description: '',
+        language: 'zh-Hans',
+        topics: ['exchange', 'trends', 'hideout', 'tools', 'filters'],
+      },
+      {
+        id: 'custom:broad-topics',
+        title: '旧大类',
+        url: 'https://example.org/broad',
+        description: '',
+        language: 'zh-Hans',
+        topics: ['economy', 'documents', 'builds'],
+      },
+      {
+        id: 'custom:unknown-topic',
+        title: '未知主题',
+        url: 'https://example.org/unknown',
+        description: '',
+        language: 'zh-Hans',
+        topics: ['not-a-topic'],
+      },
+    ],
+  });
+  const prefs = readPreferences(raw);
+  assert.deepEqual(
+    prefs.websites.map((site) => [site.id, site.topics]),
+    [
+      ['custom:old-topics', ['currency', 'cosmetics', 'toolbox', 'filter-preset']],
+      ['custom:broad-topics', ['currency', 'mechanics', 'build-ref']],
+    ],
+  );
+  const reloaded = readPreferences(
+    JSON.stringify({ version: 1, size: 'medium', favorites: [], websites: prefs.websites }),
+  );
+  assert.deepEqual(reloaded.websites, prefs.websites);
 });

@@ -471,21 +471,22 @@ svg {
 
 /* Topic subtle dark gradients & accents */
 .website-card[data-topic='campaign'],
-.website-card[data-topic='documents'],
 .website-card[data-topic='community'] {
   --site-gradient-start: #293b4c1a;
   --site-gradient-middle: #19283508;
 }
 .website-card[data-topic='database'],
-.website-card[data-topic='tools'] {
+.website-card[data-topic='toolbox'] {
   --site-gradient-start: #253d371a;
   --site-gradient-middle: #15282208;
 }
-.website-card[data-topic='filters'] {
+.website-card[data-topic='filter-preset'],
+.website-card[data-topic='filter-editor'] {
   --site-gradient-start: #34402b1a;
   --site-gradient-middle: #1d291c08;
 }
-.website-card[data-topic='builds'] {
+.website-card[data-topic='pob'],
+.website-card[data-topic='build-ref'] {
   --site-gradient-start: #3931431a;
   --site-gradient-middle: #221e2c08;
 }
@@ -497,7 +498,8 @@ svg {
   --site-accent: #b8cde8;
   --site-tint: #738db327;
 }
-.website-card[data-topic='builds'] {
+.website-card[data-topic='pob'],
+.website-card[data-topic='build-ref'] {
   --site-accent: #ccb9eb;
   --site-tint: #9471b627;
 }
@@ -505,21 +507,14 @@ svg {
   --site-accent: #9acfc9;
   --site-tint: #479c9327;
 }
-.website-card[data-topic='documents'] {
-  --site-accent: #bac5d8;
-  --site-tint: #71839f27;
-}
-.website-card[data-topic='economy'] {
+.website-card[data-topic='currency'] {
   --site-accent: #e4c080;
   --site-tint: #b8823527;
 }
-.website-card[data-topic='filters'] {
+.website-card[data-topic='filter-preset'],
+.website-card[data-topic='filter-editor'] {
   --site-accent: #accda0;
   --site-tint: #6c9e5827;
-}
-.website-card[data-topic='hideout'] {
-  --site-accent: #d7b6a0;
-  --site-tint: #b47a5227;
 }
 .website-card[data-topic='community'] {
   --site-accent: #a9c6df;
@@ -529,7 +524,7 @@ svg {
   --site-accent: #d8ae92;
   --site-tint: #b1714727;
 }
-.website-card[data-topic='tools'] {
+.website-card[data-topic='toolbox'] {
   --site-accent: #a5c4bf;
   --site-tint: #5f8c8427;
 }
