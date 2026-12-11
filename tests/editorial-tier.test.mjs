@@ -173,7 +173,8 @@ test('schema drops the retired rating levels and keeps only the note', () => {
     if (site.rating) assert.deepEqual(Object.keys(site.rating), ['note'], site.id);
     assert.ok(!('artwork' in site), site.id);
   }
-  assert.equal(validateNavigationSite({ ...base, artwork: 'trade' }), null);
+  // Old D1 exports and drafts with the retired artwork field still load; it is dropped.
+  assert.ok(!('artwork' in validateNavigationSite({ ...base, artwork: 'trade' })));
 });
 
 test('CMS edits the tier as a select and no longer shows or edits the ten-point score', () => {

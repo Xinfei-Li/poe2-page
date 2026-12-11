@@ -135,6 +135,8 @@ const allowedSiteKeys = new Set([
   'requiresDownload',
   'hasPaidFeatures',
   'checkedAt',
+  // Retired in 2026-12: still accepted from old D1 exports and CMS drafts, then dropped.
+  'artwork',
 ]);
 
 export const forbiddenPrivateKeys = new Set([

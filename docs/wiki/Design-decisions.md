@@ -4,7 +4,7 @@
 
 ## 2026-12-11：清理停用字段，核实待定区服
 
-删除不再读取的 `rating.fit`、`rating.reliability`、`rating.ease` 和 `artwork`，`rating` 只保留 `note`。旧草稿或本地存档里残留的星级仍可读取，Schema 会丢弃它们。`position` 仍由迁移脚本的排序和 Schema 读取，所以保留。
+删除不再读取的 `rating.fit`、`rating.reliability`、`rating.ease` 和 `artwork`，`rating` 只保留 `note`。旧草稿、旧 D1 导出或本地存档里残留的这些字段仍可读取，Schema 会丢弃它们。`position` 仍由迁移脚本的排序和 Schema 读取，所以保留。
 
 区服只按可查证的依据填写：站点明确写出支持国服和国际服，或作者同时发布两服版本，标「通用」；数据、联盟或交易链接只来自国际服（如 GGG 接口、poe.ninja、pathofexile.com），标「国际服」；只讲游戏机制和流程的攻略文档、数据库，与区服无关，标「通用」。插件支持两服不等于整站数据通用（PoE2 Lens 的物价来自 poe.ninja 和国际服 trade，因此标国际服）。打不开、已删除，或只有英文客户端工具且没写明国服是否适用的条目，继续保留「待核实」。核实过的条目会填写 `checkedAt`。
 
