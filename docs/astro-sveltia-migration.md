@@ -26,7 +26,7 @@
 - **保留全部现有 `CatalogSite` 字段与稳定 ID**：
   - `id`（稳定 ID，与 `localStorage` 收藏完全兼容）
   - `title`、`url`、`description`、`language`（`'zh-Hant' | 'zh-Hans' | 'en' | 'all'`）、`category`（卡片角标文案）、`mark`
-  - 可选字段：`authorLabel`、`features`、`artwork`（`'trade' | 'atlas' | 'leveling' | 'regex'`）、`serverScope`（`'global' | 'china' | 'universal' | 'unknown'`）、`topics`（`SiteTopic[]`）
+  - 可选字段：`authorLabel`、`features`、`artwork`（`'trade' | 'atlas' | 'leveling' | 'regex'`）、`serverScope`（`'global' | 'china' | 'universal' | 'unknown'`）、`topics`（`SiteTopic[]`）、`checkedAt`（`YYYY-MM-DD`，最后核验日期，暂不显示）
   - 排布与可见性：`section`（`'websites' | 'tools'`）、`position`（非负整数排序键）、`hidden`（布尔值）
 - **`categories` 映射（16 项，与 `public/admin/config.yml` 及 `src/scripts/types.ts` 完全对齐）**：
   - 每项结构：`{ "id": string, "name": string, "order": number }`

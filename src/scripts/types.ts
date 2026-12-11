@@ -84,6 +84,7 @@ export interface CatalogSite {
   needsProxy?: boolean;
   requiresDownload?: boolean;
   hasPaidFeatures?: boolean;
+  checkedAt?: string;
 }
 
 export interface NavigationData {
@@ -111,6 +112,7 @@ export interface Website {
   needsProxy?: boolean;
   requiresDownload?: boolean;
   hasPaidFeatures?: boolean;
+  checkedAt?: string;
   custom?: boolean;
   submissionPending?: boolean;
 }
