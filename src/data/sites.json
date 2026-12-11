@@ -1361,6 +1361,8 @@
   {
     "id": "devilcat-poe2",
     "title": "惡魔貓 · 流亡者典籍",
+    "primaryPurpose": "character",
+    "hidden": false,
     "url": "https://devilcatpoe.com/",
     "description": "PoE2 流派、开荒路线与做装攻略",
     "language": "zh-Hant",
@@ -1386,8 +1388,7 @@
     ],
     "section": "websites",
     "position": 33,
-    "hidden": false,
-    "primaryPurpose": "character"
+    "homeGroup": "daily"
   },
   {
     "id": "tutu-trade-lite",
