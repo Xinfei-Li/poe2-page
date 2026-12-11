@@ -2,6 +2,7 @@
 import { badgeFilters, languageOptions } from '../scripts/filters.ts';
 import { topicGroups, topicGroupFor, topicLabels } from '../scripts/topics.ts';
 import { primaryPurposeFor } from '../scripts/purposes.ts';
+import { tierFace } from '../scripts/tiers.ts';
 import type { CatalogSite } from '../scripts/types.ts';
 
 interface Props { sites: CatalogSite[] }
@@ -19,8 +20,9 @@ const shortLabels = { trade: '交易', character: '构筑', filters: '过滤', c
       <button type="button" data-scope-filter="universal" aria-pressed="false">通用</button>
     </div>
     <div class="filter-options filter-tiers" role="group" aria-label="推荐档位筛选">
-      <span class="filter-label" aria-hidden="true">档位</span>
-      <button type="button" data-tier-filter="editor" aria-pressed="false">站长推荐</button>
+      <button type="button" data-tier-filter="editor" aria-pressed="false" aria-label="站长推荐">
+        <Fragment set:html={tierFace('editor')} />站长推荐
+      </button>
     </div>
     <button type="button" class="filter-more-toggle" id="btn-more-filters" aria-expanded="false" aria-controls="more-filters">
       更多<span id="more-filter-count" hidden></span><span class="filter-chevron" aria-hidden="true"></span>

@@ -25,6 +25,20 @@ test('keeps direct filters in two mobile rows and puts all secondary controls in
   await expect(page.locator('#filter-summary')).toBeVisible();
   await expect(page.locator('#more-filters')).toBeHidden();
   await expect(page.locator('.navigation-filters select')).toHaveCount(0);
+  await expect(page.locator('.filter-tiers .filter-label')).toHaveCount(0);
+  const tier = page.getByRole('button', { name: '站长推荐', exact: true });
+  await expect(tier).toHaveAttribute('aria-label', '站长推荐');
+  const face = tier.locator('.tier-face');
+  await expect(face).toBeVisible();
+  await expect(face).toHaveAttribute('aria-hidden', 'true');
+  expect(await face.innerHTML()).toBe(
+    await page.locator('.site-tier[data-tier="editor"] .tier-face').first().innerHTML(),
+  );
+  const iconSize = await face.evaluate((icon) => ({
+    width: icon.getBoundingClientRect().width,
+    fontSize: Number.parseFloat(getComputedStyle(icon.parentElement!).fontSize),
+  }));
+  expect(iconSize.width).toBeCloseTo(iconSize.fontSize * 1.5);
   for (const group of topicGroups) {
     await expect(page.getByRole('button', { name: group.label, exact: true })).toBeVisible();
   }
@@ -92,8 +106,13 @@ test('combines recommendation with scope and language, removes chips, and restor
   );
   await page.goto('/');
   const tier = page.locator('[data-tier-filter="editor"]');
+  await expect(tier.locator('.tier-face')).toBeVisible();
+  await expect(tier.locator('.tier-face')).toHaveCSS('stroke', 'rgb(186, 189, 182)');
   await tier.click();
   await expect(tier).toHaveAttribute('aria-pressed', 'true');
+  await page.mouse.move(0, 0);
+  await expect(tier.locator('.tier-face')).toBeVisible();
+  await expect(tier.locator('.tier-face')).toHaveCSS('stroke', 'rgb(240, 216, 167)');
   await expect(page.locator('.website-card')).toHaveCount(recommended.length);
   await expect(page.locator(`#favorites [data-site-id="${favorite.id}"]`)).toHaveCount(1);
   await expect(page.locator('[data-site-id="custom:legacy"]')).toHaveCount(0);
