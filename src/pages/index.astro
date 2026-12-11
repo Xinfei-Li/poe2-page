@@ -28,9 +28,7 @@ import {
 
 const navigation = rawNav as NavigationData;
 const publicSites: CatalogSite[] = navigation.sites.filter(isPublicCatalogSite);
-const sections = buildDirectorySections(navigation.sites, [], [], {
-  dailyPicksLabel: navigation.dailyPicksLabel,
-}).filter((section) => section.id !== 'favorites' && (section.id !== 'websites' || section.sites.length));
+const sections = buildDirectorySections(navigation.sites, [], []).filter((section) => section.id !== 'favorites' && (section.id !== 'websites' || section.sites.length));
 
 const config: SitePublicConfig = {
   ...rawConfig,
@@ -132,7 +130,7 @@ const config: SitePublicConfig = {
             <span class="filter-label">排序</span>
             <div class="filter-options" role="group" aria-label="目录排序">
               <button type="button" data-sort="editor" aria-pressed="true">编辑顺序</button>
-              <button type="button" data-sort="rating" aria-pressed="false">按评分排序</button>
+              <button type="button" data-sort="rating" aria-pressed="false">按推荐档位排序</button>
             </div>
           </div>
           <div class="filter-feedback" id="filter-feedback" hidden>
@@ -188,7 +186,6 @@ const config: SitePublicConfig = {
     <script
       id="poe2-catalog-data"
       type="application/json"
-      data-daily-picks-label={navigation.dailyPicksLabel ?? ''}
       set:html={JSON.stringify(publicSites).replaceAll('<', '\\u003c')}
     />
     <script id="poe2-site-config" type="application/json" set:html={JSON.stringify(config)} />

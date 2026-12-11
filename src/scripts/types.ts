@@ -1,4 +1,5 @@
 import type { EditorialRating } from './rating.ts';
+import type { SiteTier } from './tiers.ts';
 export const navigationLanguages = [
   'zh-Hans',
   'zh-Hant',
@@ -69,6 +70,7 @@ export interface CatalogSite {
   category: string;
   mark: string;
   rating?: EditorialRating;
+  tier?: SiteTier;
   authorLabel?: string;
   features?: string[];
   artwork?: 'trade' | 'atlas' | 'leveling' | 'regex';
@@ -100,6 +102,7 @@ export interface Website {
   category: string;
   mark: string;
   rating?: EditorialRating;
+  tier?: SiteTier;
   authorLabel?: string;
   features?: string[];
   serverScope?: ServerScope;

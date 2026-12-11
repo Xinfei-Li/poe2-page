@@ -27,7 +27,6 @@ export function initHomeApp(): void {
   if (!catalogEl || !rootEl) return;
 
   const catalog: CatalogSite[] = JSON.parse(catalogEl.textContent || '[]');
-  const dailyPicksLabel = catalogEl.dataset.dailyPicksLabel || undefined;
 
   let storageError = '';
   let prefs: NavigationPreferences = emptyPreferences();
@@ -113,7 +112,6 @@ export function initHomeApp(): void {
     const sections = buildDirectorySections(catalog, prefs.websites, prefs.favorites, {
       sortByRating,
       groupDefault: !hasActiveFilter,
-      dailyPicksLabel,
     });
     const panel = document.getElementById('directory-panel');
     if (!panel) return;

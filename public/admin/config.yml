@@ -32,8 +32,9 @@ collections:
       - language
       - { field: hidden, label: 隐藏 }
       - { field: url, label: 完整网址 }
+      - { field: tier, label: 推荐档位 }
       - { field: cmsScore, label: 评分（十分制） }
-    sortable_fields: [title, category, language, hidden, url, cmsScore]
+    sortable_fields: [title, category, language, hidden, url, tier, cmsScore]
     view_filters:
       filters:
         - { name: hidden, label: 只看隐藏, field: hidden, pattern: true }
@@ -116,6 +117,16 @@ collections:
           - { label: 交易物价, value: economy }
           - { label: 攻略文档, value: documents }
           - { label: 实用工具, value: tools }
+      - label: 推荐档位（卡片左下角显示）
+        name: tier
+        widget: select
+        hint: 站长推荐 > 首选 > 好用 > 备选。悬停说明使用下方「评分依据」作为一句话点评。
+        default: good
+        options:
+          - { label: 站长推荐, value: editor }
+          - { label: 首选, value: first }
+          - { label: 好用, value: good }
+          - { label: 备选, value: backup }
       - label: 编辑初评（三维齐全后自动计算）
         name: rating
         widget: object
@@ -185,7 +196,6 @@ collections:
         default: ''
         options:
           - { label: 常用网站（默认）, value: '' }
-          - { label: 站长每日推荐, value: daily }
           - { label: 核心必备, value: essential }
       - {
           label: 国内需科学上网（卡片右上角显示小飞机图标）,

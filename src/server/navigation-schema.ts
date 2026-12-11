@@ -28,6 +28,7 @@ export const serverScopeLabels: Record<ServerScope, string> = {
 };
 
 import { siteTopics, type SiteTopic } from '../scripts/topics.ts';
+import { isSiteTier, type SiteTier } from '../scripts/tiers.ts';
 export { siteTopics, topicLabels, type SiteTopic } from '../scripts/topics.ts';
 
 export const navigationArtworks = ['trade', 'atlas', 'leveling', 'regex'] as const;
@@ -55,6 +56,8 @@ export interface NavigationSite {
   category: string;
   mark: string;
   rating?: EditorialRating;
+  /** 推荐档位：editor=站长推荐，first=首选，good=好用（缺省），backup=备选。 */
+  tier?: SiteTier;
   authorLabel?: string;
   features?: string[];
   artwork?: NavigationArtwork;
@@ -118,6 +121,7 @@ const allowedSiteKeys = new Set([
   'category',
   'mark',
   'rating',
+  'tier',
   'authorLabel',
   'features',
   'artwork',
@@ -306,6 +310,11 @@ export function validateNavigationSite(value: unknown): NavigationSite | null {
       rating[key] = raw[key];
     }
   }
+  let tier: SiteTier | undefined;
+  if (body.tier !== undefined && body.tier !== null && body.tier !== '') {
+    if (!isSiteTier(body.tier)) return null;
+    tier = body.tier;
+  }
   let authorLabel: string | undefined;
   if (body.authorLabel !== undefined && body.authorLabel !== null) {
     const cleaned = cleanText(body.authorLabel, 60, true);
@@ -391,6 +400,7 @@ export function validateNavigationSite(value: unknown): NavigationSite | null {
     category,
     mark,
     ...(rating ? { rating } : {}),
+    ...(tier ? { tier } : {}),
     ...(authorLabel !== undefined ? { authorLabel } : {}),
     ...(features !== undefined ? { features } : {}),
     ...(artwork !== undefined ? { artwork } : {}),

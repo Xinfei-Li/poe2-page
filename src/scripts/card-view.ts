@@ -8,7 +8,8 @@ import {
 } from './types.ts';
 import { siteDomain } from './filters.ts';
 import { escapeHtml } from './html.ts';
-import { renderRating } from './rating-view.ts';
+import { renderTier } from './rating-view.ts';
+import { tierFor } from './tiers.ts';
 
 export function renderCardHtml(site: Website, isFavorite: boolean): string {
   const primaryTopic = site.topics?.[0] ?? '';
@@ -45,7 +46,7 @@ export function renderCardHtml(site: Website, isFavorite: boolean): string {
     ? `<button type="button" class="icon-button" data-remove-custom="${escapeHtml(site.id)}" title="删除个人网站" aria-label="删除 ${escapeHtml(site.title)}">✕</button>`
     : '';
 
-  return `<article class="website-card" data-site-id="${escapeHtml(site.id)}"${primaryTopic ? ` data-topic="${escapeHtml(primaryTopic)}"` : ''}${site.needsProxy ? ' data-needs-proxy="true"' : ''}${site.requiresDownload ? ' data-requires-download="true"' : ''}${site.hasPaidFeatures ? ' data-has-paid-features="true"' : ''}${statusBadgeCount > 0 ? ` data-badge-count="${statusBadgeCount}"` : ''}>
+  return `<article class="website-card" data-site-id="${escapeHtml(site.id)}" data-tier="${tierFor(site)}"${primaryTopic ? ` data-topic="${escapeHtml(primaryTopic)}"` : ''}${site.needsProxy ? ' data-needs-proxy="true"' : ''}${site.requiresDownload ? ' data-requires-download="true"' : ''}${site.hasPaidFeatures ? ' data-has-paid-features="true"' : ''}${statusBadgeCount > 0 ? ` data-badge-count="${statusBadgeCount}"` : ''}>
   <a class="website-link" href="${escapeHtml(site.url)}" target="_blank" rel="noopener noreferrer">
     <span class="website-mark" aria-hidden="true">${escapeHtml(site.mark)}</span>
     <span class="website-copy">
@@ -60,7 +61,7 @@ export function renderCardHtml(site: Website, isFavorite: boolean): string {
       ${featuresHtml}
     </span>
   </a>
-  <a class="card-footer" href="${escapeHtml(site.url)}" target="_blank" rel="noopener noreferrer"><span class="sr-only">访问 ${escapeHtml(site.title)}：</span>${renderRating(site.rating)}
+  <a class="card-footer" href="${escapeHtml(site.url)}" target="_blank" rel="noopener noreferrer"><span class="sr-only">访问 ${escapeHtml(site.title)}：</span>${renderTier(site)}
   <span class="card-badges">${proxyHtml}${downloadHtml}${paidHtml}<span class="language-badge badge-tip" role="img" data-tooltip="${escapeHtml(langHint)}" aria-label="${escapeHtml(langHint)}">${escapeHtml(langLabel)}</span></span></a>
   <div class="website-actions">
     ${removeBtn}
