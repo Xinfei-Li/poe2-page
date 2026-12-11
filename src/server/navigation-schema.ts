@@ -1,4 +1,4 @@
-import { ratingDimensions, validLevel, type EditorialRating } from '../scripts/rating.ts';
+import { legacyRatingKeys, validLevel, type EditorialRating } from '../scripts/rating.ts';
 import { isPrimaryPurpose } from '../scripts/purposes.ts';
 import type { TopicGroup } from '../scripts/topics.ts';
 export const NAVIGATION_SCHEMA_VERSION = 1 as const;
@@ -28,6 +28,7 @@ export const serverScopeLabels: Record<ServerScope, string> = {
 };
 
 import { siteTopics, type SiteTopic } from '../scripts/topics.ts';
+import { isSiteTier, type SiteTier } from '../scripts/tiers.ts';
 export { siteTopics, topicLabels, type SiteTopic } from '../scripts/topics.ts';
 
 export const navigationArtworks = ['trade', 'atlas', 'leveling', 'regex'] as const;
@@ -36,7 +37,7 @@ export type NavigationArtwork = (typeof navigationArtworks)[number];
 export const navigationSections = ['websites', 'tools'] as const;
 export type NavigationSection = (typeof navigationSections)[number];
 
-export const homeGroups = ['daily', 'essential'] as const;
+export const homeGroups = ['essential'] as const;
 export type HomeGroup = (typeof homeGroups)[number];
 
 /** Matches Sveltia CMS config (`public/admin/config.yml`) and UI (`src/scripts/types.ts`). */
@@ -55,6 +56,8 @@ export interface NavigationSite {
   category: string;
   mark: string;
   rating?: EditorialRating;
+  /** 推荐档位：editor=站长推荐，first=首选，good=好用（缺省），backup=备选。 */
+  tier?: SiteTier;
   authorLabel?: string;
   features?: string[];
   artwork?: NavigationArtwork;
@@ -64,7 +67,7 @@ export interface NavigationSite {
   section: NavigationSection;
   position: number;
   hidden: boolean;
-  /** 首页默认视图（未筛选时）分组：daily=站长每日推荐，essential=核心必备，留空=常用网站。 */
+  /** 首页默认视图（未筛选时）分组：essential=核心必备，留空=常用网站。 */
   homeGroup?: HomeGroup;
   /** 中国大陆通常无法直连，卡片右上角显示小飞机图标。 */
   needsProxy?: boolean;
@@ -76,8 +79,6 @@ export interface NavigationSite {
 
 export interface NavigationDocument {
   schemaVersion: typeof NAVIGATION_SCHEMA_VERSION;
-  /** 站长每日推荐进度标注，如 "2/10"（可选，留空按实际条目数/10 显示）。 */
-  dailyPicksLabel?: string;
   categories: NavigationCategory[];
   sites: NavigationSite[];
 }
@@ -118,6 +119,7 @@ const allowedSiteKeys = new Set([
   'category',
   'mark',
   'rating',
+  'tier',
   'authorLabel',
   'features',
   'artwork',
@@ -295,16 +297,25 @@ export function validateNavigationSite(value: unknown): NavigationSite | null {
   if (body.rating != null) {
     if (typeof body.rating !== 'object' || Array.isArray(body.rating)) return null;
     const raw = body.rating as Record<string, unknown>;
-    if (Object.keys(raw).some((k) => k !== 'note' && !ratingDimensions.some((d) => d.key === k)))
+    if (
+      Object.keys(raw).some(
+        (k) => k !== 'note' && !(legacyRatingKeys as readonly string[]).includes(k),
+      )
+    )
       return null;
     const note = cleanText(raw.note, 240);
     if (!note) return null;
     rating = { note };
-    for (const { key } of ratingDimensions) {
+    for (const key of legacyRatingKeys) {
       if (raw[key] == null || raw[key] === '') continue;
       if (!validLevel(raw[key])) return null;
       rating[key] = raw[key];
     }
+  }
+  let tier: SiteTier | undefined;
+  if (body.tier !== undefined && body.tier !== null && body.tier !== '') {
+    if (!isSiteTier(body.tier)) return null;
+    tier = body.tier;
   }
   let authorLabel: string | undefined;
   if (body.authorLabel !== undefined && body.authorLabel !== null) {
@@ -391,6 +402,7 @@ export function validateNavigationSite(value: unknown): NavigationSite | null {
     category,
     mark,
     ...(rating ? { rating } : {}),
+    ...(tier ? { tier } : {}),
     ...(authorLabel !== undefined ? { authorLabel } : {}),
     ...(features !== undefined ? { features } : {}),
     ...(artwork !== undefined ? { artwork } : {}),
@@ -520,27 +532,13 @@ export function validateNavigationDocument(
 
   const doc = value as Record<string, unknown>;
   const unknownTopKeys = Object.keys(doc).filter(
-    (key) => !['schemaVersion', 'dailyPicksLabel', 'categories', 'sites'].includes(key),
+    (key) => !['schemaVersion', 'categories', 'sites'].includes(key),
   );
   if (unknownTopKeys.length) {
     errors.push(`Unexpected top-level keys: ${unknownTopKeys.join(', ')}`);
   }
   if (doc.schemaVersion !== NAVIGATION_SCHEMA_VERSION) {
     errors.push(`schemaVersion must be ${NAVIGATION_SCHEMA_VERSION}.`);
-  }
-
-  let dailyPicksLabel: string | undefined;
-  if (
-    doc.dailyPicksLabel !== undefined &&
-    doc.dailyPicksLabel !== null &&
-    doc.dailyPicksLabel !== ''
-  ) {
-    const cleaned = cleanText(doc.dailyPicksLabel, 20);
-    if (!cleaned) {
-      errors.push('dailyPicksLabel must be 1..20 printable characters.');
-    } else {
-      dailyPicksLabel = cleaned;
-    }
   }
 
   const categories: NavigationCategory[] = [];
@@ -618,7 +616,6 @@ export function validateNavigationDocument(
     ok: true,
     data: {
       schemaVersion: NAVIGATION_SCHEMA_VERSION,
-      ...(dailyPicksLabel ? { dailyPicksLabel } : {}),
       categories,
       sites,
     },

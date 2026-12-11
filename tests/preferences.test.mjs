@@ -111,15 +111,13 @@ test('publicWebsiteUrl rejects private IPs, localhost, and credentials', () => {
 });
 
 test('directory sections and filters separate favorites and filter by scope/topic/search', () => {
-  const sections = buildDirectorySections(rawNav.sites, [], ['poe2db'], {
-    dailyPicksLabel: rawNav.dailyPicksLabel,
-  });
+  const sections = buildDirectorySections(rawNav.sites, [], ['poe2db']);
   const byId = Object.fromEntries(sections.map((s) => [s.id, s]));
   assert.equal(sections[0].id, 'favorites');
   assert.equal(sections[0].sites[0].id, 'poe2db');
   assert.ok(!byId.websites.sites.some((s) => s.id === 'poe2db'));
   assert.ok(!byId.essentials.sites.some((s) => s.id === 'poe2db'));
-  assert.ok(!byId['daily-picks'].sites.some((s) => s.id === 'poe2db'));
+  assert.equal(byId['daily-picks'], undefined);
 
   const chinaDb = byId.websites.sites.filter((s) =>
     matchesWebsite(s, { search: '', scope: 'china', topic: 'filters' }),
@@ -127,29 +125,32 @@ test('directory sections and filters separate favorites and filter by scope/topi
   assert.ok(chinaDb.some((s) => s.id === 'yile-filter'));
 });
 
-test('default view renders numbered favorites, daily picks, essentials and websites without duplicates', () => {
-  const sections = buildDirectorySections(rawNav.sites, [], [], {
-    dailyPicksLabel: rawNav.dailyPicksLabel,
-  });
+test('default view renders numbered favorites, essentials and websites without duplicates', () => {
+  const sections = buildDirectorySections(rawNav.sites, [], []);
   assert.deepEqual(
     sections.map((s) => [s.id, s.number, s.title]),
     [
       ['favorites', '01', '最爱的网站'],
-      [
-        'daily-picks',
-        '02',
-        `站长每日推荐(${rawNav.dailyPicksLabel?.trim() || `${rawNav.sites.filter((site) => !site.hidden && site.homeGroup === 'daily').length}/10`})`,
-      ],
-      ['essentials', '03', '核心必备'],
-      ['websites', '04', '常用网站'],
+      ['essentials', '02', '核心必备'],
+      ['websites', '03', '常用网站'],
     ],
   );
-  assert.ok(
-    sections[1].sites.length > 0 && sections[1].sites.every((s) => s.homeGroup === 'daily'),
+  // Core essentials include PoE2DB, which stays an editor pick and leads by tier order.
+  assert.deepEqual(
+    sections[1].sites.map((s) => [s.id, s.tier]),
+    [
+      ['poe2db', 'editor'],
+      ['poe-ninja', 'first'],
+      ['poe2-official', 'first'],
+      ['poe2-trade', 'first'],
+    ],
   );
-  assert.ok(
-    sections[2].sites.length > 0 && sections[2].sites.every((s) => s.homeGroup === 'essential'),
-  );
+  assert.ok(sections[1].sites.every((s) => s.homeGroup === 'essential'));
+  // Former daily picks return to their purpose groups inside 常用网站.
+  const websiteIds = sections[2].sites.map((s) => s.id);
+  for (const id of ['cnpoe', 'filterblade', 'pobr', 'webpob', 'usagi-deals']) {
+    assert.ok(websiteIds.includes(id), id);
+  }
   const ids = sections.flatMap((s) => s.sites.map((site) => site.id));
   assert.equal(new Set(ids).size, ids.length);
   assert.equal(ids.length, rawNav.sites.filter((s) => !s.hidden).length);
@@ -180,23 +181,56 @@ test('default view renders numbered favorites, daily picks, essentials and websi
   assert.equal(flat[1].sites.length, rawNav.sites.filter((s) => !s.hidden).length);
 });
 
-test('daily title defaults to the public daily count and preserves an explicit label', () => {
-  const site = rawNav.sites.find((site) => site.homeGroup === 'daily');
-  const catalog = [
-    { ...site, id: 'daily-one', homeGroup: 'daily', hidden: false },
-    { ...site, id: 'daily-two', homeGroup: 'daily', hidden: false },
-    { ...site, id: 'daily-hidden', homeGroup: 'daily', hidden: true },
-  ];
-  for (const dailyPicksLabel of [undefined, '', '   ']) {
-    const sections = buildDirectorySections(catalog, [], ['daily-one'], { dailyPicksLabel });
-    assert.equal(
-      sections.find((section) => section.id === 'daily-picks').title,
-      '站长每日推荐(2/10)',
-    );
-  }
-  const sections = buildDirectorySections(catalog, [], [], { dailyPicksLabel: '  本周精选  ' });
-  assert.equal(
-    sections.find((section) => section.id === 'daily-picks').title,
-    '站长每日推荐(本周精选)',
+test('an archive saved while daily picks existed still loads after their removal', () => {
+  const raw = JSON.stringify({
+    version: 1,
+    size: 'small',
+    favorites: ['webpob', 'poe2db', 'custom:old', 'retired-site'],
+    websites: [
+      {
+        id: 'custom:old',
+        title: '旧书签',
+        url: 'https://example.com/old',
+        description: '',
+        language: 'zh-Hans',
+        homeGroup: 'daily',
+        tier: 'editor',
+        rating: { note: '旧', fit: 5, reliability: 5, ease: 5 },
+        cmsScore: 10,
+      },
+    ],
+    dailyPicksLabel: '9/10',
+  });
+  const prefs = readPreferences(raw);
+  assert.equal(prefs.size, 'small');
+  assert.deepEqual(prefs.favorites, ['webpob', 'poe2db', 'custom:old', 'retired-site']);
+  assert.deepEqual(prefs.websites, [
+    {
+      id: 'custom:old',
+      title: '旧书签',
+      url: 'https://example.com/old',
+      description: '',
+      language: 'zh-Hans',
+      category: '我的网站',
+      mark: '旧书',
+      custom: true,
+      submissionPending: false,
+    },
+  ]);
+  const sections = buildDirectorySections(rawNav.sites, prefs.websites, prefs.favorites);
+  assert.deepEqual(
+    sections[0].sites.map((site) => site.id),
+    ['webpob', 'poe2db', 'custom:old'],
   );
+  assert.ok(!sections.some((section) => section.id === 'daily-picks'));
+  const storage = new Map([[STORAGE_KEY, raw]]);
+  persistPreferences(
+    {
+      getItem: (key) => storage.get(key) ?? null,
+      setItem: (key, value) => storage.set(key, value),
+    },
+    prefs,
+  );
+  assert.equal(storage.size, 1, 'readable archive is not moved to recovery');
+  assert.deepEqual(readPreferences(storage.get(STORAGE_KEY)), prefs);
 });

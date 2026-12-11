@@ -1,6 +1,6 @@
 import { topicGroupFor, type TopicGroup } from './topics.ts';
 import { primaryPurposeFor } from './purposes.ts';
-import { ratingScore } from './rating.ts';
+import { sortByTier, type DirectoryOrder } from './tiers.ts';
 import {
   serverScopeLabels,
   topicLabels,
@@ -11,8 +11,6 @@ import {
   type Website,
 } from './types.ts';
 
-export const DAILY_SECTION_TITLE = '站长每日推荐';
-export const DAILY_SECTION_HINT = '配合 B 站每日工具推荐系列持续更新';
 export const ESSENTIAL_SECTION_TITLE = '核心必备';
 export const ESSENTIAL_SECTION_HINT = '经典好用 · 开荒与查资料必开';
 
@@ -65,7 +63,7 @@ export const defaultFilters: DirectoryFilters = {
 };
 
 export interface DirectorySection {
-  id: 'favorites' | 'daily-picks' | 'essentials' | 'websites' | 'tools';
+  id: 'favorites' | 'essentials' | 'websites' | 'tools';
   title: string;
   number: string;
   countLabel?: string;
@@ -90,39 +88,17 @@ export function buildDirectorySections(
   catalog: CatalogSite[],
   personalWebsites: Website[],
   favoriteIds: string[],
-  options: { sortByRating?: boolean; groupDefault?: boolean; dailyPicksLabel?: string } = {},
+  options: { order?: DirectoryOrder; groupDefault?: boolean } = {},
 ): DirectorySection[] {
-  const { groupDefault = true, dailyPicksLabel } = options;
-  const publicSites = catalog.filter(isPublicCatalogSite);
+  const { groupDefault = true, order = 'tier' } = options;
+  const listed = catalog.filter(isPublicCatalogSite);
+  // Default order is by tier within every section; favorites always keep the user's order.
+  const publicSites = order === 'tier' ? sortByTier(listed) : listed;
   const allWebsites: Website[] = [...publicSites, ...personalWebsites];
-  if (options.sortByRating) {
-    return [
-      {
-        id: 'websites',
-        title: '按评分排序',
-        number: '01',
-        sites: allWebsites.sort(
-          (a, b) => (ratingScore(b.rating) ?? 0) - (ratingScore(a.rating) ?? 0),
-        ),
-        empty: '暂无网站。',
-      },
-    ];
-  }
   const favorites = favoriteIds.flatMap((id) => {
     const found = allWebsites.find((site) => site.id === id);
     return found ? [found] : [];
   });
-  const totalDailyCount = publicSites.filter(
-    (site) => site.section === 'websites' && site.homeGroup === 'daily',
-  ).length;
-  const dailyWebsites = groupDefault
-    ? publicSites.filter(
-        (site) =>
-          site.section === 'websites' &&
-          site.homeGroup === 'daily' &&
-          !favoriteIds.includes(site.id),
-      )
-    : [];
   const essentialWebsites = groupDefault
     ? publicSites.filter(
         (site) =>
@@ -132,9 +108,7 @@ export function buildDirectorySections(
       )
     : [];
   const commonWebsites = publicSites.filter(
-    (site) =>
-      site.section === 'websites' &&
-      !(groupDefault && (site.homeGroup === 'daily' || site.homeGroup === 'essential')),
+    (site) => site.section === 'websites' && !(groupDefault && site.homeGroup === 'essential'),
   );
   const toolWebsites = publicSites.filter(
     (site) => site.section === 'tools' && !favoriteIds.includes(site.id),
@@ -151,18 +125,6 @@ export function buildDirectorySections(
   ];
   let sectionNumber = 2;
   const nextNumber = () => String(sectionNumber++).padStart(2, '0');
-  if (dailyWebsites.length) {
-    const progress = dailyPicksLabel?.trim() || `${totalDailyCount}/10`;
-    sections.push({
-      id: 'daily-picks',
-      title: `${DAILY_SECTION_TITLE}(${progress})`,
-      number: nextNumber(),
-      countLabel: '',
-      hint: DAILY_SECTION_HINT,
-      sites: dailyWebsites,
-      empty: '暂无每日推荐。',
-    });
-  }
   if (essentialWebsites.length) {
     sections.push({
       id: 'essentials',

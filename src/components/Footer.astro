@@ -1,5 +1,5 @@
 ---
-import { ratingDimensions } from '../scripts/rating.ts';
+import { siteTiers, tierFace, tierLabels, tierMeanings } from '../scripts/tiers.ts';
 import type { SitePublicConfig } from '../scripts/types.ts';
 
 interface Props {
@@ -27,7 +27,7 @@ const { config } = Astro.props;
 
     <button type="button" class="footer-disclosure-trigger" data-footer-toggle="rating-rules" aria-controls="rating-rules" aria-expanded="false">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 19h16M6 15v-4m6 4V5m6 10V8"/></svg>
-      评分说明 <span class="footer-caret" aria-hidden="true">▸</span>
+      推荐档位说明 <span class="footer-caret" aria-hidden="true">▸</span>
     </button>
 
     <button
@@ -60,15 +60,17 @@ const { config } = Astro.props;
   </div>
 
   <section id="rating-rules" class="navigation-disclosure-content footer-disclosure-panel" hidden aria-labelledby="rating-title">
-    <h2 id="rating-title">编辑评分规则</h2>
-    <p>按站点声明的用途为目标玩家评估。每项 1–5 星。十分制总分 =（用途匹配度 × 40% + 可信度 × 40% + 便利度 × 20%）× 2。缺少关键依据时显示待核验，排序时置后。</p>
-    {ratingDimensions.map((dimension) => (
-      <section>
-        <h3>{dimension.label} · {dimension.weight}%</h3>
-        <ol>{dimension.levels.map((level) => <li>{level}</li>)}</ol>
-      </section>
-    ))}
-    <p>编辑评分，仅供参考。</p>
+    <h2 id="rating-title">推荐档位</h2>
+    <p>每个网站按同类用途分为四档，从高到低如下。悬停或聚焦卡片左下角的档位，可看到一句话点评和语言、付费、下载、访问条件等客观标签。</p>
+    <dl class="tier-rules">
+      {siteTiers.map((tier) => (
+        <div data-tier={tier}>
+          <dt><Fragment set:html={tierFace(tier)} />{tierLabels[tier]}</dt>
+          <dd>{tierMeanings[tier]}</dd>
+        </div>
+      ))}
+    </dl>
+    <p>档位为站长主观推荐，仅供参考。</p>
   </section>
 
   <div class="navigation-disclosure-content footer-disclosure-panel footer-about-panel" id="panel-about" hidden>

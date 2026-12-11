@@ -1,4 +1,5 @@
 import type { EditorialRating } from './rating.ts';
+import type { SiteTier } from './tiers.ts';
 export const navigationLanguages = [
   'zh-Hans',
   'zh-Hant',
@@ -51,7 +52,7 @@ export { siteTopics, topicLabels, type SiteTopic } from './topics.ts';
 
 export type CardSize = 'large' | 'medium' | 'small';
 
-export const homeGroups = ['daily', 'essential'] as const;
+export const homeGroups = ['essential'] as const;
 export type HomeGroup = (typeof homeGroups)[number];
 
 export interface CatalogCategory {
@@ -69,6 +70,7 @@ export interface CatalogSite {
   category: string;
   mark: string;
   rating?: EditorialRating;
+  tier?: SiteTier;
   authorLabel?: string;
   features?: string[];
   artwork?: 'trade' | 'atlas' | 'leveling' | 'regex';
@@ -86,7 +88,6 @@ export interface CatalogSite {
 
 export interface NavigationData {
   schemaVersion: 1;
-  dailyPicksLabel?: string;
   categories: CatalogCategory[];
   sites: CatalogSite[];
 }
@@ -100,6 +101,7 @@ export interface Website {
   category: string;
   mark: string;
   rating?: EditorialRating;
+  tier?: SiteTier;
   authorLabel?: string;
   features?: string[];
   serverScope?: ServerScope;

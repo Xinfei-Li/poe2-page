@@ -1,7 +1,4 @@
 import { renderCardHtml } from './card-view.ts';
-import { ratingScore } from './rating.ts';
-
-window.siteRatingScore = ratingScore;
 
 CMS.registerPreviewStyle('/admin/vendor/home.css');
 CMS.registerPreviewStyle(

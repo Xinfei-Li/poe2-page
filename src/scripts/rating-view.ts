@@ -1,34 +1,33 @@
 import { escapeHtml } from './html.ts';
-import {
-  ratingDimensions,
-  ratingScore,
-  defaultRatingNote,
-  type EditorialRating,
-} from './rating.ts';
+import { tierFace, tierFor, tierLabels } from './tiers.ts';
+import { languageHints, languageLabels, type Website } from './types.ts';
 
-export function renderRating(rating?: EditorialRating): string {
-  const score = ratingScore(rating);
-  let hint = escapeHtml(rating?.note?.trim() || defaultRatingNote);
-  let face = '';
-  let description = hint;
-  if (score !== null && rating) {
-    const mood = (score - 2) / 8;
-    const end = 16 - 2 * mood;
-    face = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8.5 8.9v.6m7-.6v.6M7 ${end}Q12 ${10 + 10 * mood} 17 ${end}"/></svg>`;
-    description = ratingDimensions
-      .map(({ key, shortLabel }) => shortLabel + ' ' + rating[key] + ' 星')
-      .join('，');
-    hint =
-      ratingDimensions
-        .map(({ key, shortLabel }) => {
-          const level = rating[key]!;
-          return `<span class="rating-row">${shortLabel}<span class="rating-stars">${'★'.repeat(level)}${'☆'.repeat(5 - level)}</span></span>`;
-        })
-        .join('') +
-      '<span class="rating-note">' +
-      escapeHtml(rating.note) +
-      '</span>';
-  }
-  const label = score ?? '待核验';
-  return `<span class="site-rating" role="img" aria-label="编辑评分 ${label}" aria-description="${description}">${face}${label}<span class="rating-hint" role="tooltip">${hint}</span></span>`;
+type TierSite = Pick<
+  Website,
+  'tier' | 'rating' | 'language' | 'hasPaidFeatures' | 'requiresDownload' | 'needsProxy'
+>;
+
+// Objective tags derived only from catalog data; no editorial judgement here.
+export function tierTags(site: TierSite): string[] {
+  const language =
+    languageHints[site.language]?.replace(/^支持语言：/, '') ??
+    languageLabels[site.language] ??
+    site.language;
+  return [
+    language,
+    site.hasPaidFeatures ? '部分付费' : '免费',
+    site.requiresDownload ? '需下载' : '网页',
+    ...(site.needsProxy ? ['需梯子'] : []),
+  ];
+}
+
+export function renderTier(site: TierSite & { custom?: boolean }): string {
+  // Personal links added in this browser carry no editorial tier.
+  if (site.custom) return '';
+  const tier = tierFor(site);
+  const label = tierLabels[tier];
+  const note = site.rating?.note?.trim() ?? '';
+  const tags = tierTags(site);
+  const description = [note, tags.join('、')].filter(Boolean).join('；');
+  return `<span class="site-tier" data-tier="${tier}" role="img" aria-label="${escapeHtml(label)}" aria-description="${escapeHtml(description)}">${tierFace(tier)}<span class="tier-label">${escapeHtml(label)}</span><span class="tier-hint" role="tooltip"><span class="tier-hint-title">${escapeHtml(label)}</span>${note ? `<span class="tier-hint-note">${escapeHtml(note)}</span>` : ''}<span class="tier-hint-tags">${tags.map((tag) => `<span>${escapeHtml(tag)}</span>`).join('')}</span></span></span>`;
 }

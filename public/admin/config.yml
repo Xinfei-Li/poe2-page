@@ -32,15 +32,14 @@ collections:
       - language
       - { field: hidden, label: 隐藏 }
       - { field: url, label: 完整网址 }
-      - { field: cmsScore, label: 评分（十分制） }
-    sortable_fields: [title, category, language, hidden, url, cmsScore]
+      - { field: tier, label: 推荐档位 }
+    sortable_fields: [title, category, language, hidden, url, tier]
     view_filters:
       filters:
         - { name: hidden, label: 只看隐藏, field: hidden, pattern: true }
         - { name: public, label: 只看公开, field: hidden, pattern: false }
       default: hidden
     fields:
-      - { name: cmsScore, widget: hidden }
       - { name: cmsEmptyFields, widget: hidden }
       - label: 站点唯一 ID（保留旧 ID 以兼容用户星标收藏）
         name: id
@@ -116,43 +115,30 @@ collections:
           - { label: 交易物价, value: economy }
           - { label: 攻略文档, value: documents }
           - { label: 实用工具, value: tools }
-      - label: 编辑初评（三维齐全后自动计算）
+      - label: 推荐档位（卡片左下角显示）
+        name: tier
+        widget: select
+        hint: 站长推荐 > 首选 > 好用 > 备选。悬停说明使用下方「评分依据」作为一句话点评。
+        default: good
+        options:
+          - { label: 站长推荐, value: editor }
+          - { label: 首选, value: first }
+          - { label: 好用, value: good }
+          - { label: 备选, value: backup }
+      - label: 一句话点评（悬停档位时显示）
         name: rating
         widget: object
         required: true
         collapsed: true
         fields:
-          - label: 评分依据
+          - label: 点评
             name: note
             widget: string
             pattern: ['^(?=.{1,240}$).*\S.*$', '请在 240 字内填写具体依据']
-          - {
-              label: 用途匹配度,
-              name: fit,
-              widget: number,
-              value_type: int,
-              min: 1,
-              max: 5,
-              required: true,
-            }
-          - {
-              label: 可信度,
-              name: reliability,
-              widget: number,
-              value_type: int,
-              min: 1,
-              max: 5,
-              required: true,
-            }
-          - {
-              label: 便利度,
-              name: ease,
-              widget: number,
-              value_type: int,
-              min: 1,
-              max: 5,
-              required: true,
-            }
+          # 旧三维分值已停用：隐藏字段只为原样保留已有数据，不再显示或编辑。
+          - { name: fit, widget: hidden, required: false }
+          - { name: reliability, widget: hidden, required: false }
+          - { name: ease, widget: hidden, required: false }
       - { label: 卡片徽标（1-4字）, name: mark, widget: string }
       - { label: 作者/来源说明（可选）, name: authorLabel, widget: string, required: false }
       - label: 特点摘要（最多 6 条，大卡片显示）
@@ -185,7 +171,6 @@ collections:
         default: ''
         options:
           - { label: 常用网站（默认）, value: '' }
-          - { label: 站长每日推荐, value: daily }
           - { label: 核心必备, value: essential }
       - {
           label: 国内需科学上网（卡片右上角显示小飞机图标）,
@@ -214,7 +199,7 @@ collections:
       preview: false
     files:
       - name: navigation
-        label: 导航分类与推荐标注
+        label: 导航分类
         file: src/data/navigation.json
         format: json
         fields:
@@ -222,12 +207,6 @@ collections:
             name: schemaVersion
             widget: hidden
             default: 1
-
-          - label: 站长每日推荐进度标注（如 2/10，留空则按每日推荐卡片数/10 自动计算）
-            name: dailyPicksLabel
-            widget: string
-            required: false
-            default: '2/10'
 
           - label: 分类列表（保留原 ID，勿随意重编号）
             name: categories

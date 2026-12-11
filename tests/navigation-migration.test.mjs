@@ -243,7 +243,6 @@ test('validator accepts CMS drag-reordered arrays and optional null fields while
     JSON.stringify(
       {
         schemaVersion: 1,
-        dailyPicksLabel: null,
         categories: defaultNavigationCategories,
         sites: [
           { ...sampleSeeds[0], position: 5, authorLabel: null, homeGroup: '', needsProxy: null },

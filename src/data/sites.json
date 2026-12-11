@@ -18,6 +18,7 @@
       "reliability": 4,
       "ease": 5
     },
+    "tier": "editor",
     "mark": "DB",
     "features": [
       "物品数据库",
@@ -26,7 +27,7 @@
     ],
     "section": "websites",
     "position": 1,
-    "homeGroup": "daily",
+    "homeGroup": "essential",
     "primaryPurpose": "guides"
   },
   {
@@ -48,6 +49,7 @@
       "reliability": 4,
       "ease": 2
     },
+    "tier": "editor",
     "mark": "装",
     "authorLabel": "作者 · LMemory氿忆",
     "features": [
@@ -58,7 +60,6 @@
     "section": "websites",
     "position": 0,
     "hidden": false,
-    "homeGroup": "daily",
     "needsProxy": true,
     "primaryPurpose": "character"
   },
@@ -82,6 +83,7 @@
       "reliability": 3,
       "ease": 4
     },
+    "tier": "editor",
     "mark": "工",
     "authorLabel": "作者 · 狮子歌哥烦恼风",
     "features": [
@@ -91,7 +93,6 @@
     ],
     "section": "websites",
     "position": 2,
-    "homeGroup": "daily",
     "primaryPurpose": "checking"
   },
   {
@@ -117,7 +118,8 @@
     "position": 91,
     "hidden": false,
     "hasPaidFeatures": true,
-    "primaryPurpose": "character"
+    "primaryPurpose": "character",
+    "tier": "good"
   },
   {
     "id": "poe-overlay-ii",
@@ -139,6 +141,7 @@
       "reliability": 3,
       "ease": 3
     },
+    "tier": "editor",
     "mark": "II",
     "features": [
       "作者 Overwolf 发布页",
@@ -147,7 +150,6 @@
     ],
     "section": "websites",
     "position": 45,
-    "homeGroup": "daily",
     "requiresDownload": true
   },
   {
@@ -168,6 +170,7 @@
       "reliability": 3,
       "ease": 4
     },
+    "tier": "editor",
     "mark": "册",
     "authorLabel": "作者 · LPY仙人",
     "features": [
@@ -178,7 +181,6 @@
     "section": "websites",
     "position": 25,
     "hidden": false,
-    "homeGroup": "daily",
     "primaryPurpose": "guides"
   },
   {
@@ -199,6 +201,7 @@
       "reliability": 4,
       "ease": 4
     },
+    "tier": "editor",
     "mark": "PR",
     "authorLabel": "开源 · ackness",
     "features": [
@@ -209,7 +212,6 @@
     "section": "websites",
     "position": 37,
     "hidden": false,
-    "homeGroup": "daily",
     "primaryPurpose": "character"
   },
   {
@@ -230,6 +232,7 @@
       "reliability": 3,
       "ease": 5
     },
+    "tier": "first",
     "mark": "N",
     "authorLabel": "作者 · Rasmus",
     "features": [
@@ -260,6 +263,7 @@
       "reliability": 3,
       "ease": 5
     },
+    "tier": "editor",
     "mark": "%",
     "authorLabel": "作者 · 海绵宝宝爪巴儿",
     "features": [
@@ -270,7 +274,6 @@
     "section": "websites",
     "position": 3,
     "hidden": false,
-    "homeGroup": "daily",
     "primaryPurpose": "utilities"
   },
   {
@@ -290,6 +293,7 @@
       "reliability": 5,
       "ease": 4
     },
+    "tier": "first",
     "mark": "II",
     "features": [
       "官方公告",
@@ -320,6 +324,7 @@
       "reliability": 5,
       "ease": 5
     },
+    "tier": "first",
     "mark": "⇄",
     "features": [
       "装备筛选",
@@ -350,6 +355,7 @@
       "reliability": 4,
       "ease": 4
     },
+    "tier": "good",
     "mark": "PB",
     "features": [
       "浏览器在线运行",
@@ -379,6 +385,7 @@
       "reliability": 3,
       "ease": 4
     },
+    "tier": "good",
     "mark": "M",
     "features": [
       "开荒构筑",
@@ -406,7 +413,8 @@
     "section": "websites",
     "position": 78,
     "hidden": false,
-    "primaryPurpose": "checking"
+    "primaryPurpose": "checking",
+    "tier": "good"
   },
   {
     "id": "filterblade",
@@ -426,6 +434,7 @@
       "reliability": 3,
       "ease": 4
     },
+    "tier": "editor",
     "mark": "F",
     "authorLabel": "团队 · NeverSink 等",
     "features": [
@@ -435,7 +444,6 @@
     ],
     "section": "websites",
     "position": 12,
-    "homeGroup": "daily",
     "primaryPurpose": "checking"
   },
   {
@@ -457,6 +465,7 @@
       "reliability": 3,
       "ease": 3
     },
+    "tier": "backup",
     "mark": "镜",
     "authorLabel": "作者 · 棱镜poe2lens",
     "features": [
@@ -486,6 +495,7 @@
       "reliability": 3,
       "ease": 3
     },
+    "tier": "good",
     "mark": "易",
     "features": [
       "最新版工具下载",
@@ -516,6 +526,7 @@
       "reliability": 3,
       "ease": 2
     },
+    "tier": "good",
     "mark": "市",
     "features": [
       "浏览器插件及安装文档",
@@ -549,6 +560,7 @@
       "reliability": 3,
       "ease": 4
     },
+    "tier": "editor",
     "mark": "猫",
     "authorLabel": "作者 · 惡魔貓 DevilCat",
     "features": [
@@ -557,8 +569,7 @@
       "装备制作与机制"
     ],
     "section": "websites",
-    "position": 33,
-    "homeGroup": "daily"
+    "position": 33
   },
   {
     "id": "webpob",
@@ -578,6 +589,7 @@
       "reliability": 4,
       "ease": 4
     },
+    "tier": "editor",
     "mark": "WP",
     "authorLabel": "开源 · zhnpeng",
     "features": [
@@ -588,7 +600,6 @@
     "section": "websites",
     "position": 31,
     "hidden": false,
-    "homeGroup": "daily",
     "primaryPurpose": "character"
   },
   {
@@ -608,6 +619,7 @@
       "reliability": 3,
       "ease": 5
     },
+    "tier": "good",
     "mark": "屋",
     "features": [
       "PoE2 布局筛选",
@@ -637,6 +649,7 @@
       "reliability": 4,
       "ease": 3
     },
+    "tier": "good",
     "mark": "价",
     "features": [
       "进入后选择 POE2",
@@ -667,6 +680,7 @@
       "reliability": 3,
       "ease": 4
     },
+    "tier": "good",
     "mark": "W",
     "features": [
       "机制说明",
@@ -698,6 +712,7 @@
       "reliability": 3,
       "ease": 4
     },
+    "tier": "good",
     "mark": "白",
     "authorLabel": "个人站",
     "features": [
@@ -727,6 +742,7 @@
       "reliability": 4,
       "ease": 3
     },
+    "tier": "first",
     "mark": "EE",
     "features": [
       "物品快捷查价",
@@ -756,6 +772,7 @@
       "reliability": 4,
       "ease": 5
     },
+    "tier": "first",
     "mark": "N",
     "features": [
       "第三方镜像",
@@ -785,6 +802,7 @@
       "reliability": 4,
       "ease": 5
     },
+    "tier": "first",
     "mark": "CX",
     "authorLabel": "个人站 · domistae",
     "features": [
@@ -815,6 +833,7 @@
       "reliability": 4,
       "ease": 5
     },
+    "tier": "first",
     "mark": "技",
     "features": [
       "技能等级数值",
@@ -844,6 +863,7 @@
       "reliability": 4,
       "ease": 5
     },
+    "tier": "good",
     "mark": "K",
     "features": [
       "通货比例与 K 线",
@@ -873,6 +893,7 @@
       "reliability": 3,
       "ease": 3
     },
+    "tier": "good",
     "mark": "SK",
     "features": [
       "项目官网下载",
@@ -902,6 +923,7 @@
       "reliability": 5,
       "ease": 4
     },
+    "tier": "first",
     "mark": "官",
     "features": [
       "腾讯国服入口",
@@ -931,6 +953,7 @@
       "reliability": 4,
       "ease": 4
     },
+    "tier": "first",
     "mark": "C",
     "features": [
       "制作模拟",
@@ -961,6 +984,7 @@
       "reliability": 3,
       "ease": 2
     },
+    "tier": "backup",
     "mark": "猫",
     "authorLabel": "作者 · 惡魔貓與幾吉點點",
     "features": [
@@ -994,6 +1018,7 @@
       "reliability": 3,
       "ease": 4
     },
+    "tier": "good",
     "mark": "龟",
     "authorLabel": "作者 · 流放小龟",
     "features": [
@@ -1023,6 +1048,7 @@
       "reliability": 3,
       "ease": 4
     },
+    "tier": "backup",
     "mark": "庙",
     "authorLabel": "个人站 · Sulo",
     "features": [
@@ -1053,6 +1079,7 @@
       "reliability": 3,
       "ease": 3
     },
+    "tier": "backup",
     "mark": "鱼",
     "authorLabel": "作者 · 炖了一锅鱼",
     "features": [
@@ -1082,6 +1109,7 @@
       "reliability": 3,
       "ease": 5
     },
+    "tier": "good",
     "mark": "明",
     "authorLabel": "作者 · 阿明",
     "features": [
@@ -1113,6 +1141,7 @@
       "reliability": 3,
       "ease": 4
     },
+    "tier": "good",
     "mark": "魔",
     "authorLabel": "作者 · B站 POE魔法学院",
     "features": [
@@ -1142,6 +1171,7 @@
       "reliability": 3,
       "ease": 5
     },
+    "tier": "backup",
     "mark": "镜",
     "authorLabel": "团队 · Spicysushi 等",
     "features": [
@@ -1171,6 +1201,7 @@
       "reliability": 4,
       "ease": 5
     },
+    "tier": "good",
     "mark": "兽",
     "features": [
       "野兽资料",
@@ -1199,6 +1230,7 @@
       "reliability": 4,
       "ease": 3
     },
+    "tier": "first",
     "mark": "PB",
     "features": [
       "离线配装",
@@ -1229,6 +1261,7 @@
       "reliability": 4,
       "ease": 3
     },
+    "tier": "first",
     "mark": "滤",
     "features": [
       "选择 PoE2 版本",
@@ -1260,6 +1293,7 @@
       "reliability": 3,
       "ease": 4
     },
+    "tier": "good",
     "mark": "蘑",
     "features": [
       "国际服资料",
@@ -1291,6 +1325,7 @@
       "reliability": 3,
       "ease": 4
     },
+    "tier": "good",
     "mark": "蘑",
     "features": [
       "国服资料",
@@ -1320,6 +1355,7 @@
       "reliability": 4,
       "ease": 3
     },
+    "tier": "first",
     "mark": "盘",
     "features": [
       "Windows 查价器",
@@ -1350,6 +1386,7 @@
       "reliability": 4,
       "ease": 5
     },
+    "tier": "first",
     "mark": "雷",
     "features": [
       "传奇装备涨跌榜",
@@ -1379,6 +1416,7 @@
       "reliability": 4,
       "ease": 5
     },
+    "tier": "good",
     "mark": "树",
     "features": [
       "角色天赋加点",
@@ -1408,6 +1446,7 @@
       "reliability": 3,
       "ease": 2
     },
+    "tier": "good",
     "mark": "涂",
     "features": [
       "Chrome / Edge 扩展",
@@ -1439,6 +1478,7 @@
       "reliability": 3,
       "ease": 2
     },
+    "tier": "backup",
     "mark": "巴",
     "features": [
       "流派攻略",
@@ -1472,6 +1512,7 @@
       "reliability": 5,
       "ease": 5
     },
+    "tier": "good",
     "primaryPurpose": "news"
   },
   {
@@ -1495,6 +1536,7 @@
       "reliability": 5,
       "ease": 5
     },
+    "tier": "backup",
     "primaryPurpose": "news"
   },
   {
@@ -1518,6 +1560,7 @@
       "reliability": 4,
       "ease": 5
     },
+    "tier": "good",
     "primaryPurpose": "news"
   },
   {
@@ -1541,6 +1584,7 @@
       "reliability": 5,
       "ease": 5
     },
+    "tier": "first",
     "primaryPurpose": "news"
   },
   {
@@ -1564,6 +1608,7 @@
       "reliability": 5,
       "ease": 4
     },
+    "tier": "first",
     "primaryPurpose": "news"
   },
   {
@@ -1587,6 +1632,7 @@
       "reliability": 3,
       "ease": 5
     },
+    "tier": "good",
     "primaryPurpose": "news"
   },
   {
@@ -1610,6 +1656,7 @@
       "reliability": 3,
       "ease": 5
     },
+    "tier": "good",
     "primaryPurpose": "character"
   },
   {
@@ -1633,6 +1680,7 @@
       "reliability": 3,
       "ease": 5
     },
+    "tier": "good",
     "primaryPurpose": "news"
   },
   {
@@ -1656,6 +1704,7 @@
       "reliability": 3,
       "ease": 5
     },
+    "tier": "backup",
     "primaryPurpose": "news"
   },
   {
@@ -1679,6 +1728,7 @@
       "reliability": 4,
       "ease": 4
     },
+    "tier": "good",
     "primaryPurpose": "news"
   },
   {
@@ -1702,6 +1752,7 @@
       "reliability": 4,
       "ease": 5
     },
+    "tier": "backup",
     "primaryPurpose": "character"
   },
   {
@@ -1725,6 +1776,7 @@
       "reliability": 3,
       "ease": 4
     },
+    "tier": "good",
     "primaryPurpose": "trade"
   },
   {
@@ -1748,6 +1800,7 @@
       "reliability": 4,
       "ease": 4
     },
+    "tier": "first",
     "primaryPurpose": "trade"
   },
   {
@@ -1771,6 +1824,7 @@
       "reliability": 4,
       "ease": 2
     },
+    "tier": "backup",
     "primaryPurpose": "guides"
   },
   {
@@ -1794,6 +1848,7 @@
       "reliability": 3,
       "ease": 5
     },
+    "tier": "first",
     "primaryPurpose": "character"
   },
   {
@@ -1815,6 +1870,7 @@
       "reliability": 4,
       "ease": 4
     },
+    "tier": "good",
     "mark": "EX",
     "features": [
       "天赋树规划",
@@ -1844,6 +1900,7 @@
       "reliability": 3,
       "ease": 1
     },
+    "tier": "backup",
     "mark": "核",
     "section": "websites",
     "position": 63,
@@ -1867,6 +1924,7 @@
       "reliability": 3,
       "ease": 5
     },
+    "tier": "backup",
     "mark": "支",
     "section": "websites",
     "position": 65,
@@ -1890,6 +1948,7 @@
       "reliability": 4,
       "ease": 5
     },
+    "tier": "first",
     "mark": "RE",
     "section": "websites",
     "position": 66,
@@ -1916,6 +1975,7 @@
       "reliability": 4,
       "ease": 5
     },
+    "tier": "good",
     "primaryPurpose": "utilities"
   },
   {
@@ -1936,6 +1996,7 @@
       "reliability": 3,
       "ease": 4
     },
+    "tier": "good",
     "mark": "滤",
     "section": "websites",
     "position": 68,
@@ -1959,6 +2020,7 @@
       "reliability": 3,
       "ease": 1
     },
+    "tier": "backup",
     "mark": "滤",
     "section": "websites",
     "position": 69,
@@ -1982,6 +2044,7 @@
       "reliability": 4,
       "ease": 3
     },
+    "tier": "good",
     "mark": "滤",
     "section": "websites",
     "position": 70,
@@ -2009,6 +2072,7 @@
       "reliability": 4,
       "ease": 3
     },
+    "tier": "backup",
     "primaryPurpose": "character"
   },
   {
@@ -2029,6 +2093,7 @@
       "reliability": 4,
       "ease": 2
     },
+    "tier": "good",
     "mark": "价",
     "section": "websites",
     "position": 72,
@@ -2053,6 +2118,7 @@
       "reliability": 3,
       "ease": 2
     },
+    "tier": "backup",
     "mark": "查",
     "section": "websites",
     "position": 73,
@@ -2081,6 +2147,7 @@
       "reliability": 4,
       "ease": 2
     },
+    "tier": "good",
     "primaryPurpose": "utilities"
   },
   {
@@ -2105,6 +2172,7 @@
       "reliability": 4,
       "ease": 2
     },
+    "tier": "backup",
     "primaryPurpose": "trade"
   },
   {
@@ -2128,6 +2196,7 @@
       "reliability": 5,
       "ease": 5
     },
+    "tier": "backup",
     "primaryPurpose": "news"
   },
   {
@@ -2151,6 +2220,7 @@
       "reliability": 4,
       "ease": 2
     },
+    "tier": "backup",
     "primaryPurpose": "guides"
   },
   {
@@ -2169,7 +2239,8 @@
     "section": "websites",
     "position": 79,
     "hidden": false,
-    "primaryPurpose": "checking"
+    "primaryPurpose": "checking",
+    "tier": "first"
   },
   {
     "id": "wenzi-filter",
@@ -2187,7 +2258,8 @@
     "section": "websites",
     "position": 80,
     "hidden": false,
-    "primaryPurpose": "checking"
+    "primaryPurpose": "checking",
+    "tier": "good"
   },
   {
     "id": "tianshu-filter",
@@ -2205,7 +2277,8 @@
     "section": "websites",
     "position": 81,
     "hidden": false,
-    "primaryPurpose": "checking"
+    "primaryPurpose": "checking",
+    "tier": "good"
   },
   {
     "id": "baicai-filter-share",
@@ -2222,7 +2295,8 @@
     "section": "websites",
     "position": 82,
     "hidden": false,
-    "primaryPurpose": "checking"
+    "primaryPurpose": "checking",
+    "tier": "good"
   },
   {
     "id": "jianxin-filter",
@@ -2239,7 +2313,8 @@
     "section": "websites",
     "position": 83,
     "hidden": false,
-    "primaryPurpose": "checking"
+    "primaryPurpose": "checking",
+    "tier": "backup"
   },
   {
     "id": "xingxing-filter-video",
@@ -2257,7 +2332,8 @@
     "section": "websites",
     "position": 84,
     "hidden": false,
-    "primaryPurpose": "checking"
+    "primaryPurpose": "checking",
+    "tier": "backup"
   },
   {
     "id": "poe2htc",
@@ -2281,7 +2357,8 @@
     "section": "websites",
     "position": 85,
     "hidden": true,
-    "primaryPurpose": "character"
+    "primaryPurpose": "character",
+    "tier": "good"
   },
   {
     "id": "poe2-site-crafting",
@@ -2304,7 +2381,8 @@
     "section": "websites",
     "position": 86,
     "hidden": true,
-    "primaryPurpose": "character"
+    "primaryPurpose": "character",
+    "tier": "good"
   },
   {
     "id": "atlas-kit-poe2",
@@ -2328,7 +2406,8 @@
     "section": "websites",
     "position": 87,
     "hidden": true,
-    "primaryPurpose": "utilities"
+    "primaryPurpose": "utilities",
+    "tier": "good"
   },
   {
     "id": "vaal-temple-optimizer",
@@ -2352,7 +2431,8 @@
     "section": "websites",
     "position": 88,
     "hidden": true,
-    "primaryPurpose": "utilities"
+    "primaryPurpose": "utilities",
+    "tier": "backup"
   },
   {
     "id": "path-of-crafting-poe2",
@@ -2376,7 +2456,8 @@
     "section": "websites",
     "position": 89,
     "hidden": true,
-    "primaryPurpose": "character"
+    "primaryPurpose": "character",
+    "tier": "good"
   },
   {
     "id": "mirror-kalandraeye",
@@ -2403,7 +2484,8 @@
     "hidden": false,
     "requiresDownload": true,
     "hasPaidFeatures": true,
-    "primaryPurpose": "checking"
+    "primaryPurpose": "checking",
+    "tier": "good"
   },
   {
     "id": "pobzh-poe2",
@@ -2423,6 +2505,7 @@
       "reliability": 4,
       "ease": 4
     },
+    "tier": "good",
     "mark": "BD",
     "section": "websites",
     "position": 64,

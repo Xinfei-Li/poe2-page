@@ -2,6 +2,8 @@ import { topicGroups, topicGroupFor, type TopicGroup } from './topics.ts';
 import { renderCardHtml } from './card-view.ts';
 import { primaryPurposeFor, purposeSections } from './purposes.ts';
 import { escapeHtml } from './html.ts';
+import type { DirectoryOrder } from './tiers.ts';
+import { fitCards, watchCardFit } from './card-fit.ts';
 import { siteTopics, topicLabels, type CardSize, type CatalogSite } from './types.ts';
 import {
   STORAGE_KEY,
@@ -27,7 +29,6 @@ export function initHomeApp(): void {
   if (!catalogEl || !rootEl) return;
 
   const catalog: CatalogSite[] = JSON.parse(catalogEl.textContent || '[]');
-  const dailyPicksLabel = catalogEl.dataset.dailyPicksLabel || undefined;
 
   let storageError = '';
   let prefs: NavigationPreferences = emptyPreferences();
@@ -57,10 +58,10 @@ export function initHomeApp(): void {
     history.replaceState(history.state, '', url);
   }
 
-  let sortByRating = false;
+  let order: DirectoryOrder = 'tier';
   document.querySelectorAll<HTMLButtonElement>('[data-sort]').forEach((button) =>
     button.addEventListener('click', () => {
-      sortByRating = button.dataset.sort === 'rating';
+      order = button.dataset.sort === 'editor' ? 'editor' : 'tier';
       document
         .querySelectorAll<HTMLButtonElement>('[data-sort]')
         .forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
@@ -111,9 +112,8 @@ export function initHomeApp(): void {
       filters.topic !== 'all' ||
       filters.search.trim().length > 0;
     const sections = buildDirectorySections(catalog, prefs.websites, prefs.favorites, {
-      sortByRating,
+      order,
       groupDefault: !hasActiveFilter,
-      dailyPicksLabel,
     });
     const panel = document.getElementById('directory-panel');
     if (!panel) return;
@@ -157,7 +157,6 @@ export function initHomeApp(): void {
         if (sec.id === 'websites' && !matched.length) return '';
         const grouped =
           sec.id === 'websites' &&
-          !sortByRating &&
           filters.group === 'all' &&
           filters.topic === 'all' &&
           !filters.search.trim();
@@ -207,6 +206,7 @@ export function initHomeApp(): void {
       feedbackEl.hidden = !hasActiveFilter;
       summaryEl.textContent = `当前匹配 ${totalMatched} 个网站`;
     }
+    fitCards(panel);
   }
 
   // Event delegation for favorites & custom site deletion
@@ -396,6 +396,7 @@ export function initHomeApp(): void {
   });
 
   renderDirectory();
+  watchCardFit(document.getElementById('directory-panel')!);
 }
 
 initHomeApp();

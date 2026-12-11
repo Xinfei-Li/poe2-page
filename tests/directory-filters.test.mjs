@@ -46,8 +46,8 @@ test('hidden price checkers stay out of grouped, favorite and ranked results', (
     topics: ['price-check'],
     section: 'websites',
   };
-  for (const sortByRating of [true, false]) {
-    const sections = buildDirectorySections([hidden], [], [hidden.id], { sortByRating });
+  for (const order of ['tier', 'editor']) {
+    const sections = buildDirectorySections([hidden], [], [hidden.id], { order });
     assert.equal(sections.flatMap((section) => section.sites).length, 0);
   }
 });

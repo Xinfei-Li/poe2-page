@@ -7,7 +7,8 @@ import {
   topicLabels,
   type Website,
 } from '../scripts/types.ts';
-import { renderRating } from '../scripts/rating-view.ts';
+import { renderTier } from '../scripts/rating-view.ts';
+import { tierFor } from '../scripts/tiers.ts';
 import { siteDomain } from '../scripts/filters.ts';
 
 interface Props {
@@ -29,6 +30,7 @@ const statusBadgeCount =
   class="website-card"
   data-site-id={site.id}
   data-topic={primaryTopic}
+  data-tier={tierFor(site)}
   data-needs-proxy={site.needsProxy ? 'true' : undefined}
   data-requires-download={site.requiresDownload ? 'true' : undefined}
   data-has-paid-features={site.hasPaidFeatures ? 'true' : undefined}
@@ -58,7 +60,7 @@ const statusBadgeCount =
   </a>
   <a class="card-footer" href={site.url} target="_blank" rel="noopener noreferrer">
     <span class="sr-only">访问 {site.title}：</span>
-    <Fragment set:html={renderRating(site.rating)} />
+    <Fragment set:html={renderTier(site)} />
     <span class="card-badges">
       {
         site.needsProxy && (

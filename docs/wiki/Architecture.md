@@ -11,7 +11,7 @@
 | 目录数据                   | `src/data/sites.json`（站点与顺序）、`src/data/navigation.json`（分类与推荐标注） |
 | 站点公开配置               | `src/data/site-config.json`（联系方式、监控入口）                                 |
 | 首页                       | `src/pages/index.astro` 与 `src/components/*.astro`                               |
-| 客户端脚本与共用规则       | `src/scripts/`（筛选、用途分组、评分、本地偏好 `poe2.page.navigation.v1`）        |
+| 客户端脚本与共用规则       | `src/scripts/`（筛选、用途分组、推荐档位、本地偏好 `poe2.page.navigation.v1`）    |
 | 样式                       | `src/styles/home.css`                                                             |
 | CMS OAuth 路由             | `src/pages/api/cms/auth.ts`、`src/pages/api/cms/callback.ts`                      |
 | Worker 入口、域名边界      | `src/server/worker.ts`、`src/server/edge-router.ts`                               |
