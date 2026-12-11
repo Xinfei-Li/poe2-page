@@ -1609,7 +1609,7 @@
       "ease": 4
     },
     "tier": "first",
-    "primaryPurpose": "news"
+    "primaryPurpose": "character"
   },
   {
     "id": "reddit-poe2",
@@ -2197,7 +2197,7 @@
       "ease": 5
     },
     "tier": "backup",
-    "primaryPurpose": "news"
+    "primaryPurpose": "guides"
   },
   {
     "id": "libggpk3",

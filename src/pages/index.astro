@@ -100,7 +100,8 @@ const config: SitePublicConfig = {
               {topicGroups.map(group=> (
                 <div class="filter-options filter-topics subtopics" role="group" aria-label={group.label+'子类'} data-subtopics={group.key} hidden>
                   <button type="button" data-topic-filter="all" aria-pressed="true">全部{group.label}</button>
-                  {group.topics.map(topic=> (
+                  {/* A single-topic group would only repeat its own "all" button. */}
+                  {group.topics.length > 1 && group.topics.map(topic=> (
                     <button type="button" data-topic-filter={topic} aria-pressed="false">
                       {topicLabels[topic]} <span data-topic-count={topic}>0</span>
                     </button>

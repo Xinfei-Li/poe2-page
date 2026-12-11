@@ -70,8 +70,14 @@ test.describe('PoE2.page Astro + Sveltia CMS interactive acceptance', () => {
       await page.locator('#poe2-catalog-data').innerText(),
     ) as CatalogSite[];
     if (isMobile) await page.locator('#btn-toggle-topics').click();
-    await page.locator('[data-group-filter="checking"]').click();
-    await page.locator('[data-topic-filter="filters"]').click();
+    await page.locator('[data-group-filter="filters"]').click();
+    // The filter group has one topic, so only its own "all" button is shown.
+    await expect(page.locator('[data-subtopics="filters"]')).toBeVisible();
+    await expect(page.locator('[data-subtopics="filters"] [data-topic-filter]')).toHaveCount(1);
+    await expect(
+      page.locator('[data-subtopics="filters"] [data-topic-filter="all"]'),
+    ).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('[data-topic-filter="filters"]')).toHaveCount(0);
     for (const url of urls) {
       expect(catalog.filter((site) => site.url === url)).toHaveLength(1);
       const card = page.locator('.website-card').filter({
@@ -95,22 +101,22 @@ test.describe('PoE2.page Astro + Sveltia CMS interactive acceptance', () => {
     ) as CatalogSite[];
     expect(payload.map((site) => site.id)).toEqual(visibleSites.map((site) => site.id));
     if (isMobile) await page.locator('#btn-toggle-topics').click();
-    await page.locator('[data-group-filter="checking"]').click();
+    await page.locator('[data-group-filter="trade"]').click();
     const checks = visibleSites.filter((site) =>
-      site.topics?.some((topic) => topicGroupFor(topic) === 'checking'),
+      site.topics?.some((topic) => topicGroupFor(topic) === 'trade'),
     );
     await expect(cards).toHaveCount(checks.length);
-    await expect(page.locator('[data-group-count="checking"]')).toHaveText(String(checks.length));
-    await page.locator('[data-topic-filter="regex"]').click();
-    await page.locator('[data-group-filter="utilities"]').click();
+    await expect(page.locator('[data-group-count="trade"]')).toHaveText(String(checks.length));
+    await page.locator('[data-topic-filter="exchange"]').click();
+    await page.locator('[data-group-filter="crafting"]').click();
     await expect(
-      page.locator('[data-subtopics="utilities"] [data-topic-filter="all"]'),
+      page.locator('[data-subtopics="crafting"] [data-topic-filter="all"]'),
     ).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.locator('[data-subtopics="checking"]')).toBeHidden();
+    await expect(page.locator('[data-subtopics="trade"]')).toBeHidden();
     await expect(
       page.locator('[data-subtopics="trade"] [data-topic-filter="cosmetics"]'),
     ).toHaveCount(0);
-    await page.locator('[data-subtopics="utilities"] [data-topic-filter="cosmetics"]').click();
+    await page.locator('[data-subtopics="crafting"] [data-topic-filter="cosmetics"]').click();
     await expect(page.locator('[data-site-id="usagi-deals"]')).toBeVisible();
     await expect(cards).toHaveCount(
       visibleSites.filter((site) => site.topics?.includes('cosmetics')).length,
@@ -119,7 +125,7 @@ test.describe('PoE2.page Astro + Sveltia CMS interactive acceptance', () => {
     await expect(cards).toHaveCount(
       visibleSites.filter((site) => site.topics?.includes('planning')).length,
     );
-    await page.locator('[data-group-filter="checking"]').click();
+    await page.locator('[data-group-filter="trade"]').click();
     await page.locator('[data-topic-filter="price-check"]').click();
     const priced = visibleSites.filter((site) => site.topics?.includes('price-check'));
     expect(priced.some((site) => site.id === 'exiled-exchange-2')).toBeTruthy();
@@ -171,6 +177,20 @@ test.describe('PoE2.page Astro + Sveltia CMS interactive acceptance', () => {
     );
     await expect(cards).toHaveCount(trading.length);
     await expect(page.locator('#filter-language')).toHaveValue('any');
+    // A link to the only topic of a single-topic group selects the whole group.
+    await page.goto('/?topic=filters');
+    await expect(page.locator('[data-group-filter="filters"]')).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    await expect(
+      page.locator('[data-subtopics="filters"] [data-topic-filter="all"]'),
+    ).toHaveAttribute('aria-pressed', 'true');
+    await expect(cards).toHaveCount(
+      visibleSites.filter((site) =>
+        site.topics?.some((topic) => topicGroupFor(topic) === 'filters'),
+      ).length,
+    );
   });
   test('opens tier hints and rules, orders cards by tier and switches to editor order', async ({
     page,
