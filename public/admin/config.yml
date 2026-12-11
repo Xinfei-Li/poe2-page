@@ -193,6 +193,11 @@ collections:
           default: false,
           required: false,
         }
+      - label: 最后核验日期（可选，YYYY-MM-DD，暂不在页面显示）
+        name: checkedAt
+        widget: string
+        required: false
+        pattern: ['^(\d{4}-\d{2}-\d{2})?$', '请填写 YYYY-MM-DD 格式的日期，例如 2026-12-10']
   - name: directory
     label: 设置
     editor:

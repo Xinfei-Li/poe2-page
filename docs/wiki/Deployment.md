@@ -24,9 +24,17 @@ node --experimental-strip-types scripts/migrate-navigation.mjs --dry-run
 # 从完整快照导入站点数组。日常编辑使用 CMS；导入不会写入全局分类和推荐标注。
 node --experimental-strip-types scripts/migrate-navigation.mjs
 
-# 校验 src/data/sites.json 结构、顺序、唯一性与隐私边界
+# 校验 sites.json、navigation.json、site-config.json（结构、唯一性、取值与隐私边界）
 node --experimental-strip-types scripts/validate-navigation.mjs
 ```
+
+### 构建前数据校验
+
+后台保存直接提交 `main`，随后由 Cloudflare Workers Builds 构建并发布。构建通过 `npm run build` 进行：`prebuild` 首先运行上面的校验脚本，`astro.config.mjs` 的 `astro:build:start` 钩子再校验一次，直接执行 `astro build` 也不会跳过。任一文件无效都会让构建失败，Workers Builds 不会发布该版本，线上保留上一版。GitHub Actions 的 `Validate website` 只负责报告，不能阻止部署。
+
+### 每周死链检查
+
+`.github/workflows/link-check.yml` 在每周一 00:00 UTC 运行，也可手动触发。它执行 `node scripts/check-links.mjs`：先发 HEAD，失败再 GET；超时 15 秒，并发 6；User-Agent 只标明项目仓库。结果更新到固定 issue「死链周报」，不存在时新建，已关闭则重新打开。链接问题和 issue 更新失败都不会让工作流失败，也不会修改数据。本地预览可运行 `node scripts/check-links.mjs`，结果直接输出到终端。
 
 ## 必需的线上配置（本机执行，请勿在聊天中发送任何密钥）
 

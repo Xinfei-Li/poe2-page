@@ -79,6 +79,8 @@ export interface NavigationSite {
   requiresDownload?: boolean;
   /** 网站包含付费解锁功能，卡片右上角显示钱币图标。 */
   hasPaidFeatures?: boolean;
+  /** 站长最后人工核验该条目的日期（YYYY-MM-DD），暂不在页面显示。 */
+  checkedAt?: string;
 }
 
 export interface NavigationDocument {
@@ -137,6 +139,7 @@ const allowedSiteKeys = new Set([
   'needsProxy',
   'requiresDownload',
   'hasPaidFeatures',
+  'checkedAt',
 ]);
 
 export const forbiddenPrivateKeys = new Set([
@@ -244,6 +247,13 @@ export function catalogWebsiteUrl(value: unknown): string | null {
   } catch {
     return null;
   }
+}
+
+/** A real calendar date written as YYYY-MM-DD. */
+export function isCheckedAtDate(value: unknown): value is string {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const date = new Date(`${value}T00:00:00Z`);
+  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
 }
 
 function cleanText(value: unknown, max: number, allowEmpty = false): string | null {
@@ -403,6 +413,12 @@ export function validateNavigationSite(value: unknown): NavigationSite | null {
     if (body.hasPaidFeatures) hasPaidFeatures = true;
   }
 
+  let checkedAt: string | undefined;
+  if (body.checkedAt !== undefined && body.checkedAt !== null && body.checkedAt !== '') {
+    if (!isCheckedAtDate(body.checkedAt)) return null;
+    checkedAt = body.checkedAt;
+  }
+
   return {
     id,
     title,
@@ -426,7 +442,40 @@ export function validateNavigationSite(value: unknown): NavigationSite | null {
     ...(needsProxy ? { needsProxy } : {}),
     ...(requiresDownload ? { requiresDownload } : {}),
     ...(hasPaidFeatures ? { hasPaidFeatures } : {}),
+    ...(checkedAt ? { checkedAt } : {}),
   };
+}
+
+const requiredSitePlaceholders: Record<string, unknown> = {
+  id: 'placeholder',
+  title: 'placeholder',
+  url: 'https://example.com/',
+  language: 'en',
+  category: 'placeholder',
+  mark: 'x',
+  section: 'websites',
+};
+
+function describeSiteEntry(value: unknown): string {
+  const id = value && typeof value === 'object' ? (value as Record<string, unknown>).id : undefined;
+  return typeof id === 'string' && id ? ` (${id.slice(0, 80)})` : '';
+}
+
+/** Name the fields that make an entry invalid, so CMS editors see what to fix in build logs. */
+export function invalidSiteFields(value: unknown): string[] {
+  if (!value || typeof value !== 'object' || Array.isArray(value))
+    return ['entry must be an object'];
+  const body = value as Record<string, unknown>;
+  const unknown = Object.keys(body).filter((key) => !allowedSiteKeys.has(key));
+  if (unknown.length) return unknown.map((key) => `unknown field ${key}`);
+  const fields: string[] = [];
+  for (const key of allowedSiteKeys) {
+    const candidate: Record<string, unknown> = { ...body };
+    if (key in requiredSitePlaceholders) candidate[key] = requiredSitePlaceholders[key];
+    else delete candidate[key];
+    if (validateNavigationSite(candidate)) fields.push(key in body ? key : `missing ${key}`);
+  }
+  return fields;
 }
 
 export function detectForbiddenPrivateKeys(value: unknown, path = '$'): string[] {
@@ -600,7 +649,11 @@ export function validateNavigationDocument(
     doc.sites.forEach((rawSite, index) => {
       const site = validateNavigationSite(rawSite);
       if (!site) {
-        errors.push(`sites[${index}] failed schema validation.`);
+        const label = describeSiteEntry(rawSite);
+        const fields = invalidSiteFields(rawSite);
+        errors.push(
+          `sites[${index}]${label} failed schema validation${fields.length ? `: ${fields.join(', ')}` : '.'}`,
+        );
         return;
       }
       if (isUnlistedTool(site.id)) {

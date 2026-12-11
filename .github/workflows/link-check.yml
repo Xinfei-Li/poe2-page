@@ -1,0 +1,52 @@
+name: Weekly link check
+on:
+  schedule:
+    # Monday 00:00 UTC = Monday 08:00 Beijing time.
+    - cron: '0 0 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: link-check
+  cancel-in-progress: false
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      # Link problems are reported in the issue only; they never fail the workflow.
+      - name: Check catalog links (read-only HEAD/GET)
+        id: check
+        continue-on-error: true
+        run: node scripts/check-links.mjs --report link-report.md --json link-report.json
+      - name: Update the 死链周报 issue
+        if: steps.check.outcome == 'success'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: 死链周报
+        run: |
+          cat link-report.md >> "$GITHUB_STEP_SUMMARY"
+          issue=$(gh issue list --repo "$GITHUB_REPOSITORY" --state all --limit 500 \
+            --json number,title,state --jq "[.[] | select(.title == env.TITLE)] | sort_by(.number) | .[0]")
+          if [ -z "$issue" ] || [ "$issue" = "null" ]; then
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE" --body-file link-report.md
+          else
+            number=$(echo "$issue" | jq -r .number)
+            gh issue edit "$number" --repo "$GITHUB_REPOSITORY" --body-file link-report.md
+            if [ "$(echo "$issue" | jq -r .state)" = "CLOSED" ]; then
+              gh issue reopen "$number" --repo "$GITHUB_REPOSITORY"
+            fi
+          fi
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        with:
+          name: link-report
+          path: link-report.*
+          retention-days: 30

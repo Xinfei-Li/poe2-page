@@ -33,7 +33,9 @@
 
 ## 首页主用途与目录顺序
 
-`src/data/sites.json` 是站点及数组顺序的唯一数据源。可选字段 `primaryPurpose` 使用 `src/scripts/topics.ts` 的六个用途 key；`src/scripts/purposes.ts` 统一提供兼容预填、分组和默认六项规则，供静态首屏、客户端和构建后的 CMS 适配器使用。`topics` 保留多用途筛选，`homeGroup` 仅保留 `essential`（核心必备），旧 `position` 不参与数组重排。
+`src/data/sites.json` 是站点及数组顺序的唯一数据源。可选字段 `primaryPurpose` 使用 `src/scripts/topics.ts` 的六个用途 key；`src/scripts/purposes.ts` 统一提供兼容预填、分组和默认六项规则，供静态首屏、客户端和构建后的 CMS 适配器使用。`topics` 保留多用途筛选，`homeGroup` 仅保留 `essential`（核心必备），旧 `position` 不参与数组重排。可选字段 `checkedAt`（`YYYY-MM-DD`）记录站长最后核验日期，暂不在页面显示。
+
+`scripts/validate-navigation.mjs` 用 `src/server/navigation-schema.ts` 与 `src/server/site-config-schema.ts` 校验 `sites.json`、`navigation.json`、`site-config.json`。`npm run build` 的 `prebuild` 与 `astro.config.mjs` 的 `astro:build:start` 钩子都会执行它，校验失败即构建失败，Cloudflare Workers Builds 不会发布该提交。
 
 字段 `tier` 取 `editor`／`first`／`good`／`backup`（站长推荐／首选／好用／备选，缺省按 `good`），由 `src/scripts/tiers.ts` 统一提供标签、表情和稳定排序 `sortByTier`。`buildDirectorySections` 默认按档位稳定排序公开条目，同档保持数组顺序；`order: 'editor'` 保留原数组顺序。`rating.note` 作为悬停点评；旧 `fit`／`reliability`／`ease` 仅在数据中保留并由 Schema 校验取值，不参与显示或排序。
 

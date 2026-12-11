@@ -17,7 +17,7 @@
     "format:check": "prettier --check src public/admin tests e2e scripts astro.config.mjs playwright.config.ts package.json",
     "check": "npm run typecheck && npm test && npm run build",
     "predev": "node scripts/prepare-cms.mjs",
-    "prebuild": "node scripts/prepare-cms.mjs"
+    "prebuild": "node --experimental-strip-types scripts/validate-navigation.mjs && node scripts/prepare-cms.mjs"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.4.9",
