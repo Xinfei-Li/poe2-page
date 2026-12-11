@@ -93,7 +93,7 @@ test('independent expansion, hidden slots, six/seven, secondary topics and full 
     section: 'websites',
     hidden: i === 0 || i === 8,
     primaryPurpose: i < 8 ? 'filters' : i < 15 ? 'trade' : 'character',
-    topics: i < 8 ? ['price-check', 'builds'] : i < 15 ? ['market'] : ['builds'],
+    topics: i < 8 ? ['filter-preset', 'build-ref'] : i < 15 ? ['market'] : ['build-ref'],
   }));
   await page.route('/', async (route) => {
     const response = await route.fetch();
@@ -136,7 +136,7 @@ test('independent expansion, hidden slots, six/seven, secondary topics and full 
     await page.locator('#btn-toggle-topics').click();
   await page.locator('[data-group-filter="character"]').click();
   await expect(page.locator('#directory-panel .website-card')).toHaveCount(14);
-  await page.locator('[data-topic-filter="builds"]').click();
+  await page.locator('[data-topic-filter="build-ref"]').click();
   await expect(page.locator('#directory-panel .website-card')).toHaveCount(14);
   await page.locator('[data-group-filter="all"]').click();
   await page.locator('input[type="search"]').fill('Purpose Fixture');

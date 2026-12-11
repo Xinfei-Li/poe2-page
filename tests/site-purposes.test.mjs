@@ -1,6 +1,13 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { primaryPurposeFor, purposeSections, topicGroups } from '../src/scripts/purposes.ts';
+import {
+  legacyTopicAliases,
+  siteTopics,
+  topicGroupFor,
+  topicLabels,
+  topicLinkTarget,
+} from '../src/scripts/topics.ts';
 import { buildDirectorySections, defaultFilters, matchesWebsite } from '../src/scripts/filters.ts';
 import { validateNavigationSite } from '../src/server/navigation-schema.ts';
 import sites from '../src/data/sites.json' with { type: 'json' };
@@ -46,7 +53,7 @@ test('six public entries have no expander, seven have independent expansion, hid
 });
 
 test('each site appears in one purpose while secondary tags remain searchable', () => {
-  const site = { ...sites[0], primaryPurpose: 'trade', topics: ['price-check', 'builds'] };
+  const site = { ...sites[0], primaryPurpose: 'trade', topics: ['price-check', 'build-ref'] };
   const groups = purposeSections([site], false);
   assert.deepEqual(
     groups.map((g) => g.key),
@@ -54,7 +61,8 @@ test('each site appears in one purpose while secondary tags remain searchable', 
   );
   assert.equal(groups.flatMap((g) => g.sites).length, 1);
   assert.ok(matchesWebsite(site, { ...defaultFilters, group: 'character' }));
-  assert.ok(matchesWebsite(site, { ...defaultFilters, group: 'character', topic: 'builds' }));
+  assert.ok(matchesWebsite(site, { ...defaultFilters, group: 'character', topic: 'build-ref' }));
+  assert.ok(!matchesWebsite(site, { ...defaultFilters, group: 'character', topic: 'pob' }));
   assert.ok(matchesWebsite({ ...site, topics: [] }, { ...defaultFilters, group: 'trade' }));
   assert.deepEqual(
     purposeSections(sites, false).map((g) => g.key),
@@ -74,7 +82,64 @@ test('six purposes keep the confirmed order and labels', () => {
       ['news', '资讯社区'],
     ],
   );
-  assert.deepEqual(topicGroups.find((g) => g.key === 'filters').topics, ['filters']);
+  assert.deepEqual(
+    topicGroups.map((g) => [g.key, g.topics.map((topic) => [topic, topicLabels[topic]])]),
+    [
+      [
+        'trade',
+        [
+          ['price-check', '查价器'],
+          ['market', '市集交易'],
+          ['currency', '通货行情'],
+        ],
+      ],
+      [
+        'character',
+        [
+          ['pob', 'PoB 模拟'],
+          ['build-ref', 'BD 参考'],
+          ['passives', '天赋规划'],
+        ],
+      ],
+      [
+        'filters',
+        [
+          ['filter-preset', '现成规则'],
+          ['filter-editor', '在线定制'],
+        ],
+      ],
+      [
+        'crafting',
+        [
+          ['crafting', '做装模拟'],
+          ['regex', '正则搜索'],
+          ['toolbox', '综合工具'],
+          ['planning', '玩法规划'],
+          ['cosmetics', '外观与折扣'],
+        ],
+      ],
+      [
+        'guides',
+        [
+          ['campaign', '剧情开荒'],
+          ['mechanics', '机制攻略'],
+          ['database', '数据库速查'],
+        ],
+      ],
+      [
+        'news',
+        [
+          ['official', '官方资讯'],
+          ['community', '玩家社区'],
+        ],
+      ],
+    ],
+  );
+  // Every topic belongs to exactly one group, and each group has 2–5 topics.
+  assert.deepEqual(topicGroups.flatMap((g) => g.topics).sort(), [...siteTopics].sort());
+  for (const group of topicGroups) {
+    assert.ok(group.topics.length >= 2 && group.topics.length <= 5, group.key);
+  }
 });
 
 test('legacy purpose ids checking, utilities and the tools tag resolve to the new groups', () => {
@@ -113,4 +178,95 @@ test('legacy purpose ids checking, utilities and the tools tag resolve to the ne
 test('every catalog entry stores one of the six current purposes', () => {
   const keys = new Set(topicGroups.map((g) => g.key));
   for (const site of sites) assert.ok(keys.has(site.primaryPurpose), site.id);
+});
+
+test('retired topic ids resolve to their successors in data, CMS saves and links', () => {
+  assert.deepEqual(legacyTopicAliases, {
+    builds: 'build-ref',
+    filters: 'filter-preset',
+    exchange: 'currency',
+    trends: 'currency',
+    hideout: 'cosmetics',
+    economy: 'currency',
+    documents: 'mechanics',
+    tools: 'toolbox',
+  });
+  for (const [legacy, current] of Object.entries(legacyTopicAliases)) {
+    assert.equal(topicGroupFor(legacy), topicGroupFor(current), legacy);
+  }
+  const saved = (topics) => validateNavigationSite({ ...sites[0], topics })?.topics;
+  assert.deepEqual(saved(['database', 'builds']), ['database', 'build-ref']);
+  assert.deepEqual(saved(['exchange', 'trends', 'hideout']), ['currency', 'cosmetics']);
+  assert.deepEqual(saved(['tools', 'documents']), ['toolbox', 'mechanics']);
+  assert.equal(validateNavigationSite({ ...sites[0], topics: ['not-a-topic'] }), null);
+  assert.equal(validateNavigationSite({ ...sites[0], topics: ['builds', 'builds'] }), null);
+
+  // Narrow retired ids select their successor; broad ones select the whole group.
+  assert.deepEqual(topicLinkTarget('exchange'), { group: 'trade', topic: 'currency' });
+  assert.deepEqual(topicLinkTarget('trends'), { group: 'trade', topic: 'currency' });
+  assert.deepEqual(topicLinkTarget('hideout'), { group: 'crafting', topic: 'cosmetics' });
+  assert.deepEqual(topicLinkTarget('economy'), { group: 'trade', topic: 'all' });
+  assert.deepEqual(topicLinkTarget('filters'), { group: 'filters', topic: 'all' });
+  assert.deepEqual(topicLinkTarget('builds'), { group: 'character', topic: 'all' });
+  assert.deepEqual(topicLinkTarget('documents'), { group: 'guides', topic: 'all' });
+  assert.deepEqual(topicLinkTarget('tools'), { group: 'crafting', topic: 'all' });
+  assert.deepEqual(topicLinkTarget('pob'), { group: 'character', topic: 'pob' });
+  assert.equal(topicLinkTarget('not-a-topic'), undefined);
+  assert.equal(topicLinkTarget(null), undefined);
+});
+
+test('every catalog entry has 1–3 current topics led by its own primary purpose', () => {
+  const retired = new Set(Object.keys(legacyTopicAliases));
+  for (const site of sites) {
+    assert.ok(site.topics.length >= 1 && site.topics.length <= 3, site.id);
+    assert.equal(new Set(site.topics).size, site.topics.length, site.id);
+    for (const topic of site.topics) {
+      assert.ok(siteTopics.includes(topic), `${site.id}: ${topic}`);
+      assert.ok(!retired.has(topic), `${site.id}: ${topic}`);
+    }
+    assert.equal(topicGroupFor(site.topics[0]), site.primaryPurpose, site.id);
+  }
+  const byId = new Map(sites.map((site) => [site.id, site]));
+  // 数据库速查 is reserved for real databases and lookup sites.
+  for (const id of ['poe-ninja', 'sidekick', 'caimogu-poe2', 'caimogu-poe2-cn']) {
+    assert.ok(!byId.get(id).topics.includes('database'), id);
+  }
+  for (const id of ['poe2db', 'poe2-skills', 'workbuddy-beasts', 'craft-of-exile']) {
+    assert.ok(byId.get(id).topics.includes('database'), id);
+  }
+  for (const id of ['pob2', 'pobr', 'pob-cool-poe2', 'webpob', 'pobzh-poe2', 'solved-exile-poe2']) {
+    assert.equal(byId.get(id).topics[0], 'pob', id);
+  }
+  for (const id of [
+    'poe-ninja',
+    'poe-ninja-mirror',
+    'mobalytics',
+    'd2core-poe2',
+    'devilcat-poe2',
+    'maxroll-poe2',
+  ]) {
+    assert.equal(byId.get(id).topics[0], 'build-ref', id);
+  }
+  for (const id of ['filterblade', 'chromatic-poe']) {
+    assert.equal(byId.get(id).topics[0], 'filter-editor', id);
+  }
+  assert.deepEqual(byId.get('poe2-re').topics, ['regex']);
+  assert.ok(byId.get('shiji-luopan').topics.some((topic) => topicGroupFor(topic) === 'filters'));
+});
+
+test('CMS topic dropdown lists exactly the current topics with group-prefixed labels', async () => {
+  const { readFileSync } = await import('node:fs');
+  const yml = readFileSync(new URL('../public/admin/config.yml', import.meta.url), 'utf8');
+  const block = yml.slice(yml.indexOf('name: topics'), yml.indexOf('name: tier'));
+  assert.match(block, /max: 3/);
+  const options = [...block.matchAll(/\{ label: (.+?), value: ([a-z-]+) \}/g)].map((m) => [
+    m[2],
+    m[1],
+  ]);
+  assert.deepEqual(
+    options,
+    topicGroups.flatMap((group) =>
+      group.topics.map((topic) => [topic, `${group.label} · ${topicLabels[topic]}`]),
+    ),
+  );
 });
