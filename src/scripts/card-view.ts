@@ -33,13 +33,13 @@ export function renderCardHtml(site: Website, isFavorite: boolean): string {
     Number(Boolean(site.requiresDownload)) +
     Number(Boolean(site.hasPaidFeatures));
   const proxyHtml = site.needsProxy
-    ? `<span class="status-badge proxy-badge badge-tip" role="img" tabindex="0" data-tooltip="${BADGE_HINTS.proxy}" aria-label="${BADGE_HINTS.proxy}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 2.5 10.2 13.8"></path><path d="M21.5 2.5 14.6 21.5l-4.4-7.7-7.7-4.4 19-6.9Z"></path></svg></span>`
+    ? `<span class="status-badge proxy-badge badge-tip" role="img" data-tooltip="${BADGE_HINTS.proxy}" aria-label="${BADGE_HINTS.proxy}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 2.5 10.2 13.8"></path><path d="M21.5 2.5 14.6 21.5l-4.4-7.7-7.7-4.4 19-6.9Z"></path></svg></span>`
     : '';
   const downloadHtml = site.requiresDownload
-    ? `<span class="status-badge download-badge badge-tip" role="img" tabindex="0" data-tooltip="${BADGE_HINTS.download}" aria-label="${BADGE_HINTS.download}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"></path><path d="m7.5 10.5 4.5 4.5 4.5-4.5"></path><path d="M5 19.5h14"></path></svg></span>`
+    ? `<span class="status-badge download-badge badge-tip" role="img" data-tooltip="${BADGE_HINTS.download}" aria-label="${BADGE_HINTS.download}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"></path><path d="m7.5 10.5 4.5 4.5 4.5-4.5"></path><path d="M5 19.5h14"></path></svg></span>`
     : '';
   const paidHtml = site.hasPaidFeatures
-    ? `<span class="status-badge paid-badge badge-tip" role="img" tabindex="0" data-tooltip="${BADGE_HINTS.paid}" aria-label="${BADGE_HINTS.paid}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M14.7 9.1c-.4-.9-1.4-1.5-2.7-1.5-1.5 0-2.6.8-2.6 1.9 0 1.2 1.1 1.7 2.6 2 1.6.3 2.8.8 2.8 2.1 0 1.3-1.2 2.1-2.8 2.1-1.4 0-2.5-.6-2.9-1.6"></path><path d="M12 6.2v11.6"></path></svg></span>`
+    ? `<span class="status-badge paid-badge badge-tip" role="img" data-tooltip="${BADGE_HINTS.paid}" aria-label="${BADGE_HINTS.paid}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M14.7 9.1c-.4-.9-1.4-1.5-2.7-1.5-1.5 0-2.6.8-2.6 1.9 0 1.2 1.1 1.7 2.6 2 1.6.3 2.8.8 2.8 2.1 0 1.3-1.2 2.1-2.8 2.1-1.4 0-2.5-.6-2.9-1.6"></path><path d="M12 6.2v11.6"></path></svg></span>`
     : '';
   const removeBtn = site.custom
     ? `<button type="button" class="icon-button" data-remove-custom="${escapeHtml(site.id)}" title="删除个人网站" aria-label="删除 ${escapeHtml(site.title)}">✕</button>`
@@ -60,8 +60,8 @@ export function renderCardHtml(site: Website, isFavorite: boolean): string {
       ${featuresHtml}
     </span>
   </a>
-  <div class="card-footer">${renderRating(site.rating)}
-  <span class="card-badges">${proxyHtml}${downloadHtml}${paidHtml}<span class="language-badge badge-tip" tabindex="0" data-tooltip="${escapeHtml(langHint)}" aria-label="${escapeHtml(langHint)}">${escapeHtml(langLabel)}</span></span></div>
+  <a class="card-footer" href="${escapeHtml(site.url)}" target="_blank" rel="noopener noreferrer"><span class="sr-only">访问 ${escapeHtml(site.title)}：</span>${renderRating(site.rating)}
+  <span class="card-badges">${proxyHtml}${downloadHtml}${paidHtml}<span class="language-badge badge-tip" role="img" data-tooltip="${escapeHtml(langHint)}" aria-label="${escapeHtml(langHint)}">${escapeHtml(langLabel)}</span></span></a>
   <div class="website-actions">
     ${removeBtn}
     <button type="button" class="icon-button favorite-button${isFavorite ? ' is-favorite' : ''}" data-toggle-fav="${escapeHtml(site.id)}" aria-pressed="${isFavorite ? 'true' : 'false'}" title="${isFavorite ? '取消收藏' : '加入收藏'}" aria-label="${isFavorite ? '取消收藏' : '收藏'} ${escapeHtml(site.title)}">

@@ -1,9 +1,10 @@
 ﻿import { test, expect } from '@playwright/test';
 
+import { expectSiteNavigation } from './site-navigation';
+
 for (const size of ['large', 'medium', 'small']) {
   test(`public cards keep their ${size} dimensions across groups and search`, async ({
     page,
-    context,
     isMobile,
   }) => {
     await page.goto('/');
@@ -29,8 +30,10 @@ for (const size of ['large', 'medium', 'small']) {
     const card = page.locator('#websites .website-card:has(.status-badge)').first();
     const rating = card.locator('.site-rating');
     await rating.evaluate((el) => el.scrollIntoView({ block: 'center' }));
-    if (isMobile) await rating.tap();
-    else await rating.hover();
+    if (isMobile) {
+      const url = (await card.locator('.website-link').getAttribute('href'))!;
+      await expectSiteNavigation(page, url, () => rating.tap());
+    } else await rating.hover();
     const hint = rating.getByRole('tooltip');
     await expect(hint).toBeVisible();
     expect(
@@ -54,12 +57,8 @@ for (const size of ['large', 'medium', 'small']) {
     expect(single!.height).toBe(first.height);
     const link = cards.locator('.website-link');
     const url = await link.getAttribute('href');
-    await context.route(url!, (route) => route.fulfill({ body: 'Local test destination' }));
-    const popupPromise = page.waitForEvent('popup');
-    await link.click();
-    const popup = await popupPromise;
-    await expect(popup).toHaveURL(url!);
-    await popup.close();
+    await expectSiteNavigation(page, url!, () => link.click());
+    expect(page.context().pages()).toHaveLength(1);
     await page.locator('#site-search-input').fill('');
     await page.locator('#favorites .favorite-button').click();
     await expect(page.locator('#favorites .website-card')).toHaveCount(0);

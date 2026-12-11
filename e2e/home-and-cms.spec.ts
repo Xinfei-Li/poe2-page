@@ -14,6 +14,7 @@ import { ratingDimensions, ratingScore } from '../src/scripts/rating.ts';
 import { mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { expect, test } from '@playwright/test';
+import { expectSiteNavigation } from './site-navigation';
 import siteConfig from '../src/data/site-config.json' with { type: 'json' };
 import rawNav from '../src/data/catalog.ts';
 import {
@@ -72,9 +73,12 @@ test.describe('PoE2.page Astro + Sveltia CMS interactive acceptance', () => {
     await page.locator('[data-topic-filter="filters"]').click();
     for (const url of urls) {
       expect(catalog.filter((site) => site.url === url)).toHaveLength(1);
-      const link = page.locator(`.website-card a[href="${url}"], a.website-card[href="${url}"]`);
-      await expect(link).toHaveCount(1);
-      await expect(link).toBeVisible();
+      const card = page.locator('.website-card').filter({
+        has: page.locator(`.website-link[href="${url}"]`),
+      });
+      await expect(card).toHaveCount(1);
+      await expect(card.locator('.website-link')).toBeVisible();
+      await expect(card.locator('.card-footer')).toHaveAttribute('href', url);
     }
   });
 
@@ -169,10 +173,11 @@ test.describe('PoE2.page Astro + Sveltia CMS interactive acceptance', () => {
     await expandAllPurposes(page);
     const cards = page.locator('.website-card');
     const summary = cards.first().locator('.site-rating');
+    const footer = cards.first().locator('.card-footer');
     const hint = summary.locator('.rating-hint');
     const site = visibleSites.find((s) => s.id === expectedFirstSiteId)!;
     await expect(hint).toBeHidden();
-    if (isMobile) await summary.tap();
+    if (isMobile) await expectSiteNavigation(page, site.url, () => summary.tap());
     else {
       await summary.hover();
       await expect(hint).toBeVisible();
@@ -180,9 +185,9 @@ test.describe('PoE2.page Astro + Sveltia CMS interactive acceptance', () => {
       await expect(hint).toBeHidden();
       await cards.first().locator('.website-link').focus();
       await page.keyboard.press('Tab');
-      await expect(summary).toBeFocused();
+      await expect(footer).toBeFocused();
       await expect(hint).toBeVisible();
-      await summary.press('Enter');
+      await expectSiteNavigation(page, site.url, () => footer.press('Enter'));
     }
     await expect(hint).toBeVisible();
     for (const { key, shortLabel } of ratingDimensions) {
@@ -320,10 +325,10 @@ test.describe('PoE2.page Astro + Sveltia CMS interactive acceptance', () => {
     await expect(page.locator('#dialog-add-site')).toHaveCount(0);
     await expect(page.locator('#dialog-backup')).toHaveCount(0);
 
-    // Default view: 02 站长每日推荐(2/10) + 03 核心必备 + 04 常用网站 without duplicates
+    // Default view: numbered daily picks, essentials and common sites without duplicates.
     await expect(page.locator('#daily-picks .section-number')).toHaveText('02');
     await expect(page.locator('#daily-picks h2')).toHaveText(
-      `站长每日推荐(${rawNav.dailyPicksLabel})`,
+      `站长每日推荐(${rawNav.dailyPicksLabel?.trim() || `${dailySites.length}/10`})`,
     );
     await expect(page.locator('#daily-picks .website-card')).toHaveCount(dailySites.length);
     await expect(page.locator('#essentials .section-number')).toHaveText('03');

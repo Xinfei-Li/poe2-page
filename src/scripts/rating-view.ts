@@ -30,5 +30,5 @@ export function renderRating(rating?: EditorialRating): string {
       '</span>';
   }
   const label = score ?? '待核验';
-  return `<button type="button" class="site-rating" aria-label="编辑评分 ${label}" aria-description="${description}">${face}${label}<span class="rating-hint" role="tooltip">${hint}</span></button>`;
+  return `<span class="site-rating" role="img" aria-label="编辑评分 ${label}" aria-description="${description}">${face}${label}<span class="rating-hint" role="tooltip">${hint}</span></span>`;
 }

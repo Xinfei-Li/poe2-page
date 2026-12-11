@@ -223,11 +223,6 @@ export function initHomeApp(): void {
         ?.focus({ preventScroll: true });
       return;
     }
-    const ratingButton = target.closest<HTMLButtonElement>('.site-rating');
-    if (ratingButton) {
-      ratingButton.focus({ preventScroll: true });
-      return;
-    }
     const favBtn = target.closest<HTMLButtonElement>('[data-toggle-fav]');
     if (favBtn) {
       const id = favBtn.dataset.toggleFav!;

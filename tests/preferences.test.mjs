@@ -127,7 +127,7 @@ test('directory sections and filters separate favorites and filter by scope/topi
   assert.ok(chinaDb.some((s) => s.id === 'yile-filter'));
 });
 
-test('default view renders 01 favorites, 02 站长每日推荐(2/10), 03 核心必备, 04 常用网站 without duplicates', () => {
+test('default view renders numbered favorites, daily picks, essentials and websites without duplicates', () => {
   const sections = buildDirectorySections(rawNav.sites, [], [], {
     dailyPicksLabel: rawNav.dailyPicksLabel,
   });
@@ -135,7 +135,11 @@ test('default view renders 01 favorites, 02 站长每日推荐(2/10), 03 核心�
     sections.map((s) => [s.id, s.number, s.title]),
     [
       ['favorites', '01', '最爱的网站'],
-      ['daily-picks', '02', `站长每日推荐(${rawNav.dailyPicksLabel})`],
+      [
+        'daily-picks',
+        '02',
+        `站长每日推荐(${rawNav.dailyPicksLabel?.trim() || `${rawNav.sites.filter((site) => !site.hidden && site.homeGroup === 'daily').length}/10`})`,
+      ],
       ['essentials', '03', '核心必备'],
       ['websites', '04', '常用网站'],
     ],
@@ -174,4 +178,25 @@ test('default view renders 01 favorites, 02 站长每日推荐(2/10), 03 核心�
     ],
   );
   assert.equal(flat[1].sites.length, rawNav.sites.filter((s) => !s.hidden).length);
+});
+
+test('daily title defaults to the public daily count and preserves an explicit label', () => {
+  const site = rawNav.sites.find((site) => site.homeGroup === 'daily');
+  const catalog = [
+    { ...site, id: 'daily-one', homeGroup: 'daily', hidden: false },
+    { ...site, id: 'daily-two', homeGroup: 'daily', hidden: false },
+    { ...site, id: 'daily-hidden', homeGroup: 'daily', hidden: true },
+  ];
+  for (const dailyPicksLabel of [undefined, '', '   ']) {
+    const sections = buildDirectorySections(catalog, [], ['daily-one'], { dailyPicksLabel });
+    assert.equal(
+      sections.find((section) => section.id === 'daily-picks').title,
+      '站长每日推荐(2/10)',
+    );
+  }
+  const sections = buildDirectorySections(catalog, [], [], { dailyPicksLabel: '  本周精选  ' });
+  assert.equal(
+    sections.find((section) => section.id === 'daily-picks').title,
+    '站长每日推荐(本周精选)',
+  );
 });
