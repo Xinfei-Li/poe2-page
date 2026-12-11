@@ -54,6 +54,7 @@ test('SSR and hydrated homepage agree on six-purpose default counts', async ({
   const staticPage = await context.newPage();
   await staticPage.goto(baseURL!);
   await page.goto('/');
+  await page.locator('#btn-more-filters').click();
   await page.locator('[data-sort="editor"]').click();
   for (const group of topicGroups) {
     const members = sites.filter(
@@ -132,13 +133,11 @@ test('independent expansion, hidden slots, six/seven, secondary topics and full 
   expect(new Set(ids).size).toBe(ids.length);
   expect(ids).not.toContain('purpose-0');
   expect(ids).not.toContain('purpose-8');
-  if (await page.locator('#btn-toggle-topics').isVisible())
-    await page.locator('#btn-toggle-topics').click();
   await page.locator('[data-group-filter="character"]').click();
   await expect(page.locator('#directory-panel .website-card')).toHaveCount(14);
   await page.locator('[data-topic-filter="build-ref"]').click();
   await expect(page.locator('#directory-panel .website-card')).toHaveCount(14);
-  await page.locator('[data-group-filter="all"]').click();
+  await page.getByRole('button', { name: '移除角色构筑', exact: true }).click();
   await page.locator('input[type="search"]').fill('Purpose Fixture');
   await expect(page.locator('#directory-panel .website-card')).toHaveCount(20);
   await expect(page.locator('.purpose-divider, [data-expand-purpose]')).toHaveCount(0);

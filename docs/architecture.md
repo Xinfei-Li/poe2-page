@@ -13,7 +13,7 @@
 | `src/data/sites.json`       | 站点数组唯一真相源，导航元数据在 `src/data/navigation.json`（`schemaVersion: 1`，由 Sveltia CMS / Git 维护） |
 | `src/data/site-config.json` | 站点公开联系方式与轻量监控入口配置                                                                           |
 | `src/pages/index.astro`     | 静态预渲染首页，组合导航卡片、筛选与弹窗                                                                     |
-| `src/components/`           | 顶栏、页脚、个人导航弹窗、联系作者弹窗组件                                                                   |
+| `src/components/`           | 顶栏、页脚、目录筛选、个人导航弹窗、联系作者弹窗组件                                                         |
 | `src/scripts/`              | 轻量原生脚本（筛选、用途分组、推荐档位、收藏与卡片尺寸 `poe2.page.navigation.v1`、联系弹窗复制）             |
 | `src/pages/api/cms/*`       | Sveltia CMS GitHub OAuth 入口与回调路由                                                                      |
 | `src/server/`               | 自定义 Worker 入口、域名与归档路径隔离路由、OAuth 与目录 Schema 逻辑                                         |

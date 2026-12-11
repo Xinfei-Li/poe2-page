@@ -1,0 +1,84 @@
+---
+import { badgeFilters, languageOptions } from '../scripts/filters.ts';
+import { topicGroups, topicGroupFor, topicLabels } from '../scripts/topics.ts';
+import { primaryPurposeFor } from '../scripts/purposes.ts';
+import type { CatalogSite } from '../scripts/types.ts';
+
+interface Props { sites: CatalogSite[] }
+const { sites } = Astro.props;
+const shortLabels = { trade: '交易', character: '构筑', filters: '过滤', crafting: '做装', guides: '攻略', news: '资讯' };
+---
+
+<section class="navigation-filters" aria-label="目录筛选">
+  <div class="filter-toolbar">
+    <div class="filter-options filter-scopes" role="group" aria-label="区服筛选">
+      <span class="filter-label" aria-hidden="true">区服</span>
+      <button type="button" data-scope-filter="all" aria-pressed="true">全部</button>
+      <button type="button" data-scope-filter="global" aria-pressed="false">国际服</button>
+      <button type="button" data-scope-filter="china" aria-pressed="false">国服</button>
+      <button type="button" data-scope-filter="universal" aria-pressed="false">通用</button>
+    </div>
+    <div class="filter-options filter-tiers" role="group" aria-label="推荐档位筛选">
+      <span class="filter-label" aria-hidden="true">档位</span>
+      <button type="button" data-tier-filter="editor" aria-pressed="false">站长推荐</button>
+    </div>
+    <button type="button" class="filter-more-toggle" id="btn-more-filters" aria-expanded="false" aria-controls="more-filters">
+      更多<span id="more-filter-count" hidden></span><span class="filter-chevron" aria-hidden="true"></span>
+    </button>
+  </div>
+  <div class="filter-purpose-row">
+    <div class="filter-options filter-purposes" role="group" aria-label="用途大类">
+      <span class="filter-label" aria-hidden="true">用途</span>
+      <button type="button" class="filter-all-purposes" data-group-filter="all" aria-pressed="true">全部用途</button>
+      {topicGroups.map(group => (
+        <button type="button" data-group-filter={group.key} aria-pressed="false" aria-label={group.label} title={group.label}>
+          <span class="filter-label-full" aria-hidden="true">{group.label}</span>
+          <span class="filter-label-short" aria-hidden="true">{shortLabels[group.key]}</span>
+          <span class="filter-option-count" data-group-count={group.key} aria-hidden="true">{sites.filter(site => primaryPurposeFor(site) === group.key || site.topics?.some(topic => topicGroupFor(topic) === group.key)).length}</span>
+        </button>
+      ))}
+    </div>
+    <output id="filter-summary" class="filter-result-count" aria-live="polite" aria-label={`当前匹配 ${sites.length} 个网站`}>{sites.length} 项</output>
+  </div>
+  {topicGroups.map(group => (
+    <div class="filter-options filter-subtopics" role="group" aria-label={group.label + '子类'} data-subtopics={group.key} hidden>
+      <button type="button" data-topic-filter="all" aria-pressed="true">全部{group.label}</button>
+      {group.topics.length > 1 && group.topics.map(topic => (
+        <button type="button" data-topic-filter={topic} aria-pressed="false">
+          {topicLabels[topic]} <span class="filter-option-count" data-topic-count={topic}>0</span>
+        </button>
+      ))}
+    </div>
+  ))}
+  <div id="more-filters" class="filter-more-panel" hidden>
+    <div class="filter-detail-row">
+      <span class="filter-label" id="filter-language-label">语言</span>
+      <div class="filter-options" role="group" aria-labelledby="filter-language-label">
+        {Object.entries(languageOptions).map(([value, label]) => (
+          <button type="button" data-language-filter={value} aria-pressed={value === 'any' ? 'true' : 'false'}>{label}</button>
+        ))}
+      </div>
+    </div>
+    {badgeFilters.map(({ key, label, yes, no }) => (
+      <div class="filter-detail-row">
+        <span class="filter-label" id={`filter-${key}-label`}>{label}</span>
+        <div class="filter-options" role="group" aria-labelledby={`filter-${key}-label`}>
+          {[['any', '不限'], ['yes', yes], ['no', no]].map(([value, text]) => (
+            <button type="button" data-badge-filter={key} data-filter-value={value} aria-pressed={value === 'any' ? 'true' : 'false'}>{text}</button>
+          ))}
+        </div>
+      </div>
+    ))}
+    <div class="filter-detail-row">
+      <span class="filter-label" id="filter-sort-label">排序</span>
+      <div class="filter-options" role="group" aria-labelledby="filter-sort-label">
+        <button type="button" data-sort="tier" aria-pressed="true">按推荐档位</button>
+        <button type="button" data-sort="editor" aria-pressed="false">编辑顺序</button>
+      </div>
+    </div>
+  </div>
+  <div class="filter-feedback" id="filter-feedback" hidden>
+    <div id="active-filters" class="active-filters" role="group" aria-label="已选条件"></div>
+    <button type="button" id="btn-reset-filters">清除全部筛选</button>
+  </div>
+</section>
