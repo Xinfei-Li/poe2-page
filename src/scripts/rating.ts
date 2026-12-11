@@ -1,17 +1,12 @@
 /**
- * Editorial review attached to a site. `note` is the one-line comment shown in the tier
- * hint. The legacy 1–5 levels are kept in the data for now but no longer displayed,
- * scored or edited; the schema still validates them when present.
+ * Editorial review attached to a site. `note` is the one-line comment shown in the tier hint.
  */
 export interface EditorialRating {
   note: string;
-  fit?: number;
-  reliability?: number;
-  ease?: number;
 }
 
-export const legacyRatingKeys = ['fit', 'reliability', 'ease'] as const;
-
-export function validLevel(n: unknown): n is number {
-  return typeof n === 'number' && Number.isInteger(n) && n >= 1 && n <= 5;
-}
+/**
+ * The retired 1-5 levels (fit, reliability, ease) were removed from the catalog in 2026-12.
+ * Old CMS drafts or backups that still carry them stay readable: the schema drops them.
+ */
+export const retiredRatingKeys = ['fit', 'reliability', 'ease'] as const;

@@ -167,7 +167,6 @@ test('edits and reorders native website entries in an isolated local repository'
   await save.click();
   const saved = async () => JSON.parse(await localData(page, 'sites.json'));
   expected.find((s) => s.id === first.id)!.title = title;
-  // The retired ten-point levels stay in the data untouched by the hidden widgets.
   expected.find((s) => s.id === first.id)!.rating = updatedRating;
   expected.find((s) => s.id === first.id)!.tier = tier;
   await expect(filter).toBeVisible();
@@ -235,7 +234,7 @@ test('a new local draft shows its own tier only after saving', async ({ page, is
   test.skip(isMobile, 'The CMS table is a desktop view.');
   await openLocalEditor(page);
   await page.setViewportSize({ width: 1600, height: 2300 });
-  const source = sites.find((site) => site.hidden && site.rating?.fit)!;
+  const source = sites.find((site) => site.hidden && site.rating?.note)!;
   await page.getByRole('row', { name: source.title, exact: true }).click();
   await page.getByRole('button', { name: /show editor options/i }).click();
   await page.getByRole('menuitem', { name: /duplicate/i }).click();
@@ -262,8 +261,6 @@ test('a new local draft shows its own tier only after saving', async ({ page, is
   const draft = saved.find((s: { id: string }) => s.id === 'local-tier-draft');
   expect(draft).not.toHaveProperty('cmsScore');
   expect(draft.tier).toBe(tier);
-  // Existing entries keep their retired levels (see the edit test); a new entry starts
-  // without them because the hidden widgets only carry values already in the data.
   expect(draft.rating).toEqual({ note: source.rating.note });
 });
 

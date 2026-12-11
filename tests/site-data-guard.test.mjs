@@ -75,6 +75,12 @@ test('bad site entries name the entry and field that failed', async () => {
   );
 });
 
+test('every invalid field of one entry is named', async () => {
+  const errors = await errorsFor(editSite(2, { tier: 'best', url: 'ftp://x', checkedAt: 'soon' }));
+  assert.match(errors, /failed schema validation: url, tier, checkedAt/);
+  assert.doesNotMatch(errors, /failed schema validation\./);
+});
+
 test('duplicate ids and urls are rejected', async () => {
   assert.match(await errorsFor(editSite(3, { id: sites[0].id })), /Duplicate site id/);
   assert.match(await errorsFor(editSite(3, { url: sites[0].url })), /Duplicate site url/);

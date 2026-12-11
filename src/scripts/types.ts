@@ -73,7 +73,6 @@ export interface CatalogSite {
   tier?: SiteTier;
   authorLabel?: string;
   features?: string[];
-  artwork?: 'trade' | 'atlas' | 'leveling' | 'regex';
   serverScope?: ServerScope;
   topics?: SiteTopic[];
   primaryPurpose?: TopicGroup;
