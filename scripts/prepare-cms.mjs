@@ -48,10 +48,10 @@ await writeFile(
       'r()&&(t.collection.name==="sites"||!(tW.isSmallScreen||tW.isMediumScreen))&&e(u)',
     )
     // createArrayItemEntry is shared by the Git file cache, local reads and saved rows.
-    // Project the score onto the editor entry without modifying the repository item.
+    // Project the derived primary purpose onto the editor entry without modifying the repository item.
     .replace(
       'd=u?CM(u,a,o):void 0',
-      'd=u?CM(e.name==="sites"?{...u,primaryPurpose:window.primaryPurposeFor(u),cmsScore:window.siteRatingScore(u.rating)??"待核验"}:u,a,o):void 0',
+      'd=u?CM(e.name==="sites"?{...u,primaryPurpose:window.primaryPurposeFor(u)}:u,a,o):void 0',
     )
     // setReorderMode clears filters for collections with numbered order fields.
     // sites uses arrayOrder: the native writer checks each source index and only

@@ -4,7 +4,6 @@ import test from 'node:test';
 import { runInNewContext } from 'node:vm';
 import sites from '../src/data/sites.json' with { type: 'json' };
 import { primaryPurposeFor } from '../src/scripts/purposes.ts';
-import { ratingScore } from '../src/scripts/rating.ts';
 
 test('CMS navigation formatter retains sparse flags and null groups across edits and reordering', () => {
   let format;
@@ -17,7 +16,7 @@ test('CMS navigation formatter retains sparse flags and null groups across edits
   };
   runInNewContext(
     readFileSync(new URL('../public/admin/navigation-format.js', import.meta.url), 'utf8'),
-    { CMS, siteRatingScore: ratingScore, window: { primaryPurposeFor } },
+    { CMS, window: { primaryPurposeFor } },
   );
   const original = structuredClone(sites);
   const sparse = original[0];
@@ -37,6 +36,6 @@ test('CMS navigation formatter retains sparse flags and null groups across edits
   assert.deepEqual(JSON.parse(format.toFile(draft)), original);
   const reopened = JSON.parse(format.toFile(draft.at(-1)));
   assert.deepEqual(JSON.parse(format.toFile([reopened])), [original.at(-1)]);
-  const metadata = { categories: [], schemaVersion: 1, dailyPicksLabel: '1/10' };
+  const metadata = { categories: [], schemaVersion: 1 };
   assert.deepEqual(JSON.parse(format.toFile(format.fromFile(JSON.stringify(metadata)))), metadata);
 });

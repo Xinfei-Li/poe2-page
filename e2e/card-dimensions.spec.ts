@@ -12,7 +12,7 @@ for (const size of ['large', 'medium', 'small']) {
     const favorite = page.locator('#websites .favorite-button').first();
     await favorite.click();
     const cards = page.locator('.website-card');
-    for (const group of ['favorites', 'daily-picks', 'essentials', 'websites']) {
+    for (const group of ['favorites', 'essentials', 'websites']) {
       await expect(page.locator(`#${group} .website-card`).first()).toBeVisible();
     }
     const boxes = await cards.evaluateAll((items) =>
@@ -27,14 +27,38 @@ for (const size of ['large', 'medium', 'small']) {
       expect(Math.abs(first.height - box.height)).toBeLessThan(1);
     }
 
+    // Fixed-height cards never show half a line: overflowing optional rows are hidden whole.
+    const viewport = page.viewportSize()!;
+    await page.setViewportSize({ width: isMobile ? 390 : 1024, height: 800 });
+    await page.evaluate(() => new Promise(requestAnimationFrame));
+    const cut = await cards.evaluateAll((items) =>
+      items.flatMap((card) => {
+        const link = card.querySelector<HTMLElement>('.website-link')!;
+        const box = link.getBoundingClientRect();
+        const limit = box.bottom - parseFloat(getComputedStyle(link).paddingBottom) + 0.5;
+        const rows = card.querySelectorAll<HTMLElement>(
+          'h3, .website-description, .website-author, .website-domain, .website-taxonomy > span, .website-features li',
+        );
+        const clipped = [...rows].some((row) => {
+          const rect = row.getBoundingClientRect();
+          return rect.height > 0 && rect.bottom > limit;
+        });
+        return clipped || link.scrollHeight > link.clientHeight + 1
+          ? [(card as HTMLElement).dataset.siteId]
+          : [];
+      }),
+    );
+    expect(cut).toEqual([]);
+    await page.setViewportSize(viewport);
+
     const card = page.locator('#websites .website-card:has(.status-badge)').first();
-    const rating = card.locator('.site-rating');
-    await rating.evaluate((el) => el.scrollIntoView({ block: 'center' }));
+    const tier = card.locator('.site-tier');
+    await tier.evaluate((el) => el.scrollIntoView({ block: 'center' }));
     if (isMobile) {
       const url = (await card.locator('.website-link').getAttribute('href'))!;
-      await expectSiteNavigation(page, url, () => rating.tap());
-    } else await rating.hover();
-    const hint = rating.getByRole('tooltip');
+      await expectSiteNavigation(page, url, () => tier.tap());
+    } else await tier.hover();
+    const hint = tier.getByRole('tooltip');
     await expect(hint).toBeVisible();
     expect(
       await hint.evaluate((el) => {

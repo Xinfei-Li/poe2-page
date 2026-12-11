@@ -57,7 +57,7 @@ test('Sveltia CMS admin files match PoE2 统筹 OAuth and monitoring contract', 
   assert.match(html, /siteConfig.monitoring.workerObservabilityUrl/);
 });
 
-test('homeGroup, dailyPicksLabel, bilingual languages, needsProxy, requiresDownload, and hasPaidFeatures are accepted by schema and config.yml', async () => {
+test('homeGroup, tier, bilingual languages, needsProxy, requiresDownload, and hasPaidFeatures are accepted by schema and config.yml', async () => {
   const { validateNavigationDocument, validateNavigationSite } =
     await import('../src/server/navigation-schema.ts');
   const base = rawNav.sites[0];
@@ -69,19 +69,31 @@ test('homeGroup, dailyPicksLabel, bilingual languages, needsProxy, requiresDownl
     ...plain
   } = base;
 
-  const daily = validateNavigationSite({
+  const flagged = validateNavigationSite({
     ...plain,
     language: 'zh-Hans-en',
-    homeGroup: 'daily',
+    homeGroup: 'essential',
+    tier: 'backup',
     needsProxy: true,
     requiresDownload: true,
     hasPaidFeatures: true,
   });
-  assert.equal(daily?.language, 'zh-Hans-en');
-  assert.equal(daily?.homeGroup, 'daily');
-  assert.equal(daily?.needsProxy, true);
-  assert.equal(daily?.requiresDownload, true);
-  assert.equal(daily?.hasPaidFeatures, true);
+  assert.equal(flagged?.language, 'zh-Hans-en');
+  assert.equal(flagged?.homeGroup, 'essential');
+  assert.equal(flagged?.tier, 'backup');
+  assert.equal(flagged?.needsProxy, true);
+  assert.equal(flagged?.requiresDownload, true);
+  assert.equal(flagged?.hasPaidFeatures, true);
+
+  // The retired daily-picks group and its label are no longer accepted.
+  assert.equal(validateNavigationSite({ ...plain, homeGroup: 'daily' }), null);
+  for (const tier of ['editor', 'first', 'good', 'backup']) {
+    assert.equal(validateNavigationSite({ ...plain, tier })?.tier, tier, tier);
+  }
+  assert.ok(!('tier' in validateNavigationSite({ ...plain, tier: '' })));
+  for (const tier of ['daily', 'best', 1, true]) {
+    assert.equal(validateNavigationSite({ ...plain, tier }), null, String(tier));
+  }
 
   for (const lang of ['zh-Hans-Hant', 'zh-Hant-en', 'zh-Hans-en', 'all']) {
     const valid = validateNavigationSite({ ...plain, language: lang });
@@ -113,10 +125,13 @@ test('homeGroup, dailyPicksLabel, bilingual languages, needsProxy, requiresDownl
 
   const docResult = validateNavigationDocument(rawNav);
   assert.equal(docResult.ok, true);
-  assert.equal(docResult.data.dailyPicksLabel, rawNav.dailyPicksLabel);
+  assert.ok(!('dailyPicksLabel' in docResult.data));
+  const withLabel = validateNavigationDocument({ ...rawNav, dailyPicksLabel: '9/10' });
+  assert.equal(withLabel.ok, false);
+  assert.match(withLabel.errors.join(' '), /Unexpected top-level keys: dailyPicksLabel/);
 
   const yml = readFileSync(new URL('../public/admin/config.yml', import.meta.url), 'utf8');
-  assert.match(yml, /name:\s*dailyPicksLabel/);
+  assert.doesNotMatch(yml, /dailyPicksLabel|value:\s*daily\b/);
   assert.match(yml, /name:\s*homeGroup/);
   assert.match(yml, /name:\s*needsProxy/);
   assert.match(yml, /name:\s*requiresDownload/);

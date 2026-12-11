@@ -10,7 +10,8 @@ async function expandAllPurposes(page: Page) {
 }
 import { topicGroupFor } from '../src/scripts/topics.ts';
 import { primaryPurposeFor, topicGroups } from '../src/scripts/purposes.ts';
-import { ratingDimensions, ratingScore } from '../src/scripts/rating.ts';
+import { sortByTier, tierLabels } from '../src/scripts/tiers.ts';
+import { tierTags } from '../src/scripts/rating-view.ts';
 import { mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { expect, test } from '@playwright/test';
@@ -27,9 +28,6 @@ import { handleCmsAuth, handleCmsCallback } from '../src/server/cms-oauth.ts';
 
 const visibleSites = (rawNav.sites as CatalogSite[]).filter((site) => !site.hidden);
 const expectedSiteCount = visibleSites.length;
-const dailySites = visibleSites.filter(
-  (site) => site.homeGroup === 'daily' && site.section === 'websites',
-);
 const essentialSites = visibleSites.filter(
   (site) => site.homeGroup === 'essential' && site.section === 'websites',
 );
@@ -42,7 +40,10 @@ const chinaSite = visibleSites.find(
   (site) => site.serverScope === 'china' && Array.isArray(site.topics) && site.topics.length > 0,
 );
 const globalOnlySite = visibleSites.find((site) => site.serverScope === 'global');
-const expectedFirstSiteId = (dailySites[0] ?? essentialSites[0] ?? visibleSites[0])?.id ?? '';
+// Sections default to tier order (站长推荐 → 首选 → 好用 → 备选), ties keep editor order.
+const expectedFirstSiteId =
+  sortByTier(essentialSites.length ? essentialSites : visibleSites)[0]?.id ?? '';
+const formerDailyIds = ['cnpoe', 'filterblade', 'pobr', 'webpob', 'usagi-deals', 'devilcat-poe2'];
 
 const shotDir = path.resolve('.local', 'e2e-shots');
 mkdirSync(shotDir, { recursive: true });
@@ -132,18 +133,24 @@ test.describe('PoE2.page Astro + Sveltia CMS interactive acceptance', () => {
     await page.getByLabel('下载', { exact: true }).selectOption('yes');
     await page.locator('.badge-filters summary').click();
     await expect(page.locator('#badge-summary')).toHaveText('需下载 · 未标直连限制');
-    await page.getByRole('button', { name: '按评分排序' }).click();
-    const expected = priced
-      .filter(
-        (site) =>
-          ['en', 'zh-Hans-en', 'zh-Hant-en', 'all'].includes(site.language) &&
-          !site.needsProxy &&
-          site.requiresDownload,
-      )
-      .sort((a, b) => (ratingScore(b.rating) ?? 0) - (ratingScore(a.rating) ?? 0));
-    expect(
-      await cards.evaluateAll((nodes) => nodes.map((node) => node.getAttribute('data-site-id'))),
-    ).toEqual(expected.map((site) => site.id));
+    const editorOrder = priced.filter(
+      (site) =>
+        ['en', 'zh-Hans-en', 'zh-Hant-en', 'all'].includes(site.language) &&
+        !site.needsProxy &&
+        site.requiresDownload,
+    );
+    const expected = sortByTier(editorOrder);
+    const cardIds = () =>
+      cards.evaluateAll((nodes) => nodes.map((node) => node.getAttribute('data-site-id')));
+    await expect(page.getByRole('button', { name: '按推荐档位' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    expect(await cardIds()).toEqual(expected.map((site) => site.id));
+    await page.getByRole('button', { name: '编辑顺序' }).click();
+    expect(await cardIds()).toEqual(editorOrder.map((site) => site.id));
+    await page.getByRole('button', { name: '按推荐档位' }).click();
+    expect(await cardIds()).toEqual(expected.map((site) => site.id));
     await expect(page.locator('[data-topic-count="price-check"]')).toHaveText(
       String(expected.length),
     );
@@ -165,16 +172,16 @@ test.describe('PoE2.page Astro + Sveltia CMS interactive acceptance', () => {
     await expect(cards).toHaveCount(trading.length);
     await expect(page.locator('#filter-language')).toHaveValue('any');
   });
-  test('opens editorial evidence and rules, ranks filtered cards and restores editor groups', async ({
+  test('opens tier hints and rules, orders cards by tier and switches to editor order', async ({
     page,
     isMobile,
   }) => {
     await page.goto('/');
     await expandAllPurposes(page);
     const cards = page.locator('.website-card');
-    const summary = cards.first().locator('.site-rating');
+    const summary = cards.first().locator('.site-tier');
     const footer = cards.first().locator('.card-footer');
-    const hint = summary.locator('.rating-hint');
+    const hint = summary.locator('.tier-hint');
     const site = visibleSites.find((s) => s.id === expectedFirstSiteId)!;
     await expect(hint).toBeHidden();
     if (isMobile) await expectSiteNavigation(page, site.url, () => summary.tap());
@@ -190,38 +197,53 @@ test.describe('PoE2.page Astro + Sveltia CMS interactive acceptance', () => {
       await expectSiteNavigation(page, site.url, () => footer.press('Enter'));
     }
     await expect(hint).toBeVisible();
-    for (const { key, shortLabel } of ratingDimensions) {
-      const level = site.rating![key]!;
-      await expect(hint).toContainText(shortLabel + '★'.repeat(level) + '☆'.repeat(5 - level));
-    }
+    await expect(summary).toHaveAttribute('data-tier', site.tier!);
+    await expect(hint.locator('.tier-hint-title')).toHaveText(tierLabels[site.tier!]);
+    await expect(hint.locator('.tier-hint-note')).toHaveText(site.rating!.note);
+    await expect(hint.locator('.tier-hint-tags > span')).toHaveText(tierTags(site));
+    await expect(hint).not.toContainText('★');
     expect(page.context().pages()).toHaveLength(1);
     await page.screenshot({
-      path: path.join(shotDir, isMobile ? 'rating-mobile.png' : 'rating-desktop.png'),
+      path: path.join(shotDir, isMobile ? 'tier-mobile.png' : 'tier-desktop.png'),
     });
-    const rules = page.getByRole('button', { name: '评分说明' });
+    const rules = page.getByRole('button', { name: '推荐档位说明' });
     await expect(page.locator('#rating-rules')).toBeHidden();
     await rules.click();
-    await expect(page.locator('#rating-rules')).toContainText('编辑评分，仅供参考。');
-    await expect(page.locator('#rating-rules ol li')).toHaveCount(15);
+    await expect(page.locator('#rating-rules')).toContainText('仅供参考');
+    await expect(page.locator('#rating-rules .tier-rules dt')).toHaveText([
+      '站长推荐',
+      '首选',
+      '好用',
+      '备选',
+    ]);
+    await expect(page.locator('#rating-rules')).not.toContainText('十分制');
     await page.locator('#rating-rules').screenshot({
       path: path.join(shotDir, isMobile ? 'rules-mobile.png' : 'rules-desktop.png'),
     });
     await rules.click();
-    await page.getByRole('button', { name: '按评分排序' }).click();
-    const ranked = visibleSites
-      .slice()
-      .sort((a, b) => (ratingScore(b.rating) ?? 0) - (ratingScore(a.rating) ?? 0));
+    const ranked = sortByTier(visibleSites);
     const ids = () => cards.evaluateAll((els) => els.map((el) => el.getAttribute('data-site-id')));
-    expect(await ids()).toEqual(ranked.map((s) => s.id));
     await page.locator('#site-search-input').fill('PoE2');
     const filtered = await ids();
     expect(filtered.length).toBeLessThan(ranked.length);
     expect(filtered).toEqual(ranked.filter((s) => filtered.includes(s.id)).map((s) => s.id));
-    await page.locator('#site-search-input').fill('');
     await page.getByRole('button', { name: '编辑顺序' }).click();
+    expect(await ids()).toEqual(
+      visibleSites.filter((s) => filtered.includes(s.id)).map((s) => s.id),
+    );
+    await page.locator('#site-search-input').fill('');
+    // Editor order keeps the catalog order inside every purpose group.
+    for (const group of topicGroups) {
+      const shown = await page
+        .locator(`[data-purpose-group="${group.key}"] .website-card`)
+        .evaluateAll((els) => els.map((el) => el.getAttribute('data-site-id')));
+      const positions = shown.map((id) => visibleSites.findIndex((s) => s.id === id));
+      expect(positions).toEqual([...positions].sort((a, b) => a - b));
+    }
+    await page.getByRole('button', { name: '按推荐档位' }).click();
     await expect(cards.first()).toHaveAttribute('data-site-id', expectedFirstSiteId);
   });
-  test('preserves static rating markup and badge alignment across directory views', async ({
+  test('preserves static tier markup and badge alignment across directory views', async ({
     page,
     request,
   }) => {
@@ -235,7 +257,7 @@ test.describe('PoE2.page Astro + Sveltia CMS interactive acceptance', () => {
             new DOMParser()
               .parseFromString(markup, 'text/html')
               .querySelectorAll<HTMLElement>('.website-card'),
-            (card) => [card.dataset.siteId!, card.querySelector('.site-rating')!.outerHTML],
+            (card) => [card.dataset.siteId!, card.querySelector('.site-tier')!.outerHTML],
           ),
         ),
       html,
@@ -255,7 +277,7 @@ test.describe('PoE2.page Astro + Sveltia CMS interactive acceptance', () => {
         Object.fromEntries(
           cards.map((card) => [
             (card as HTMLElement).dataset.siteId!,
-            card.querySelector('.site-rating')!.outerHTML,
+            card.querySelector('.site-tier')!.outerHTML,
           ]),
         ),
       );
@@ -269,7 +291,7 @@ test.describe('PoE2.page Astro + Sveltia CMS interactive acceptance', () => {
         (cards, expected) =>
           cards
             .filter((card) => {
-              const rating = card.querySelector('.site-rating')!;
+              const rating = card.querySelector('.site-tier')!;
               const score = rating.getBoundingClientRect();
               const badges = card.querySelector('.card-badges')!.getBoundingClientRect();
               const favorite = card.querySelector('.favorite-button')!.getBoundingClientRect();
@@ -325,23 +347,25 @@ test.describe('PoE2.page Astro + Sveltia CMS interactive acceptance', () => {
     await expect(page.locator('#dialog-add-site')).toHaveCount(0);
     await expect(page.locator('#dialog-backup')).toHaveCount(0);
 
-    // Default view: numbered daily picks, essentials and common sites without duplicates.
-    await expect(page.locator('#daily-picks .section-number')).toHaveText('02');
-    await expect(page.locator('#daily-picks h2')).toHaveText(
-      `站长每日推荐(${rawNav.dailyPicksLabel?.trim() || `${dailySites.length}/10`})`,
-    );
-    await expect(page.locator('#daily-picks .website-card')).toHaveCount(dailySites.length);
-    await expect(page.locator('#essentials .section-number')).toHaveText('03');
+    // Default view: numbered essentials and common sites without duplicates; no daily picks.
+    await expect(page.locator('#daily-picks')).toHaveCount(0);
+    await expect(page.locator('a[href="#daily-picks"]')).toHaveCount(0);
+    await expect(page.locator('#essentials .section-number')).toHaveText('02');
     await expect(page.locator('#essentials h2')).toHaveText('核心必备');
     await expect(page.locator('#essentials .website-card')).toHaveCount(essentialSites.length);
-    await expect(page.locator('#websites .section-number')).toHaveText('04');
-    await expect(page.locator('#websites .website-card')).toHaveCount(
-      expectedSiteCount - dailySites.length - essentialSites.length,
+    await expect(page.locator('#essentials .website-card').first()).toHaveAttribute(
+      'data-site-id',
+      'poe2db',
     );
-    for (const site of dailySites) {
-      await expect(page.locator(`#daily-picks [data-site-id="${site.id}"]`)).toHaveCount(1);
-      await expect(page.locator(`#essentials [data-site-id="${site.id}"]`)).toHaveCount(0);
-      await expect(page.locator(`#websites [data-site-id="${site.id}"]`)).toHaveCount(0);
+    await expect(page.locator('#websites .section-number')).toHaveText('03');
+    await expect(page.locator('#websites .website-card')).toHaveCount(
+      expectedSiteCount - essentialSites.length,
+    );
+    for (const id of formerDailyIds) {
+      await expect(page.locator(`#websites [data-site-id="${id}"]`)).toHaveAttribute(
+        'data-tier',
+        'editor',
+      );
     }
     for (const site of essentialSites) {
       await expect(page.locator(`#essentials [data-site-id="${site.id}"]`)).toHaveCount(1);
@@ -485,7 +509,6 @@ test.describe('PoE2.page Astro + Sveltia CMS interactive acceptance', () => {
     // 4. Search filter + reset — default groups restore on reset
     await page.locator('#btn-reset-filters').click();
     await expect(page.locator('#filter-feedback')).toBeHidden();
-    await expect(page.locator('#daily-picks .website-card')).toHaveCount(dailySites.length);
     await expect(page.locator('#essentials .website-card')).toHaveCount(essentialSites.length);
     await expect(page.locator('#directory-panel .website-card')).toHaveCount(expectedSiteCount);
 

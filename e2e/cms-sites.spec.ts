@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import sites from '../src/data/sites.json' with { type: 'json' };
-import { ratingScore } from '../src/scripts/rating.ts';
+import { siteTiers, tierLabels } from '../src/scripts/tiers.ts';
 
 import { localData, openLocalEditor } from './helpers/cms';
 test('publishes a sorted selection in one local file write', async ({
@@ -17,7 +17,7 @@ test('publishes a sorted selection in one local file write', async ({
   await expect(rows).toHaveCount(hidden.length);
   for (const [column, values] of [
     ['完整网址', hidden.map((s) => s.url)],
-    ['评分（十分制）', hidden.map((s) => ratingScore(s.rating))],
+    ['推荐档位', hidden.map((s) => s.tier)],
   ] as const) {
     const header = grid.getByRole('columnheader', { name: new RegExp(column) });
     for (let direction = 0; direction < 2; direction++) {
@@ -40,10 +40,9 @@ test('publishes a sorted selection in one local file write', async ({
   expect(JSON.parse(original)).toEqual(sites);
   const selected = [hidden[0], hidden[2]];
   await expect(
-    grid
-      .getByRole('row', { name: selected[0].title, exact: true })
-      .locator('[data-key="cmsScore"]'),
-  ).toHaveText(String(ratingScore(selected[0].rating)));
+    grid.getByRole('row', { name: selected[0].title, exact: true }).locator('[data-key="tier"]'),
+  ).toHaveText(tierLabels[selected[0].tier as keyof typeof tierLabels]);
+  await expect(grid.getByRole('columnheader', { name: /评分|十分制/ })).toHaveCount(0);
   for (const site of selected)
     await grid.getByRole('row', { name: site.title, exact: true }).getByRole('checkbox').click();
   const publish = page.getByRole('button', { name: '公开所选（2）' });
@@ -133,21 +132,26 @@ test('edits and reorders native website entries in an isolated local repository'
   await expect(page.frameLocator('iframe').locator('.website-card h3')).toHaveText(title);
   // Nested controls are mounted lazily as they enter the editor's scrollport.
   await page.setViewportSize({ width: 1520, height: 2200 });
+  await expect(page.getByLabel(/用途匹配度|可信度|便利度/)).toHaveCount(0);
   await page
-    .getByRole('group', { name: /编辑初评/ })
+    .getByRole('group', { name: /一句话点评/ })
     .getByRole('button', { name: 'Expand' })
     .click();
-  const fit = page.getByLabel('用途匹配度', { exact: true });
-  await fit.fill('');
+  const note = page.getByRole('textbox', { name: '点评', exact: true });
+  await note.fill('');
   await page.getByRole('button', { name: 'Save', exact: true }).click();
-  await expect(fit).toHaveAttribute('aria-invalid', 'true');
+  await expect(note).toHaveAttribute('aria-invalid', 'true');
   expect(JSON.parse(await localData(page, 'sites.json'))).toEqual(sites);
-  await fit.fill('4');
-  const updatedRating = { ...first.rating, fit: 4 };
-  await expect(page.frameLocator('iframe').locator('.site-rating')).toHaveAttribute(
-    'aria-label',
-    '编辑评分 ' + ratingScore(updatedRating),
-  );
+  const updatedRating = { ...first.rating, note: '本地预览点评' };
+  await note.fill(updatedRating.note);
+  const tier = siteTiers.find((t) => t !== first.tier)!;
+  await page
+    .getByRole('radiogroup', { name: /推荐档位/ })
+    .getByRole('radio', { name: tierLabels[tier], exact: true })
+    .click();
+  const preview = page.frameLocator('iframe').locator('.site-tier');
+  await expect(preview).toHaveAttribute('data-tier', tier);
+  await expect(preview.locator('.tier-hint-note')).toHaveText(updatedRating.note);
   await page.setViewportSize({ width: 1520, height: 960 });
   await page.screenshot({ path: testInfo.outputPath('site-preview.png') });
 
@@ -155,7 +159,7 @@ test('edits and reorders native website entries in an isolated local repository'
   const external = await page.context().newPage();
   await external.goto('/');
   const meta = JSON.parse(files['src/data/navigation.json']);
-  meta.dailyPicksLabel = '3/10';
+  meta.categories[0].name += '（外部）';
   const metadata = JSON.stringify(meta);
   await localData(external, 'navigation.json', metadata);
 
@@ -163,12 +167,14 @@ test('edits and reorders native website entries in an isolated local repository'
   await save.click();
   const saved = async () => JSON.parse(await localData(page, 'sites.json'));
   expected.find((s) => s.id === first.id)!.title = title;
+  // The retired ten-point levels stay in the data untouched by the hidden widgets.
   expected.find((s) => s.id === first.id)!.rating = updatedRating;
+  expected.find((s) => s.id === first.id)!.tier = tier;
   await expect(filter).toBeVisible();
   await expect(async () => expect(await saved()).toEqual(expected)).toPass({ timeout: 5000 });
   await expect(
-    page.getByRole('row', { name: title, exact: true }).locator('[data-key="cmsScore"]'),
-  ).toHaveText(String(ratingScore(updatedRating)));
+    page.getByRole('row', { name: title, exact: true }).locator('[data-key="tier"]'),
+  ).toHaveText(tierLabels[tier]);
   await page.getByRole('row', { name: title, exact: true }).click();
   await page.getByRole('switch', { name: '隐藏此卡片' }).click();
   await save.click();
@@ -206,16 +212,13 @@ test('edits and reorders native website entries in an isolated local repository'
   expect(await localData(page, 'navigation.json')).toBe(metadata);
   expect(await localData(page, 'site-config.json')).toBe(files['src/data/site-config.json']);
   await page.getByRole('treeitem', { name: /^设置/ }).click();
-  await page.getByText('导航分类与推荐标注', { exact: true }).click();
-  const progress = page.getByRole('textbox', { name: /站长每日推荐进度标注/ });
-  await expect(progress).toHaveValue(meta.dailyPicksLabel);
-  await progress.fill('4/10');
-  await save.click();
-  await expect(page.getByRole('treeitem', { name: /^网站条目/ })).toBeVisible();
-  expect(JSON.parse(await localData(page, 'navigation.json'))).toEqual({
-    ...meta,
-    dailyPicksLabel: '4/10',
-  });
+  await page.getByText('导航分类', { exact: true }).click();
+  await expect(
+    page.getByText('分类列表（保留原 ID，勿随意重编号）', { exact: true }),
+  ).toBeVisible();
+  await expect(page.getByRole('textbox', { name: /站长每日推荐/ })).toHaveCount(0);
+  expect(JSON.parse(await localData(page, 'navigation.json'))).toEqual(meta);
+  await page.getByRole('button', { name: 'Cancel Editing' }).click();
   expect(await saved()).toEqual(expected);
   await page.getByRole('treeitem', { name: /^网站条目/ }).click();
   await page.getByRole('row', { name: expected[0].title, exact: true }).click();
@@ -228,37 +231,40 @@ test('edits and reorders native website entries in an isolated local repository'
   expect(await saved()).toEqual(expected);
 });
 
-test('a new local draft shows its own score only after saving', async ({ page, isMobile }) => {
+test('a new local draft shows its own tier only after saving', async ({ page, isMobile }) => {
   test.skip(isMobile, 'The CMS table is a desktop view.');
   await openLocalEditor(page);
   await page.setViewportSize({ width: 1600, height: 2300 });
-  const source = sites.find((site) => site.hidden && site.rating.fit)!;
+  const source = sites.find((site) => site.hidden && site.rating?.fit)!;
   await page.getByRole('row', { name: source.title, exact: true }).click();
   await page.getByRole('button', { name: /show editor options/i }).click();
   await page.getByRole('menuitem', { name: /duplicate/i }).click();
   await expect(page).toHaveURL(/new/);
   const title = source.title + ' (local draft)';
   await page.getByRole('textbox', { name: '网站名称' }).fill(title);
-  await page.getByRole('textbox', { name: /站点唯一 ID/ }).fill('local-score-draft');
-  const group = page.getByRole('group', { name: /编辑初评/ });
-  await group.getByRole('button', { name: 'Expand' }).click();
-  const fit = source.rating.fit === 1 ? 5 : 1;
-  await page.getByLabel('用途匹配度', { exact: true }).fill(String(fit));
-  const score = String(ratingScore({ ...source.rating, fit }));
-  await expect(page.frameLocator('iframe').locator('.site-rating')).toHaveAttribute(
-    'aria-label',
-    '编辑评分 ' + score,
+  await page.getByRole('textbox', { name: /站点唯一 ID/ }).fill('local-tier-draft');
+  const tier = source.tier === 'editor' ? 'backup' : 'editor';
+  await page
+    .getByRole('radiogroup', { name: /推荐档位/ })
+    .getByRole('radio', { name: tierLabels[tier], exact: true })
+    .click();
+  await expect(page.frameLocator('iframe').locator('.site-tier')).toHaveAttribute(
+    'data-tier',
+    tier,
   );
   expect(JSON.parse(await localData(page, 'sites.json'))).toEqual(sites);
   await page.getByRole('button', { name: 'Save', exact: true }).click();
   await expect(
-    page.getByRole('row', { name: title, exact: true }).locator('[data-key="cmsScore"]'),
-  ).toHaveText(score);
+    page.getByRole('row', { name: title, exact: true }).locator('[data-key="tier"]'),
+  ).toHaveText(tierLabels[tier]);
   const saved = JSON.parse(await localData(page, 'sites.json'));
-  expect(saved.filter((s: { id: string }) => s.id !== 'local-score-draft')).toEqual(sites);
-  expect(saved.find((s: { id: string }) => s.id === 'local-score-draft')).not.toHaveProperty(
-    'cmsScore',
-  );
+  expect(saved.filter((s: { id: string }) => s.id !== 'local-tier-draft')).toEqual(sites);
+  const draft = saved.find((s: { id: string }) => s.id === 'local-tier-draft');
+  expect(draft).not.toHaveProperty('cmsScore');
+  expect(draft.tier).toBe(tier);
+  // Existing entries keep their retired levels (see the edit test); a new entry starts
+  // without them because the hidden widgets only carry values already in the data.
+  expect(draft.rating).toEqual({ note: source.rating.note });
 });
 
 test('reorders matching sites in their original slots across searches and filters', async ({

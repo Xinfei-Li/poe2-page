@@ -29,6 +29,21 @@ export function tierRank(site: { tier?: unknown }): number {
   return siteTiers.indexOf(tierFor(site));
 }
 
+export type DirectoryOrder = 'tier' | 'editor';
+
+/** Stable tier order (high → low); ties keep the editor's array order. Personal links go last. */
+export function sortByTier<T extends { tier?: unknown; custom?: boolean }>(sites: T[]): T[] {
+  return sites
+    .map((site, index) => ({ site, index }))
+    .sort(
+      (a, b) =>
+        Number(Boolean(a.site.custom)) - Number(Boolean(b.site.custom)) ||
+        (a.site.custom ? 0 : tierRank(a.site) - tierRank(b.site)) ||
+        a.index - b.index,
+    )
+    .map(({ site }) => site);
+}
+
 // Line faces drawn on the same 24px grid as the earlier score face: a ring, two
 // eyes and a mouth. Each step down flattens the mouth so the order reads at a glance.
 const faceFeatures: Record<SiteTier, string> = {
@@ -44,5 +59,5 @@ const faceFeatures: Record<SiteTier, string> = {
 };
 
 export function tierFace(tier: SiteTier): string {
-  return `<svg class="tier-face" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/>${faceFeatures[tier]}</svg>`;
+  return `<svg class="tier-face" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/>${faceFeatures[tier]}</svg>`;
 }

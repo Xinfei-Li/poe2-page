@@ -631,6 +631,9 @@ svg {
   color: #c3b79b;
   font-size: 12px;
 }
+.website-copy .is-clipped {
+  display: none;
+}
 .website-features li::before {
   content: '·';
   margin-right: 5px;
@@ -752,8 +755,8 @@ svg {
 }
 .tier-face {
   flex: none;
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
 }
 .site-tier[data-tier='editor'] {
   --tier-ink: #ecd08f;
@@ -765,7 +768,12 @@ svg {
   background: #c9a9601a;
 }
 .site-tier[data-tier='first'] {
-  --tier-ink: #e6dab9;
+  --tier-ink: #e8d7ad;
+}
+.site-tier[data-tier='first'] .tier-label {
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: #e8d7ad14;
 }
 .site-tier[data-tier='backup'] {
   --tier-ink: #a9a291;
@@ -781,6 +789,10 @@ svg {
 }
 .website-card[data-tier='first'] {
   border-color: #c2a46c7a;
+}
+.website-card[data-tier='first']::before,
+.website-card[data-tier='first']::after {
+  border-color: #d6bc85;
 }
 .website-card[data-tier='backup'] .website-copy h3 {
   color: color-mix(in srgb, var(--site-accent) 78%, #8d8879);
@@ -1287,6 +1299,11 @@ svg {
   }
   [data-card-size='small'] .tier-hint {
     max-width: min(240px, calc(50vw - 52px));
+  }
+  /* Two-column small cards have no room for the tier name beside the badges; the face
+     keeps the tier colour and the name stays in the accessible label and the hint. */
+  [data-card-size='small'] .tier-label {
+    display: none;
   }
   [data-card-size='small'] .website-link {
     display: block;

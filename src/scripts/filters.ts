@@ -1,6 +1,6 @@
 import { topicGroupFor, type TopicGroup } from './topics.ts';
 import { primaryPurposeFor } from './purposes.ts';
-import { tierRank } from './tiers.ts';
+import { sortByTier, type DirectoryOrder } from './tiers.ts';
 import {
   serverScopeLabels,
   topicLabels,
@@ -88,25 +88,13 @@ export function buildDirectorySections(
   catalog: CatalogSite[],
   personalWebsites: Website[],
   favoriteIds: string[],
-  options: { sortByRating?: boolean; groupDefault?: boolean } = {},
+  options: { order?: DirectoryOrder; groupDefault?: boolean } = {},
 ): DirectorySection[] {
-  const { groupDefault = true } = options;
-  const publicSites = catalog.filter(isPublicCatalogSite);
+  const { groupDefault = true, order = 'tier' } = options;
+  const listed = catalog.filter(isPublicCatalogSite);
+  // Default order is by tier within every section; favorites always keep the user's order.
+  const publicSites = order === 'tier' ? sortByTier(listed) : listed;
   const allWebsites: Website[] = [...publicSites, ...personalWebsites];
-  if (options.sortByRating) {
-    return [
-      {
-        id: 'websites',
-        title: '按推荐档位排序',
-        number: '01',
-        sites: allWebsites.sort(
-          (a, b) =>
-            Number(Boolean(a.custom)) - Number(Boolean(b.custom)) || tierRank(a) - tierRank(b),
-        ),
-        empty: '暂无网站。',
-      },
-    ];
-  }
   const favorites = favoriteIds.flatMap((id) => {
     const found = allWebsites.find((site) => site.id === id);
     return found ? [found] : [];

@@ -1,12 +1,12 @@
 import { test, expect } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
-import { ratingLabel } from '../src/scripts/rating.ts';
 import sites from '../src/data/sites.json' with { type: 'json' };
+import { siteTiers, tierLabels } from '../src/scripts/tiers.ts';
 
 for (const upgrade of [false, true])
   test(
-    'GitHub catalog shows each score after ' +
+    'GitHub catalog shows each tier after ' +
       (upgrade ? 'a cached client upgrade' : 'a cold start'),
     async ({ page, context, baseURL, isMobile }, info) => {
       test.skip(isMobile, 'The CMS table is a desktop view.');
@@ -17,7 +17,7 @@ for (const upgrade of [false, true])
         console.log('CMS script error:', error.message);
       });
       // Replay a client that used the built-in JSON reader and cached the raw parsed
-      // array before the score column existed. Retain its real IndexedDB on reload.
+      // array before the tier column existed. Retain its real IndexedDB on reload.
       let legacy = upgrade;
       if (upgrade) {
         await context.route('**/admin/vendor/sveltia-cms.js*', async (route) =>
@@ -121,16 +121,18 @@ for (const upgrade of [false, true])
         const rendered = await rows.evaluateAll((rs) =>
           rs.map((r) => [
             r.getAttribute('aria-label'),
-            (r.querySelector('[data-key="cmsScore"]') as HTMLElement).innerText.trim(),
+            (r.querySelector('[data-key="tier"]') as HTMLElement).innerText.trim(),
           ]),
         );
         expect(Object.fromEntries(rendered)).toEqual(
-          Object.fromEntries(entries.map((s) => [s.title, ratingLabel(s.rating)])),
+          Object.fromEntries(
+            entries.map((s) => [s.title, tierLabels[s.tier as keyof typeof tierLabels]]),
+          ),
         );
+        expect(await grid.locator('[data-key="cmsScore"]').count()).toBe(0);
       };
       if (upgrade) {
         await expect(rows).toHaveCount(sites.filter((s) => s.hidden).length);
-        await expect(rows.first().locator('[data-key="cmsScore"]')).toHaveText('');
         const before = blobReads;
         legacy = false;
         await page.reload();
@@ -140,17 +142,20 @@ for (const upgrade of [false, true])
       await toggle('只看隐藏');
       await verify(sites);
       await page.setViewportSize({ width: 1680, height: 960 });
-      await page.screenshot({ path: info.outputPath('github-catalog-scores.png') });
+      await page.screenshot({ path: info.outputPath('github-catalog-tiers.png') });
       await page.setViewportSize({ width: 1680, height: 6000 });
-      const score = grid.getByRole('columnheader', { name: /评分/ });
+      await expect(grid.getByRole('columnheader', { name: /评分|十分制/ })).toHaveCount(0);
+      const column = grid.getByRole('columnheader', { name: /推荐档位/ });
       for (let click = 0; click < 2; click++) {
-        await score.click();
+        await column.click();
         await verify(sites);
-        const values = (await rows.locator('[data-key="cmsScore"]').allInnerTexts())
-          .filter((v) => v !== '待核验')
-          .map(Number);
-        const direction = (await score.getAttribute('aria-sort')) === 'ascending' ? 1 : -1;
-        expect(values).toEqual([...values].sort((a, b) => direction * (a - b)));
+        // The cell shows the label; Sveltia sorts a select column by its stored value.
+        const values = (await rows.locator('[data-key="tier"]').allInnerTexts()).map(
+          (label) => siteTiers.find((tier) => tierLabels[tier] === label.trim())!,
+        );
+        expect(values.every(Boolean)).toBe(true);
+        const direction = (await column.getAttribute('aria-sort')) === 'ascending' ? 1 : -1;
+        expect(values).toEqual([...values].sort((a, b) => direction * a.localeCompare(b)));
       }
       await toggle('只看公开');
       await verify(sites.filter((s) => !s.hidden));
