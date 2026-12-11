@@ -56,7 +56,8 @@ const statusBadgeCount =
       }
     </span>
   </a>
-  <div class="card-footer">
+  <a class="card-footer" href={site.url} target="_blank" rel="noopener noreferrer">
+    <span class="sr-only">访问 {site.title}：</span>
     <Fragment set:html={renderRating(site.rating)} />
     <span class="card-badges">
       {
@@ -64,7 +65,6 @@ const statusBadgeCount =
           <span
             class="status-badge proxy-badge badge-tip"
             role="img"
-            tabindex="0"
             data-tooltip={BADGE_HINTS.proxy}
             aria-label={BADGE_HINTS.proxy}
           >
@@ -80,7 +80,6 @@ const statusBadgeCount =
           <span
             class="status-badge download-badge badge-tip"
             role="img"
-            tabindex="0"
             data-tooltip={BADGE_HINTS.download}
             aria-label={BADGE_HINTS.download}
           >
@@ -97,7 +96,6 @@ const statusBadgeCount =
           <span
             class="status-badge paid-badge badge-tip"
             role="img"
-            tabindex="0"
             data-tooltip={BADGE_HINTS.paid}
             aria-label={BADGE_HINTS.paid}
           >
@@ -111,14 +109,14 @@ const statusBadgeCount =
       }
       <span
         class="language-badge badge-tip"
-        tabindex="0"
+        role="img"
         data-tooltip={langHint}
         aria-label={langHint}
       >
         {langLabel}
       </span>
     </span>
-  </div>
+  </a>
   <div class="website-actions">
     <button
       type="button"

@@ -637,7 +637,7 @@ svg {
   color: var(--site-accent);
 }
 
-/* Top-right badges: optional status icons (proxy / download / paid) + language badge. */
+/* Footer link: rating, optional status icons (proxy / download / paid), and language. */
 .card-footer {
   display: flex;
   align-items: center;
@@ -662,7 +662,7 @@ svg {
   height: 22px;
   border-radius: 4px;
   pointer-events: auto;
-  cursor: help;
+  cursor: pointer;
   transition:
     background-color 0.15s,
     color 0.15s;
@@ -690,12 +690,11 @@ svg {
   font-size: 13px;
   font-weight: 400;
   color: #f3dca4;
-  cursor: help;
+  cursor: pointer;
   pointer-events: auto;
   white-space: nowrap;
 }
-.language-badge:focus-visible,
-.site-rating:focus-visible {
+.card-footer:focus-visible {
   outline: 2px solid #e5c686;
   outline-offset: 2px;
 }
@@ -750,7 +749,7 @@ svg {
   background: transparent;
   border: 0;
   padding: 0;
-  cursor: help;
+  cursor: pointer;
 }
 .rating-hint {
   display: none;
@@ -777,7 +776,7 @@ svg {
 .rating-stars {
   color: #ebcf90;
 }
-.site-rating:focus .rating-hint {
+.card-footer:focus .rating-hint {
   display: block;
 }
 @media (hover: hover) {
