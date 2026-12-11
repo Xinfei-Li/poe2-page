@@ -1079,7 +1079,7 @@
       "database"
     ],
     "rating": {
-      "note": "分享页的《流放2野兽档案》标为 0.5 版，注明取数 PoE2DB；可按精魂、首领与词缀筛选，表中列出伤害、生命和抗性。词缀档位含作者判断。"
+      "note": "WorkBuddy 分享页现显示“Document deleted”，作者已删除文档，链接失效。"
     },
     "tier": "good",
     "mark": "兽",
@@ -1089,8 +1089,9 @@
     ],
     "section": "websites",
     "position": 37,
-    "hidden": false,
-    "primaryPurpose": "guides"
+    "hidden": true,
+    "primaryPurpose": "guides",
+    "checkedAt": "2026-12-11"
   },
   {
     "id": "pob2",
@@ -1562,7 +1563,7 @@
     "id": "poe2-ninja-builds",
     "title": "poe2.ninja Builds",
     "url": "https://poe2.ninja/builds",
-    "description": "构筑查询入口返回 403，与 poe.ninja 的关系待核实。",
+    "description": "原网址现跳转到 poe.ninja 的 PoE2 构筑页，与 poe.ninja 条目重复。",
     "language": "en",
     "category": "BD",
     "serverScope": "global",
@@ -1702,7 +1703,7 @@
     "title": "暗黑核 POE2",
     "hidden": false,
     "url": "https://www.d2core.com/poe2",
-    "description": "暗黑核的 POE2 构筑入口返回 404。",
+    "description": "暗黑核的 POE2 中文社区，含构筑、模拟器与数据库。",
     "language": "zh-Hans",
     "category": "BD",
     "serverScope": "universal",
@@ -1710,7 +1711,7 @@
       "build-ref"
     ],
     "rating": {
-      "note": "原 /poe2 与带尾斜杠路径均返回 404。暗黑核首页仍加载二代新闻、BD 与规划器路由；需要从首页另找入口。"
+      "note": "/poe2 页面可正常打开，为流放之路2 首页：列出热门构筑、最新资讯与社区帖，并提供模拟器、升华天赋及物品、宝石等数据库入口。"
     },
     "tier": "backup",
     "mark": "核",
@@ -1853,8 +1854,8 @@
   {
     "id": "divine-view",
     "title": "Divine View",
-    "url": "https://divineview.app/",
-    "description": "原网址现转至 PoB Redux 构筑规划工具。",
+    "url": "https://pobredux.com/",
+    "description": "基于 PoB 计算引擎的 PoE1／PoE2 桌面配装工具。",
     "language": "en",
     "category": "BD",
     "serverScope": "universal",
@@ -1866,7 +1867,7 @@
     "position": 71,
     "hidden": true,
     "rating": {
-      "note": "原域名现在跳到 PoB Redux，首页提供 Windows、macOS、Linux 下载，说明使用 PoB 引擎并能打开原有构筑；当前入口用途已转为桌面配装。"
+      "note": "原 divineview.app 现跳到 PoB Redux。首页提供 Windows、macOS、Linux 下载，说明沿用 Path of Building Community 计算代码、可打开已有 PoB 构筑，另加天赋点收益排序与装备优化。"
     },
     "tier": "backup",
     "primaryPurpose": "character",
