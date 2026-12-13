@@ -1,7 +1,9 @@
 import { primaryPurposeFor, topicGroups } from './purposes.ts';
+import { isBanRiskSite } from './ban-risk.ts';
 
 Object.assign(window, {
   primaryPurposeFor,
+  isBanRiskSite,
   sitePurposeGroups: topicGroups,
   groupSitePurposes(groups: { name: string; entries: unknown[] }[]) {
     return topicGroups.flatMap((purpose) => {

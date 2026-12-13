@@ -3,9 +3,10 @@ import { mkdirSync } from 'node:fs';
 import path from 'node:path';
 import rawNav from '../src/data/catalog.ts';
 import { topicGroups } from '../src/scripts/topics.ts';
+import { isBanRiskSite } from '../src/scripts/ban-risk.ts';
 import { expectSiteNavigation } from './site-navigation';
 
-const sites = rawNav.sites.filter((site) => !site.hidden);
+const sites = rawNav.sites.filter((site) => !site.hidden && !isBanRiskSite(site));
 const recommended = sites.filter((site) => site.tier === 'editor');
 const shots = path.resolve('.local/filter-redesign');
 mkdirSync(shots, { recursive: true });
@@ -40,7 +41,9 @@ test('keeps direct filters in two mobile rows and puts all secondary controls in
   }));
   expect(iconSize.width).toBeCloseTo(iconSize.fontSize * 1.5);
   for (const group of topicGroups) {
-    await expect(page.getByRole('button', { name: group.label, exact: true })).toBeVisible();
+    const button = page.getByRole('button', { name: group.label, exact: true });
+    if (group.key === 'ban-risk') await expect(button).toBeHidden();
+    else await expect(button).toBeVisible();
   }
   const filters = page.locator('.navigation-filters');
   if (isMobile) expect((await filters.boundingBox())!.height).toBeLessThanOrEqual(100);

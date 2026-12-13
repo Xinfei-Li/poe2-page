@@ -69,7 +69,7 @@ movePurpose.onclick = async () => {
     }
     const original = items.map(writeSite);
     expectedPublication = canonicalSites(
-      original.map((site) => (ids.has(site.id) ? { ...site, primaryPurpose } : site)),
+      original.map((site) => (ids.has(site.id) ? writeSite({ ...site, primaryPurpose }) : site)),
     );
     purposeBusy = true;
     renderPurposeActions();

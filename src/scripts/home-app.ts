@@ -2,6 +2,7 @@ import { topicLinkTarget } from './topics.ts';
 import { initFilterControls } from './filter-controls.ts';
 import { renderCardHtml } from './card-view.ts';
 import { purposeSections } from './purposes.ts';
+import { isBanRiskSite } from './ban-risk.ts';
 import { escapeHtml } from './html.ts';
 import type { DirectoryOrder } from './tiers.ts';
 import { fitCards, watchCardFit } from './card-fit.ts';
@@ -38,6 +39,7 @@ export function initHomeApp(): void {
   }
 
   const filters = { ...defaultFilters };
+  const hasBanRiskSites = [...catalog, ...prefs.websites].some(isBanRiskSite);
   const expandedPurposes = new Set<string>();
 
   // Retired topic ids from old links resolve to their successor (or whole group).
@@ -78,6 +80,20 @@ export function initHomeApp(): void {
   }
 
   function renderDirectory(): void {
+    filters.showBanRisk = hasBanRiskSites && prefs.showBanRisk === true;
+    if (!filters.showBanRisk && filters.group === 'ban-risk') {
+      filters.group = 'all';
+      filters.topic = 'all';
+    }
+    const riskToggle = document.querySelector<HTMLInputElement>('#show-ban-risk');
+    if (riskToggle) riskToggle.checked = filters.showBanRisk;
+    const riskSetting = document.getElementById('ban-risk-setting');
+    if (riskSetting) riskSetting.hidden = !hasBanRiskSites;
+    const riskGroup = document.querySelector<HTMLElement>('[data-group-filter="ban-risk"]');
+    if (riskGroup) riskGroup.hidden = !filters.showBanRisk;
+    const riskNotice = document.getElementById('ban-risk-notice');
+    if (riskNotice)
+      riskNotice.hidden = !filters.showBanRisk || prefs.banRiskWarningDismissed === true;
     applyCardSize(prefs.size);
 
     const noticeEl = document.getElementById('storage-notice');
@@ -94,6 +110,7 @@ export function initHomeApp(): void {
     const sections = buildDirectorySections(catalog, prefs.websites, prefs.favorites, {
       order,
       groupDefault: !hasActiveFilter,
+      showBanRisk: filters.showBanRisk,
     });
     const panel = document.getElementById('directory-panel');
     if (!panel) return;
@@ -157,6 +174,15 @@ export function initHomeApp(): void {
     syncFilterControls(eligible, totalMatched, order);
     fitCards(panel);
   }
+
+  document.getElementById('show-ban-risk')?.addEventListener('change', (event) => {
+    const showBanRisk = (event.currentTarget as HTMLInputElement).checked;
+    if (!showBanRisk && filters.group === 'ban-risk') syncTopicLink();
+    savePrefs({ ...prefs, showBanRisk });
+  });
+  document.getElementById('dismiss-ban-risk-notice')?.addEventListener('click', () => {
+    savePrefs({ ...prefs, banRiskWarningDismissed: true });
+  });
 
   // Event delegation for favorites & custom site deletion
   document.getElementById('directory-panel')?.addEventListener('click', (e) => {

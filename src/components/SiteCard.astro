@@ -9,6 +9,7 @@ import {
 } from '../scripts/types.ts';
 import { renderTier } from '../scripts/rating-view.ts';
 import { tierFor } from '../scripts/tiers.ts';
+import { isBanRiskSite } from '../scripts/ban-risk.ts';
 import { siteDomain } from '../scripts/filters.ts';
 import { renderNewSiteBadge } from '../scripts/site-dates.ts';
 
@@ -17,6 +18,8 @@ interface Props {
 }
 
 const { site } = Astro.props;
+const banRisk = isBanRiskSite(site);
+const linkRel = banRisk ? 'nofollow noopener noreferrer' : 'noopener noreferrer';
 const primaryTopic = site.topics?.[0];
 const scope = site.serverScope ?? 'unknown';
 const langLabel = languageLabels[site.language] ?? site.language;
@@ -31,13 +34,14 @@ const statusBadgeCount =
   class="website-card"
   data-site-id={site.id}
   data-topic={primaryTopic}
-  data-tier={tierFor(site)}
+  data-tier={banRisk ? undefined : tierFor(site)}
+  data-ban-risk={banRisk ? 'true' : undefined}
   data-needs-proxy={site.needsProxy ? 'true' : undefined}
   data-requires-download={site.requiresDownload ? 'true' : undefined}
   data-has-paid-features={site.hasPaidFeatures ? 'true' : undefined}
   data-badge-count={statusBadgeCount > 0 ? String(statusBadgeCount) : undefined}
 >
-  <a class="website-link" href={site.url} target="_blank" rel="noopener noreferrer">
+  <a class="website-link" href={site.url} target="_blank" rel={linkRel}>
     <span class="website-mark" aria-hidden="true">{site.mark}</span>
     <span class="website-copy">
       <h3>{site.title}</h3>
@@ -59,7 +63,7 @@ const statusBadgeCount =
       }
     </span>
   </a>
-  <a class="card-footer" href={site.url} target="_blank" rel="noopener noreferrer">
+  <a class="card-footer" href={site.url} target="_blank" rel={linkRel}>
     <span class="sr-only">访问 {site.title}：</span>
     <Fragment set:html={renderTier(site)} />
     <span class="card-badges">

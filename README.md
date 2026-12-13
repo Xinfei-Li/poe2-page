@@ -8,6 +8,8 @@ PoE2.page 流放之路 2（Path of Exile 2）玩家导航站，采用 Astro 7、
 - [GitHub Wiki](https://github.com/Xinfei-Li/poe2-page/wiki)：使用、开发、内容维护与发布说明。
 - 数据：目录与站点配置存放在 `src/data/*.json`。新增站点填写加入日期（`addedAt`，后台默认当天），后台表格可查看日期并按新旧排序，含当天的 14 天内由访问者浏览器显示 NEW。每次构建前都会完整校验，坏数据不会上线。每周的[死链周报](https://github.com/Xinfei-Li/poe2-page/issues?q=is%3Aissue+in%3Atitle+%E6%AD%BB%E9%93%BE%E5%91%A8%E6%8A%A5)列出失效链接，详见[站长管理](https://github.com/Xinfei-Li/poe2-page/wiki/Administration)。
 
+「封号风险」分类默认隐藏，仅在「更多」底部主动开启后显示，不参与推荐档位；收录须经站长批准，规则见[站长管理](https://github.com/Xinfei-Li/poe2-page/wiki/Administration)。
+
 ## 本地开发与检查
 
 要求 Node.js 24（详见 `.node-version`）。

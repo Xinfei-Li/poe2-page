@@ -6,6 +6,7 @@ import {
   migratePrimaryPurpose,
 } from '../scripts/purposes.ts';
 import type { TopicGroup } from '../scripts/topics.ts';
+import { isBanRiskSite } from '../scripts/ban-risk.ts';
 export const NAVIGATION_SCHEMA_VERSION = 1 as const;
 export const NAVIGATION_STORAGE_KEY = 'poe2.page.navigation.v1' as const;
 export const NAVIGATION_BACKUP_FORMAT = 'poe2.page.navigation' as const;
@@ -369,6 +370,7 @@ export function validateNavigationSite(value: unknown): NavigationSite | null {
   )
     return null;
   const primaryPurpose = migratePrimaryPurpose(body.primaryPurpose, topics ?? []);
+  const banRisk = isBanRiskSite({ primaryPurpose, topics });
   let homeGroup: HomeGroup | undefined;
   if (body.homeGroup !== undefined && body.homeGroup !== null && body.homeGroup !== '') {
     if (
@@ -419,7 +421,7 @@ export function validateNavigationSite(value: unknown): NavigationSite | null {
     category,
     mark,
     ...(rating ? { rating } : {}),
-    ...(tier ? { tier } : {}),
+    ...(tier && !banRisk ? { tier } : {}),
     ...(authorLabel !== undefined ? { authorLabel } : {}),
     ...(features !== undefined ? { features } : {}),
     ...(serverScope !== undefined ? { serverScope } : {}),
@@ -428,7 +430,7 @@ export function validateNavigationSite(value: unknown): NavigationSite | null {
     section: body.section,
     position: position as number,
     hidden,
-    ...(homeGroup ? { homeGroup } : {}),
+    ...(homeGroup && !banRisk ? { homeGroup } : {}),
     ...(needsProxy ? { needsProxy } : {}),
     ...(requiresDownload ? { requiresDownload } : {}),
     ...(hasPaidFeatures ? { hasPaidFeatures } : {}),

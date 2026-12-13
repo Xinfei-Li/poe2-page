@@ -15,10 +15,12 @@ import {
   tierMeanings,
 } from '../src/scripts/tiers.ts';
 import { validateNavigationSite } from '../src/server/navigation-schema.ts';
+import { isBanRiskSite } from '../src/scripts/ban-risk.ts';
 
-test('every catalog entry, hidden or public, has an explicit tier and a one-line note', () => {
+test('every catalog entry has its required tier policy and a one-line note', () => {
   for (const site of nav.sites) {
-    assert.ok(siteTiers.includes(site.tier), site.id);
+    if (isBanRiskSite(site)) assert.equal('tier' in site, false, site.id);
+    else assert.ok(siteTiers.includes(site.tier), site.id);
     if (site.rating) assert.ok(site.rating.note.trim(), site.id);
   }
   assert.ok(!nav.sites.some((site) => site.homeGroup === 'daily'));

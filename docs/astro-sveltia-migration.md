@@ -34,6 +34,7 @@
   - 存储键：`poe2.page.navigation.v1`
   - 存档版本：`version: 1`，保留卡片尺寸、收藏 ID 与旧版个人网站的读取和持久化；隐藏公共站点的收藏 ID 仍保留在存档中，但不显示在目录。
   - 旧版 JSON 备份导入／导出界面及其未使用的辅助函数已退役。
+  - 可选布尔字段 `showBanRisk` 与 `banRiskWarningDismissed` 分别保存风险目录开关、提示关闭状态，仅严格的 `true` 生效；旧存档缺省均为关闭。风险条目仅按 `primaryPurpose: "ban-risk"`（或兼容的首个主题）分类，不引入第二套公开数据源。
 - **已落盘的线上 D1 覆盖迁移（非默认 seed）**：
   - 线上 `https://poe2.page/api/navigation/catalog` 与只读核查 D1 `navigation_site_overrides` 一致：共 30 个公开有效站点（0 个隐藏公开站点），其中 29 项存在后台排序调整（`poe2db` 位于第 0 位），且 `usagi-deals`（`authorLabel: "作者 · 海绵宝宝爪巴儿"`）、`baicai-workshop`（`serverScope: "universal"`）、`filterblade`（`category: "工具"`）、`craft-of-exile`（`url: "https://www.craftofexile.com/?game=poe2"` + `features`）、`pob2`（`category: "工具"` + `features`）、`guigui-poe2-guide`（`serverScope: "universal"`）均完整保留。
   - 3 个已拆出工具（`tool-trade`、`tool-atlas`、`tool-leveling`）及墓碑记录（`tool-regex`）均已排除；无任何私人反馈、留言、会话或库备份入仓；旧 D1 `poe2-market` 原样留存不删。

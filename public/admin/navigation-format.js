@@ -11,6 +11,10 @@ function readSite(site) {
 }
 
 function writeSite({ cmsEmptyFields, cmsScore, ...site }) {
+  if (window.isBanRiskSite?.(site)) {
+    delete site.tier;
+    delete site.homeGroup;
+  }
   const original = (cmsEmptyFields ?? '').split(',');
   for (const flag of flags) {
     if (original.includes(flag) && site[flag] === false) delete site[flag];
