@@ -2386,5 +2386,127 @@
     "position": 64,
     "primaryPurpose": "character",
     "addedAt": "2024-12-06"
+  },
+  {
+    "id": "mypoe",
+    "title": "MyPoe 简繁技能",
+    "url": "https://www.mypoe.cn/?page=skills",
+    "description": "技能与辅助宝石的简繁名称对照",
+    "language": "zh-Hans-Hant",
+    "category": "技能",
+    "serverScope": "universal",
+    "topics": [
+      "database"
+    ],
+    "primaryPurpose": "guides",
+    "tier": "good",
+    "mark": "MP",
+    "features": [
+      "简繁对照",
+      "技能宝石",
+      "名称复制"
+    ],
+    "rating": {
+      "note": "技能、辅助与精神宝石可查简繁名称并复制，适合对照中文攻略。"
+    },
+    "hidden": false,
+    "section": "websites",
+    "position": 92,
+    "requiresDownload": false,
+    "checkedAt": "2026-12-13",
+    "addedAt": "2026-12-13",
+    "hasPaidFeatures": false
+  },
+  {
+    "id": "vaal-tools",
+    "title": "vaal.tools",
+    "url": "https://vaal.tools/",
+    "description": "装备、技能、词缀与机制的英文数据库",
+    "language": "en",
+    "category": "数据库",
+    "serverScope": "global",
+    "topics": [
+      "database",
+      "mechanics",
+      "passives"
+    ],
+    "primaryPurpose": "guides",
+    "tier": "good",
+    "mark": "VT",
+    "features": [
+      "物品词缀",
+      "技能资料",
+      "机制查询"
+    ],
+    "rating": {
+      "note": "英文条目覆盖物品、技能与机制，并列出版本改动，适合与其他资料交叉查阅。"
+    },
+    "hidden": false,
+    "section": "websites",
+    "position": 93,
+    "requiresDownload": false,
+    "checkedAt": "2026-12-13",
+    "addedAt": "2026-12-13",
+    "hasPaidFeatures": false
+  },
+  {
+    "id": "poe-mvp",
+    "title": "PoE MVP",
+    "url": "https://poemvp.com/",
+    "description": "根据 PoB 角色代码比较装备与技能升级",
+    "language": "zh-Hans-en",
+    "category": "在线工具",
+    "serverScope": "global",
+    "topics": [
+      "pob"
+    ],
+    "primaryPurpose": "character",
+    "tier": "backup",
+    "mark": "MV",
+    "features": [
+      "升级建议",
+      "装备比较",
+      "PoB 模拟"
+    ],
+    "rating": {
+      "note": "按角色模拟装备、宝石与天赋升级，仍处早期版本，重要改动需在 PoB 复核。"
+    },
+    "hidden": false,
+    "section": "websites",
+    "position": 94,
+    "requiresDownload": false,
+    "checkedAt": "2026-12-13",
+    "addedAt": "2026-12-13",
+    "hasPaidFeatures": false
+  },
+  {
+    "id": "poe2way-act-guide",
+    "title": "POE2WAY 章节攻略",
+    "url": "https://www.poe2way.com/act-guide/zh-Hant?act=1",
+    "description": "繁中剧情路线、任务奖励与首领提示",
+    "language": "zh-Hant-en",
+    "category": "攻略",
+    "serverScope": "universal",
+    "topics": [
+      "campaign"
+    ],
+    "primaryPurpose": "guides",
+    "tier": "backup",
+    "mark": "PW",
+    "features": [
+      "章节路线",
+      "任务奖励",
+      "首领提示"
+    ],
+    "hasPaidFeatures": true,
+    "rating": {
+      "note": "繁中流程列出任务与奖励，需从章节导航进入正文，部分提示仍标注旧版依据。"
+    },
+    "hidden": false,
+    "section": "websites",
+    "position": 95,
+    "requiresDownload": false,
+    "checkedAt": "2026-12-13",
+    "addedAt": "2026-12-13"
   }
 ]
