@@ -5,6 +5,7 @@ import { purposeSections } from './purposes.ts';
 import { escapeHtml } from './html.ts';
 import type { DirectoryOrder } from './tiers.ts';
 import { fitCards, watchCardFit } from './card-fit.ts';
+import { watchNewSiteBadges } from './site-dates.ts';
 import { type CardSize, type CatalogSite } from './types.ts';
 import {
   STORAGE_KEY,
@@ -272,6 +273,7 @@ export function initHomeApp(): void {
 
   renderDirectory();
   watchCardFit(document.getElementById('directory-panel')!);
+  watchNewSiteBadges(document.getElementById('directory-panel')!);
 }
 
 initHomeApp();

@@ -1,4 +1,5 @@
 import { retiredRatingKeys, type EditorialRating } from '../scripts/rating.ts';
+import { isCalendarDate } from '../scripts/site-dates.ts';
 import {
   isLegacyPrimaryPurpose,
   isPrimaryPurpose,
@@ -77,6 +78,8 @@ export interface NavigationSite {
   hasPaidFeatures?: boolean;
   /** 站长最后人工核验该条目的日期（YYYY-MM-DD），暂不在页面显示。 */
   checkedAt?: string;
+  /** 首次加入目录的日期（YYYY-MM-DD）。 */
+  addedAt?: string;
 }
 
 export interface NavigationDocument {
@@ -135,6 +138,7 @@ const allowedSiteKeys = new Set([
   'requiresDownload',
   'hasPaidFeatures',
   'checkedAt',
+  'addedAt',
   // Retired in 2026-12: still accepted from old D1 exports and CMS drafts, then dropped.
   'artwork',
 ]);
@@ -246,9 +250,7 @@ export function catalogWebsiteUrl(value: unknown): string | null {
 
 /** A real calendar date written as YYYY-MM-DD. */
 export function isCheckedAtDate(value: unknown): value is string {
-  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
-  const date = new Date(`${value}T00:00:00Z`);
-  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
+  return isCalendarDate(value);
 }
 
 function cleanText(value: unknown, max: number, allowEmpty = false): string | null {
@@ -402,6 +404,12 @@ export function validateNavigationSite(value: unknown): NavigationSite | null {
     checkedAt = body.checkedAt;
   }
 
+  let addedAt: string | undefined;
+  if (body.addedAt !== undefined && body.addedAt !== null && body.addedAt !== '') {
+    if (!isCalendarDate(body.addedAt)) return null;
+    addedAt = body.addedAt;
+  }
+
   return {
     id,
     title,
@@ -425,6 +433,7 @@ export function validateNavigationSite(value: unknown): NavigationSite | null {
     ...(requiresDownload ? { requiresDownload } : {}),
     ...(hasPaidFeatures ? { hasPaidFeatures } : {}),
     ...(checkedAt ? { checkedAt } : {}),
+    ...(addedAt ? { addedAt } : {}),
   };
 }
 

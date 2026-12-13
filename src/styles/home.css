@@ -962,6 +962,7 @@ svg {
   right: 7px;
   top: 5px;
   display: flex;
+  align-items: center;
   gap: 2px;
   z-index: 2;
 }
@@ -973,6 +974,24 @@ svg {
 }
 .favorite-button.is-favorite svg {
   fill: currentColor;
+}
+
+/* Share the favorite row and fit within the title's existing action gutter. */
+.site-new-badge {
+  flex-shrink: 0;
+  padding: 0 2px;
+  border: 1px solid #a8c5b46b;
+  border-radius: 3px;
+  background: #162822;
+  color: #bad8c6;
+  font:
+    500 8px/12px Verdana,
+    sans-serif;
+  letter-spacing: 0.3px;
+  pointer-events: none;
+}
+.website-card:has(.site-new-badge:not([hidden])) .website-copy h3 {
+  padding-right: 60px;
 }
 
 /* Three card size tiers */
@@ -1380,6 +1399,9 @@ svg {
     grid-auto-rows: 11.75rem;
   }
   [data-card-size='small'] .website-copy h3 {
+    padding-right: 0;
+  }
+  [data-card-size='small'] .website-card:has(.site-new-badge:not([hidden])) .website-copy h3 {
     padding-right: 0;
   }
   [data-card-size='small'] .tier-hint {

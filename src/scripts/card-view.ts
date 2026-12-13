@@ -10,6 +10,7 @@ import { siteDomain } from './filters.ts';
 import { escapeHtml } from './html.ts';
 import { renderTier } from './rating-view.ts';
 import { tierFor } from './tiers.ts';
+import { renderNewSiteBadge } from './site-dates.ts';
 
 export function renderCardHtml(site: Website, isFavorite: boolean): string {
   const primaryTopic = site.topics?.[0] ?? '';
@@ -65,6 +66,7 @@ export function renderCardHtml(site: Website, isFavorite: boolean): string {
   <span class="card-badges">${proxyHtml}${downloadHtml}${paidHtml}<span class="language-badge badge-tip" role="img" data-tooltip="${escapeHtml(langHint)}" aria-label="${escapeHtml(langHint)}">${escapeHtml(langLabel)}</span></span></a>
   <div class="website-actions">
     ${removeBtn}
+    ${renderNewSiteBadge(site.addedAt, new Date())}
     <button type="button" class="icon-button favorite-button${isFavorite ? ' is-favorite' : ''}" data-toggle-fav="${escapeHtml(site.id)}" aria-pressed="${isFavorite ? 'true' : 'false'}" title="${isFavorite ? '取消收藏' : '加入收藏'}" aria-label="${isFavorite ? '取消收藏' : '收藏'} ${escapeHtml(site.title)}">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
         <polygon points="12 2.5 14.9 8.6 21.6 9.5 16.7 14.1 17.9 20.8 12 17.5 6.1 20.8 7.3 14.1 2.4 9.5 9.1 8.6 12 2.5"></polygon>
