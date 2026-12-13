@@ -46,8 +46,8 @@ test('drags in the ordinary list, persists positions, and opens only the title',
   [expected[0], expected[2]] = [expected[2], expected[0]];
   expected[0].position = 0;
   expected[2].position = 2;
-  await expect.poll(async () => JSON.parse(await localData(page, 'sites.json'))).toEqual(expected);
   await expect(page.getByText('排序已保存', { exact: true })).toBeVisible();
+  await expect.poll(async () => JSON.parse(await localData(page, 'sites.json'))).toEqual(expected);
   await page
     .getByRole('row', { name: 'Inline 2', exact: true })
     .click({ position: { x: 2, y: 2 } });
@@ -68,6 +68,59 @@ test('drags in the ordinary list, persists positions, and opens only the title',
   for (const name of ['inline-list', 'inline-dragged', 'inline-title-detail']) {
     await info.attach(name, { path: info.outputPath(name + '.png'), contentType: 'image/png' });
   }
+});
+
+test('reports success only after the local save has completed', async ({ page, isMobile }) => {
+  const catalog = sites.slice(0, 3).map((site, index) => ({
+    ...site,
+    id: 'durable-' + index,
+    title: 'Durable ' + index,
+    hidden: true,
+    position: 40 + index,
+  }));
+  await openLocalEditor(page, catalog);
+  if (isMobile) await page.getByRole('treeitem', { name: /^网站条目/ }).click();
+  await page.evaluate(() => {
+    const prototype = FileSystemFileHandle.prototype as FileSystemFileHandle & {
+      move(directory: FileSystemDirectoryHandle, name: string): Promise<void>;
+    };
+    const move = prototype.move;
+    prototype.move = async function (directory, name) {
+      if (name !== 'sites.json') return move.call(this, directory, name);
+      // Hold both sides of the real native write. This proves that the status
+      // waits for completion without replacing the filesystem or simulating it.
+      document.body.dataset.testSaveStage = 'staged';
+      await new Promise<void>((resolve) =>
+        document.addEventListener('test-continue-write', () => resolve(), { once: true }),
+      );
+      await move.call(this, directory, name);
+      document.body.dataset.testSaveStage = 'persisted';
+      await new Promise<void>((resolve) =>
+        document.addEventListener('test-complete-save', () => resolve(), { once: true }),
+      );
+    };
+  });
+  await page.getByRole('button', { name: '排序：Durable 1', exact: true }).press('ArrowUp');
+  const save = page.getByRole('button', { name: '保存排序', exact: true });
+  const success = page.getByText('排序已保存', { exact: true });
+  await save.click();
+  await expect(page.locator('body')).toHaveAttribute('data-test-save-stage', 'staged');
+  await expect(page.getByText('正在保存排序…', { exact: true })).toBeVisible();
+  await expect(save).toBeDisabled();
+  await expect(success).toHaveCount(0);
+  expect(JSON.parse(await localData(page, 'sites.json'))).toEqual(catalog);
+  await page.evaluate(() => document.dispatchEvent(new Event('test-continue-write')));
+  await expect(page.locator('body')).toHaveAttribute('data-test-save-stage', 'persisted');
+  const expected = structuredClone(catalog);
+  [expected[0], expected[1]] = [expected[1], expected[0]];
+  expected[0].position = 0;
+  expected[1].position = 1;
+  expect(JSON.parse(await localData(page, 'sites.json'))).toEqual(expected);
+  await expect(success).toHaveCount(0);
+  await expect(save).toBeDisabled();
+  await page.evaluate(() => document.dispatchEvent(new Event('test-complete-save')));
+  await expect(success).toBeVisible();
+  expect(JSON.parse(await localData(page, 'sites.json'))).toEqual(expected);
 });
 
 test('keeps grouped rows and rejects stale local saves', async ({ page, isMobile }) => {
@@ -102,6 +155,7 @@ test('keeps grouped rows and rejects stale local saves', async ({ page, isMobile
   [expected[0], expected[2]] = [expected[2], expected[0]];
   expected[0].position = 0;
   expected[2].position = 2;
+  await expect(page.getByText('排序已保存', { exact: true })).toBeVisible();
   await expect.poll(async () => JSON.parse(await localData(page, 'sites.json'))).toEqual(expected);
   await page.getByRole('button', { name: '排序：Group 0', exact: true }).press('ArrowUp');
   const external = await page.context().newPage();
@@ -219,6 +273,7 @@ test('touch handle reorders without opening the editor', async ({ page, context,
   [expected[0], expected[1]] = [expected[1], expected[0]];
   expected[0].position = 0;
   expected[1].position = 1;
+  await expect(page.getByText('排序已保存', { exact: true })).toBeVisible();
   await expect.poll(async () => JSON.parse(await localData(page, 'sites.json'))).toEqual(expected);
   await expect(page.getByRole('textbox', { name: '网站名称', exact: true })).toHaveCount(0);
 });

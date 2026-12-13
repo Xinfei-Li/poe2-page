@@ -225,6 +225,7 @@ test('CMS single and batch moves preserve unrelated records; group sorting persi
   [expected[0], expected[2]] = [expected[2], expected[0]];
   expected[0].position = 0;
   expected[2].position = 2;
+  await expect(page.getByText('排序已保存', { exact: true })).toBeVisible();
   await expect.poll(saved).toEqual(expected);
   await purpose.selectOption('all');
   await page.getByRole('button', { name: 'Group', exact: true }).click();

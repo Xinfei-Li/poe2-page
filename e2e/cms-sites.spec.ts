@@ -214,6 +214,7 @@ test('edits and reorders native website entries in an isolated local repository'
   [expected[0], expected[1]] = [expected[1], expected[0]];
   expected[0].position = 0;
   expected[1].position = 1;
+  await expect(page.getByText('排序已保存', { exact: true })).toBeVisible();
   await expect(filter).toBeVisible();
   await expect(async () => expect(await saved()).toEqual(expected)).toPass({ timeout: 5000 });
   expect(await localData(page, 'navigation.json')).toBe(metadata);
@@ -317,6 +318,9 @@ test('reorders matching sites in their original slots across searches and filter
     [expected[a], expected[b]] = [expected[b], expected[a]];
     expected[a].position = a;
     expected[b].position = b;
+    // The inline list keeps its search field mounted while saving. Its value
+    // no longer signals that the filesystem transaction has finished.
+    await expect(page.getByText('排序已保存', { exact: true })).toBeVisible();
     await expect(query).toHaveValue(term);
     await expect.poll(saved).toEqual(expected);
   };
