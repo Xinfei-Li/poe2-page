@@ -6,6 +6,9 @@ import { openGithubFixture } from './helpers/cms-github';
 async function dragBefore(page: Page, from: string, to: string) {
   const handle = page.getByRole('button', { name: '排序：' + from, exact: true });
   const target = page.getByRole('row', { name: to, exact: true });
+  // Raw mouse events do not wait for the CMS entrance transition to release
+  // pointer hits. A trial click performs actionability checks without clicking.
+  await handle.click({ trial: true });
   const start = (await handle.boundingBox())!;
   const end = (await target.boundingBox())!;
   await page.mouse.move(start.x + start.width / 2, start.y + start.height / 2);
@@ -31,6 +34,7 @@ test('drags in the ordinary list, persists positions, and opens only the title',
   await expect(page.getByRole('button', { name: 'Reorder Entries', exact: true })).toHaveCount(0);
   const save = page.getByRole('button', { name: '保存排序', exact: true });
   await expect(page.getByRole('link', { name: 'Inline 0', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: '排序：Inline 0', exact: true }).click({ trial: true });
   await page.screenshot({ path: info.outputPath('inline-list.png') });
   await dragBefore(page, 'Inline 2', 'Inline 0');
   await expect(save).toBeVisible();
@@ -80,10 +84,12 @@ test('keeps grouped rows and rejects stale local saves', async ({ page, isMobile
   await page.getByRole('menuitemradio', { name: '首页主用途', exact: true }).click();
   await page.keyboard.press('Escape');
   const handle = page.getByRole('button', { name: '排序：Group 2', exact: true });
+  await handle.click({ trial: true });
   const box = (await handle.boundingBox())!;
   const other = (await page.getByRole('row', { name: 'Group 1', exact: true }).boundingBox())!;
   await page.mouse.move(box.x + 10, box.y + 10);
   await page.mouse.down();
+  await expect(page.locator('body')).toHaveClass(/site-order-dragging/);
   await page.mouse.move(box.x + 10, other.y + 8, { steps: 8 });
   await page.mouse.up();
   await expect(page.getByRole('button', { name: '保存排序', exact: true })).toBeHidden();
