@@ -26,6 +26,7 @@ collections:
       - { name: purpose, label: 首页主用途, field: primaryPurpose }
     table_columns:
       - title
+      - addedAt
       - primaryPurpose
       - category
       - topics
@@ -33,7 +34,7 @@ collections:
       - { field: hidden, label: 隐藏 }
       - { field: url, label: 完整网址 }
       - { field: tier, label: 推荐档位 }
-    sortable_fields: [title, category, language, hidden, url, tier]
+    sortable_fields: [title, addedAt, category, language, hidden, url, tier]
     view_filters:
       filters:
         - { name: hidden, label: 只看隐藏, field: hidden, pattern: true }

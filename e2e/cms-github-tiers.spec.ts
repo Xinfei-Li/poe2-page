@@ -115,7 +115,7 @@ for (const upgrade of [false, true])
       };
       const grid = page.getByRole('grid');
       const rows = grid.getByRole('row').filter({ has: page.getByRole('gridcell') });
-      await page.setViewportSize({ width: 1680, height: 6000 });
+      await page.setViewportSize({ width: 1920, height: 6000 });
       const verify = async (entries: typeof sites) => {
         await expect(rows).toHaveCount(entries.length);
         const rendered = await rows.evaluateAll((rs) =>
@@ -141,9 +141,11 @@ for (const upgrade of [false, true])
       } else await verify(sites.filter((s) => s.hidden));
       await toggle('只看隐藏');
       await verify(sites);
-      await page.setViewportSize({ width: 1680, height: 960 });
+      await page.setViewportSize({ width: 1920, height: 960 });
       await page.screenshot({ path: info.outputPath('github-catalog-tiers.png') });
-      await page.setViewportSize({ width: 1680, height: 6000 });
+      await page.setViewportSize({ width: 1920, height: 6000 });
+      // Wait for the virtualized grid to measure the restored viewport before sorting.
+      await verify(sites);
       await expect(grid.getByRole('columnheader', { name: /评分|十分制/ })).toHaveCount(0);
       const column = grid.getByRole('columnheader', { name: /推荐档位/ });
       for (let click = 0; click < 2; click++) {
