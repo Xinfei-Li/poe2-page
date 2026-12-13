@@ -129,7 +129,7 @@ test('edits and reorders native website entries in an isolated local repository'
   await expect(rows).toHaveCount(hidden.length);
   expect(
     await rows.evaluateAll((rs) =>
-      rs.map((r) => r.querySelectorAll('[role="gridcell"]')[1].textContent?.trim()),
+      rs.map((r) => r.querySelector('.site-entry-title')?.textContent?.trim()),
     ),
   ).toEqual(hidden.map((s) => s.title));
   await page.setViewportSize({ width: 1520, height: 960 });
@@ -138,7 +138,7 @@ test('edits and reorders native website entries in an isolated local repository'
   await expect(page.getByRole('menuitemcheckbox', { name: '只看隐藏' })).toBeChecked();
   await page.screenshot({ path: testInfo.outputPath('hidden-sites.png') });
   await page.keyboard.press('Escape');
-  await page.getByRole('row', { name: first.title, exact: true }).click();
+  await page.getByRole('link', { name: first.title, exact: true }).click();
   const title = first.title + '（本地预览）';
   await page.getByRole('textbox', { name: '网站名称' }).fill(title);
   await expect(page.frameLocator('iframe').locator('.website-card h3')).toHaveText(title);
@@ -183,7 +183,7 @@ test('edits and reorders native website entries in an isolated local repository'
   await expect(
     page.getByRole('row', { name: title, exact: true }).locator('[data-key="tier"]'),
   ).toHaveText(tierLabels[tier]);
-  await page.getByRole('row', { name: title, exact: true }).click();
+  await page.getByRole('link', { name: title, exact: true }).click();
   await page.getByRole('switch', { name: '隐藏此卡片' }).click();
   await save.click();
   expected.find((s) => s.id === first.id)!.hidden = false;
@@ -207,14 +207,13 @@ test('edits and reorders native website entries in an isolated local repository'
   await page.getByRole('menuitemcheckbox', { name: '只看公开' }).click();
   await page.keyboard.press('Escape');
   await page.setViewportSize({ width: 1520, height: 960 });
-  await page.getByRole('button', { name: 'Reorder Entries' }).click();
   await page
-    .getByRole('row')
-    .filter({ has: page.getByRole('gridcell', { name: expected[1].title, exact: true }) })
-    .getByRole('button', { name: 'Move Up' })
-    .click();
-  await page.getByRole('button', { name: 'Done Reordering Entries' }).click();
+    .getByRole('button', { name: '排序：' + expected[1].title, exact: true })
+    .press('ArrowUp');
+  await page.getByRole('button', { name: '保存排序', exact: true }).click();
   [expected[0], expected[1]] = [expected[1], expected[0]];
+  expected[0].position = 0;
+  expected[1].position = 1;
   await expect(filter).toBeVisible();
   await expect(async () => expect(await saved()).toEqual(expected)).toPass({ timeout: 5000 });
   expect(await localData(page, 'navigation.json')).toBe(metadata);
@@ -229,7 +228,7 @@ test('edits and reorders native website entries in an isolated local repository'
   await page.getByRole('button', { name: 'Cancel Editing' }).click();
   expect(await saved()).toEqual(expected);
   await page.getByRole('treeitem', { name: /^网站条目/ }).click();
-  await page.getByRole('row', { name: expected[0].title, exact: true }).click();
+  await page.getByRole('link', { name: expected[0].title, exact: true }).click();
   await page.getByRole('textbox', { name: '网站名称' }).fill('并发保护验证');
   const other = expected.find((s) => s.id !== first.id)!;
   other.description += '（并发编辑）';
@@ -244,7 +243,7 @@ test('a new local draft shows its own tier only after saving', async ({ page, is
   await openLocalEditor(page);
   await page.setViewportSize({ width: 1600, height: 2300 });
   const source = sites.find((site) => site.hidden && site.rating?.note)!;
-  await page.getByRole('row', { name: source.title, exact: true }).click();
+  await page.getByRole('link', { name: source.title, exact: true }).click();
   await page.getByRole('button', { name: /show editor options/i }).click();
   await page.getByRole('menuitem', { name: /duplicate/i }).click();
   await expect(page).toHaveURL(/new/);
@@ -293,8 +292,8 @@ test('reorders matching sites in their original slots across searches and filter
   if (isMobile) await collection.click();
   const query = page.getByLabel('搜索网站条目');
   const filter = page.getByRole('button', { name: 'Filter', exact: true });
-  const reorder = page.getByRole('button', { name: 'Reorder Entries', exact: true });
-  const done = page.getByRole('button', { name: 'Done Reordering Entries' });
+  const handles = page.getByRole('button', { name: /^排序：/ });
+  const done = page.getByRole('button', { name: '保存排序', exact: true });
   const toggleHidden = async () => {
     await filter.click();
     await page.getByRole('menuitemcheckbox', { name: '只看隐藏' }).click();
@@ -303,20 +302,21 @@ test('reorders matching sites in their original slots across searches and filter
   const saved = async () => JSON.parse(await localData(page, 'sites.json'));
   const move = async (slots: number[], term: string) => {
     await query.fill(term);
-    await reorder.click();
     const rows = page
       .getByRole('row')
-      .filter({ has: page.getByRole('button', { name: 'Move Up' }) });
+      .filter({ has: page.getByRole('button', { name: /^排序：/ }) });
     await expect(rows).toHaveCount(slots.length);
     for (const [index, slot] of slots.entries())
       await expect(rows.nth(index)).toContainText(expected[slot].title);
-    await expect(rows.first().getByRole('button', { name: 'Move Up' })).toBeDisabled();
-    await expect(rows.last().getByRole('button', { name: 'Move Down' })).toBeDisabled();
-    await expect(done).toBeDisabled();
-    await rows.nth(1).getByRole('button', { name: 'Move Up' }).click();
+    await handles.first().press('ArrowUp');
+    await handles.last().press('ArrowDown');
+    await expect(done).toBeHidden();
+    await handles.nth(1).press('ArrowUp');
     await done.click();
     const [a, b] = slots;
     [expected[a], expected[b]] = [expected[b], expected[a]];
+    expected[a].position = a;
+    expected[b].position = b;
     await expect(query).toHaveValue(term);
     await expect.poll(saved).toEqual(expected);
   };
@@ -326,13 +326,12 @@ test('reorders matching sites in their original slots across searches and filter
   await toggleHidden();
   await move([1, 3, 5], 'Hit');
   await query.fill('absent search value');
-  await expect(reorder).toBeDisabled();
+  await expect(handles).toHaveCount(0);
   await query.fill('fixture-2');
-  await expect(reorder).toBeDisabled();
+  await expect(handles).toBeDisabled();
   await query.fill('');
-  await reorder.click();
-  await page.getByRole('button', { name: 'Move Down' }).first().click();
-  await page.getByRole('button', { name: 'Cancel Reordering Entries' }).click();
+  await handles.first().press('ArrowDown');
+  await page.getByRole('button', { name: '取消排序', exact: true }).click();
   await expect.poll(saved).toEqual(expected);
   await move([0, 1, 2, 3, 4, 5], '');
   await page.reload();
@@ -340,13 +339,12 @@ test('reorders matching sites in their original slots across searches and filter
   // login instead of mistaking the transient restored editor for a ready session.
   await page.getByRole('button', { name: 'Work with Local Repository' }).click();
   if (isMobile) {
-    await expect(collection.or(reorder)).toBeVisible();
+    await expect(collection.or(query)).toBeVisible();
     if (await collection.isVisible()) await collection.click();
   }
-  await reorder.click();
   const cells = page
     .getByRole('row')
-    .filter({ has: page.getByRole('button', { name: 'Move Up' }) });
+    .filter({ has: page.getByRole('button', { name: /^排序：/ }) });
   await expect(cells).toHaveCount(expected.length);
   for (const [index, site] of expected.entries())
     await expect(cells.nth(index)).toContainText(site.title);

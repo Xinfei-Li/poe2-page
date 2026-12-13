@@ -63,5 +63,12 @@ test('sorts by added date in both directions without rewriting the catalog', asy
       contentType: 'image/png',
     });
     expect(await localData(page, 'sites.json')).toBe(original);
+    await expect(page.getByRole('button', { name: /^排序：/ }).first()).toBeDisabled();
   }
+  await page.getByRole('button', { name: '目录顺序', exact: true }).click();
+  await expect(page.getByRole('button', { name: /^排序：/ }).first()).toBeEnabled();
+  expect(await rows.evaluateAll((rs) => rs.map((row) => row.getAttribute('aria-label')))).toEqual(
+    hidden.map((site) => site.title),
+  );
+  expect(await localData(page, 'sites.json')).toBe(original);
 });

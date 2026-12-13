@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import sites from '../src/data/sites.json' with { type: 'json' };
 import { localData, openLocalEditor } from './helpers/cms';
 
-test('keeps the compact collection controls usable on desktop and mobile', async ({
+test('keeps restored columns and collection controls usable on desktop and mobile', async ({
   page,
   isMobile,
 }) => {
@@ -35,7 +35,17 @@ test('keeps the compact collection controls usable on desktop and mobile', async
       (await page.getByRole('columnheader').allTextContents())
         .map((s) => s.replace(/arrow_upward|arrow_downward/g, '').trim())
         .filter(Boolean),
-    ).toEqual(['网站名称', '加入日期', '首页主用途', '推荐档位', '隐藏']);
+    ).toEqual([
+      '网站名称',
+      '加入日期',
+      '首页主用途',
+      '分类标签',
+      '用途主题（多选）',
+      '网站语言（简/繁/英）',
+      '隐藏',
+      '完整网址',
+      '推荐档位',
+    ]);
   }
   await page.getByRole('button', { name: 'Filter', exact: true }).click();
   await expect(page.getByRole('menuitemcheckbox', { name: '只看隐藏' })).toBeChecked();
@@ -64,7 +74,7 @@ test('reordered fields preserve recorded scopes and the existing default when sa
   await page.setViewportSize({ width: 1520, height: 3600 });
   const expected = structuredClone(catalog);
   for (const [index, site] of catalog.entries()) {
-    await page.getByRole('row', { name: site.title, exact: true }).click();
+    await page.getByRole('link', { name: site.title, exact: true }).click();
     const scope = page.getByRole('radiogroup', { name: '适用区服', exact: true });
     await expect(scope.getByRole('radio', { name: '(None)', exact: true })).toHaveCount(0);
     await expect(scope.getByRole('radio', { name: '待核实（未填写）', exact: true })).toBeVisible();

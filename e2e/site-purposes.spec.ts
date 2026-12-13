@@ -214,17 +214,17 @@ test('CMS single and batch moves preserve unrelated records; group sorting persi
   const purpose = page.getByLabel('整理主用途');
   await purpose.selectOption('filters');
   const saved = async () => JSON.parse(await localData(page, 'sites.json'));
-  const reorder = page.getByRole('button', { name: 'Reorder Entries', exact: true });
-  await reorder.click();
-  const rows = page.getByRole('row').filter({ has: page.getByRole('button', { name: 'Move Up' }) });
+  const handles = page.getByRole('button', { name: /^排序：/ });
+  const rows = page.getByRole('row').filter({ has: page.getByRole('button', { name: /^排序：/ }) });
   await expect(rows).toHaveCount(4);
-  await rows.nth(1).getByRole('button', { name: 'Move Up' }).click();
-  await page.getByRole('button', { name: 'Cancel Reordering Entries' }).click();
+  await handles.nth(1).press('ArrowUp');
+  await page.getByRole('button', { name: '取消排序', exact: true }).click();
   expect(await saved()).toEqual(expected);
-  await reorder.click();
-  await rows.nth(1).getByRole('button', { name: 'Move Up' }).click();
-  await page.getByRole('button', { name: 'Done Reordering Entries' }).click();
+  await handles.nth(1).press('ArrowUp');
+  await page.getByRole('button', { name: '保存排序', exact: true }).click();
   [expected[0], expected[2]] = [expected[2], expected[0]];
+  expected[0].position = 0;
+  expected[2].position = 2;
   await expect.poll(saved).toEqual(expected);
   await purpose.selectOption('all');
   await page.getByRole('button', { name: 'Group', exact: true }).click();
@@ -241,7 +241,7 @@ test('CMS single and batch moves preserve unrelated records; group sorting persi
   expected[0].primaryPurpose = expected[3].primaryPurpose = 'guides';
   await expect(page.getByText('已移组 2 项')).toBeVisible();
   await expect.poll(saved).toEqual(expected);
-  await page.getByRole('row', { name: expected[1].title, exact: true }).click();
+  await page.getByRole('link', { name: expected[1].title, exact: true }).click();
   const primary = page.getByRole('combobox', { name: '首页主用途' });
   await primary.click();
   await page.getByRole('option', { name: '资讯社区', exact: true }).click();
@@ -258,7 +258,6 @@ test('CMS single and batch moves preserve unrelated records; group sorting persi
     if (await collection.isVisible()) await collection.click();
   }
   await purpose.selectOption('guides');
-  await reorder.click();
   await expect(rows).toHaveCount(2);
   await expect(rows.first()).toContainText(expected[0].title);
   await expect(rows.last()).toContainText(expected[3].title);

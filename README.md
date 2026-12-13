@@ -7,7 +7,7 @@ PoE2.page 流放之路 2（Path of Exile 2）玩家导航站，采用 Astro 7、
 - [PoE2.page](https://poe2.page)：玩家常用网站导航、按六大用途分组并按四档推荐（站长推荐／首选／好用／备选）排序的目录、区服／站长推荐／用途快捷筛选与统一「更多」面板、本机收藏与卡片尺寸（`poe2.page.navigation.v1`）以及静态联系作者弹窗；站长通过 `/admin/`（Sveltia CMS）维护 `src/data/sites.json`。
 - [GitHub Wiki](https://github.com/Xinfei-Li/poe2-page/wiki)：使用、开发、内容维护与发布说明。
 - 数据：目录与站点配置存放在 `src/data/*.json`。新增站点填写加入日期（`addedAt`，后台默认当天），后台表格可查看日期并按新旧排序，含当天的 14 天内由访问者浏览器显示 NEW。每次构建前都会完整校验，坏数据不会上线。每周的[死链周报](https://github.com/Xinfei-Li/poe2-page/issues?q=is%3Aissue+in%3Atitle+%E6%AD%BB%E9%93%BE%E5%91%A8%E6%8A%A5)列出失效链接，详见[站长管理](https://github.com/Xinfei-Li/poe2-page/wiki/Administration)。
-- 后台：桌面表格保留名称、加入日期、主用途、推荐档位和隐藏状态五列；主用途筛选与搜索、状态筛选放在一起。编辑页先填常用信息，再维护点评、日期和卡片展示，稳定 ID 与高级展示设置放在末尾；左编右览、默认只看隐藏和批量公开继续可用。
+- 后台：桌面表格显示名称、加入日期、主用途、分类、用途主题、语言、隐藏状态、完整网址和推荐档位；直接拖动标题旁手柄并保存排序，点击标题编辑。主用途筛选与搜索、状态筛选放在一起。编辑页先填常用信息，再维护点评、日期和卡片展示，稳定 ID 与高级展示设置放在末尾；左编右览、默认只看隐藏和批量公开继续可用。
 
 「封号风险」分类默认隐藏，仅在「更多」底部主动开启后显示，不参与推荐档位；收录须经站长批准，规则见[站长管理](https://github.com/Xinfei-Li/poe2-page/wiki/Administration)。
 

@@ -26,7 +26,7 @@ test('CMS bulk move and ordinary edits save risk cards without a recommendation 
     return { ...rest, primaryPurpose: 'ban-risk' };
   });
   expect(JSON.parse(await localData(page, 'sites.json'))).toEqual(expected);
-  await page.getByRole('row', { name: safe.title, exact: true }).click();
+  await page.getByRole('link', { name: safe.title, exact: true }).click();
   await expect(page.frameLocator('iframe').locator('.site-ban-risk')).toHaveAttribute(
     'aria-label',
     '封号风险',

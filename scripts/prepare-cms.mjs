@@ -14,6 +14,7 @@ await build({
   format: 'iife',
 });
 await cp('src/styles/home.css', 'public/admin/vendor/home.css');
+await cp('src/styles/cms-inline-order.css', 'public/admin/vendor/inline-order.css');
 await build({
   entryPoints: ['src/scripts/cms-purposes.ts'],
   outfile: 'public/admin/vendor/purposes.js',
@@ -35,6 +36,21 @@ if (
 await writeFile(
   vendor,
   cms
+    // Keep ordinary collection rows and their columns while an inline order is
+    // previewed. The adapter only rearranges entries within each native group.
+    .replace(
+      'return j2t(z2t.current,e,n,T$.current,E$.current)',
+      'const groups=j2t(z2t.current,e,n,T$.current,E$.current);return e.name==="sites"?window.orderSiteGroups(groups,oZ.current.siteInlineOrder):groups',
+    )
+    .replace(
+      'Xd(e,{get"aria-rowindex"(){return R(r)},get"aria-label"(){return R(i)},onChange:',
+      'Xd(e,{get"data-site-entry"(){return t.collection.name==="sites"?t.entry.id:undefined},get"aria-rowindex"(){return R(r)},get"aria-label"(){return R(i)},onChange:',
+    )
+    .replace(
+      'onclick:()=>{ZU(LU(t.collection.name,t.entry.subPath),{transitionType:`forwards`})}',
+      'onclick:()=>{if(t.collection.name!=="sites")ZU(LU(t.collection.name,t.entry.subPath),{transitionType:`forwards`})}',
+    )
+    .replace('W(p,e=>{R(g)&&e(m)})', 'W(p,e=>{R(g)&&fw.current?.name!=="sites"&&e(m)})')
     // Native group headings use raw values. Use the same labels and ordering
     // as the homepage for this field, without changing row identities.
     .replace(
@@ -98,6 +114,10 @@ await writeFile(
         'window.siteSelection={get collection(){return fw.current},get entries(){return AM.current},' +
         'get purpose(){return oZ.current.sitePurpose??"all"},set purpose(sitePurpose){AM.current=[];oZ.current={...oZ.current,sitePurpose}},' +
         'get readonly(){return j$.current.readonly},get items(){return EM.get("src/data/sites.json")},' +
+        'get groups(){return M$.current},get view(){return oZ.current},' +
+        'set view(value){oZ.current=value},get canReorder(){return j$.current.canReorder},' +
+        'entryPath(entry){return "#"+LU("sites",entry.subPath)},' +
+        'saveOrder(args){if(WR({collection:args.collection})||!j$.current.canReorder)return Promise.resolve(0);return Jyt(args)},' +
         'clear(){AM.current=[]},save:J4t},window.CMS=kxt,',
     ),
 );
