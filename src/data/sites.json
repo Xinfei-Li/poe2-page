@@ -24,7 +24,8 @@
     "section": "websites",
     "position": 1,
     "homeGroup": "essential",
-    "primaryPurpose": "guides"
+    "primaryPurpose": "guides",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "lakemem0ry-poe2-tools",
@@ -53,7 +54,8 @@
     "position": 0,
     "hidden": false,
     "needsProxy": true,
-    "primaryPurpose": "crafting"
+    "primaryPurpose": "crafting",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "cnpoe",
@@ -81,7 +83,8 @@
     ],
     "section": "websites",
     "position": 2,
-    "primaryPurpose": "crafting"
+    "primaryPurpose": "crafting",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "solved-exile-poe2",
@@ -107,7 +110,8 @@
     "hidden": false,
     "hasPaidFeatures": true,
     "primaryPurpose": "character",
-    "tier": "good"
+    "tier": "good",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "poe-overlay-ii",
@@ -135,7 +139,8 @@
     ],
     "section": "websites",
     "position": 45,
-    "requiresDownload": true
+    "requiresDownload": true,
+    "addedAt": "2024-12-06"
   },
   {
     "id": "lpy-atlas-encyclopedia",
@@ -162,7 +167,8 @@
     "section": "websites",
     "position": 25,
     "hidden": false,
-    "primaryPurpose": "guides"
+    "primaryPurpose": "guides",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "pobr",
@@ -190,7 +196,8 @@
     "section": "websites",
     "position": 37,
     "hidden": false,
-    "primaryPurpose": "character"
+    "primaryPurpose": "character",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "poe-ninja",
@@ -219,7 +226,8 @@
     "position": 10,
     "hidden": false,
     "homeGroup": "essential",
-    "primaryPurpose": "character"
+    "primaryPurpose": "character",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "usagi-deals",
@@ -246,7 +254,8 @@
     "section": "websites",
     "position": 3,
     "hidden": false,
-    "primaryPurpose": "crafting"
+    "primaryPurpose": "crafting",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "poe2-official",
@@ -273,7 +282,8 @@
     "position": 5,
     "hidden": false,
     "homeGroup": "essential",
-    "primaryPurpose": "news"
+    "primaryPurpose": "news",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "poe2-trade",
@@ -301,7 +311,8 @@
     "position": 9,
     "hidden": false,
     "homeGroup": "essential",
-    "primaryPurpose": "trade"
+    "primaryPurpose": "trade",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "pob-cool-poe2",
@@ -328,7 +339,8 @@
     "section": "websites",
     "position": 34,
     "hidden": false,
-    "primaryPurpose": "character"
+    "primaryPurpose": "character",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "mobalytics",
@@ -356,7 +368,8 @@
     "position": 11,
     "hidden": false,
     "hasPaidFeatures": true,
-    "primaryPurpose": "character"
+    "primaryPurpose": "character",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "poe2-filter-ladder",
@@ -374,7 +387,8 @@
     "position": 78,
     "hidden": false,
     "primaryPurpose": "filters",
-    "tier": "good"
+    "tier": "good",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "filterblade",
@@ -401,7 +415,8 @@
     ],
     "section": "websites",
     "position": 12,
-    "primaryPurpose": "filters"
+    "primaryPurpose": "filters",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "poe2lens",
@@ -431,7 +446,8 @@
     "position": 6,
     "hidden": false,
     "primaryPurpose": "crafting",
-    "checkedAt": "2026-12-11"
+    "checkedAt": "2026-12-11",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "easy-farm",
@@ -458,7 +474,8 @@
     "position": 44,
     "hidden": false,
     "requiresDownload": true,
-    "primaryPurpose": "trade"
+    "primaryPurpose": "trade",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "poe-market-tool",
@@ -486,7 +503,8 @@
     "position": 43,
     "hidden": false,
     "requiresDownload": true,
-    "primaryPurpose": "trade"
+    "primaryPurpose": "trade",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "devilcat-poe2",
@@ -515,7 +533,8 @@
       "装备制作与机制"
     ],
     "section": "websites",
-    "position": 33
+    "position": 33,
+    "addedAt": "2024-12-06"
   },
   {
     "id": "webpob",
@@ -543,7 +562,8 @@
     "section": "websites",
     "position": 31,
     "hidden": false,
-    "primaryPurpose": "character"
+    "primaryPurpose": "character",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "hideoutshowcase-poe2",
@@ -569,7 +589,8 @@
     "section": "websites",
     "position": 17,
     "hidden": false,
-    "primaryPurpose": "crafting"
+    "primaryPurpose": "crafting",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "poecurrency-cn",
@@ -595,7 +616,8 @@
     "section": "websites",
     "position": 18,
     "hidden": false,
-    "primaryPurpose": "trade"
+    "primaryPurpose": "trade",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "poe2-wiki",
@@ -623,7 +645,8 @@
     "section": "websites",
     "position": 19,
     "hidden": false,
-    "primaryPurpose": "guides"
+    "primaryPurpose": "guides",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "baicai-workshop",
@@ -652,7 +675,8 @@
     "section": "websites",
     "position": 4,
     "hidden": false,
-    "primaryPurpose": "crafting"
+    "primaryPurpose": "crafting",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "exiled-exchange-2",
@@ -679,7 +703,8 @@
     "position": 20,
     "hidden": false,
     "requiresDownload": true,
-    "primaryPurpose": "trade"
+    "primaryPurpose": "trade",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "poe-ninja-mirror",
@@ -704,7 +729,8 @@
     "section": "websites",
     "position": 42,
     "hidden": false,
-    "primaryPurpose": "character"
+    "primaryPurpose": "character",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "poe2-codex",
@@ -732,7 +758,8 @@
     "section": "websites",
     "position": 14,
     "hidden": false,
-    "primaryPurpose": "guides"
+    "primaryPurpose": "guides",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "poe2-skills",
@@ -758,7 +785,8 @@
     "section": "websites",
     "position": 22,
     "hidden": false,
-    "primaryPurpose": "guides"
+    "primaryPurpose": "guides",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "lootcharts-poe2",
@@ -784,7 +812,8 @@
     "section": "websites",
     "position": 32,
     "hidden": false,
-    "primaryPurpose": "trade"
+    "primaryPurpose": "trade",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "sidekick",
@@ -811,7 +840,8 @@
     "position": 46,
     "hidden": false,
     "requiresDownload": true,
-    "primaryPurpose": "trade"
+    "primaryPurpose": "trade",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "poe2-cn-official",
@@ -837,7 +867,8 @@
     "section": "websites",
     "position": 24,
     "hidden": false,
-    "primaryPurpose": "news"
+    "primaryPurpose": "news",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "craft-of-exile",
@@ -865,7 +896,8 @@
     "position": 15,
     "hidden": false,
     "homeGroup": null,
-    "primaryPurpose": "crafting"
+    "primaryPurpose": "crafting",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "demoncat-poe2-portal",
@@ -896,7 +928,8 @@
     "hidden": false,
     "needsProxy": true,
     "primaryPurpose": "guides",
-    "checkedAt": "2026-12-11"
+    "checkedAt": "2026-12-11",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "guigui-poe2-guide",
@@ -925,7 +958,8 @@
     "section": "websites",
     "position": 27,
     "hidden": false,
-    "primaryPurpose": "guides"
+    "primaryPurpose": "guides",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "sulo-temple-planner",
@@ -952,7 +986,8 @@
     "section": "websites",
     "position": 28,
     "hidden": false,
-    "primaryPurpose": "crafting"
+    "primaryPurpose": "crafting",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "yiguoyu-poe2-docs",
@@ -981,7 +1016,8 @@
     "position": 29,
     "hidden": false,
     "primaryPurpose": "guides",
-    "checkedAt": "2026-12-11"
+    "checkedAt": "2026-12-11",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "aming-campaign-doc",
@@ -1009,7 +1045,8 @@
     "position": 30,
     "hidden": false,
     "primaryPurpose": "guides",
-    "checkedAt": "2026-12-11"
+    "checkedAt": "2026-12-11",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "poe-magic-academy-doc",
@@ -1038,7 +1075,8 @@
     "position": 35,
     "hidden": false,
     "primaryPurpose": "guides",
-    "checkedAt": "2026-12-11"
+    "checkedAt": "2026-12-11",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "thesettle-shop-poe2",
@@ -1065,7 +1103,8 @@
     "section": "websites",
     "position": 36,
     "hidden": false,
-    "primaryPurpose": "trade"
+    "primaryPurpose": "trade",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "workbuddy-beasts",
@@ -1091,7 +1130,8 @@
     "position": 37,
     "hidden": true,
     "primaryPurpose": "guides",
-    "checkedAt": "2026-12-11"
+    "checkedAt": "2026-12-11",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "pob2",
@@ -1120,7 +1160,8 @@
     "hidden": false,
     "requiresDownload": true,
     "homeGroup": null,
-    "primaryPurpose": "character"
+    "primaryPurpose": "character",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "yile-filter",
@@ -1147,7 +1188,8 @@
     "section": "websites",
     "position": 23,
     "hidden": false,
-    "primaryPurpose": "filters"
+    "primaryPurpose": "filters",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "caimogu-poe2",
@@ -1175,7 +1217,8 @@
     "section": "websites",
     "position": 7,
     "hidden": false,
-    "primaryPurpose": "news"
+    "primaryPurpose": "news",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "caimogu-poe2-cn",
@@ -1203,7 +1246,8 @@
     "section": "websites",
     "position": 8,
     "hidden": false,
-    "primaryPurpose": "news"
+    "primaryPurpose": "news",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "shiji-luopan",
@@ -1231,7 +1275,8 @@
     "position": 39,
     "hidden": false,
     "requiresDownload": true,
-    "primaryPurpose": "trade"
+    "primaryPurpose": "trade",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "poe2-market-radar",
@@ -1257,7 +1302,8 @@
     "section": "websites",
     "position": 41,
     "hidden": false,
-    "primaryPurpose": "trade"
+    "primaryPurpose": "trade",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "poe2-skill-tree",
@@ -1283,7 +1329,8 @@
     "section": "websites",
     "position": 21,
     "hidden": false,
-    "primaryPurpose": "character"
+    "primaryPurpose": "character",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "tutu-trade-lite",
@@ -1311,7 +1358,8 @@
     "position": 40,
     "hidden": false,
     "requiresDownload": true,
-    "primaryPurpose": "trade"
+    "primaryPurpose": "trade",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "bahamut-poe2",
@@ -1340,7 +1388,8 @@
     "position": 13,
     "hidden": false,
     "needsProxy": true,
-    "primaryPurpose": "news"
+    "primaryPurpose": "news",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "ggg-news",
@@ -1361,7 +1410,8 @@
       "note": "GGG 公告索引可搜索并按日期查阅社区团队原帖。这个入口同时刊载一代消息，二代专属公告需进入 Early Access 分区。"
     },
     "tier": "good",
-    "primaryPurpose": "news"
+    "primaryPurpose": "news",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "ggg-patch-notes",
@@ -1382,7 +1432,8 @@
       "note": "官方索引能按版本查补丁，所列 3.30 系列属于一代；二代更新在 Early Access Patch Notes 分区，不能把这里的数值直接套用到二代。"
     },
     "tier": "backup",
-    "primaryPurpose": "news"
+    "primaryPurpose": "news",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "ggg-forum",
@@ -1403,7 +1454,8 @@
       "note": "GGG 论坛总目录提供分区与站内搜索，可找到二代反馈和配装讨论；具体玩家帖还要核对作者与版本。"
     },
     "tier": "good",
-    "primaryPurpose": "news"
+    "primaryPurpose": "news",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "ggg-poe2-forum",
@@ -1424,7 +1476,8 @@
     },
     "mark": "论坛",
     "section": "websites",
-    "position": 51
+    "position": 51,
+    "addedAt": "2024-12-06"
   },
   {
     "id": "poe2-standard-ladder",
@@ -1445,7 +1498,8 @@
       "note": "Standard 是二代官网的联盟榜单入口。官方页面按联盟加载 ladder.entries 并展示榜单，排名来自 GGG；具体名次会随刷新变化。"
     },
     "tier": "first",
-    "primaryPurpose": "character"
+    "primaryPurpose": "character",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "reddit-poe2",
@@ -1467,7 +1521,8 @@
     },
     "tier": "good",
     "primaryPurpose": "news",
-    "checkedAt": "2026-12-11"
+    "checkedAt": "2026-12-11",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "reddit-poe2-builds",
@@ -1490,7 +1545,8 @@
     },
     "tier": "good",
     "primaryPurpose": "character",
-    "checkedAt": "2026-12-11"
+    "checkedAt": "2026-12-11",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "caimogu-poe2-circle",
@@ -1512,7 +1568,8 @@
     },
     "tier": "good",
     "primaryPurpose": "news",
-    "checkedAt": "2026-12-11"
+    "checkedAt": "2026-12-11",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "bahamut-poe1",
@@ -1534,7 +1591,8 @@
     },
     "tier": "backup",
     "primaryPurpose": "news",
-    "checkedAt": "2026-12-11"
+    "checkedAt": "2026-12-11",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "ggg-tracker",
@@ -1557,7 +1615,8 @@
     },
     "tier": "good",
     "primaryPurpose": "news",
-    "checkedAt": "2026-12-11"
+    "checkedAt": "2026-12-11",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "poe2-ninja-builds",
@@ -1579,7 +1638,8 @@
     },
     "tier": "backup",
     "primaryPurpose": "character",
-    "checkedAt": "2026-12-11"
+    "checkedAt": "2026-12-11",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "poe2fun-currency",
@@ -1601,7 +1661,8 @@
     },
     "tier": "good",
     "primaryPurpose": "trade",
-    "checkedAt": "2026-12-11"
+    "checkedAt": "2026-12-11",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "poe2-scout",
@@ -1623,7 +1684,8 @@
     },
     "tier": "first",
     "primaryPurpose": "trade",
-    "checkedAt": "2026-12-11"
+    "checkedAt": "2026-12-11",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "poe-dat-viewer",
@@ -1644,7 +1706,8 @@
       "note": "网页查看器引用 poe-tool-dev/dat-schema，并链接 SnosMe 的公开实现；适合按表查询游戏数据，解释字段仍需熟悉版本和数据结构。"
     },
     "tier": "backup",
-    "primaryPurpose": "guides"
+    "primaryPurpose": "guides",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "maxroll-poe2",
@@ -1668,7 +1731,8 @@
     },
     "tier": "first",
     "primaryPurpose": "character",
-    "checkedAt": "2026-12-11"
+    "checkedAt": "2026-12-11",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "exiledb",
@@ -1696,7 +1760,8 @@
     "section": "websites",
     "position": 38,
     "hidden": false,
-    "primaryPurpose": "character"
+    "primaryPurpose": "character",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "d2core-poe2",
@@ -1718,7 +1783,8 @@
     "section": "websites",
     "position": 63,
     "primaryPurpose": "character",
-    "checkedAt": "2026-12-11"
+    "checkedAt": "2026-12-11",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "bahamut-poe2-permanent-rewards",
@@ -1740,7 +1806,8 @@
     "section": "websites",
     "position": 65,
     "primaryPurpose": "guides",
-    "checkedAt": "2026-12-11"
+    "checkedAt": "2026-12-11",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "poe2-re",
@@ -1762,7 +1829,8 @@
     "section": "websites",
     "position": 66,
     "primaryPurpose": "crafting",
-    "checkedAt": "2026-12-11"
+    "checkedAt": "2026-12-11",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "poe2re-netlify",
@@ -1784,7 +1852,8 @@
     },
     "tier": "good",
     "primaryPurpose": "crafting",
-    "checkedAt": "2026-12-11"
+    "checkedAt": "2026-12-11",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "poe2-filter",
@@ -1806,7 +1875,8 @@
     "section": "websites",
     "position": 68,
     "primaryPurpose": "filters",
-    "checkedAt": "2026-12-11"
+    "checkedAt": "2026-12-11",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "poe2craft-item-filter",
@@ -1827,7 +1897,8 @@
     "mark": "滤",
     "section": "websites",
     "position": 69,
-    "primaryPurpose": "filters"
+    "primaryPurpose": "filters",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "chromatic-poe",
@@ -1849,7 +1920,8 @@
     "section": "websites",
     "position": 70,
     "requiresDownload": true,
-    "primaryPurpose": "filters"
+    "primaryPurpose": "filters",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "divine-view",
@@ -1871,7 +1943,8 @@
     },
     "tier": "backup",
     "primaryPurpose": "character",
-    "checkedAt": "2026-12-11"
+    "checkedAt": "2026-12-11",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "poe2-price-patch",
@@ -1894,7 +1967,8 @@
     "position": 72,
     "requiresDownload": true,
     "primaryPurpose": "trade",
-    "checkedAt": "2026-12-11"
+    "checkedAt": "2026-12-11",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "path-of-trade",
@@ -1917,7 +1991,8 @@
     "position": 73,
     "requiresDownload": true,
     "primaryPurpose": "trade",
-    "checkedAt": "2026-12-11"
+    "checkedAt": "2026-12-11",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "lailloken-ui",
@@ -1939,7 +2014,8 @@
       "note": "旧仓库已跳至 Exile-UI。作者说明覆盖一代与二代，并给出源码、AutoHotkey 和设置文档；需在游戏外安装和配置。"
     },
     "tier": "good",
-    "primaryPurpose": "crafting"
+    "primaryPurpose": "crafting",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "poe-lurker",
@@ -1961,7 +2037,8 @@
       "note": "项目说明区分二代规划器同步及配装专属过滤器，并公布源码。工具依赖本地构筑与游戏内配置，不能只靠网页完成。"
     },
     "tier": "backup",
-    "primaryPurpose": "trade"
+    "primaryPurpose": "trade",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "ggg-developer-docs",
@@ -1984,7 +2061,8 @@
     },
     "tier": "backup",
     "primaryPurpose": "guides",
-    "checkedAt": "2026-12-11"
+    "checkedAt": "2026-12-11",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "libggpk3",
@@ -2005,7 +2083,8 @@
       "note": "作者列出处理 Content.ggpk 与 Bundles2 的不同库、示例及兼容性提示；需要开发环境，并要按客户端分发方式选库。"
     },
     "tier": "backup",
-    "primaryPurpose": "guides"
+    "primaryPurpose": "guides",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "amsco2-filter",
@@ -2025,7 +2104,8 @@
     "hidden": false,
     "primaryPurpose": "filters",
     "tier": "first",
-    "checkedAt": "2026-12-11"
+    "checkedAt": "2026-12-11",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "wenzi-filter",
@@ -2045,7 +2125,8 @@
     "hidden": false,
     "primaryPurpose": "filters",
     "tier": "good",
-    "checkedAt": "2026-12-11"
+    "checkedAt": "2026-12-11",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "tianshu-filter",
@@ -2065,7 +2146,8 @@
     "hidden": false,
     "primaryPurpose": "filters",
     "tier": "good",
-    "checkedAt": "2026-12-11"
+    "checkedAt": "2026-12-11",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "baicai-filter-share",
@@ -2084,7 +2166,8 @@
     "hidden": false,
     "primaryPurpose": "filters",
     "tier": "good",
-    "checkedAt": "2026-12-11"
+    "checkedAt": "2026-12-11",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "jianxin-filter",
@@ -2103,7 +2186,8 @@
     "hidden": false,
     "primaryPurpose": "filters",
     "tier": "backup",
-    "checkedAt": "2026-12-11"
+    "checkedAt": "2026-12-11",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "xingxing-filter-video",
@@ -2123,7 +2207,8 @@
     "hidden": false,
     "primaryPurpose": "filters",
     "tier": "backup",
-    "checkedAt": "2026-12-11"
+    "checkedAt": "2026-12-11",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "poe2htc",
@@ -2147,7 +2232,8 @@
     "position": 85,
     "hidden": true,
     "primaryPurpose": "crafting",
-    "tier": "good"
+    "tier": "good",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "poe2-site-crafting",
@@ -2171,7 +2257,8 @@
     "position": 86,
     "hidden": true,
     "primaryPurpose": "crafting",
-    "tier": "good"
+    "tier": "good",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "atlas-kit-poe2",
@@ -2195,7 +2282,8 @@
     "position": 87,
     "hidden": true,
     "primaryPurpose": "crafting",
-    "tier": "good"
+    "tier": "good",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "vaal-temple-optimizer",
@@ -2219,7 +2307,8 @@
     "position": 88,
     "hidden": true,
     "primaryPurpose": "crafting",
-    "tier": "backup"
+    "tier": "backup",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "path-of-crafting-poe2",
@@ -2243,7 +2332,8 @@
     "position": 89,
     "hidden": true,
     "primaryPurpose": "crafting",
-    "tier": "good"
+    "tier": "good",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "mirror-kalandraeye",
@@ -2271,7 +2361,8 @@
     "requiresDownload": true,
     "hasPaidFeatures": true,
     "primaryPurpose": "trade",
-    "tier": "good"
+    "tier": "good",
+    "addedAt": "2024-12-06"
   },
   {
     "id": "pobzh-poe2",
@@ -2293,6 +2384,7 @@
     "mark": "BD",
     "section": "websites",
     "position": 64,
-    "primaryPurpose": "character"
+    "primaryPurpose": "character",
+    "addedAt": "2024-12-06"
   }
 ]

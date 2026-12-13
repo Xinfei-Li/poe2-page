@@ -10,6 +10,7 @@ import {
 import { renderTier } from '../scripts/rating-view.ts';
 import { tierFor } from '../scripts/tiers.ts';
 import { siteDomain } from '../scripts/filters.ts';
+import { renderNewSiteBadge } from '../scripts/site-dates.ts';
 
 interface Props {
   site: Website;
@@ -120,6 +121,7 @@ const statusBadgeCount =
     </span>
   </a>
   <div class="website-actions">
+    <Fragment set:html={renderNewSiteBadge(site.addedAt)} />
     <button
       type="button"
       class="icon-button favorite-button"

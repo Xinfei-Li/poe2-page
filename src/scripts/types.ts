@@ -84,6 +84,7 @@ export interface CatalogSite {
   requiresDownload?: boolean;
   hasPaidFeatures?: boolean;
   checkedAt?: string;
+  addedAt?: string;
 }
 
 export interface NavigationData {
@@ -112,6 +113,7 @@ export interface Website {
   requiresDownload?: boolean;
   hasPaidFeatures?: boolean;
   checkedAt?: string;
+  addedAt?: string;
   custom?: boolean;
   submissionPending?: boolean;
 }

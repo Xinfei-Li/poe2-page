@@ -184,6 +184,14 @@ collections:
           default: false,
           required: false,
         }
+      - label: 加入日期
+        name: addedAt
+        widget: datetime
+        type: date
+        format: YYYY-MM-DD
+        default: '{{now}}'
+        required: false
+        hint: 新增站点请填写实际加入日期；含当天的 14 天内显示 NEW，未知日期可留空。
       - label: 最后核验日期（可选，YYYY-MM-DD，暂不在页面显示）
         name: checkedAt
         widget: string
