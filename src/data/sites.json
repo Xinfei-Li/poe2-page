@@ -2693,5 +2693,26 @@
     "position": 102,
     "requiresDownload": true,
     "addedAt": "2026-12-13"
+  },
+  {
+    "id": "poe2world-creators",
+    "title": "POE2 World · B 站 UP 主导航",
+    "url": "https://poe2world.com/creators/",
+    "description": "按职业和内容查找流放之路 2 UP 主",
+    "language": "zh-Hans",
+    "category": "攻略",
+    "serverScope": "universal",
+    "topics": ["mechanics", "build-ref"],
+    "primaryPurpose": "guides",
+    "tier": "backup",
+    "mark": "UP",
+    "features": ["职业筛选", "近期投稿标记", "UP 主主页"],
+    "rating": {
+      "note": "按职业和内容方向查找 B 站 UP 主并进入其主页；头像、昵称和粉丝数为 2026-12-07 快照。"
+    },
+    "hidden": false,
+    "section": "websites",
+    "position": 103,
+    "addedAt": "2026-12-13"
   }
 ]
