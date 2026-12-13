@@ -2577,5 +2577,121 @@
     "section": "websites",
     "addedAt": "2026-12-13",
     "checkedAt": "2026-12-13"
+  },
+  {
+    "id": "poe2-farm-tracker",
+    "title": "PoE 2 Farm Tracker",
+    "url": "https://fbyong.github.io/poe2-farm-tracker/",
+    "description": "手记掉落与每小时收益",
+    "language": "en",
+    "category": "在线工具",
+    "serverScope": "universal",
+    "topics": [
+      "toolbox"
+    ],
+    "primaryPurpose": "crafting",
+    "tier": "first",
+    "mark": "账",
+    "authorLabel": "作者 · fbyong",
+    "features": [
+      "掉落记账",
+      "单轮计时",
+      "收益汇总"
+    ],
+    "rating": {
+      "note": "在浏览器中手动记录掉落与每小时收益，支持英语和巴西葡语。"
+    },
+    "hidden": false,
+    "section": "websites",
+    "position": 99,
+    "requiresDownload": false,
+    "addedAt": "2026-12-13"
+  },
+  {
+    "id": "poe2-storyguide",
+    "title": "Poe2Storyguide 剧情流程助手",
+    "url": "https://liazr.github.io/Poe2Storyguide/",
+    "description": "地图节点推进剧情进度",
+    "language": "zh-Hans",
+    "category": "在线工具",
+    "serverScope": "universal",
+    "topics": [
+      "campaign"
+    ],
+    "primaryPurpose": "guides",
+    "tier": "first",
+    "mark": "路",
+    "authorLabel": "作者 · LiazR",
+    "features": [
+      "章节地图",
+      "节点推进",
+      "奖励提示"
+    ],
+    "rating": {
+      "note": "按章节地图推进节点并查看奖励，国服章节覆盖尚未逐项比对。"
+    },
+    "hidden": false,
+    "section": "websites",
+    "position": 100,
+    "requiresDownload": false,
+    "addedAt": "2026-12-13"
+  },
+  {
+    "id": "exile-compass",
+    "title": "Exile Compass",
+    "url": "https://exilecompass.com/",
+    "description": "悬浮追踪剧情与常驻奖励",
+    "language": "en",
+    "category": "工具",
+    "serverScope": "global",
+    "topics": [
+      "campaign"
+    ],
+    "primaryPurpose": "guides",
+    "tier": "backup",
+    "mark": "针",
+    "authorLabel": "作者 · juddisjudd",
+    "features": [
+      "日志进度",
+      "常驻奖励",
+      "PoB 导入"
+    ],
+    "rating": {
+      "note": "需下载的桌面悬浮助手，可读取日志推进剧情并导入 PoB；国服日志未实测。"
+    },
+    "hidden": false,
+    "section": "websites",
+    "position": 101,
+    "requiresDownload": true,
+    "addedAt": "2026-12-13"
+  },
+  {
+    "id": "orbwise-ledger",
+    "title": "Orbwise 刷图记账",
+    "url": "https://orbwise.org/tools/ledger?lang=zh",
+    "description": "记录单图用时与掉落估值",
+    "language": "zh-Hans",
+    "category": "工具",
+    "serverScope": "unknown",
+    "topics": [
+      "toolbox"
+    ],
+    "primaryPurpose": "crafting",
+    "tier": "backup",
+    "mark": "收",
+    "authorLabel": "作者 · Orbwise",
+    "features": [
+      "单图计时",
+      "剪贴板估价",
+      "每小时收益"
+    ],
+    "rating": {
+      "note": "官网明示免费的手动刷图记账，支持单图计时与剪贴板估价；区服适配和价格覆盖尚未实测。"
+    },
+    "hidden": false,
+    "section": "websites",
+    "position": 102,
+    "requiresDownload": true,
+    "addedAt": "2026-12-13"
   }
 ]
