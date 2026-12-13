@@ -1408,6 +1408,8 @@
   {
     "id": "ggg-poe2-forum",
     "title": "POE2 官方论坛",
+    "primaryPurpose": "news",
+    "hidden": false,
     "url": "https://www.pathofexile.com/forum/view-category/poe2",
     "description": "POE2 公告、补丁、Bug 反馈和讨论区。",
     "language": "en",
@@ -1416,15 +1418,13 @@
     "topics": [
       "community"
     ],
-    "mark": "论坛",
-    "section": "websites",
-    "position": 51,
-    "hidden": true,
+    "tier": "first",
     "rating": {
       "note": "GGG 的二代分区直接列出公告、补丁、配装、反馈与交易板块，以及各板最近发帖时间，适合查官方原帖和定位讨论。"
     },
-    "tier": "first",
-    "primaryPurpose": "news"
+    "mark": "论坛",
+    "section": "websites",
+    "position": 51
   },
   {
     "id": "poe2-standard-ladder",
