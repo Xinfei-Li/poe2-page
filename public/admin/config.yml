@@ -153,7 +153,7 @@ collections:
         widget: select
         required: false
         default: unknown
-        hint: 不确定时保留「待核实」；「待核实（未填写）」表示尚未记录区服，确认后再选择。
+        hint: 不确定时选「待核实」（旧条目缺失时也会预填）；「待核实（未填写）」可清空区服。
         options:
           - { label: 待核实（未填写）, value: '' }
           - { label: 通用, value: universal }
