@@ -1,5 +1,6 @@
 import { topicGroups, topicGroupFor, type TopicGroup } from './topics.ts';
 import { primaryPurposeFor } from './purposes.ts';
+import { isBanRiskSite } from './ban-risk.ts';
 import { sortByTier, tierFor, type DirectoryOrder } from './tiers.ts';
 import {
   serverScopeLabels,
@@ -51,6 +52,7 @@ export interface DirectoryFilters extends Record<BadgeKey, BadgeFilter> {
   group: TopicGroup | 'all';
   topic: TopicFilter;
   tier: TierFilter;
+  showBanRisk?: boolean;
 }
 
 export const defaultFilters: DirectoryFilters = {
@@ -121,13 +123,15 @@ export function buildDirectorySections(
   catalog: CatalogSite[],
   personalWebsites: Website[],
   favoriteIds: string[],
-  options: { order?: DirectoryOrder; groupDefault?: boolean } = {},
+  options: { order?: DirectoryOrder; groupDefault?: boolean; showBanRisk?: boolean } = {},
 ): DirectorySection[] {
   const { groupDefault = true, order = 'tier' } = options;
-  const listed = catalog.filter(isPublicCatalogSite);
+  const visible = (site: Website) => options.showBanRisk === true || !isBanRiskSite(site);
+  const listed = catalog.filter((site) => isPublicCatalogSite(site) && visible(site));
+  const personal = personalWebsites.filter(visible);
   // Default order is by tier within every section; favorites always keep the user's order.
   const publicSites = order === 'tier' ? sortByTier(listed) : listed;
-  const allWebsites: Website[] = [...publicSites, ...personalWebsites];
+  const allWebsites: Website[] = [...publicSites, ...personal];
   const favorites = favoriteIds.flatMap((id) => {
     const found = allWebsites.find((site) => site.id === id);
     return found ? [found] : [];
@@ -137,14 +141,17 @@ export function buildDirectorySections(
         (site) =>
           site.section === 'websites' &&
           site.homeGroup === 'essential' &&
+          !isBanRiskSite(site) &&
           !favoriteIds.includes(site.id),
       )
     : [];
   const commonWebsites = publicSites.filter(
-    (site) => site.section === 'websites' && !(groupDefault && site.homeGroup === 'essential'),
+    (site) =>
+      isBanRiskSite(site) ||
+      (site.section === 'websites' && !(groupDefault && site.homeGroup === 'essential')),
   );
   const toolWebsites = publicSites.filter(
-    (site) => site.section === 'tools' && !favoriteIds.includes(site.id),
+    (site) => site.section === 'tools' && !isBanRiskSite(site) && !favoriteIds.includes(site.id),
   );
   const sections: DirectorySection[] = [
     {
@@ -174,7 +181,7 @@ export function buildDirectorySections(
     number: nextNumber(),
     sites: [
       ...commonWebsites.filter((site) => !favoriteIds.includes(site.id)),
-      ...personalWebsites.filter((site) => !favoriteIds.includes(site.id)),
+      ...personal.filter((site) => !favoriteIds.includes(site.id)),
     ],
     empty: '暂无网站。',
   });
@@ -191,8 +198,13 @@ export function buildDirectorySections(
 }
 
 export function matchesWebsite(site: Website, filters: DirectoryFilters): boolean {
+  if (isBanRiskSite(site) && filters.showBanRisk !== true) return false;
   // Personal links have no editorial recommendation. Older filter objects omit tier.
-  if (filters.tier === 'editor' && (site.custom || tierFor(site) !== 'editor')) return false;
+  if (
+    filters.tier === 'editor' &&
+    (site.custom || isBanRiskSite(site) || tierFor(site) !== 'editor')
+  )
+    return false;
   const scope = site.serverScope ?? 'unknown';
   if (
     filters.scope !== 'all' &&

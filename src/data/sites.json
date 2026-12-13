@@ -1127,7 +1127,7 @@
       "WorkBuddy 分享页"
     ],
     "section": "websites",
-    "position": 37,
+    "position": 47,
     "hidden": true,
     "primaryPurpose": "guides",
     "checkedAt": "2026-12-11",
@@ -1948,26 +1948,25 @@
   },
   {
     "id": "poe2-price-patch",
-    "title": "POE2 通货价格补丁",
+    "title": "POE1/2 物价补丁",
     "hidden": false,
     "url": "https://github.com/weixiao030/poe2_price",
-    "description": "修改游戏内通货价格显示的补丁，兼容性与使用条件待核实。",
+    "description": "修改客户端文件，显示物价与岛屿传言信息。",
     "language": "zh-Hans",
-    "category": "工具",
+    "category": "封号风险",
     "serverScope": "universal",
     "topics": [
-      "currency"
+      "client-mod"
     ],
     "rating": {
-      "note": "项目说明列出 1.0.24 版、poe2scout 等报价来源及更新方法。Windows 工具涉及安装和修改游戏文件，作者明确标注实验状态与风险。"
+      "note": "项目说明提供 POE1/2 物价与岛屿传言补丁，涉及客户端文件修改。"
     },
-    "tier": "good",
     "mark": "价",
     "section": "websites",
     "position": 72,
     "requiresDownload": true,
-    "primaryPurpose": "trade",
-    "checkedAt": "2026-12-11",
+    "primaryPurpose": "ban-risk",
+    "checkedAt": "2026-12-13",
     "addedAt": "2024-12-06"
   },
   {
@@ -2508,5 +2507,75 @@
     "requiresDownload": false,
     "checkedAt": "2026-12-13",
     "addedAt": "2026-12-13"
+  },
+  {
+    "id": "dd373",
+    "position": 96,
+    "title": "DD373 游戏交易",
+    "url": "https://game.dd373.com/y-l-2.html",
+    "description": "游戏币、装备与账号的现实货币交易平台。",
+    "language": "zh-Hans",
+    "serverScope": "global",
+    "topics": [
+      "rmt"
+    ],
+    "mark": "DD",
+    "hasPaidFeatures": true,
+    "rating": {
+      "note": "游戏列表包含流放之路 2 国际服入口，提供游戏币、装备与账号买卖。"
+    },
+    "hidden": false,
+    "category": "封号风险",
+    "primaryPurpose": "ban-risk",
+    "section": "websites",
+    "addedAt": "2026-12-13",
+    "checkedAt": "2026-12-13"
+  },
+  {
+    "id": "7881",
+    "position": 97,
+    "title": "7881 游戏交易",
+    "url": "https://www.7881.com/",
+    "description": "提供游戏币、装备、账号等买卖服务。",
+    "language": "zh-Hans",
+    "serverScope": "universal",
+    "topics": [
+      "rmt"
+    ],
+    "mark": "7881",
+    "hasPaidFeatures": true,
+    "rating": {
+      "note": "首页列有游戏币、装备及账号等交易服务。"
+    },
+    "hidden": false,
+    "category": "封号风险",
+    "primaryPurpose": "ban-risk",
+    "section": "websites",
+    "addedAt": "2026-12-13",
+    "checkedAt": "2026-12-13"
+  },
+  {
+    "id": "rewasd",
+    "position": 98,
+    "title": "reWASD",
+    "url": "https://www.rewasd.com/",
+    "description": "手柄映射工具，用于本地双开场景。",
+    "language": "en",
+    "serverScope": "universal",
+    "topics": [
+      "multibox"
+    ],
+    "mark": "RW",
+    "requiresDownload": true,
+    "hasPaidFeatures": true,
+    "rating": {
+      "note": "官网提供手柄映射软件下载、试用与付费购买。"
+    },
+    "hidden": false,
+    "category": "封号风险",
+    "primaryPurpose": "ban-risk",
+    "section": "websites",
+    "addedAt": "2026-12-13",
+    "checkedAt": "2026-12-13"
   }
 ]

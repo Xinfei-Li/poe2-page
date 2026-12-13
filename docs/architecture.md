@@ -33,7 +33,7 @@
 
 ## 首页主用途与目录顺序
 
-`src/data/sites.json` 是站点及数组顺序的唯一数据源。可选字段 `primaryPurpose` 使用 `src/scripts/topics.ts` 的六个用途 key；`src/scripts/purposes.ts` 统一提供兼容预填、分组和默认六项规则，供静态首屏、客户端和构建后的 CMS 适配器使用。`topics` 保留多用途筛选，`homeGroup` 仅保留 `essential`（核心必备），旧 `position` 不参与数组重排。可选字段 `checkedAt`（`YYYY-MM-DD`）记录站长最后核验日期，暂不在页面显示。
+`src/data/sites.json` 是站点及数组顺序的唯一数据源。可选字段 `primaryPurpose` 使用 `src/scripts/topics.ts` 的六个常规用途及 `ban-risk` key；`src/scripts/purposes.ts` 统一提供兼容预填、分组和默认六项规则，供静态首屏、客户端和构建后的 CMS 适配器使用。`topics` 保留多用途筛选，`homeGroup` 仅保留 `essential`（核心必备），旧 `position` 不参与数组重排。可选字段 `checkedAt`（`YYYY-MM-DD`）记录站长最后核验日期，暂不在页面显示。
 
 `scripts/validate-navigation.mjs` 用 `src/server/navigation-schema.ts` 与 `src/server/site-config-schema.ts` 校验 `sites.json`、`navigation.json`、`site-config.json`。`npm run build` 的 `prebuild` 与 `astro.config.mjs` 的 `astro:build:start` 钩子都会执行它，校验失败即构建失败，Cloudflare Workers Builds 不会发布该提交。
 
@@ -41,6 +41,8 @@
 
 字段 `tier` 取 `editor`／`first`／`good`／`backup`（站长推荐／首选／好用／备选，缺省按 `good`），由 `src/scripts/tiers.ts` 统一提供标签、表情和稳定排序 `sortByTier`。`buildDirectorySections` 默认按档位稳定排序公开条目，同档保持数组顺序；`order: 'editor'` 保留原数组顺序。`rating` 只保留 `note`，用作悬停点评。旧的 `fit`、`reliability`、`ease` 和无人读取的 `artwork` 已于 2026-12 从数据、Schema 和 CMS 中删除。旧草稿、旧 D1 导出或本地存档里残留的这些字段仍可读取，Schema 会直接丢弃它们。
 
-`topics` 的 18 个小主题按大类分组定义在 `src/scripts/topics.ts`（每类 2–5 个），数据要求每站 1–3 个且首个属于自身主用途。2026-12 主题重做停用的旧 id 经 `legacyTopicAliases` 换算：`builds` → `build-ref`，`filters` → `filter-preset`，`exchange`／`trends`／`economy` → `currency`，`hideout` → `cosmetics`，`documents` → `mechanics`，`tools` → `toolbox`；本地存档自定义站、CMS 草稿与 D1 覆盖在读取或 Schema 校验时换算并去重，未知 id 仍拒绝。`?topic=` 中的窄义旧 id 选中继任小主题，`builds`／`filters`／`economy`／`documents`／`tools` 选中整个大类。
+`topics` 的 21 个小主题按大类分组定义在 `src/scripts/topics.ts`（每类 2–5 个），数据要求每站 1–3 个且首个属于自身主用途。2026-12 主题重做停用的旧 id 经 `legacyTopicAliases` 换算：`builds` → `build-ref`，`filters` → `filter-preset`，`exchange`／`trends`／`economy` → `currency`，`hideout` → `cosmetics`，`documents` → `mechanics`，`tools` → `toolbox`；本地存档自定义站、CMS 草稿与 D1 覆盖在读取或 Schema 校验时换算并去重，未知 id 仍拒绝。`?topic=` 中的窄义旧 id 选中继任小主题，`builds`／`filters`／`economy`／`documents`／`tools` 选中整个大类。
 
 六个 key 依次为 `trade`（交易与查价）、`character`（角色构筑）、`filters`（过滤器）、`crafting`（做装与工具）、`guides`（攻略资料）、`news`（资讯社区）。缺少主用途时取原 `topics` 中第一个可识别用途，无匹配暂归 `crafting`。旧 key 在读取和 Schema 校验时换算而不报错：`utilities` → `crafting`；`checking` → 该站 `topics` 中第一个落在 `trade`／`filters`／`crafting` 的用途，否则 `trade`；旧标签按下述主题换算后再取所属大类。`poe2.page.navigation.v1` 与 `?topic=` 链接不保存主用途 key，无需迁移。不按档位或历史排序草案迁移，保留原数组顺序。Schema 拒绝其他非法主用途；CMS 格式器对未操作旧条目保留字段缺省状态。CMS 组内搜索排序使用原生数组位置事务，批量移组只更新选中条目的主用途，并在完整目录序列化时校验预期结果。
+
+`ban-risk`（封号风险）排在常规用途末尾，含 `rmt`／`client-mod`／`multibox`。`src/scripts/ban-risk.ts` 共用分类判断、风险文案与 24px 图标；`buildDirectorySections` 与 `matchesWebsite` 在显式开启前排除此类条目（含收藏与个人网站），静态首屏也默认隐藏。风险条目不进入核心必备或推荐档位筛选，不显示推荐档位，外链增加 `nofollow`。CMS 格式器与 Schema 去除残留的 `tier`／`homeGroup`。`poe2.page.navigation.v1` 可选布尔字段 `showBanRisk`、`banRiskWarningDismissed` 默认关闭，原版本、存储键、收藏编号与个人网站不变。

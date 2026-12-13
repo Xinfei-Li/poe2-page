@@ -17,6 +17,9 @@ export const siteTopics = [
   'database',
   'official',
   'community',
+  'rmt',
+  'multibox',
+  'client-mod',
 ] as const;
 export type SiteTopic = (typeof siteTopics)[number];
 export const topicLabels: Record<SiteTopic, string> = {
@@ -38,6 +41,9 @@ export const topicLabels: Record<SiteTopic, string> = {
   database: '数据库速查',
   official: '官方资讯',
   community: '玩家社区',
+  rmt: '现实货币交易',
+  multibox: '多开',
+  'client-mod': '客户端修改',
 };
 export const topicGroups = [
   { key: 'trade', label: '交易与查价', topics: ['price-check', 'market', 'currency'] },
@@ -50,6 +56,7 @@ export const topicGroups = [
   },
   { key: 'guides', label: '攻略资料', topics: ['campaign', 'mechanics', 'database'] },
   { key: 'news', label: '资讯社区', topics: ['official', 'community'] },
+  { key: 'ban-risk', label: '封号风险', topics: ['rmt', 'client-mod', 'multibox'] },
 ] as const satisfies readonly { key: string; label: string; topics: readonly SiteTopic[] }[];
 export type TopicGroup = (typeof topicGroups)[number]['key'];
 

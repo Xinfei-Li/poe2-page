@@ -4,10 +4,13 @@ import { topicGroups, topicGroupFor, topicLabels } from '../scripts/topics.ts';
 import { primaryPurposeFor } from '../scripts/purposes.ts';
 import { tierFace } from '../scripts/tiers.ts';
 import type { CatalogSite } from '../scripts/types.ts';
+import { BAN_RISK_WARNING, banRiskIcon, isBanRiskSite } from '../scripts/ban-risk.ts';
 
 interface Props { sites: CatalogSite[] }
 const { sites } = Astro.props;
-const shortLabels = { trade: '交易', character: '构筑', filters: '过滤', crafting: '做装', guides: '攻略', news: '资讯' };
+const visibleSites = sites.filter(site => !isBanRiskSite(site));
+const hasBanRiskSites = sites.some(isBanRiskSite);
+const shortLabels = { trade: '交易', character: '构筑', filters: '过滤', crafting: '做装', guides: '攻略', news: '资讯', 'ban-risk': '封号风险' };
 ---
 
 <section class="navigation-filters" aria-label="目录筛选">
@@ -33,14 +36,14 @@ const shortLabels = { trade: '交易', character: '构筑', filters: '过滤', c
       <span class="filter-label" aria-hidden="true">用途</span>
       <button type="button" class="filter-all-purposes" data-group-filter="all" aria-pressed="true">全部用途</button>
       {topicGroups.map(group => (
-        <button type="button" data-group-filter={group.key} aria-pressed="false" aria-label={group.label} title={group.label}>
+        <button type="button" data-group-filter={group.key} aria-pressed="false" aria-label={group.label} title={group.label} hidden={group.key === 'ban-risk'}>
           <span class="filter-label-full" aria-hidden="true">{group.label}</span>
           <span class="filter-label-short" aria-hidden="true">{shortLabels[group.key]}</span>
-          <span class="filter-option-count" data-group-count={group.key} aria-hidden="true">{sites.filter(site => primaryPurposeFor(site) === group.key || site.topics?.some(topic => topicGroupFor(topic) === group.key)).length}</span>
+          <span class="filter-option-count" data-group-count={group.key} aria-hidden="true">{visibleSites.filter(site => primaryPurposeFor(site) === group.key || site.topics?.some(topic => topicGroupFor(topic) === group.key)).length}</span>
         </button>
       ))}
     </div>
-    <output id="filter-summary" class="filter-result-count" aria-live="polite" aria-label={`当前匹配 ${sites.length} 个网站`}>{sites.length} 项</output>
+    <output id="filter-summary" class="filter-result-count" aria-live="polite" aria-label={`当前匹配 ${visibleSites.length} 个网站`}>{visibleSites.length} 项</output>
   </div>
   {topicGroups.map(group => (
     <div class="filter-options filter-subtopics" role="group" aria-label={group.label + '子类'} data-subtopics={group.key} hidden>
@@ -78,9 +81,21 @@ const shortLabels = { trade: '交易', character: '构筑', filters: '过滤', c
         <button type="button" data-sort="editor" aria-pressed="false">编辑顺序</button>
       </div>
     </div>
+    <div class="ban-risk-setting" id="ban-risk-setting" hidden={!hasBanRiskSites}>
+      <label class="ban-risk-toggle">
+        <input type="checkbox" role="switch" id="show-ban-risk" />
+        <span class="ban-risk-switch" aria-hidden="true"></span>
+        <span>显示封号风险网站</span>
+      </label>
+    </div>
   </div>
   <div class="filter-feedback" id="filter-feedback" hidden>
     <div id="active-filters" class="active-filters" role="group" aria-label="已选条件"></div>
     <button type="button" id="btn-reset-filters">清除全部筛选</button>
+  </div>
+  <div class="ban-risk-notice" id="ban-risk-notice" role="status" hidden>
+    <Fragment set:html={banRiskIcon()} />
+    <p>{BAN_RISK_WARNING}</p>
+    <button type="button" id="dismiss-ban-risk-notice" aria-label="关闭封号风险提示" title="关闭提示">×</button>
   </div>
 </section>

@@ -54,7 +54,7 @@ collections:
       - label: 首页主用途
         name: primaryPurpose
         widget: select
-        hint: 每站只选一个主用途；其他用途继续保留在多选标签中。旧条目按原标签顺序预填，没有匹配时暂归做装与工具。
+        hint: 每站只选一个主用途；其他用途继续保留在多选标签中。封号风险条目须经站长批准，不参与推荐档位或核心必备，访问者默认看不到。旧条目按原标签顺序预填，没有匹配时暂归做装与工具。
         default: crafting
         options:
           - { label: 交易与查价, value: trade }
@@ -63,6 +63,7 @@ collections:
           - { label: 做装与工具, value: crafting }
           - { label: 攻略资料, value: guides }
           - { label: 资讯社区, value: news }
+          - { label: 封号风险, value: ban-risk }
       - { label: 隐藏此卡片, name: hidden, widget: boolean, default: false }
       - { label: 公开网址（http/https）, name: url, widget: string }
       - { label: 简短描述, name: description, widget: string, required: false, default: '' }
@@ -115,10 +116,13 @@ collections:
           - { label: 攻略资料 · 数据库速查, value: database }
           - { label: 资讯社区 · 官方资讯, value: official }
           - { label: 资讯社区 · 玩家社区, value: community }
+          - { label: 封号风险 · 现实货币交易, value: rmt }
+          - { label: 封号风险 · 客户端修改, value: client-mod }
+          - { label: 封号风险 · 多开, value: multibox }
       - label: 推荐档位（卡片左下角显示）
         name: tier
         widget: select
-        hint: 站长推荐 > 首选 > 好用 > 备选。悬停说明使用下方「评分依据」作为一句话点评。
+        hint: 站长推荐 > 首选 > 好用 > 备选。封号风险分类不使用推荐档位，卡片固定显示风险标记。悬停说明使用下方「评分依据」作为一句话点评。
         default: good
         options:
           - { label: 站长推荐, value: editor }

@@ -1,3 +1,6 @@
+import { isBanRiskSite } from './ban-risk.ts';
+import type { SiteTopic } from './topics.ts';
+
 // Four-level editorial recommendation shown in the card footer. Order is high → low.
 export const siteTiers = ['editor', 'first', 'good', 'backup'] as const;
 export type SiteTier = (typeof siteTiers)[number];
@@ -25,7 +28,12 @@ export function tierFor(site: { tier?: unknown }): SiteTier {
   return isSiteTier(site.tier) ? site.tier : DEFAULT_TIER;
 }
 
-export function tierRank(site: { tier?: unknown }): number {
+export function tierRank(site: {
+  tier?: unknown;
+  primaryPurpose?: unknown;
+  topics?: readonly SiteTopic[];
+}): number {
+  if (isBanRiskSite(site)) return siteTiers.length;
   return siteTiers.indexOf(tierFor(site));
 }
 

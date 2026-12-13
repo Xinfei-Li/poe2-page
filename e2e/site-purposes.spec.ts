@@ -3,6 +3,8 @@ import sites from '../src/data/sites.json' with { type: 'json' };
 import { primaryPurposeFor, topicGroups } from '../src/scripts/purposes.ts';
 import { localData, openLocalEditor } from './helpers/cms';
 
+const regularGroups = topicGroups.filter((group) => group.key !== 'ban-risk');
+
 async function expectPurposeFooter(section: Locator, total: number) {
   const divider = section.locator('.purpose-divider');
   await expect(section.locator('[data-expand-purpose]')).toHaveCount(total > 6 ? 1 : 0);
@@ -56,7 +58,7 @@ test('SSR and hydrated homepage agree on six-purpose default counts', async ({
   await page.goto('/');
   await page.locator('#btn-more-filters').click();
   await page.locator('[data-sort="editor"]').click();
-  for (const group of topicGroups) {
+  for (const group of regularGroups) {
     const members = sites.filter(
       (site) =>
         !site.hidden &&
@@ -74,8 +76,11 @@ test('SSR and hydrated homepage agree on six-purpose default counts', async ({
         path: testInfo.outputPath(`purpose-${group.key}-${members.length}.png`),
       });
   }
+  for (const target of [staticPage, page]) {
+    await expect(target.locator('[data-purpose-group="ban-risk"]')).toHaveCount(0);
+  }
   await expect(page.locator('[data-purpose-group] h3[id]')).toHaveText(
-    topicGroups.map((group) => group.label),
+    regularGroups.map((group) => group.label),
   );
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.screenshot({ path: testInfo.outputPath('purpose-home.png'), fullPage: true });
@@ -154,7 +159,7 @@ test('independent expansion, hidden slots, six/seven, secondary topics and full 
 test('generated groups with one through six public sites retain decorative dividers after filtering', async ({
   page,
 }) => {
-  const fixture = topicGroups.flatMap((group, index) =>
+  const fixture = regularGroups.flatMap((group, index) =>
     Array.from({ length: index + 2 }, (_, i) => ({
       ...sites[0],
       id: `${group.key}-${i}`,
@@ -181,7 +186,7 @@ test('generated groups with one through six public sites retain decorative divid
       await expect(page.locator('.purpose-divider, [data-expand-purpose]')).toHaveCount(0);
       await page.locator('#btn-reset-filters').click();
     }
-    for (const [index, group] of topicGroups.entries()) {
+    for (const [index, group] of regularGroups.entries()) {
       const section = page.locator(`[data-purpose-group="${group.key}"]`);
       await expect(section.locator('.website-card')).toHaveCount(index + 1);
       await expectPurposeFooter(section, index + 1);

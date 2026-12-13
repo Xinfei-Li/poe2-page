@@ -8,6 +8,7 @@ async function expandAllPurposes(page: Page) {
     );
   for (const key of groups) await page.locator(`[data-expand-purpose="${key}"]`).click();
 }
+import { isBanRiskSite } from '../src/scripts/ban-risk.ts';
 import { topicGroupFor } from '../src/scripts/topics.ts';
 import { primaryPurposeFor, topicGroups } from '../src/scripts/purposes.ts';
 import { sortByTier, tierLabels } from '../src/scripts/tiers.ts';
@@ -26,7 +27,8 @@ import {
 } from '../src/scripts/types.ts';
 import { handleCmsAuth, handleCmsCallback } from '../src/server/cms-oauth.ts';
 
-const visibleSites = (rawNav.sites as CatalogSite[]).filter((site) => !site.hidden);
+const publicSites = (rawNav.sites as CatalogSite[]).filter((site) => !site.hidden);
+const visibleSites = publicSites.filter((site) => !isBanRiskSite(site));
 const expectedSiteCount = visibleSites.length;
 const essentialSites = visibleSites.filter(
   (site) => site.homeGroup === 'essential' && site.section === 'websites',
@@ -112,7 +114,7 @@ test.describe('PoE2.page Astro + Sveltia CMS interactive acceptance', () => {
     const payload = JSON.parse(
       await page.locator('#poe2-catalog-data').innerText(),
     ) as CatalogSite[];
-    expect(payload.map((site) => site.id)).toEqual(visibleSites.map((site) => site.id));
+    expect(payload.map((site) => site.id)).toEqual(publicSites.map((site) => site.id));
     await page.locator('[data-group-filter="trade"]').click();
     const checks = visibleSites.filter((site) =>
       site.topics?.some((topic) => topicGroupFor(topic) === 'trade'),
@@ -387,7 +389,7 @@ test.describe('PoE2.page Astro + Sveltia CMS interactive acceptance', () => {
     // Only public entries may be embedded in the homepage, including its client-side catalog.
     const embedded = JSON.parse(await page.locator('#poe2-catalog-data').innerText());
     expect(embedded.map((site: CatalogSite) => site.id)).toEqual(
-      visibleSites.map((site) => site.id),
+      publicSites.map((site) => site.id),
     );
     const cards = page.locator('#directory-panel .website-card');
     await expect(cards).toHaveCount(expectedSiteCount);
@@ -557,9 +559,12 @@ test.describe('PoE2.page Astro + Sveltia CMS interactive acceptance', () => {
       await expect(page.locator(`[data-site-id="${globalOnlySite.id}"]`)).toHaveCount(0);
     }
 
-    // 3. Purpose groups are directly available at both viewport sizes.
-    for (const group of topicGroups)
-      await expect(page.locator(`[data-group-filter="${group.key}"]`)).toBeVisible();
+    // 3. Regular purposes are directly available; risk remains hidden until opted in.
+    for (const group of topicGroups) {
+      const button = page.locator(`[data-group-filter="${group.key}"]`);
+      if (group.key === 'ban-risk') await expect(button).toBeHidden();
+      else await expect(button).toBeVisible();
+    }
     const targetTopic = chinaSite?.topics[0] ?? 'tools';
     await page.locator(`[data-group-filter="${topicGroupFor(targetTopic)}"]`).click();
     await page.locator(`[data-topic-filter="${targetTopic}"]`).click();

@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import sites from '../src/data/sites.json' with { type: 'json' };
+import { isBanRiskSite } from '../src/scripts/ban-risk.ts';
 import { siteTiers, tierLabels } from '../src/scripts/tiers.ts';
 
 for (const upgrade of [false, true])
@@ -126,7 +127,10 @@ for (const upgrade of [false, true])
         );
         expect(Object.fromEntries(rendered)).toEqual(
           Object.fromEntries(
-            entries.map((s) => [s.title, tierLabels[s.tier as keyof typeof tierLabels]]),
+            entries.map((s) => [
+              s.title,
+              isBanRiskSite(s as never) ? '' : tierLabels[s.tier as keyof typeof tierLabels],
+            ]),
           ),
         );
         expect(await grid.locator('[data-key="cmsScore"]').count()).toBe(0);
@@ -155,9 +159,12 @@ for (const upgrade of [false, true])
         const values = (await rows.locator('[data-key="tier"]').allInnerTexts()).map(
           (label) => siteTiers.find((tier) => tierLabels[tier] === label.trim())!,
         );
-        expect(values.every(Boolean)).toBe(true);
+        expect(values.filter((value) => !value)).toHaveLength(
+          sites.filter((site) => isBanRiskSite(site as never)).length,
+        );
+        const ranked = values.filter(Boolean);
         const direction = (await column.getAttribute('aria-sort')) === 'ascending' ? 1 : -1;
-        expect(values).toEqual([...values].sort((a, b) => direction * a.localeCompare(b)));
+        expect(ranked).toEqual([...ranked].sort((a, b) => direction * a.localeCompare(b)));
       }
       await toggle('只看公开');
       await verify(sites.filter((s) => !s.hidden));

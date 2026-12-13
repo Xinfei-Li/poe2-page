@@ -10,6 +10,7 @@ import {
 } from '../src/scripts/preferences.ts';
 import { buildDirectorySections, matchesWebsite } from '../src/scripts/filters.ts';
 import rawNav from '../src/data/catalog.ts';
+import { isBanRiskSite } from '../src/scripts/ban-risk.ts';
 
 test('preferences stay 100% compatible with poe2.page.navigation.v1 localStorage contract', () => {
   const legacyRaw = JSON.stringify({
@@ -160,7 +161,12 @@ test('default view renders numbered favorites, essentials and websites without d
   }
   const ids = sections.flatMap((s) => s.sites.map((site) => site.id));
   assert.equal(new Set(ids).size, ids.length);
-  assert.equal(ids.length, rawNav.sites.filter((s) => !s.hidden).length);
+  assert.equal(ids.length, rawNav.sites.filter((s) => !s.hidden && !isBanRiskSite(s)).length);
+  for (const site of rawNav.sites.filter(isBanRiskSite)) assert.ok(!ids.includes(site.id));
+  const optedIn = buildDirectorySections(rawNav.sites, [], [], { showBanRisk: true });
+  const optedInIds = optedIn.flatMap((s) => s.sites.map((site) => site.id));
+  assert.equal(new Set(optedInIds).size, optedInIds.length);
+  assert.equal(optedInIds.length, rawNav.sites.filter((s) => !s.hidden).length);
 
   // Without any homeGroup the extra sections disappear and numbering stays contiguous.
   const none = buildDirectorySections(
@@ -185,7 +191,10 @@ test('default view renders numbered favorites, essentials and websites without d
       ['websites', '02'],
     ],
   );
-  assert.equal(flat[1].sites.length, rawNav.sites.filter((s) => !s.hidden).length);
+  assert.equal(
+    flat[1].sites.length,
+    rawNav.sites.filter((s) => !s.hidden && !isBanRiskSite(s)).length,
+  );
 });
 
 test('an archive saved while daily picks existed still loads after their removal', () => {

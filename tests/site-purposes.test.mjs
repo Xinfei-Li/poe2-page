@@ -70,7 +70,7 @@ test('each site appears in one purpose while secondary tags remain searchable', 
   );
 });
 
-test('six purposes keep the confirmed order and labels', () => {
+test('six regular purposes retain their order with the risk purpose last', () => {
   assert.deepEqual(
     topicGroups.map((g) => [g.key, g.label]),
     [
@@ -80,6 +80,7 @@ test('six purposes keep the confirmed order and labels', () => {
       ['crafting', '做装与工具'],
       ['guides', '攻略资料'],
       ['news', '资讯社区'],
+      ['ban-risk', '封号风险'],
     ],
   );
   assert.deepEqual(
@@ -133,6 +134,14 @@ test('six purposes keep the confirmed order and labels', () => {
           ['community', '玩家社区'],
         ],
       ],
+      [
+        'ban-risk',
+        [
+          ['rmt', '现实货币交易'],
+          ['client-mod', '客户端修改'],
+          ['multibox', '多开'],
+        ],
+      ],
     ],
   );
   // Every topic belongs to exactly one group, and each group has 2–5 topics.
@@ -175,7 +184,7 @@ test('legacy purpose ids checking, utilities and the tools tag resolve to the ne
   assert.ok(!matchesWebsite(legacySite, { ...defaultFilters, group: 'trade' }));
 });
 
-test('every catalog entry stores one of the six current purposes', () => {
+test('every catalog entry stores a current purpose', () => {
   const keys = new Set(topicGroups.map((g) => g.key));
   for (const site of sites) assert.ok(keys.has(site.primaryPurpose), site.id);
 });

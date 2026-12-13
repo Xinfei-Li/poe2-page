@@ -1,10 +1,18 @@
 import { escapeHtml } from './html.ts';
+import { BAN_RISK_WARNING, banRiskIcon, isBanRiskSite } from './ban-risk.ts';
 import { tierFace, tierFor, tierLabels } from './tiers.ts';
 import { languageHints, languageLabels, type Website } from './types.ts';
 
 type TierSite = Pick<
   Website,
-  'tier' | 'rating' | 'language' | 'hasPaidFeatures' | 'requiresDownload' | 'needsProxy'
+  | 'tier'
+  | 'rating'
+  | 'language'
+  | 'hasPaidFeatures'
+  | 'requiresDownload'
+  | 'needsProxy'
+  | 'primaryPurpose'
+  | 'topics'
 >;
 
 // Objective tags derived only from catalog data; no editorial judgement here.
@@ -22,6 +30,9 @@ export function tierTags(site: TierSite): string[] {
 }
 
 export function renderTier(site: TierSite & { custom?: boolean }): string {
+  if (isBanRiskSite(site)) {
+    return `<span class="site-tier site-ban-risk" role="img" aria-label="封号风险" aria-description="${BAN_RISK_WARNING}">${banRiskIcon()}<span class="tier-label">封号风险</span><span class="tier-hint" role="tooltip"><span class="tier-hint-title">封号风险</span><span class="tier-hint-note">${BAN_RISK_WARNING}</span></span></span>`;
+  }
   // Personal links added in this browser carry no editorial tier.
   if (site.custom) return '';
   const tier = tierFor(site);

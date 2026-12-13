@@ -19,6 +19,8 @@ export interface NavigationPreferences {
   size: CardSize;
   favorites: string[];
   websites: Website[];
+  showBanRisk?: boolean;
+  banRiskWarningDismissed?: boolean;
 }
 
 export interface WebsiteInput {
@@ -183,6 +185,8 @@ export function readPreferences(raw: string | null): NavigationPreferences {
         )
       : [],
     websites,
+    ...(record.showBanRisk === true ? { showBanRisk: true } : {}),
+    ...(record.banRiskWarningDismissed === true ? { banRiskWarningDismissed: true } : {}),
   };
 }
 
