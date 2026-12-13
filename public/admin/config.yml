@@ -28,8 +28,12 @@ collections:
       - title
       - addedAt
       - primaryPurpose
-      - { field: tier, label: 推荐档位 }
+      - { field: category, label: 分类标签 }
+      - { field: topics, label: 用途主题（多选） }
+      - { field: language, label: 网站语言（简/繁/英） }
       - { field: hidden, label: 隐藏 }
+      - { field: url, label: 完整网址 }
+      - { field: tier, label: 推荐档位 }
     sortable_fields: [title, addedAt, category, language, hidden, url, tier]
     view_filters:
       filters:

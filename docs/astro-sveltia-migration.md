@@ -39,6 +39,10 @@
   - 线上 `https://poe2.page/api/navigation/catalog` 与只读核查 D1 `navigation_site_overrides` 一致：共 30 个公开有效站点（0 个隐藏公开站点），其中 29 项存在后台排序调整（`poe2db` 位于第 0 位），且 `usagi-deals`（`authorLabel: "作者 · 海绵宝宝爪巴儿"`）、`baicai-workshop`（`serverScope: "universal"`）、`filterblade`（`category: "工具"`）、`craft-of-exile`（`url: "https://www.craftofexile.com/?game=poe2"` + `features`）、`pob2`（`category: "工具"` + `features`）、`guigui-poe2-guide`（`serverScope: "universal"`）均完整保留。
   - 3 个已拆出工具（`tool-trade`、`tool-atlas`、`tool-leveling`）及墓碑记录（`tool-regex`）均已排除；无任何私人反馈、留言、会话或库备份入仓；旧 D1 `poe2-market` 原样留存不删。
 
+### 网站列表内排序
+
+Sveltia CMS 5.6.2 的单文件集合仅在专用 Reorder 视图提供拖动，没有普通表格内手柄的配置项。`public/admin/inline-order.js` 在普通列表保留原生分组、筛选和标题节点，通过 `scripts/prepare-cms.mjs` 的版本哈希校验桥接分组预览与原生 `saveEntryUpdates`。每组只置换当前匹配条目的数组位置，移动条目同步 `position`；同一完整文件事务保存，继续校验原条目内容、Git revision 和本地写锁，不增加写入 API。标题链接与手柄分离；按字段查看时需切回目录顺序才可手动移动。
+
 ## 4. API 路由契约
 
 ### Sveltia CMS GitHub OAuth

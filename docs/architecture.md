@@ -33,7 +33,7 @@
 
 ## 首页主用途与目录顺序
 
-`src/data/sites.json` 是站点及数组顺序的唯一数据源。可选字段 `primaryPurpose` 使用 `src/scripts/topics.ts` 的六个常规用途及 `ban-risk` key；`src/scripts/purposes.ts` 统一提供兼容预填、分组和默认六项规则，供静态首屏、客户端和构建后的 CMS 适配器使用。`topics` 保留多用途筛选，`homeGroup` 仅保留 `essential`（核心必备），旧 `position` 不参与数组重排。可选字段 `checkedAt`（`YYYY-MM-DD`）记录站长最后核验日期，暂不在页面显示。
+`src/data/sites.json` 是站点及数组顺序的唯一数据源。可选字段 `primaryPurpose` 使用 `src/scripts/topics.ts` 的六个常规用途及 `ban-risk` key；`src/scripts/purposes.ts` 统一提供兼容预填、分组和默认六项规则，供静态首屏、客户端和构建后的 CMS 适配器使用。`topics` 保留多用途筛选，`homeGroup` 仅保留 `essential`（核心必备），`position` 不参与读取层数组重排；CMS 列表保存排序时将被移动条目的 `position` 同步为目的数组下标。可选字段 `checkedAt`（`YYYY-MM-DD`）记录站长最后核验日期，暂不在页面显示。
 
 `scripts/validate-navigation.mjs` 用 `src/server/navigation-schema.ts` 与 `src/server/site-config-schema.ts` 校验 `sites.json`、`navigation.json`、`site-config.json`。`npm run build` 的 `prebuild` 与 `astro.config.mjs` 的 `astro:build:start` 钩子都会执行它，校验失败即构建失败，Cloudflare Workers Builds 不会发布该提交。
 
