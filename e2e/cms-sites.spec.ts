@@ -16,13 +16,25 @@ test('publishes a sorted selection in one local file write', async ({
   const rows = grid.getByRole('row').filter({ has: page.getByRole('gridcell') });
   await expect(rows).toHaveCount(hidden.length);
   for (const [column, values] of [
-    ['完整网址', hidden.map((s) => s.url)],
+    ['网站网址', hidden.map((s) => s.url)],
     ['推荐档位', hidden.map((s) => s.tier)],
   ] as const) {
     const header = grid.getByRole('columnheader', { name: new RegExp(column) });
     for (let direction = 0; direction < 2; direction++) {
-      await header.click();
-      const ascending = (await header.getAttribute('aria-sort')) === 'ascending';
+      let ascending;
+      if (column === '网站网址') {
+        await page.getByRole('button', { name: 'Sort', exact: true }).click();
+        await page
+          .getByRole('menuitemradio', {
+            name: new RegExp(`网站网址.*${direction === 0 ? 'A to Z' : 'Z to A'}`),
+          })
+          .click();
+        await page.keyboard.press('Escape');
+        ascending = direction === 0;
+      } else {
+        await header.click();
+        ascending = (await header.getAttribute('aria-sort')) === 'ascending';
+      }
       const actual = await rows.evaluateAll((rs) => rs.map((r) => r.getAttribute('aria-label')));
       const sorted = actual
         .map((title) => values[hidden.findIndex((s) => s.title === title)])
@@ -133,11 +145,8 @@ test('edits and reorders native website entries in an isolated local repository'
   // Nested controls are mounted lazily as they enter the editor's scrollport.
   await page.setViewportSize({ width: 1520, height: 2200 });
   await expect(page.getByLabel(/用途匹配度|可信度|便利度/)).toHaveCount(0);
-  await page
-    .getByRole('group', { name: /一句话点评/ })
-    .getByRole('button', { name: 'Expand' })
-    .click();
   const note = page.getByRole('textbox', { name: '点评', exact: true });
+  await expect(note).toBeVisible();
   await note.fill('');
   await page.getByRole('button', { name: 'Save', exact: true }).click();
   await expect(note).toHaveAttribute('aria-invalid', 'true');
@@ -241,7 +250,7 @@ test('a new local draft shows its own tier only after saving', async ({ page, is
   await expect(page).toHaveURL(/new/);
   const title = source.title + ' (local draft)';
   await page.getByRole('textbox', { name: '网站名称' }).fill(title);
-  await page.getByRole('textbox', { name: /站点唯一 ID/ }).fill('local-tier-draft');
+  await page.getByRole('textbox', { name: '稳定 ID', exact: true }).fill('local-tier-draft');
   const tier = source.tier === 'editor' ? 'backup' : 'editor';
   await page
     .getByRole('radiogroup', { name: /推荐档位/ })

@@ -1,6 +1,7 @@
 const purposeActions = document.createElement('div');
 purposeActions.className = 'purpose-actions';
 const purposeFilter = document.createElement('select');
+purposeFilter.className = 'purpose-filter';
 purposeFilter.setAttribute('aria-label', '整理主用途');
 purposeFilter.add(new Option('全部主用途', 'all'));
 const purposeTarget = document.createElement('select');
@@ -13,7 +14,7 @@ const movePurpose = document.createElement('button');
 movePurpose.type = 'button';
 const purposeStatus = document.createElement('span');
 purposeStatus.setAttribute('role', 'status');
-purposeActions.append(purposeFilter, purposeTarget, movePurpose, purposeStatus);
+purposeActions.append(purposeTarget, movePurpose, purposeStatus);
 let purposeRevision;
 let purposeBusy = false;
 function purposeSelection() {
@@ -25,11 +26,19 @@ function renderPurposeActions() {
   const heading = document.querySelector('[role="toolbar"] h2');
   if (!heading || window.siteSelection.collection?.name !== 'sites') {
     purposeActions.remove();
+    purposeFilter.remove();
     return;
   }
   const toolbar = heading.closest('[role="toolbar"]');
+  const listToolbar = document
+    .querySelector('[aria-label="搜索网站条目"]')
+    ?.closest('[role="toolbar"]');
+  const listControls = listToolbar?.querySelector(':scope > .inner');
+  if (listControls && purposeFilter.parentElement !== listControls)
+    listControls.prepend(purposeFilter);
   if (purposeActions.previousElementSibling !== toolbar) toolbar.after(purposeActions);
   const entries = purposeSelection();
+  purposeActions.hidden = !entries.length && !purposeStatus.textContent;
   if (!entries.length) purposeRevision = undefined;
   else purposeRevision ??= window.siteSelection.items;
   if (purposeFilter.value !== window.siteSelection.purpose)
