@@ -2714,5 +2714,34 @@
     "section": "websites",
     "position": 103,
     "addedAt": "2026-12-13"
+  },
+  {
+    "id": "pob4agents-poe2",
+    "title": "pob4agents · PoE2",
+    "hidden": false,
+    "url": "https://github.com/Path-of-Agents/pob4agents",
+    "description": "用 AI 调用 PoB2 计算构筑",
+    "language": "all",
+    "category": "BD",
+    "serverScope": "universal",
+    "topics": [
+      "pob"
+    ],
+    "rating": {
+      "note": "POESESSID 是账号会话凭据。部分精准查价、国服或私密角色导入会用到它，请勿发给 AI 或贴进聊天。Windows、macOS、Linux 均需安装。项目说明支持简中、繁中和英文。直连情况未知。PoE2 v0.3.0 发布流水线的安装和预发布校验已通过，本机未实测此工具。上游 issue #400 记录了夜间真实引擎测试失败。"
+    },
+    "tier": "backup",
+    "mark": "AI",
+    "authorLabel": "Path-of-Agents",
+    "features": [
+      "构筑导入",
+      "PoB2 计算",
+      "交易辅助"
+    ],
+    "section": "websites",
+    "position": 104,
+    "requiresDownload": true,
+    "primaryPurpose": "character",
+    "addedAt": "2026-12-25"
   }
 ]
