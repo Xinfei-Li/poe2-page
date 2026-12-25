@@ -51,6 +51,42 @@ const shotDir = path.resolve('.local', 'e2e-shots');
 mkdirSync(shotDir, { recursive: true });
 
 test.describe('PoE2.page Astro + Sveltia CMS interactive acceptance', () => {
+  test('header keeps guide link and existing controls accessible', async ({ page, isMobile }) => {
+    await page.goto('/');
+    const header = page.locator('.navigation-header');
+    const guide = header.getByRole('link', { name: '攻略一图流' });
+    await expect(guide).toHaveAttribute('href', 'https://guides.poe2.page/');
+    await expect(guide).toHaveAttribute('target', '_blank');
+
+    for (const width of isMobile ? [390, 320] : [1280]) {
+      await page.setViewportSize({ width, height: 844 });
+      await expect(guide).toBeVisible();
+      const fits = await header.locator('h1, nav a, button').evaluateAll((elements) => {
+        const boxes = elements.map((el) => el.getBoundingClientRect());
+        return (
+          document.documentElement.scrollWidth <= innerWidth &&
+          boxes.every(
+            (box, i) =>
+              box.width > 0 &&
+              box.left >= 0 &&
+              box.right <= innerWidth &&
+              boxes
+                .slice(0, i)
+                .every(
+                  (other) =>
+                    box.left >= other.right ||
+                    box.right <= other.left ||
+                    box.top >= other.bottom ||
+                    box.bottom <= other.top,
+                ),
+          )
+        );
+      });
+      expect(fits, `header at ${width}px`).toBe(true);
+      await header.screenshot({ path: path.join(shotDir, `header-${width}.png`) });
+    }
+  });
+
   test('lists each public filter destination once under pickup filters', async ({
     page,
     isMobile,
