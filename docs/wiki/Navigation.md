@@ -100,7 +100,7 @@
 
 ## 联系作者与页脚
 
-顶栏的「攻略一图流」在新标签页打开 [guides.poe2.page](https://guides.poe2.page/)。
+桌面和手机顶栏都只有两个导航入口。「攻略一图流」在新标签页打开 [guides.poe2.page](https://guides.poe2.page/)，「关于本站」跳到[首页的站点说明](https://poe2.page/#about)。首页仍保留[最爱的网站](https://poe2.page/#favorites)、[核心必备](https://poe2.page/#essentials)和[常用网站](https://poe2.page/#websites)三个分区的锚点。
 
 顶栏和页脚的「联系作者」打开静态联系弹窗，列出邮箱、B 站、抖音与 GitHub，可一键复制邮箱或抖音号；本站没有留言板或在线表单。普通页面不显示后台登录和管理入口。
 

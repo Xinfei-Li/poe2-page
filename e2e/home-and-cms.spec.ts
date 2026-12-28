@@ -55,11 +55,15 @@ test.describe('PoE2.page Astro + Sveltia CMS interactive acceptance', () => {
     await page.goto('/');
     const header = page.locator('.navigation-header');
     const guide = header.getByRole('link', { name: '攻略一图流' });
+    const about = header.getByRole('link', { name: '关于本站' });
+    await expect(about).toHaveAttribute('href', '#about');
     await expect(guide).toHaveAttribute('href', 'https://guides.poe2.page/');
     await expect(guide).toHaveAttribute('target', '_blank');
 
     for (const width of isMobile ? [390, 320] : [1280]) {
       await page.setViewportSize({ width, height: 844 });
+      await expect(header.locator('nav a')).toHaveText(['攻略一图流', '关于本站']);
+      await expect(about).toBeVisible();
       await expect(guide).toBeVisible();
       const fits = await header.locator('h1, nav a, button').evaluateAll((elements) => {
         const boxes = elements.map((el) => el.getBoundingClientRect());
@@ -84,6 +88,10 @@ test.describe('PoE2.page Astro + Sveltia CMS interactive acceptance', () => {
       });
       expect(fits, `header at ${width}px`).toBe(true);
       await header.screenshot({ path: path.join(shotDir, `header-${width}.png`) });
+      await about.click();
+      await expect(page).toHaveURL('/#about');
+      await expect(page.locator('#about')).toBeInViewport();
+      await page.goto('/');
     }
   });
 
