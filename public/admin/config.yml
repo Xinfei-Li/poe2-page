@@ -91,7 +91,7 @@ collections:
       - label: 推荐档位
         name: tier
         widget: select
-        hint: 站长推荐 > 首选 > 好用 > 备选；悬停说明使用下方「一句话点评」。封号风险不使用推荐档位，卡片固定显示风险标记。
+        hint: 站长推荐 > 首选 > 好用 > 备选。悬停说明使用下方「一句话点评」。封号风险条目在保存时清除原有档位，卡片显示风险标记。
         default: good
         options:
           - { label: 站长推荐, value: editor }
@@ -187,7 +187,7 @@ collections:
         name: section
         widget: select
         default: websites
-        hint: 决定条目进入常用网站还是工具目录；与主用途分组各自独立。
+        hint: 常规条目可选常用网站或工具目录。封号风险条目归入常用网站的封号风险分组。
         options:
           - { label: 常用网站, value: websites }
           - { label: 工具目录, value: tools }
