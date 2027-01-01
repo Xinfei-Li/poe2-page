@@ -18,6 +18,8 @@ test('sorts by added date in both directions without rewriting the catalog', asy
   const original = await localData(page, 'sites.json');
   const grid = page.getByRole('grid');
   const rows = grid.getByRole('row').filter({ has: page.getByRole('gridcell') });
+  const readTitles = () =>
+    rows.evaluateAll((rs) => rs.map((row) => row.getAttribute('aria-label')));
   const header = grid.getByRole('columnheader', { name: '加入日期' });
   await expect(rows).toHaveCount(hidden.length);
   if (!isMobile) {
@@ -51,11 +53,18 @@ test('sorts by added date in both directions without rewriting the catalog', asy
       .sort((a, b) =>
         direction === 'ascending' ? a.date.localeCompare(b.date) : b.date.localeCompare(a.date),
       );
-    const titles = await rows.evaluateAll((rs) => rs.map((row) => row.getAttribute('aria-label')));
-    expect([...titles].sort()).toEqual(hidden.map((site) => site.title).sort());
-    expect(titles.map((title) => dates[hidden.findIndex((site) => site.title === title)])).toEqual(
-      expected.map((site) => site.date),
-    );
+    await expect
+      .poll(async () => {
+        const titles = await readTitles();
+        return {
+          titles: [...titles].sort(),
+          dates: titles.map((title) => dates[hidden.findIndex((site) => site.title === title)]),
+        };
+      })
+      .toEqual({
+        titles: hidden.map((site) => site.title).sort(),
+        dates: expected.map((site) => site.date),
+      });
     const screenshot = testInfo.outputPath(`added-date-${direction}.png`);
     await page.screenshot({ path: screenshot });
     await testInfo.attach(`Added date ${direction}`, {
@@ -67,8 +76,6 @@ test('sorts by added date in both directions without rewriting the catalog', asy
   }
   await page.getByRole('button', { name: '目录顺序', exact: true }).click();
   await expect(page.getByRole('button', { name: /^排序：/ }).first()).toBeEnabled();
-  expect(await rows.evaluateAll((rs) => rs.map((row) => row.getAttribute('aria-label')))).toEqual(
-    hidden.map((site) => site.title),
-  );
+  await expect.poll(readTitles).toEqual(hidden.map((site) => site.title));
   expect(await localData(page, 'sites.json')).toBe(original);
 });
