@@ -21,11 +21,11 @@
 
 ## 3. `src/data/sites.json` 数据映射与兼容性
 
-站点文件为顶层数组。`src/data/navigation.json` 保存分类、推荐标注与版本。读取层 `src/data/catalog.ts` 组合出的目录格式：`{ "schemaVersion": 1, "categories": [...], "sites": [...] }`
+`src/data/sites.json` 是顶层站点数组，按编辑顺序保存各站点及其推荐档位 `tier`。`src/data/navigation.json` 保存目录版本 `schemaVersion` 和分类 `categories`。读取层 `src/data/catalog.ts` 将两者合为 `{ "schemaVersion": 1, "categories": [...], "sites": [...] }`。
 
 - **保留全部现有 `CatalogSite` 字段与稳定 ID**：
   - `id`（稳定 ID，与 `localStorage` 收藏完全兼容）
-  - `title`、`url`、`description`、`language`（`'zh-Hant' | 'zh-Hans' | 'en' | 'all'`）、`category`（卡片角标文案）、`mark`
+  - `title`、`url`、`description`、`language`（`zh-Hans`、`zh-Hant`、`en`、`zh-Hans-Hant`、`zh-Hant-en`、`zh-Hans-en`、`all`）、`category`（首页文字搜索使用的分类标签）、`mark`
   - 可选字段：`authorLabel`、`features`、`serverScope`（`'global' | 'china' | 'universal' | 'unknown'`）、`topics`（`SiteTopic[]`）、`checkedAt`（`YYYY-MM-DD`，最后核验日期，暂不显示）、`addedAt`（`YYYY-MM-DD`，加入日期；浏览器按本地日期显示含加入当天的 14 天 NEW 标记，缺省不显示）
   - 排布与可见性：`section`（`'websites' | 'tools'`）、`position`（非负整数排序键）、`hidden`（布尔值）
 - **`categories` 映射（16 项，与 `public/admin/config.yml` 及 `src/scripts/types.ts` 完全对齐）**：
@@ -36,7 +36,7 @@
   - 旧版 JSON 备份导入／导出界面及其未使用的辅助函数已退役。
   - 可选布尔字段 `showBanRisk` 与 `banRiskWarningDismissed` 分别保存风险目录开关、提示关闭状态，仅严格的 `true` 生效；旧存档缺省均为关闭。风险条目仅按 `primaryPurpose: "ban-risk"`（或兼容的首个主题）分类，不引入第二套公开数据源。
 - **已落盘的线上 D1 覆盖迁移（非默认 seed）**：
-  - 线上 `https://poe2.page/api/navigation/catalog` 与只读核查 D1 `navigation_site_overrides` 一致：共 30 个公开有效站点（0 个隐藏公开站点），其中 29 项存在后台排序调整（`poe2db` 位于第 0 位），且 `usagi-deals`（`authorLabel: "作者 · 海绵宝宝爪巴儿"`）、`baicai-workshop`（`serverScope: "universal"`）、`filterblade`（`category: "工具"`）、`craft-of-exile`（`url: "https://www.craftofexile.com/?game=poe2"` + `features`）、`pob2`（`category: "工具"` + `features`）、`guigui-poe2-guide`（`serverScope: "universal"`）均完整保留。
+  - 迁移时，原 `/api/navigation/catalog` 的返回结果与 D1 `navigation_site_overrides` 的只读核查一致：共 30 个公开有效站点（0 个隐藏公开站点），其中 29 项存在后台排序调整（`poe2db` 位于第 0 位），且 `usagi-deals`（`authorLabel: "作者 · 海绵宝宝爪巴儿"`）、`baicai-workshop`（`serverScope: "universal"`）、`filterblade`（`category: "工具"`）、`craft-of-exile`（`url: "https://www.craftofexile.com/?game=poe2"` + `features`）、`pob2`（`category: "工具"` + `features`）、`guigui-poe2-guide`（`serverScope: "universal"`）均完整保留。原接口现已退役，返回 `404`。
   - 3 个已拆出工具（`tool-trade`、`tool-atlas`、`tool-leveling`）及墓碑记录（`tool-regex`）均已排除；无任何私人反馈、留言、会话或库备份入仓；旧 D1 `poe2-market` 原样留存不删。
 
 ### 网站列表内排序

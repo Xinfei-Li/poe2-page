@@ -9,8 +9,8 @@
 ## 验证结果
 
 - [ ] 已检查本次 diff 与暂存区，无密钥、数据库、备份和临时文件
-- [ ] `npm run check:all`
-- [ ] `npm run deploy:check`
+- [ ] `npm run check`（类型检查、单元测试、构建）
+- [ ] 涉及 Worker 路由或部署配置时，已运行 `npx wrangler deploy --dry-run`
 - [ ] 已更新相关文档，README 保持简洁
 
 ## 发布与回退

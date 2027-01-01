@@ -136,12 +136,7 @@ collections:
         required: false
         hint: 可选，填写 YYYY-MM-DD；记录人工核验时间，暂不在首页显示。
         pattern: ['^(\d{4}-\d{2}-\d{2})?$', '请填写 YYYY-MM-DD 格式的日期，例如 2026-12-10']
-      - {
-          label: 卡片角标文字,
-          name: category,
-          widget: string,
-          hint: 卡片角标的短文案；不决定首页分组或用途筛选,
-        }
+      - { label: 搜索分类文字, name: category, widget: string, hint: 用于匹配首页的文字搜索 }
       - { label: 卡片徽标, name: mark, widget: string, hint: 1–4 个字，显示在卡片标题左侧 }
       - { label: 作者或来源, name: authorLabel, widget: string, required: false }
       - label: 特点摘要
@@ -166,7 +161,7 @@ collections:
           - { label: 待核实, value: unknown }
       - {
           label: 国内访问需代理,
-          hint: 访问条件：开启后，卡片右上角显示小飞机图标。,
+          hint: 访问条件：开启后，卡片底栏右侧显示小飞机图标。,
           name: needsProxy,
           widget: boolean,
           default: false,
