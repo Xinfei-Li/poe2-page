@@ -5,7 +5,8 @@
 | 数据                                 | 保存位置                                                         | 边界                                                 |
 | ------------------------------------ | ---------------------------------------------------------------- | ---------------------------------------------------- |
 | 卡片尺寸、最爱 ID、旧版个人网站      | 当前浏览器 localStorage（`poe2.page.navigation.v1`）             | 不跨浏览器或设备同步，不上传服务器                   |
-| 公共导航目录、分类与推荐标注         | GitHub 仓库 `src/data/sites.json`、`src/data/navigation.json`    | 后台保存为 Git 提交，构建部署后生效                  |
+| 公共站点、编辑顺序和推荐档位         | GitHub 仓库 `src/data/sites.json`                                | 后台保存为 Git 提交，构建部署后生效                  |
+| 目录版本和分类元数据                 | GitHub 仓库 `src/data/navigation.json`                           | 与站点数组组合为目录                                 |
 | 联系方式与监控入口                   | `src/data/site-config.json`                                      | 公开展示的静态配置，不含密钥                         |
 | GitHub OAuth 凭据                    | Cloudflare Worker Secrets，或本地未跟踪的 `.dev.vars`            | 不进入前端、源码、截图或 Wiki                        |
 | 市集、天赋、剧情攻略的存档与公共数据 | 各独立项目（`poe2-market`、`poe2-atlas`、`poe2-leveling-guide`） | 不属于本仓库；同域名下的浏览器存档由各项目保持键兼容 |
@@ -15,7 +16,7 @@
 
 ## 公共目录与隐藏候选
 
-公共导航以仓库中的[网站条目](https://github.com/Xinfei-Li/poe2-page/blob/main/src/data/sites.json)和[分类及推荐配置](https://github.com/Xinfei-Li/poe2-page/blob/main/src/data/navigation.json)为数据源。站长通过 Sveltia CMS 保存到 GitHub，构建部署后随首页提供公开条目。
+公共导航由仓库中的[网站条目及其推荐档位](https://github.com/Xinfei-Li/poe2-page/blob/main/src/data/sites.json)与[目录版本和分类](https://github.com/Xinfei-Li/poe2-page/blob/main/src/data/navigation.json)组合而成。站长通过 Sveltia CMS 保存到 GitHub，构建部署后随首页提供公开条目。
 
 隐藏候选保留在完整目录中供后台核实和编辑，不进入首页公开卡片、搜索或用途筛选，也不占每组默认六项的名额。隐藏仅控制导航展示：仓库是公开的，目录数据中不得填写私密信息。`scripts/validate-navigation.mjs` 会拒绝包含反馈、留言、会话等隐私字段的目录。保存及排序行为见[站长管理](https://github.com/Xinfei-Li/poe2-page/wiki/Administration)。
 

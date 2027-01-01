@@ -15,7 +15,7 @@ PoE2.page 流放之路 2（Path of Exile 2）玩家导航站，采用 Astro 7、
 
 ## 本地开发与检查
 
-要求 Node.js 24（详见 `.node-version`）。
+推荐 Node.js 24（见 `.node-version`），最低支持 22.23.4。其他版本要求见[开发运行](docs/wiki/Getting-started.md)。
 
 ```sh
 npm ci

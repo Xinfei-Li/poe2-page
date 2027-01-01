@@ -2,7 +2,7 @@
 
 ## 环境准备
 
-推荐 Node.js 24（见 `.node-version`），项目最低要求 22.13。使用 npm，从仓库根目录执行命令；干净环境使用 `npm ci`，依赖版本以根目录 `package-lock.json` 为准。
+推荐 Node.js 24（见 `.node-version`）。[Astro 支持 Node.js 22.23.4 及以上的偶数主版本](https://docs.astro.build/en/install-and-setup/#prerequisites)。在仓库根目录使用 npm，干净环境用 `npm ci` 按根目录的 `package-lock.json` 安装依赖。
 
 ```sh
 npm ci

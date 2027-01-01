@@ -8,7 +8,7 @@
 
 | 模块                       | 位置                                                                                                                       |
 | -------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| 目录数据                   | `src/data/sites.json`（站点与顺序）、`src/data/navigation.json`（分类与推荐标注）                                          |
+| 目录数据                   | `src/data/sites.json`（站点、顺序与推荐档位）、`src/data/navigation.json`（目录版本与分类）                                |
 | 站点公开配置               | `src/data/site-config.json`（联系方式、监控入口）                                                                          |
 | 首页                       | `src/pages/index.astro` 与 `src/components/*.astro`                                                                        |
 | 客户端脚本与共用规则       | `src/scripts/`（筛选、用途分组、推荐档位、本地偏好 `poe2.page.navigation.v1`）                                             |
@@ -20,7 +20,7 @@
 | Sveltia CMS 编辑器与适配器 | `public/admin/`；构建前由 `scripts/prepare-cms.mjs` 复制并修补供应商包                                                     |
 | 部署配置                   | 根目录 `wrangler.json`（唯一生产 Worker 配置）                                                                             |
 
-`src/server/worker.ts` 先经 `edge-router.ts` 拦截非 `poe2.page` 的 Host、已拆出工具的路径和退役路由（均返回 404），再交给 Astro 处理静态资产与 `/api/cms/*`。
+`src/server/worker.ts` 先经 `edge-router.ts` 校验 Host，并对归档工具路径 `/market/*`、`/_market/*`、`/atlas/*` 和旧攻略 `/poe2_*_(guide|codex).html` 返回 `404`。其余请求交给 Astro 处理静态资产与 `/api/cms/*`，其他无对应路由的退役页面、资产及 API（如 `/xinfei/`、`/portal-assets/` 和 `/api/contact`）也返回 `404`。
 
 ## 修改提示
 

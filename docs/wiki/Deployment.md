@@ -7,7 +7,7 @@
 | 正式 | `main` | `poe2-page` | Astro `^7.4.13` + `@astrojs/cloudflare ^14.4.9` + Node 24 | [poe2.page](https://poe2.page) |
 
 - 项目采用**单正式环境**发布（`preview_urls: false`，不建云端 `preview` 环境），日常开发通过本地 `astro check`、单测、`astro build`、`wrangler deploy --dry-run` 与本地 Worker 烟雾验证，正式上线后配合 Cloudflare Workers 版本回退（`wrangler rollback`）保障恢复能力。
-- 主站 `poe2-page` **仅绑定 `poe2.page`**，不绑定无关域名。`src/server/edge-router.ts` 仅放行该主域名及本地开发的 `localhost`、`127.0.0.1`、IPv6 回环地址，其余 Host 一律返回 404；未知路径和退役页面、资产由 Astro 返回 404。
+- 主站 `poe2-page` **仅绑定 `poe2.page`**，不绑定无关域名。`src/server/edge-router.ts` 仅放行该主域名及本地开发的 `localhost`、`127.0.0.1`、IPv6 回环地址，其余 Host 一律返回 404。通过 Worker 路由边界后，未匹配到 Astro 路由的页面和资产由 Astro 返回 404。
 - 2026-12-10 已移除指向三个归档子站（`poe2-market`、`poe2-atlas`、`poe2-leveling-guide`）的全部 25 条 Cloudflare Worker 路由，子站与 `poe2.page` 解绑，不再有其他 Worker 接管主站的任何路径；`src/server/edge-router.ts` 保留对 `/market/*`、`/_market/*`、`/atlas/*` 与 `/poe2_*_(guide|codex).html` 的 404 隔离，线上与本地行为一致。`/og-image.png` 已由主站静态资源提供。
 - 旧 D1 数据库 `poe2-market`（`78a33a77-81a0-4e68-a861-ff3552dbacf3`）**原样保留在 Cloudflare 账号中，不删除任何表或数据**；主站切换至 Git/Sveltia CMS 真相源（`src/data/sites.json`）后，`poe2-page` Worker 不再绑定该 D1。
 
@@ -15,15 +15,19 @@
 
 ## 数据迁移与校验（幂等）
 
-迁移脚本以线上实际有效目录或获准只读 D1 `navigation_site_overrides` 导出为依据，严禁仅搬默认 seed 丢失后台覆盖，并拒绝任何包含隐私/反馈/会话字段的输入：
+旧目录 API `/api/navigation/catalog` 已退役并返回 `404`。重现历史迁移时，显式传入之前保存的完整目录快照 `.local/legacy-navigation-catalog.json`，其顶层为含 `sites` 数组的对象。若使用已获准取得的 D1 只读导出，改用 `--d1-overrides`，只传入 `navigation_site_overrides` 的 `id`、`data_json`、`deleted`，并用 `--seed-json` 指定对应的历史基础目录。脚本拒绝含隐私、反馈或会话字段的输入。
 
 ```sh
-# 预览迁移结果（不落盘）
-node --experimental-strip-types scripts/migrate-navigation.mjs --dry-run
+# 校验本地快照并预览迁移摘要（不落盘）
+node --experimental-strip-types scripts/migrate-navigation.mjs --live-json .local/legacy-navigation-catalog.json --dry-run
 
-# 从完整快照导入站点数组。日常编辑使用 CMS；导入不会写入全局分类和推荐标注。
-node --experimental-strip-types scripts/migrate-navigation.mjs
+# 生成供比对的本地目录文件（含 schemaVersion、categories 和 sites）
+node --experimental-strip-types scripts/migrate-navigation.mjs --live-json .local/legacy-navigation-catalog.json --out .local/navigation-import.json
+```
 
+脚本按区块、`position` 和 `id` 排列结果。比对内容及顺序并确认已保留最新站长编辑后，省略 `--out` 可将站点数组写入工作树的 `src/data/sites.json`。目录元数据仍在 `src/data/navigation.json`。日常编辑使用 CMS。
+
+```sh
 # 校验 sites.json、navigation.json、site-config.json（结构、唯一性、取值与隐私边界）
 node --experimental-strip-types scripts/validate-navigation.mjs
 ```
@@ -73,6 +77,6 @@ node scripts/smoke.mjs https://poe2.page
 
 ## 回退
 
-网站集合拆分后，站点只写入 `src/data/sites.json`，分类、版本和推荐标注写入 `src/data/navigation.json`。合并迁移前，用最新主分支目录逐字段核对两个文件的组合结果。回退时如果站长已有新编辑，先从最新提交组合这两个文件，再随旧版读取层和 CMS 配置一起回退，以保留迁移后的收录及排序。
+`src/data/sites.json` 保存站点数组、编辑顺序和逐站推荐档位 `tier`，`src/data/navigation.json` 保存目录版本和分类元数据。合并迁移前，用最新主分支目录逐字段核对两个文件的组合结果。回退时如果站长已有新编辑，先从最新提交组合这两个文件，再随旧版读取层和 CMS 配置一起回退，以保留迁移后的收录及排序。
 
 在 Cloudflare Deployments 回退到已验证版本，或执行 `npx wrangler rollback` / `git revert`。`poe2-market` D1 数据库保持原样不受回退影响。
