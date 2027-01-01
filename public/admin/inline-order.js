@@ -20,7 +20,7 @@ const orderManual = document.createElement('button');
 orderManual.textContent = '目录顺序';
 const orderStatus = document.createElement('span');
 orderStatus.setAttribute('role', 'status');
-orderStatus.textContent = '拖动标题旁的手柄排序；点击标题编辑。';
+orderStatus.textContent = '在「目录顺序」下，拖动标题旁可用的手柄排序。点击标题编辑。';
 orderActions.append(orderManual, orderSave, orderCancel, orderStatus);
 let orderDraft;
 let orderSaving = false;
@@ -220,7 +220,6 @@ function renderSiteOrder() {
       handle.type = 'button';
       handle.className = 'site-order-handle';
       handle.textContent = '⠿';
-      handle.title = '按住拖动排序，也可聚焦后按上下方向键';
       label.prepend(handle);
       handle.addEventListener('pointerdown', (event) => {
         if (event.button !== 0 || handle.disabled || orderSaving || expectedPublication) return;
@@ -264,6 +263,9 @@ function renderSiteOrder() {
     const group = orderGroups().find((group) => group.entries.some((item) => item.id === entry.id));
     handle.disabled =
       orderSaving || !!expectedPublication || !manualOrder() || group.entries.length < 2;
+    handle.title = handle.disabled
+      ? '切到「目录顺序」，同组至少有两个匹配项且没有保存操作时可排序'
+      : '按住拖动排序，也可聚焦后按上下方向键';
   }
 }
 // Freeze the current subset while a draft is pending, including native toolbar
